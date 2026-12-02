@@ -941,9 +941,12 @@ function moleculeToSmiles() {
 }
 
 /**
- * Fetch 2D depiction SVG from Natural Products API
+ * Load 2D depiction SVG from Natural Products API as an image.
+ * The API allows cross-origin fetch() only from app.naturalproducts.net
+ * (no Access-Control-Allow-Origin for other sites, checked 2026-12-02);
+ * an <img> needs no CORS header.
  */
-async function fetch2DDepiction(smiles) {
+function load2DDepiction(smiles) {
     const params = new URLSearchParams({
         smiles: smiles,
         toolkit: 'rdkit',
@@ -952,19 +955,18 @@ async function fetch2DDepiction(smiles) {
     });
 
     const url = `${DEPICT_API_URL}?${params.toString()}`;
-    console.log('Fetching 2D depiction from:', url);
+    console.log('Loading 2D depiction from:', url);
 
-    try {
-        const response = await fetch(url);
-        if (!response.ok) {
-            throw new Error(`API returned ${response.status}: ${response.statusText}`);
-        }
-        const svgText = await response.text();
-        return svgText;
-    } catch (e) {
-        console.error('Error fetching 2D depiction:', e);
-        return null;
-    }
+    return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = (e) => {
+            console.error('Error loading 2D depiction:', e);
+            resolve(null);
+        };
+        img.alt = smiles;
+        img.src = url;
+    });
 }
 
 /**
@@ -1008,21 +1010,18 @@ async function displayMolecule() {
         return;
     }
 
-    // Fetch 2D depiction from API
-    const svg = await fetch2DDepiction(smiles);
+    // Load 2D depiction from API
+    const img = await load2DDepiction(smiles);
 
-    if (svg) {
-        // Display the SVG
-        viewerElement.innerHTML = svg;
-
-        // Make the SVG responsive
-        const svgElement = viewerElement.querySelector('svg');
-        if (svgElement) {
-            svgElement.setAttribute('width', '100%');
-            svgElement.setAttribute('height', '100%');
-            svgElement.style.maxWidth = '100%';
-            svgElement.style.maxHeight = '300px';
-        }
+    if (img) {
+        // Display the depiction, scaled to the viewer
+        img.style.width = '100%';
+        img.style.height = '100%';
+        img.style.maxWidth = '100%';
+        img.style.maxHeight = '300px';
+        img.style.objectFit = 'contain';
+        viewerElement.innerHTML = '';
+        viewerElement.appendChild(img);
 
         if (panel) {
             panel.classList.add('has-molecule');
