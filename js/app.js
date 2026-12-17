@@ -153,7 +153,9 @@ For exhaustive structure generation from a formula: <a href="https://github.com/
     }
 
     function renderAbout() {
-        document.getElementById('view-about').innerHTML = I18N.t('about.html');
+        const meta = document.querySelector('meta[name="weblucy-version"]');
+        const v = meta ? `<p class="hint">Version ${meta.content} (${meta.dataset.date}) · <a href="https://github.com/steinbeck/weblucy/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG</a></p>` : '';
+        document.getElementById('view-about').innerHTML = I18N.t('about.html').replace('</h1>', '</h1>' + v);
     }
 
     let started = false;
