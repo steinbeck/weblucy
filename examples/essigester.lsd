@@ -1,0 +1,28 @@
+; Essigsaeureethylester C4H8O2 (Beispiel aus Termin 8)
+; 1: 171.1 ppm C=O  2: 60.5 ppm OCH2  3: 21.0 ppm CH3C=O  4: 14.2 ppm CH3CH2
+; Erwartet: 1 Loesung. Ohne die PROP-Zeile 2 (auch Propansaeuremethylester).
+MULT 1 C 2 0       ; 171.1 ppm, C=O
+MULT 2 C 3 2       ; 60.5 ppm, OCH2
+MULT 3 C 3 3       ; 21.0 ppm, CH3, Singulett
+MULT 4 C 3 3       ; 14.2 ppm, CH3, Triplett
+MULT 5 O 2 0       ; Carbonyl-O
+MULT 6 O 3 0       ; Ester-O
+
+HSQC 2 2
+HSQC 3 3
+HSQC 4 4
+
+SHIX 1 171.1
+SHIX 2 60.5
+SHIX 3 21.0
+SHIX 4 14.2
+
+COSY 2 4           ; H 4.12 / H 1.26
+
+HMBC 1 2           ; C 171.1 / H 4.12
+HMBC 1 3           ; C 171.1 / H 2.05
+HMBC 2 4           ; C 60.5 / H 1.26
+HMBC 4 2           ; C 14.2 / H 4.12
+
+ELEM L1 O          ; alle Sauerstoffatome
+PROP 2 1 L1        ; 60.5 ppm: C2 hat genau einen O-Nachbarn

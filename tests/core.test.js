@@ -1,0 +1,197 @@
+// Tests for js/lucy-core.js. Run with: node --test tests/
+// Expected solution counts were computed with LSD 3.4.10 (Nuzillard) on the same files.
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const L = require('../js/lucy-core.js');
+const initRDKit = require('../vendor/rdkit/RDKit_minimal.js');
+
+const EX = path.join(__dirname, '..', 'examples');
+const read = (f) => fs.readFileSync(path.join(EX, f), 'utf8');
+
+let RD;
+test.before(async () => { RD = await initRDKit(); });
+
+function canonical(smiles) {
+    const m = RD.get_mol(smiles);
+    assert.ok(m, `RDKit cannot read ${smiles}`);
+    const c = m.get_smiles();
+    m.delete();
+    return c;
+}
+
+function run(text, options, problemOptions) {
+    const ds = typeof text === 'string' ? L.parseLSD(text) : text;
+    const P = L.buildProblem(ds, problemOptions);
+    const r = L.solveAll(P, options);
+    const distinct = [...new Set(r.solutions.map(s => canonical(s.smiles)))].sort();
+    return { ...r, distinct, ds, P };
+}
+
+const without = (text, re) => text.split('\n').filter(l => !re.test(l)).join('\n');
+
+test('LSD reader understands the commands of the examples', () => {
+    const ds = L.parseLSD(read('essigester.lsd'));
+    assert.equal(ds.atoms.length, 6);
+    assert.equal(ds.hsqc.length, 3);
+    assert.equal(ds.hmbc.length, 4);
+    assert.equal(ds.cosy.length, 1);
+    assert.equal(ds.props.length, 1);
+    assert.deepEqual(ds.warnings, []);
+    assert.equal(ds.atoms[0].comment, '171.1 ppm, C=O');
+    assert.equal(ds.shix[1], 171.1);
+});
+
+test('LSD reader: grouped atoms, ranges, unknown commands', () => {
+    const ds = L.parseLSD('MULT 1 C 3 3\nMULT 2 C 3 0\nMULT 3 C 3 2\nHMBC (1 2) 3 2 4\nFOOO 1\nDEFF F1 "x"\n');
+    assert.deepEqual(ds.hmbc[0].c, [1, 2]);
+    assert.equal(ds.hmbc[0].min, 2);
+    assert.equal(ds.hmbc[0].max, 4);
+    assert.equal(ds.warnings.length, 2);
+});
+
+test('LSD writer output reads back to the same data', () => {
+    for (const f of fs.readdirSync(EX).filter(x => x.endsWith('.lsd'))) {
+        const a = L.parseLSD(read(f));
+        const b = L.parseLSD(L.writeLSD(a));
+        for (const key of ['atoms', 'hsqc', 'bonds', 'shix', 'shih', 'lists', 'props', 'elim']) {
+            assert.deepEqual(b[key], a[key], `${f}: ${key}`);
+        }
+        assert.deepEqual(b.hmbc.map(({ line, ...x }) => x), a.hmbc.map(({ line, ...x }) => x), `${f}: hmbc`);
+        assert.deepEqual(b.cosy.map(({ line, ...x }) => x), a.cosy.map(({ line, ...x }) => x), `${f}: cosy`);
+    }
+});
+
+test('formula and double bond equivalents', () => {
+    const P = L.buildProblem(L.parseLSD(read('alpha-pinen.lsd')));
+    assert.equal(P.formula, 'C10H16');
+    assert.equal(L.dbe(P.atoms), 3);
+    assert.equal(L.buildProblem(L.parseLSD(read('essigester.lsd'))).formula, 'C4H8O2');
+});
+
+test('alpha-pinene, 17 HMBC: the two LSD solutions', () => {
+    const r = run(read('alpha-pinen.lsd'));
+    assert.deepEqual(r.distinct, ['CC1=CC2CCC1C2(C)C', 'CC1=CCC2CC1C2(C)C']);
+});
+
+test('alpha-pinene, 11 HMBC: 20 constitutions as LSD', () => {
+    const r = run(read('alpha-pinen-wenige-hmbc.lsd'));
+    assert.equal(r.distinct.length, 20);
+    assert.ok(r.distinct.includes('CC1=CCC2CC1C2(C)C'));
+});
+
+test('alpha-pinene without Bredt rule gives 12 more (bridgehead double bonds)', () => {
+    const r = run(read('alpha-pinen-wenige-hmbc.lsd'), {}, { bredt: false });
+    assert.equal(r.distinct.length, 32);
+});
+
+test('butan-2-ol: 2 candidates from MULT/HSQC, HMBC does not decide, COSY does', () => {
+    const full = read('butan-2-ol.lsd');
+    const noCosy = without(full, /^COSY/);
+    const bare = without(noCosy, /^HMBC/);
+    assert.deepEqual(run(bare).distinct, ['CC(C)CO', 'CCC(C)O']);
+    assert.deepEqual(run(noCosy).distinct, ['CC(C)CO', 'CCC(C)O']);
+    assert.deepEqual(run(full).distinct, ['CCC(C)O']);
+});
+
+test('ethyl acetate: PROP decides; 3 candidates without correlations', () => {
+    const full = read('essigester.lsd');
+    assert.deepEqual(run(full).distinct, ['CCOC(C)=O']);
+    const noProp = without(full, /^(PROP|ELEM)/);
+    assert.deepEqual(run(noProp).distinct, ['CCC(=O)OC', 'CCOC(C)=O']);
+    const bare = without(noProp, /^(HMBC|COSY)/);
+    assert.deepEqual(run(bare).distinct, ['CCC(=O)OC', 'CCOC(C)=O', 'COCC(C)=O']);
+});
+
+test('4J trap: a 4J correlation entered as 2J/3J leaves no solution, ELIM 1 4 repairs it', () => {
+    const trap = read('essigester-4j-falle.lsd');
+    assert.equal(run(trap).solutions.length, 0);
+    assert.deepEqual(run(trap + '\nELIM 1 4\n').distinct, ['CCOC(C)=O']);
+});
+
+test('regression LUCY 1995: Morgan numbers without element merged two ethers', () => {
+    const r = run(read('c4h10o-ether.lsd'));
+    assert.deepEqual(r.distinct, ['CCCOC', 'CCOCC']);
+});
+
+test('regression LUCY 1995: HMBC between the two highest-numbered carbons', () => {
+    // MOL.C ran past the end of its matrix in find_next_coloc_signal() for this signal
+    const r = run('MULT 1 C 3 3\nMULT 2 C 3 2\nMULT 3 C 3 2\nMULT 4 C 3 3\nHSQC 3 3\nHMBC 4 3\n');
+    assert.deepEqual(r.distinct, ['CCCC']);
+});
+
+test('pinene data of 1995 (PINEN.LUC, 14 COLOC pairs) give the 2 hits of LUCY', () => {
+    // COLOC pairs of PINEN.LUC are carbon-carbon "proximities"; as HMBC c h with h on the second carbon
+    const pairs = [[1, 6], [1, 9], [2, 9], [3, 9], [3, 8], [3, 10], [4, 3], [4, 8], [4, 10], [5, 6], [5, 8], [5, 10], [6, 7], [8, 10]];
+    const H = [0, 0, 1, 1, 1, 0, 2, 2, 3, 3, 3];
+    let text = '';
+    for (let i = 1; i <= 10; i++) text += `MULT ${i} C ${i <= 2 ? 2 : 3} ${H[i]}\n`;
+    for (let i = 1; i <= 10; i++) if (H[i]) text += `HSQC ${i} ${i}\n`;
+    // a proximity C_a - C_b holds whichever carbon carries the hydrogen
+    for (const [a, b] of pairs) {
+        if (H[b]) text += `HMBC ${a} ${b}\n`;
+        else text += `HMBC ${b} ${a}\n`;
+    }
+    const r = run(text);
+    assert.equal(r.distinct.length, 2);
+    assert.ok(r.distinct.includes('CC1=CCC2CC1C2(C)C'));
+});
+
+test('options: minimum ring size and no heteroatom-heteroatom bonds', () => {
+    const c4h8 = 'MULT 1 C 3 2\nMULT 2 C 3 2\nMULT 3 C 3 2\nMULT 4 C 3 2\n';
+    assert.deepEqual(run(c4h8).distinct, ['C1CCC1']);
+    assert.equal(run(c4h8, {}, { minRing: 5 }).solutions.length, 0);
+    const peroxide = 'MULT 1 C 3 3\nMULT 2 C 3 3\nMULT 3 O 3 0\nMULT 4 O 3 0\n';
+    // the artemisinin lesson of session 9: forbidding O-O removes the only answer
+    assert.deepEqual(run(peroxide).distinct, ['COOC']);
+    assert.equal(run(peroxide, {}, { noHeteroHetero: true }).solutions.length, 0);
+});
+
+test('multiple bonds: sp atoms get a triple bond or two double bonds', () => {
+    const r = run('MULT 1 C 1 0\nMULT 2 C 1 0\nMULT 3 C 3 3\nMULT 4 C 3 3\n');
+    assert.deepEqual(r.distinct, ['CC#CC']);
+    const allene = run('MULT 1 C 2 2\nMULT 2 C 1 0\nMULT 3 C 2 2\n');
+    assert.deepEqual(allene.distinct, ['C=C=C']);
+});
+
+test('benzene Kekule structures collapse to one constitution', () => {
+    let text = '';
+    for (let i = 1; i <= 6; i++) text += `MULT ${i} C 2 1\n`;
+    const r = run(text, {}, { minRing: 6 });
+    assert.deepEqual(r.distinct, ['c1ccccc1']);
+});
+
+test('SMILES writer produces valid SMILES with ring closures and charges', () => {
+    const atoms = [{ sym: 'C', h: 3 }, { sym: 'N', h: 0, charge: 1 }, { sym: 'O', h: 0, charge: -1 }, { sym: 'O', h: 0 }];
+    const s = L.toSmiles(atoms, [[0, 1, 1], [1, 2, 1], [1, 3, 2]]);
+    assert.equal(canonical(s), canonical('C[N+]([O-])=O'));
+    const ring = L.toSmiles([{ sym: 'C', h: 2 }, { sym: 'C', h: 2 }, { sym: 'C', h: 2 }], [[0, 1, 1], [1, 2, 1], [0, 2, 1]]);
+    assert.equal(canonical(ring), 'C1CC1');
+});
+
+test('step mode yields interpretation and cell events and ends with done', () => {
+    const P = L.buildProblem(L.parseLSD(read('butan-2-ol.lsd')));
+    const r = L.createRun(P, { trace: true });
+    const types = new Set();
+    let last;
+    for (const ev of r.iterator) { types.add(ev.type); last = ev; }
+    for (const t of ['start', 'interpret', 'leaf', 'cell', 'solution', 'done']) assert.ok(types.has(t), t);
+    assert.equal(last.type, 'done');
+    assert.equal(r.state.finished, true);
+});
+
+test('dataset from a molecular formula', () => {
+    const { dataset, totalH } = L.datasetFromFormula('C2H6O');
+    assert.equal(totalH, 6);
+    assert.deepEqual(dataset.atoms.map(a => a.el), ['C', 'C', 'O']);
+    assert.throws(() => L.datasetFromFormula('C2H6Q'), /unknown element/);
+    assert.throws(() => L.parseFormula('C2H6-'));
+});
+
+test('readable errors for inconsistent data', () => {
+    assert.throws(() => L.buildProblem(L.parseLSD('MULT 1 C 3 5\nMULT 2 C 3 3\n')), /exceed valence/);
+    assert.throws(() => L.buildProblem(L.parseLSD('MULT 1 C 2 2\nMULT 2 C 3 3\n')), /sp2/);
+    assert.throws(() => L.buildProblem(L.parseLSD('MULT 1 C 3 3\nMULT 2 C 3 3\nHMBC 1 7\n')), /hydrogen 7/);
+});

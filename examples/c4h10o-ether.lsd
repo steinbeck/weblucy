@@ -1,0 +1,9 @@
+; C4H10O mit fester H-Verteilung: zwei CH3, zwei CH2, ein O ohne H
+; Ohne Korrelationen gibt es genau 2 Strukturen: Diethylether und Methylpropylether.
+; LUCY 1995 (MOL.C) meldete nur eine: Seine Morgan-Zahlen kennen weder Element noch H-Zahl,
+; beide Ether haben dasselbe Geruest (eine Kette aus fuenf Atomen) und galten als Duplikat.
+MULT 1 C 3 3
+MULT 2 C 3 2
+MULT 3 C 3 2
+MULT 4 C 3 3
+MULT 5 O 3 0
