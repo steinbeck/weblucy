@@ -101,7 +101,10 @@
     const LIST_KINDS_0 = ['CARB', 'HETE', 'SP3', 'SP2', 'SP', 'FULL', 'QUAT', 'CH', 'CH2', 'CH3'];
     const IGNORED_SILENTLY = ['DUPL', 'MAXS', 'CNTD', 'BRUL', 'DISP', 'HIST', 'ENTR', 'STEP', 'WORK',
         'MLEV', 'EXIT', 'SUBS', 'FILT', 'VALE'];
-    const UNSUPPORTED = ['SSTR', 'LINK', 'SKEL', 'ASGN', 'CHAR', 'CPOS', 'CNEG', 'GREQ', 'LEEQ'];
+    const UNSUPPORTED = ['SSTR', 'LINK', 'SKEL', 'ASGN'];
+    const LIST_KINDS_CHARGE = ['CHAR', 'CPOS', 'CNEG'];
+    const LIST_KINDS_INDEX = ['GREQ', 'LEEQ', 'GRTH', 'LETH'];   // Ln and an atom number
+    const LIST_KINDS_SET = ['UNIO', 'INTE', 'DIFF'];             // list/atom, list/atom, result Ln
 
     /**
      * The only substructure filters WebLucy understands are LSD's ring filters
@@ -231,6 +234,26 @@
                     return;
                 }
                 default:
+                    if (LIST_KINDS_CHARGE.includes(cmd)) {
+                        if (!/^L\d+$/i.test(t[1])) { warn(`${cmd}: unreadable line "${body}"`); return; }
+                        ds.lists.push({ name: t[1].toUpperCase(), kind: cmd, args: [] });
+                        return;
+                    }
+                    if (LIST_KINDS_INDEX.includes(cmd)) {
+                        if (!/^L\d+$/i.test(t[1]) || isNaN(n(2))) { warn(`${cmd}: unreadable line "${body}"`); return; }
+                        ds.lists.push({ name: t[1].toUpperCase(), kind: cmd, args: [n(2)] });
+                        return;
+                    }
+                    if (LIST_KINDS_SET.includes(cmd)) {
+                        const ref = (x) => (typeof x === 'string' && /^L\d+$/i.test(x) ? x.toUpperCase() : toInt(x));
+                        const a = ref(t[1]), b = ref(t[2]);
+                        if (typeof t[3] !== 'string' || !/^L\d+$/i.test(t[3]) || (typeof a === 'number' && isNaN(a)) || (typeof b === 'number' && isNaN(b))) {
+                            warn(`${cmd}: unreadable line "${body}"`);
+                            return;
+                        }
+                        ds.lists.push({ name: t[3].toUpperCase(), kind: cmd, args: [a, b] });
+                        return;
+                    }
                     if (LIST_KINDS_0.includes(cmd)) {
                         if (!/^L\d+$/i.test(t[1])) { warn(`${cmd}: unreadable line "${body}"`); return; }
                         ds.lists.push({ name: t[1].toUpperCase(), kind: cmd, args: [] });
@@ -320,7 +343,8 @@
         if (ds.lists.length || ds.props.length) out.push('');
         ds.lists.forEach(l => {
             const pad = l.kind.length < 4 ? l.kind.padEnd(4) : l.kind;
-            out.push(`${pad} ${l.name}${l.args.length ? ' ' + l.args.join(' ') : ''}`);
+            if (LIST_KINDS_SET.includes(l.kind)) out.push(`${pad} ${l.args[0]} ${l.args[1]} ${l.name}`);
+            else out.push(`${pad} ${l.name}${l.args.length ? ' ' + l.args.join(' ') : ''}`);
         });
         ds.props.forEach(p => out.push(withComment(`PROP ${p.target} ${p.n} ${p.list}${p.sign ? ' ' + p.sign : ''}`, p.comment)));
         if (ds.keep.length) out.push('', ...ds.keep);
@@ -496,6 +520,28 @@
                 case 'CH': set = A.map((a, i) => (a.sym === 'C' && a.h === 1 ? i : -1)).filter(i => i >= 0); break;
                 case 'CH2': set = A.map((a, i) => (a.sym === 'C' && a.h === 2 ? i : -1)).filter(i => i >= 0); break;
                 case 'CH3': set = A.map((a, i) => (a.sym === 'C' && a.h === 3 ? i : -1)).filter(i => i >= 0); break;
+                case 'CHAR': set = A.map((a, i) => (a.charge ? i : -1)).filter(i => i >= 0); break;
+                case 'CPOS': set = A.map((a, i) => (a.charge > 0 ? i : -1)).filter(i => i >= 0); break;
+                case 'CNEG': set = A.map((a, i) => (a.charge < 0 ? i : -1)).filter(i => i >= 0); break;
+                case 'GREQ': set = A.map((a, i) => (a.id >= l.args[0] ? i : -1)).filter(i => i >= 0); break;
+                case 'LEEQ': set = A.map((a, i) => (a.id <= l.args[0] ? i : -1)).filter(i => i >= 0); break;
+                case 'GRTH': set = A.map((a, i) => (a.id > l.args[0] ? i : -1)).filter(i => i >= 0); break;
+                case 'LETH': set = A.map((a, i) => (a.id < l.args[0] ? i : -1)).filter(i => i >= 0); break;
+                case 'UNIO': case 'INTE': case 'DIFF': {
+                    const resolve = (x) => {
+                        if (typeof x === 'string') {
+                            if (!listMap.has(x)) { errors.push(`${l.kind} ... ${l.name}: list ${x} is not defined before`); return []; }
+                            return listMap.get(x);
+                        }
+                        if (!idx.has(x)) { errors.push(`${l.kind} ... ${l.name}: atom ${x} is not defined`); return []; }
+                        return [idx.get(x)];
+                    };
+                    const a = resolve(l.args[0]), b = resolve(l.args[1]);
+                    if (l.kind === 'UNIO') set = [...new Set(a.concat(b))].sort((x, y) => x - y);
+                    else if (l.kind === 'INTE') set = a.filter(x => b.includes(x));
+                    else set = a.filter(x => !b.includes(x));
+                    break;
+                }
                 default: set = [];
             }
             listMap.set(l.name, set);

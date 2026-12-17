@@ -300,3 +300,18 @@ test('step mode in dynamic order: choose events, same solutions as the full run'
         assert.ok(types.has('choose'), f);
     }
 });
+
+test('LSD list operations GREQ/LEEQ/GRTH/LETH, UNIO/INTE/DIFF, CHAR', () => {
+    const text = 'MULT 1 C 3 3\nMULT 2 C 3 2\nMULT 3 C 3 2\nMULT 4 C 3 3\nMULT 5 O 3 0\n' +
+        'ELEM L1 O\nGREQ L3 3\nCARB L4\nINTE L3 L4 L5\nPROP L5 0 L1 -\n';
+    // carbons 3 and 4 bear no oxygen: only CH3-O-CH2-CH2-CH3 with O on 1 or 2 ... and Et2O is excluded
+    const r = run(text);
+    assert.deepEqual(r.distinct, ['CCCOC']);
+    const ds = L.parseLSD(text);
+    assert.deepEqual(ds.warnings, []);
+    const again = L.parseLSD(L.writeLSD(ds));
+    assert.deepEqual(again.lists, ds.lists);
+    const ops = L.parseLSD('MULT 1 C 3 3\nMULT 2 C 3 3\nMULT 3 N 3 0 1\nLEEQ L1 2\nGRTH L2 1\nLETH L3 3\nUNIO L1 3 L4\nDIFF L4 L2 L5\nCHAR L6\nCPOS L7\nCNEG L8\n');
+    assert.deepEqual(ops.warnings, []);
+    assert.deepEqual(ops.lists.map(l => l.kind), ['LEEQ', 'GRTH', 'LETH', 'UNIO', 'DIFF', 'CHAR', 'CPOS', 'CNEG']);
+});
