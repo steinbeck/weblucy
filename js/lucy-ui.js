@@ -174,6 +174,7 @@
         'msg.solutionPi': ['Lösung {n} gefunden. Das Gerüst aus Einfachbindungen ist vollständig; zum Schluss werden die Mehrfachbindungen auf die sp²- und sp-Atome verteilt: {list}.',
             'Solution {n} found. The skeleton of single bonds is complete; finally the multiple bonds are distributed over the sp² and sp atoms: {list}.'],
         'run.matrixWithPi': ['Bindungsmatrix: Lösung {n} mit verteilten Mehrfachbindungen', 'Bond matrix: solution {n} with its multiple bonds'],
+        'run.hcountTitle': ['Zahl der Wasserstoffatome am Atom (MULT)', 'Number of hydrogen atoms on the atom (MULT)'],
         'legend.multi': ['2, 3: Doppel-, Dreifachbindung (erst bei der Lösung verteilt)', '2, 3: double, triple bond (distributed only for a solution)'],
         'msg.done': ['Fertig: {s} Lösungen, davon {d} verschiedene Konstitutionen.', 'Done: {s} solutions, {d} distinct constitutions.'],
         'msg.doneNone': ['Fertig: keine Lösung. Die Randbedingungen widersprechen sich, oder eine Korrelation ist länger als angenommen (⁴J?).',
@@ -1116,7 +1117,9 @@
         }
         const cur = st && st.cell && !sel && !S.overlay ? st.cell : null;
         const lastFail = S.lastEvent && S.lastEvent.type === 'cell' && S.lastEvent.ok === false;
-        const head = `<tr><th></th>${P.atoms.map(a => `<th class="${a.hetero ? 'hetero' : ''}" title="${esc(`${a.id} ${a.sym} sp${a.hyb === 3 ? '3' : a.hyb === 2 ? '2' : ''} H${a.h}`)}">${esc(atomLabel(a.id))}</th>`).join('')}</tr>`;
+        const head = `<tr><th></th>${P.atoms.map(a => `<th class="${a.hetero ? 'hetero' : ''}" title="${esc(`${a.id} ${a.sym} sp${a.hyb === 3 ? '3' : a.hyb === 2 ? '2' : ''} H${a.h}`)}">${esc(atomLabel(a.id))}</th>`).join('')}<th class="hcol" title="${esc(T('run.hcountTitle'))}">H</th></tr>`;
+        // H counts of the atoms in a column at the right, as in the explorer
+        const hcell = (a) => `<td class="hcount" title="${esc(T('run.hcountTitle'))}">${a.h}</td>`;
         const rows = P.atoms.map((a, i) => `<tr><th class="${a.hetero ? 'hetero' : ''}">${esc(atomLabel(a.id))}</th>${P.atoms.map((b, j) => {
             if (i === j) return '<td class="diag"></td>';
             const k = key(i, j);
@@ -1136,7 +1139,7 @@
             const ocls = o === 1 ? 'o-bond' : o === 2 ? 'o-cosy' : o === 3 ? 'o-hmbc' : v ? 'b1' : '';
             const curCls = cur && cur[0] === i && cur[1] === j ? (lastFail ? 'curfail' : 'cur') : '';
             return `<td class="${ocls} ${v && !ocls ? 'b1' : ''} ${v > 1 ? 'multi' : ''} ${curCls}">${v || '·'}</td>`;
-        }).join('')}</tr>`).join('');
+        }).join('')}${hcell(a)}</tr>`).join('');
         const title = sel ? T('run.matrixSolution', { n: sel.index }) : S.overlay ? T('run.matrixWithPi', { n: S.overlay.index }) : T('run.matrix');
         return `<div class="row"><span class="eyebrow">${esc(title)}</span>${sel ? `<button class="btn small" data-act="matrix-back">${esc(T('run.backToRun'))}</button>` : ''}</div>
             <div class="matrix-wrap"><table class="bm"><thead>${head}</thead><tbody>${rows}</tbody></table></div>

@@ -80,3 +80,11 @@ test('LUCY view: a found solution shows its double bond in the bond matrix', { s
     assert.equal($$('#run-matrix td.multi').length, 0, 'overlay ends when the search moves on');
     assert.deepEqual(errors, []);
 });
+
+test('LUCY view: the bond matrix lists the H count of every atom at the right', { skip: !JSDOM && 'jsdom not installed' }, async () => {
+    const { $, $$, errors } = await page('#lucy/alpha-pinen');
+    await sleep(400);
+    assert.equal($('#run-matrix th.hcol').textContent, 'H');
+    assert.deepEqual([...$$('#run-matrix td.hcount')].map(td => td.textContent), ['0', '1', '1', '1', '0', '2', '2', '3', '3', '3']);
+    assert.deepEqual(errors, []);
+});
