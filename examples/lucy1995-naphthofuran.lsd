@@ -1,0 +1,124 @@
+; 3,4,5-Trimethyl-5,6-dihydronaphtho[2,3-b]furan, C15H16O
+; Quelle: Kap. LUCTEST, Tab. "Eingabedaten des Naphtofuran-Datensatzes"; Original-Eingabe: LUCY-VM/LUCY/NAPHTFUR.COL
+; Furan-O als sp3 (LSD-Konvention: Ether-O ohne Doppelbindung)
+; LUCY-Einstellungen: C1 hetero-gebunden, C12-C15 nicht; keine Ringgrenze
+; Erwartet (LUCY): genau 1 Loesung (die richtige) in 23 s.
+; Vermutete Zielstruktur (aus Name/Daten abgeleitet, nicht aus der Arbeit): Cc1coc2cc3C=CCC(C)c3c(C)c12
+; Hinweis: dH 2.63 kommt bei C11 und C14 vor; die COL-Datei ordnet die Korrelationen eindeutig zu.
+; Gegenprobe LSD 3.5.3 (17.12.2026) mit genau dieser Datei: 1 Loesung = vermutete Zielstruktur
+;
+; Atomtabelle (LUCY-Nummerierung = LSD-Nummerierung):
+;  Nr El Hyb nH  dC      dH
+;   1 C   2   0  154.4   
+;   2 C   2   1  141.7   7.33
+;   3 C   2   0  133.2   
+;   4 C   2   0  130     
+;   5 C   2   1  128.2   6.45
+;   6 C   2   0  127.9   
+;   7 C   2   0  126.6   
+;   8 C   2   1  125.3   5.94
+;   9 C   2   0  116.5   
+;  10 C   2   1  107.5   7.05
+;  11 C   3   2  31.1    2.3/2.63
+;  12 C   3   1  27.5    3.36
+;  13 C   3   3  19.6    1.16
+;  14 C   3   3  14.1    2.63
+;  15 C   3   3  11.4    2.44
+;  16 O   3   0  -       
+
+MULT 1 C 2 0
+MULT 2 C 2 1
+MULT 3 C 2 0
+MULT 4 C 2 0
+MULT 5 C 2 1
+MULT 6 C 2 0
+MULT 7 C 2 0
+MULT 8 C 2 1
+MULT 9 C 2 0
+MULT 10 C 2 1
+MULT 11 C 3 2
+MULT 12 C 3 1
+MULT 13 C 3 3
+MULT 14 C 3 3
+MULT 15 C 3 3
+MULT 16 O 3 0
+
+HSQC 2 2
+HSQC 5 5
+HSQC 8 8
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+
+HMBC 1 2
+HMBC 1 10
+HMBC 2 15
+HMBC 3 5
+HMBC 3 11
+HMBC 3 12
+HMBC 3 13
+HMBC 3 14
+HMBC 4 5
+HMBC 4 8
+HMBC 4 12
+HMBC 5 10
+HMBC 5 11
+HMBC 6 12
+HMBC 6 14
+HMBC 7 2
+HMBC 7 10
+HMBC 7 14
+HMBC 7 15
+HMBC 8 11
+HMBC 8 12
+HMBC 9 2
+HMBC 9 15
+HMBC 10 5
+HMBC 11 5
+HMBC 11 12
+HMBC 11 13
+HMBC 12 8
+HMBC 12 11
+HMBC 12 13
+HMBC 13 11
+HMBC 13 12
+
+; HH-COSY (3J HH, d.h. die tragenden C-Atome sind direkt gebunden)
+COSY 5 8
+COSY 8 11
+
+; Hetero-Attachment-Tabelle aus dem LUCY-Lauf: ja = mind. ein Heteroatom-Nachbar, nein = keiner
+HETE L1
+PROP 1 1 L1 + ; ja
+PROP 12 0 L1 - ; nein
+PROP 13 0 L1 - ; nein
+PROP 14 0 L1 - ; nein
+PROP 15 0 L1 - ; nein
+
+SHIX 1 154.4
+SHIX 2 141.7
+SHIX 3 133.2
+SHIX 4 130
+SHIX 5 128.2
+SHIX 6 127.9
+SHIX 7 126.6
+SHIX 8 125.3
+SHIX 9 116.5
+SHIX 10 107.5
+SHIX 11 31.1
+SHIX 12 27.5
+SHIX 13 19.6
+SHIX 14 14.1
+SHIX 15 11.4
+SHIH 2 7.33
+SHIH 5 6.45
+SHIH 8 5.94
+SHIH 10 7.05
+SHIH 11 2.3
+SHIH 12 3.36
+SHIH 13 1.16
+SHIH 14 2.63
+SHIH 15 2.44

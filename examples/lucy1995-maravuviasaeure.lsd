@@ -1,0 +1,160 @@
+; Maravuviasaeure aus Croton matourensis, C20H30O2
+; Quelle: Kap. LUCTEST, Tab. "Eingabedaten des Maravuviasaeure-Testdatensatzes"; Original-Eingabe: LUCY-VM/LUCY/TEST2.COL
+; Saeurefunktion an C1 vorgegeben (in COL enthalten). Hetero: C2 C3 C10 C11 "weiss nicht", alle anderen
+; "nein" (C1 hier "ja", sonst widerspraeche es der Saeure-Vorgabe; beides ist ohnehin redundant,
+; weil beide O an C1 gebunden sind). Ringgroesse > 4.
+; Erwartet (LUCY): 9 Loesungen in 3 s, Nr. 1 richtig (Abb. LUCTEST_012/013).
+; Gegenprobe LSD 3.5.3 (17.12.2026) mit genau dieser Datei: 4 Loesungen (LUCY: 9)
+;
+; Atomtabelle (LUCY-Nummerierung = LSD-Nummerierung):
+;  Nr El Hyb nH  dC      dH
+;   1 C   2   0  180.1   
+;   2 C   2   0  147.3   
+;   3 C   2   0  147.1   
+;   4 C   2   1  141.5   6.33
+;   5 C   2   0  133.9   
+;   6 C   2   1  133     5.36
+;   7 C   2   2  113.9   4.7/4.87
+;   8 C   2   2  110.4   4.9/5.06
+;   9 C   2   2  108.7   4.5/4.89
+;  10 C   3   1  50.9    2.23
+;  11 C   3   1  49.2    1.9
+;  12 C   3   0  41.3    
+;  13 C   3   2  37.6    2/2.37
+;  14 C   3   2  32.3    1.71/1.81
+;  15 C   3   2  30      1.58/1.76
+;  16 C   3   2  28      2.26/2.48
+;  17 C   3   3  23.6    1.74
+;  18 C   3   2  23.5    1.74/2.27
+;  19 C   3   3  17.6    0.77
+;  20 C   3   3  12.1    1.77
+;  21 O   3   1  -       
+;  22 O   2   0  -       
+
+MULT 1 C 2 0
+MULT 2 C 2 0
+MULT 3 C 2 0
+MULT 4 C 2 1
+MULT 5 C 2 0
+MULT 6 C 2 1
+MULT 7 C 2 2
+MULT 8 C 2 2
+MULT 9 C 2 2
+MULT 10 C 3 1
+MULT 11 C 3 1
+MULT 12 C 3 0
+MULT 13 C 3 2
+MULT 14 C 3 2
+MULT 15 C 3 2
+MULT 16 C 3 2
+MULT 17 C 3 3
+MULT 18 C 3 2
+MULT 19 C 3 3
+MULT 20 C 3 3
+MULT 21 O 3 1
+MULT 22 O 2 0
+
+HSQC 4 4
+HSQC 6 6
+HSQC 7 7
+HSQC 8 8
+HSQC 9 9
+HSQC 10 10
+HSQC 11 11
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+
+HMBC 1 16
+HMBC 3 17
+HMBC 4 20
+HMBC 5 8
+HMBC 5 20
+HMBC 6 20
+HMBC 7 10
+HMBC 7 17
+HMBC 9 13
+HMBC 10 7
+HMBC 10 17
+HMBC 10 19
+HMBC 11 9
+HMBC 11 19
+HMBC 12 10
+HMBC 12 15
+HMBC 12 19
+HMBC 13 9
+HMBC 14 19
+HMBC 17 7
+HMBC 17 10
+
+; HH-COSY (3J HH, d.h. die tragenden C-Atome sind direkt gebunden)
+COSY 6 18
+COSY 11 18
+
+BOND 1 21 ; COL-Vorgabe: Saeure-OH
+BOND 1 22 ; COL-Vorgabe: Saeure-C=O
+
+; Hetero-Attachment-Tabelle aus dem LUCY-Lauf: ja = mind. ein Heteroatom-Nachbar, nein = keiner
+HETE L1
+PROP 1 1 L1 + ; ja
+PROP 4 0 L1 - ; nein
+PROP 5 0 L1 - ; nein
+PROP 6 0 L1 - ; nein
+PROP 7 0 L1 - ; nein
+PROP 8 0 L1 - ; nein
+PROP 9 0 L1 - ; nein
+PROP 12 0 L1 - ; nein
+PROP 13 0 L1 - ; nein
+PROP 14 0 L1 - ; nein
+PROP 15 0 L1 - ; nein
+PROP 16 0 L1 - ; nein
+PROP 17 0 L1 - ; nein
+PROP 18 0 L1 - ; nein
+PROP 19 0 L1 - ; nein
+PROP 20 0 L1 - ; nein
+
+; LUCY-Option: minimale Ringgroesse 5. Pfade relativ zum LSD-Verzeichnis
+DEFF F1 "Filters/ring3"
+DEFF F2 "Filters/ring4"
+FEXP "NOT F1 AND NOT F2"
+
+SHIX 1 180.1
+SHIX 2 147.3
+SHIX 3 147.1
+SHIX 4 141.5
+SHIX 5 133.9
+SHIX 6 133
+SHIX 7 113.9
+SHIX 8 110.4
+SHIX 9 108.7
+SHIX 10 50.9
+SHIX 11 49.2
+SHIX 12 41.3
+SHIX 13 37.6
+SHIX 14 32.3
+SHIX 15 30
+SHIX 16 28
+SHIX 17 23.6
+SHIX 18 23.5
+SHIX 19 17.6
+SHIX 20 12.1
+SHIH 4 6.33
+SHIH 6 5.36
+SHIH 7 4.7
+SHIH 8 4.9
+SHIH 9 4.5
+SHIH 10 2.23
+SHIH 11 1.9
+SHIH 13 2
+SHIH 14 1.71
+SHIH 15 1.58
+SHIH 16 2.26
+SHIH 17 1.74
+SHIH 18 1.74
+SHIH 19 0.77
+SHIH 20 1.77

@@ -1,5 +1,5 @@
-; alpha-Pinen C10H16
-; Datensatz der alten Folie 70 (CASE-Vorlesung), C nach fallender 13C-Verschiebung nummeriert, H wie ihr C.
+; alpha-Pinen C10H16 (Datensatz aus dem LSD-Beispiel von J.-M. Nuzillard, Data/pinene)
+; Wie auf der alten Folie 70 der CASE-Vorlesung. C nach fallender 13C-Verschiebung nummeriert, H wie ihr C.
 ; Erwartet: 2 Loesungen (alpha-Pinen und 2,7,7-Trimethylbicyclo[2.2.1]hept-2-en), wie LSD.
 MULT 1 C 2 0       ; 144.5 ppm, C=, quartaer
 MULT 2 C 2 1       ; 116.1 ppm, =CH

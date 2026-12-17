@@ -1,0 +1,177 @@
+; Tropanalkaloid aus Schizanthus litoralis, C19H27NO6
+; Quelle: Kap. LUCTEST, Tab. "Eingabedaten des Tropanalkaloid-Testdatensatzes"; Original-Eingabe: LUCY-VM/LUCY/ALKALOI.COL
+; Die sechs C-O-Bindungen der drei Estergruppen sind schon in der COL-Datei vorbesetzt.
+; LUCY-Einstellungen: hetero ja C1 C2 C3 C8 C9 C10; ungewiss C4 C11 C12 C13; Rest nein;
+; minimale Ringgroesse 5; keine Bindungen zwischen Heteroatomen.
+; Abweichung Arbeit/COL: Tabelle nennt bei C4 nur 1.9 (C17), COL hat C4->H17 und C4->H18.
+; HH-COSY aus der Tabelle der Arbeit (fehlt in ALKALOI.COL): 8-14, 9-15, 9-16, 10-16, 11-14, 11-15
+; Erwartet (LUCY): 3 Loesungen in < 10 s, Nr. 2 richtig (Abb. LUCTEST_009).
+; Gegenprobe LSD 3.5.3 (17.12.2026) mit genau dieser Datei: 3 Loesungen (wie LUCY)
+;
+; Atomtabelle (LUCY-Nummerierung = LSD-Nummerierung):
+;  Nr El Hyb nH  dC      dH
+;   1 C   2   0  167.5   
+;   2 C   2   0  166.6   
+;   3 C   2   0  164.9   
+;   4 C   2   0  157.5   
+;   5 C   2   0  144.3   
+;   6 C   2   1  126.6   6.75
+;   7 C   2   1  116     5.68
+;   8 C   3   1  77.8    5.45
+;   9 C   3   1  67.1    5.13
+;  10 C   3   1  65.7    3.23
+;  11 C   3   1  59.4    3.38
+;  12 C   3   3  52.6    3.82
+;  13 C   3   3  39.2    2.53
+;  14 C   3   2  35.6    2.17/2.53
+;  15 C   3   2  33.4    1.67/2.25
+;  16 C   3   2  31.7    1.9/2.25
+;  17 C   3   3  27.5    1.9
+;  18 C   3   3  20.2    2.17
+;  19 C   3   3  14.4    2.3
+;  20 O   2   0  -       
+;  21 O   2   0  -       
+;  22 O   2   0  -       
+;  23 O   3   0  -       
+;  24 O   3   0  -       
+;  25 O   3   0  -       
+;  26 N   3   0  -       
+
+MULT 1 C 2 0
+MULT 2 C 2 0
+MULT 3 C 2 0
+MULT 4 C 2 0
+MULT 5 C 2 0
+MULT 6 C 2 1
+MULT 7 C 2 1
+MULT 8 C 3 1
+MULT 9 C 3 1
+MULT 10 C 3 1
+MULT 11 C 3 1
+MULT 12 C 3 3
+MULT 13 C 3 3
+MULT 14 C 3 2
+MULT 15 C 3 2
+MULT 16 C 3 2
+MULT 17 C 3 3
+MULT 18 C 3 3
+MULT 19 C 3 3
+MULT 20 O 2 0
+MULT 21 O 2 0
+MULT 22 O 2 0
+MULT 23 O 3 0
+MULT 24 O 3 0
+MULT 25 O 3 0
+MULT 26 N 3 0
+
+HSQC 6 6
+HSQC 7 7
+HSQC 8 8
+HSQC 9 9
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+
+HMBC 1 6
+HMBC 1 12
+HMBC 2 7
+HMBC 2 8
+HMBC 3 6
+HMBC 3 9
+HMBC 4 17
+HMBC 4 18
+HMBC 5 6
+HMBC 5 19
+HMBC 6 19
+HMBC 7 17
+HMBC 7 18
+HMBC 9 16
+HMBC 10 9
+HMBC 10 13
+HMBC 11 9
+HMBC 11 13
+HMBC 17 7
+HMBC 17 18
+HMBC 18 7
+HMBC 18 17
+HMBC 19 6
+
+; HH-COSY (3J HH, d.h. die tragenden C-Atome sind direkt gebunden)
+COSY 8 14
+COSY 9 15
+COSY 9 16
+COSY 10 16
+COSY 11 14
+COSY 11 15
+
+BOND 1 20 ; COL-Vorgabe: C=O
+BOND 2 21 ; COL-Vorgabe: C=O
+BOND 3 22 ; COL-Vorgabe: C=O
+BOND 1 23 ; COL-Vorgabe: Ester-O
+BOND 2 24 ; COL-Vorgabe: Ester-O
+BOND 3 25 ; COL-Vorgabe: Ester-O
+
+; Hetero-Attachment-Tabelle aus dem LUCY-Lauf: ja = mind. ein Heteroatom-Nachbar, nein = keiner
+HETE L1
+PROP 1 1 L1 + ; ja
+PROP 2 1 L1 + ; ja
+PROP 3 1 L1 + ; ja
+PROP 8 1 L1 + ; ja
+PROP 9 1 L1 + ; ja
+PROP 10 1 L1 + ; ja
+PROP 5 0 L1 - ; nein
+PROP 6 0 L1 - ; nein
+PROP 7 0 L1 - ; nein
+PROP 14 0 L1 - ; nein
+PROP 15 0 L1 - ; nein
+PROP 16 0 L1 - ; nein
+PROP 17 0 L1 - ; nein
+PROP 18 0 L1 - ; nein
+PROP 19 0 L1 - ; nein
+PROP L1 0 L1 - ; keine Bindungen zwischen Heteroatomen (LUCY-Option)
+
+; LUCY-Option: minimale Ringgroesse 5. Pfade relativ zum LSD-Verzeichnis
+DEFF F1 "Filters/ring3"
+DEFF F2 "Filters/ring4"
+FEXP "NOT F1 AND NOT F2"
+
+SHIX 1 167.5
+SHIX 2 166.6
+SHIX 3 164.9
+SHIX 4 157.5
+SHIX 5 144.3
+SHIX 6 126.6
+SHIX 7 116
+SHIX 8 77.8
+SHIX 9 67.1
+SHIX 10 65.7
+SHIX 11 59.4
+SHIX 12 52.6
+SHIX 13 39.2
+SHIX 14 35.6
+SHIX 15 33.4
+SHIX 16 31.7
+SHIX 17 27.5
+SHIX 18 20.2
+SHIX 19 14.4
+SHIH 6 6.75
+SHIH 7 5.68
+SHIH 8 5.45
+SHIH 9 5.13
+SHIH 10 3.23
+SHIH 11 3.38
+SHIH 12 3.82
+SHIH 13 2.53
+SHIH 14 2.17
+SHIH 15 1.67
+SHIH 16 1.9
+SHIH 17 1.9
+SHIH 18 2.17
+SHIH 19 2.3

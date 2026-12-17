@@ -1,0 +1,182 @@
+; Sendarwin aus Senecio darwinii, C21H28O6
+; Quelle: Kap. LUCTEST, Tab. "Eingabedaten des Sendarwin-Testdatensatzes"; Original-Eingabe: LUCY-VM/LUCY/SENDARW.COL
+; O-Atome: 3 x sp2 (C=O an C1, C2, C3), 3 x sp3. Die BOND-Zeilen bilden LUCYs automatische
+; Carbonyl/Ester-Erkennung nach (Routine assign_groups), sie stehen NICHT in der COL-Datei.
+; Hetero-Tabelle (automatisch, im Text bestaetigt): ja C1 C2 C3 C8 C9; nein C11 C13-C21
+; Variante c: Ringgroesse >= 5, zusaetzlich C4, C5 hetero-gebunden (Enolether, 1J(CH)=202 Hz an C5),
+; C6, C7 nicht hetero-gebunden.
+; Erwartet (LUCY): 14 Loesungen in 29 s, Loesung Nr. 8 ist die richtige (Abb. LUCTEST_003/004).
+; Gegenprobe LSD 3.5.3 (17.12.2026) mit genau dieser Datei: 14 Loesungen (wie LUCY)
+;
+; Atomtabelle (LUCY-Nummerierung = LSD-Nummerierung):
+;  Nr El Hyb nH  dC      dH
+;   1 C   2   0  185.2   
+;   2 C   2   0  176.4   
+;   3 C   2   0  170.4   
+;   4 C   2   0  146.8   
+;   5 C   2   1  145.2   7.31
+;   6 C   2   0  134.3   
+;   7 C   2   0  120.9   
+;   8 C   3   1  75.8    6.29
+;   9 C   3   1  75      4.88
+;  10 C   3   1  54.9    2.41
+;  11 C   3   0  49.5    
+;  12 C   3   1  44.1    1.95
+;  13 C   3   1  34.5    2.62
+;  14 C   3   2  29.5    1.49/1.95
+;  15 C   3   3  21.2    2.02
+;  16 C   3   3  18.7    1.21
+;  17 C   3   3  18.6    1.21
+;  18 C   3   2  15.7    1.66/2.06
+;  19 C   3   3  14.6    0.92
+;  20 C   3   3  9.8     1.08
+;  21 C   3   3  8.8     1.83
+;  22 O   2   0  -       
+;  23 O   2   0  -       
+;  24 O   3   0  -       
+;  25 O   2   0  -       
+;  26 O   3   0  -       
+;  27 O   3   0  -       
+
+MULT 1 C 2 0
+MULT 2 C 2 0
+MULT 3 C 2 0
+MULT 4 C 2 0
+MULT 5 C 2 1
+MULT 6 C 2 0
+MULT 7 C 2 0
+MULT 8 C 3 1
+MULT 9 C 3 1
+MULT 10 C 3 1
+MULT 11 C 3 0
+MULT 12 C 3 1
+MULT 13 C 3 1
+MULT 14 C 3 2
+MULT 15 C 3 3
+MULT 16 C 3 3
+MULT 17 C 3 3
+MULT 18 C 3 2
+MULT 19 C 3 3
+MULT 20 C 3 3
+MULT 21 C 3 3
+MULT 22 O 2 0
+MULT 23 O 2 0
+MULT 24 O 3 0
+MULT 25 O 2 0
+MULT 26 O 3 0
+MULT 27 O 3 0
+
+HSQC 5 5
+HSQC 8 8
+HSQC 9 9
+HSQC 10 10
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+HSQC 21 21
+
+HMBC 1 10
+HMBC 2 8
+HMBC 2 16
+HMBC 2 17
+HMBC 3 15
+HMBC 4 5
+HMBC 4 8
+HMBC 5 21
+HMBC 6 5
+HMBC 6 8
+HMBC 6 21
+HMBC 7 5
+HMBC 7 21
+HMBC 8 20
+HMBC 10 20
+HMBC 11 19
+HMBC 11 20
+HMBC 12 19
+HMBC 12 20
+HMBC 13 16
+HMBC 13 17
+HMBC 14 18
+HMBC 20 8
+HMBC 20 10
+
+; HH-COSY (3J HH, d.h. die tragenden C-Atome sind direkt gebunden)
+COSY 10 18
+COSY 13 16
+COSY 13 17
+COSY 14 18
+
+BOND 1 22 ; LUCY-Vorverarbeitung: dC>180 -> Keton-O
+BOND 2 23 ; LUCY: 168-180 ppm, quartaer -> C=O ...
+BOND 2 24 ; ... und -O- (Ester)
+BOND 3 25 ; LUCY: Ester C=O
+BOND 3 26 ; LUCY: Ester -O-
+
+; Hetero-Attachment-Tabelle aus dem LUCY-Lauf: ja = mind. ein Heteroatom-Nachbar, nein = keiner
+HETE L1
+PROP 1 1 L1 + ; ja
+PROP 2 1 L1 + ; ja
+PROP 3 1 L1 + ; ja
+PROP 4 1 L1 + ; ja
+PROP 5 1 L1 + ; ja
+PROP 8 1 L1 + ; ja
+PROP 9 1 L1 + ; ja
+PROP 6 0 L1 - ; nein
+PROP 7 0 L1 - ; nein
+PROP 11 0 L1 - ; nein
+PROP 13 0 L1 - ; nein
+PROP 14 0 L1 - ; nein
+PROP 15 0 L1 - ; nein
+PROP 16 0 L1 - ; nein
+PROP 17 0 L1 - ; nein
+PROP 18 0 L1 - ; nein
+PROP 19 0 L1 - ; nein
+PROP 20 0 L1 - ; nein
+PROP 21 0 L1 - ; nein
+
+; LUCY-Option: minimale Ringgroesse 5. Pfade relativ zum LSD-Verzeichnis
+DEFF F1 "Filters/ring3"
+DEFF F2 "Filters/ring4"
+FEXP "NOT F1 AND NOT F2"
+
+SHIX 1 185.2
+SHIX 2 176.4
+SHIX 3 170.4
+SHIX 4 146.8
+SHIX 5 145.2
+SHIX 6 134.3
+SHIX 7 120.9
+SHIX 8 75.8
+SHIX 9 75
+SHIX 10 54.9
+SHIX 11 49.5
+SHIX 12 44.1
+SHIX 13 34.5
+SHIX 14 29.5
+SHIX 15 21.2
+SHIX 16 18.7
+SHIX 17 18.6
+SHIX 18 15.7
+SHIX 19 14.6
+SHIX 20 9.8
+SHIX 21 8.8
+SHIH 5 7.31
+SHIH 8 6.29
+SHIH 9 4.88
+SHIH 10 2.41
+SHIH 12 1.95
+SHIH 13 2.62
+SHIH 14 1.49
+SHIH 15 2.02
+SHIH 16 1.21
+SHIH 17 1.21
+SHIH 18 1.66
+SHIH 19 0.92
+SHIH 20 1.08
+SHIH 21 1.83

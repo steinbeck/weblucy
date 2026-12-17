@@ -70,6 +70,7 @@
             shih: {},        // H id -> 1H shift
             lists: [],       // {name, kind, args: []} in file order
             props: [],       // {target: id | 'Ln', n, list: 'Ln', sign}
+            minRing: 3,      // smallest allowed ring (from DEFF ring filters + FEXP)
             keep: [],        // recognised but irrelevant commands, kept for writing back
             warnings: []     // {line, text}
         };
@@ -100,7 +101,29 @@
     const LIST_KINDS_0 = ['CARB', 'HETE', 'SP3', 'SP2', 'SP', 'FULL', 'QUAT', 'CH', 'CH2', 'CH3'];
     const IGNORED_SILENTLY = ['DUPL', 'MAXS', 'CNTD', 'BRUL', 'DISP', 'HIST', 'ENTR', 'STEP', 'WORK',
         'MLEV', 'EXIT', 'SUBS', 'FILT', 'VALE'];
-    const UNSUPPORTED = ['DEFF', 'FEXP', 'SSTR', 'LINK', 'SKEL', 'ASGN', 'CHAR', 'CPOS', 'CNEG', 'GREQ', 'LEEQ'];
+    const UNSUPPORTED = ['SSTR', 'LINK', 'SKEL', 'ASGN', 'CHAR', 'CPOS', 'CNEG', 'GREQ', 'LEEQ'];
+
+    /**
+     * The only substructure filters WebLucy understands are LSD's ring filters
+     * (Filters/ring3, ring4, ...) combined as FEXP "NOT F1 AND NOT F2 ...": they set the
+     * smallest allowed ring size. Returns that size, or null when the expression is something else.
+     */
+    function ringFilterMinRing(deff, fexp) {
+        if (!fexp) return null;
+        const terms = fexp.replace(/"/g, '').trim().split(/\s+AND\s+/i);
+        const sizes = [];
+        for (const t of terms) {
+            const m = /^NOT\s+(F\d+)$/i.exec(t.trim());
+            if (!m) return null;
+            const d = deff.find(x => x.name.toUpperCase() === m[1].toUpperCase());
+            const r = d && /ring(\d+)$/i.exec(d.path.replace(/"/g, ''));
+            if (!r) return null;
+            sizes.push(parseInt(r[1], 10));
+        }
+        sizes.sort((a, b) => a - b);
+        for (let k = 0; k < sizes.length; k++) if (sizes[k] !== 3 + k) return null;
+        return 3 + sizes.length;
+    }
 
     /**
      * Read an LSD input file. Unknown or unsupported commands are reported in ds.warnings,
@@ -109,6 +132,8 @@
     function parseLSD(text) {
         const ds = emptyDataset();
         let seenCommand = false;
+        const deff = [];
+        let fexp = null;
         String(text).split(/\r?\n/).forEach((raw, li) => {
             const lineNo = li + 1;
             const sc = raw.indexOf(';');
@@ -212,6 +237,16 @@
                         return;
                     }
                     if (cmd === 'BRUL') { ds.brul = n(1); return; }
+                    if (cmd === 'DEFF') {
+                        const m = /^\S+\s+(F\d+)\s+(.+)$/i.exec(body);
+                        if (m) deff.push({ name: m[1], path: m[2].trim(), raw: raw.trim(), line: lineNo });
+                        else warn(`DEFF: unreadable line "${body}"`);
+                        return;
+                    }
+                    if (cmd === 'FEXP') {
+                        fexp = { expr: body.replace(/^\S+\s+/, ''), raw: raw.trim(), line: lineNo };
+                        return;
+                    }
                     if (IGNORED_SILENTLY.includes(cmd)) { ds.keep.push(raw.trim()); return; }
                     if (UNSUPPORTED.includes(cmd)) {
                         warn(`${cmd} is not supported by WebLucy and was ignored`);
@@ -221,6 +256,15 @@
                     warn(`unknown command "${t[0]}"`);
             }
         });
+        if (deff.length || fexp) {
+            const mr = ringFilterMinRing(deff, fexp && fexp.expr);
+            if (mr) ds.minRing = mr;
+            else {
+                ds.warnings.push({ line: (fexp || deff[0]).line, text: 'DEFF/FEXP substructure filters are not supported by WebLucy (only ring3/ring4/... filters) and were ignored' });
+                deff.forEach(d => ds.keep.push(d.raw));
+                if (fexp) ds.keep.push(fexp.raw);
+            }
+        }
         return ds;
     }
 
@@ -264,6 +308,15 @@
         });
         if (ds.elim) out.push('', `ELIM ${ds.elim.n} ${ds.elim.b}`);
         if (ds.brul === 0) out.push('', 'BRUL 0');
+        if (ds.minRing > 3) {
+            out.push('', `; rings smaller than ${ds.minRing} are forbidden (LSD ring filters)`);
+            const names = [];
+            for (let r = 3; r < ds.minRing; r++) {
+                names.push(`F${r - 2}`);
+                out.push(`DEFF F${r - 2} "Filters/ring${r}"`);
+            }
+            out.push(`FEXP "${names.map(x => 'NOT ' + x).join(' AND ')}"`);
+        }
         if (ds.lists.length || ds.props.length) out.push('');
         ds.lists.forEach(l => {
             const pad = l.kind.length < 4 ? l.kind.padEnd(4) : l.kind;
@@ -312,7 +365,7 @@
      * Throws an Error with a readable message when the data cannot be used.
      */
     function buildProblem(ds, options) {
-        const opts = Object.assign({ minRing: 3, noHeteroHetero: false, bredt: ds.brul !== 0 }, options || {});
+        const opts = Object.assign({ minRing: ds.minRing || 3, noHeteroHetero: false, bredt: ds.brul !== 0 }, options || {});
         const errors = [];
         const notes = [];
         const atoms = [...ds.atoms].sort((a, b) => a.id - b.id);
@@ -1100,6 +1153,11 @@
 
     /** SMILES of a structure given as atoms [{sym, h, charge}] and bonds [[i, j, order]]. Not canonical. */
     function toSmiles(atoms, bonds) {
+        return toSmilesOrdered(atoms, bonds).smiles;
+    }
+
+    /** Like toSmiles, but also returns the atom indices in the order they appear in the SMILES. */
+    function toSmilesOrdered(atoms, bonds) {
         const n = atoms.length;
         const adj = Array.from({ length: n }, () => []);
         const bsum = new Int16Array(n);
@@ -1126,12 +1184,14 @@
             }
         }
         const emitted = new Uint8Array(n);
+        const order = [];
         const openDigit = new Map();
         const free = [];
         let nextDigit = 1;
         const digitStr = d => (d < 10 ? String(d) : '%' + d);
         function emit(u) {
             emitted[u] = 1;
+            order.push(u);
             let s = atomSmiles(atoms[u], bsum[u]);
             for (const [v, o] of ringEdges[u]) {
                 const k = u < v ? `${u}-${v}` : `${v}-${u}`;
@@ -1160,12 +1220,12 @@
             dfs1(s0);
             parts.push(emit(s0));
         }
-        return parts.join('.');
+        return { smiles: parts.join('.'), order };
     }
 
     return {
         ELEMENTS, REASONS, ORIGIN,
         parseLSD, writeLSD, emptyDataset, datasetFromFormula, parseFormula,
-        buildProblem, createRun, solveAll, toSmiles, formulaOf, dbe, lookupElement
+        buildProblem, createRun, solveAll, toSmiles, toSmilesOrdered, formulaOf, dbe, lookupElement
     };
 });

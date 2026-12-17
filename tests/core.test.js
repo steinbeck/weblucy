@@ -195,3 +195,32 @@ test('readable errors for inconsistent data', () => {
     assert.throws(() => L.buildProblem(L.parseLSD('MULT 1 C 2 2\nMULT 2 C 3 3\n')), /sp2/);
     assert.throws(() => L.buildProblem(L.parseLSD('MULT 1 C 3 3\nMULT 2 C 3 3\nHMBC 1 7\n')), /hydrogen 7/);
 });
+
+// Datasets of the 1995 thesis (chapter LUCTEST and applications), translated from LUCY's .COL files.
+// Expected numbers of distinct constitutions computed with LSD 3.5.3 on the same files.
+const THESIS = {
+    'lucy1995-alpha-pinen.lsd': 2,
+    'lucy1995-eupatoriochromen.lsd': 2,
+    'lucy1995-precocen-ii.lsd': 1,
+    'lucy1995-naphthofuran.lsd': 1,
+    'lucy1995-tropanalkaloid.lsd': 3,
+    'lucy1995-sendarwin.lsd': 14,
+    'lucy1995-acanthifolin.lsd': 8,
+    'lucy1995-maravuviasaeure.lsd': 4,
+    'lucy1995-eurabidiol.lsd': 1
+};
+for (const [file, expected] of Object.entries(THESIS)) {
+    test(`thesis dataset ${file}: ${expected} constitution(s) as LSD`, () => {
+        const ds = L.parseLSD(read(file));
+        assert.deepEqual(ds.warnings, [], 'all commands understood');
+        assert.equal(run(ds).distinct.length, expected);
+    });
+}
+
+test('LSD ring filters (DEFF ring3/ring4 + FEXP) set the minimum ring size and are written back', () => {
+    const ds = L.parseLSD(read('lucy1995-sendarwin.lsd'));
+    assert.equal(ds.minRing, 5);
+    const again = L.parseLSD(L.writeLSD(ds));
+    assert.equal(again.minRing, 5);
+    assert.deepEqual(again.warnings, []);
+});
