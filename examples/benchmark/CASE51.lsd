@@ -1,0 +1,158 @@
+; Ailsa benchmark, dataset CASE51, C21H34O3
+; NMR data: nmrXiv study S1514 (https://nmrxiv.org/S1514); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_04); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 14 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; CASE51  C21H34O3   DBE 5 = 1 C=C + 4 rings.  No carbonyl (160-220 empty).
+; No aromatic ring (only 2 carbons in 110-160: Cq 139.80 + CH 121.38).
+; 3 CH3 / 7 CH2 / 8 CH / 3 Cq.  H on C = 31, + 3 exchangeable = H34.
+; sp2 atoms = 2 (atoms 1, 2) -> EVEN.
+; Valence closure (DA): 84 C valence - 31 C-H - 3 C-O = 50 -> 1 C=C + 24 C-C
+;   edges -> cyclomatic 24-20 = exactly 4 rings.
+; Atom indices follow the nmr-chemist per-carbon table (raw 13C ppm).
+; ---------------------------------------------------------------------------
+;
+; --- MULT: 21 carbons ---
+MULT  1 C 2 0    ; 139.797  olefinic Cq
+MULT  2 C 2 1    ; 121.379  olefinic CH   H 5.407
+MULT  3 C 3 1    ;  75.624  carbinol CH   H 3.201
+MULT  4 C 3 1    ;  71.666  carbinol CH   H 3.570
+MULT  5 C 3 1    ;  69.434  carbinol CH   H 3.652  (bears CH3 22.364)
+MULT  6 C 3 1    ;  57.914  CH           H 1.365
+MULT  7 C 3 1    ;  56.209  CH           H 1.071
+MULT  8 C 3 1    ;  50.417  CH           H 1.022
+MULT  9 C 3 2    ;  45.448  CH2          H 2.060 / 1.019
+MULT 10 C 3 0    ;  42.089  Cq sp3       (bears CH3 11.162)
+MULT 11 C 3 2    ;  39.330  CH2          H 2.293   [degenerate pair with 12]
+MULT 12 C 3 2    ;  39.272  CH2          H 2.178 / 1.211
+MULT 13 C 3 0    ;  37.806  Cq sp3       (bears CH3 19.410)
+MULT 14 C 3 2    ;  31.652  CH2          H 2.010 / 1.512
+MULT 15 C 3 1    ;  31.176  CH           H 1.525
+MULT 16 C 3 2    ;  25.405  CH2          H 1.678 / 1.178
+MULT 17 C 3 2    ;  24.177  CH2          H 1.684 / 1.127
+MULT 18 C 3 3    ;  22.364  CH3 doublet  H 1.127
+MULT 19 C 3 2    ;  20.717  CH2          H 1.559 / 1.098
+MULT 20 C 3 3    ;  19.410  CH3 singlet  H 1.080
+MULT 21 C 3 3    ;  11.162  CH3 singlet  H 0.795
+;
+; --- MULT: 3 oxygens, all secondary hydroxyl (O-count proof: no oxygenated
+;     quaternary and only three C-O carbons exist, so no ether/epoxide is
+;     possible; H budget closes only with exactly 3 exchangeable OH) ---
+MULT 22 O 3 1    ; OH
+MULT 23 O 3 1    ; OH
+MULT 24 O 3 1    ; OH
+;
+; --- HSQC (all protonated carbons; OH protons not observed in MeOD) ---
+HSQC  2  2
+HSQC  3  3
+HSQC  4  4
+HSQC  5  5
+HSQC  6  6
+HSQC  7  7
+HSQC  8  8
+HSQC  9  9
+HSQC 11 11
+HSQC 12 12
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+HSQC 21 21
+;
+; === HMBC batch 1 (carried forward VERBATIM from iteration_01) ===
+;     the three methyl fans (highest-intensity, least ambiguous)
+;     Sound promotion criterion (DA): bimodal intensity separation measured in
+;     THIS dataset -- CH/CH2-derived long-range peaks ceiling at rel 0.085,
+;     methyl-fan members floor at rel 0.424; the band 0.085-0.424 is EMPTY.
+;     CH3 21 (H 0.793) fan: rel 0.828 / 0.627 / 0.507 / 0.424
+HMBC 10 21         ; 2J  H0.793 -> C 42.089
+HMBC (11 12) 21    ; 3J  H0.793 -> C 39.27/39.33 (F1-unresolvable pair)
+HMBC  7 21         ; 3J  H0.793 -> C 56.209
+HMBC  6 21         ; 3J  H0.793 -> C 57.914
+;     CH3 20 (H 1.072) fan: rel 1.000 / 0.975 / 0.719 / 0.489
+HMBC 13 20         ; 2J  H1.072 -> C 37.806
+HMBC  1 20         ; 3J  H1.072 -> C 139.797
+HMBC  8 20         ; 3J  H1.072 -> C 50.417
+HMBC  9 20         ; 3J  H1.072 -> C 45.448
+;     CH3 18 (H 1.130, doublet) fan: rel 0.642 / 0.475
+HMBC  5 18         ; 2J  H1.130 -> C 69.434
+HMBC  6 18         ; 3J  H1.130 -> C 57.914
+;
+; === HMBC batch 2 (carried forward VERBATIM from iteration_02) ===
+HMBC 13 11         ;      37.806  <- 2.292  rel 0.0357 snr 18.7
+HMBC  3 11         ;      75.624  <- 2.292  rel 0.0288 snr 15.1 (2J, mirrors COSY 3 11)
+HMBC  1 11         ;     139.797  <- 2.292  rel 0.0268 snr 14.0
+HMBC  2 11         ;     121.379  <- 2.292  rel 0.0259 snr 13.6
+HMBC  4 11         ;      71.666  <- 2.292  rel 0.0171 snr  9.0 (3J via C3-C4)
+HMBC 13  2         ;      37.806  <- 5.407  rel 0.0245 snr 12.8 (3J via C1=C2)
+HMBC (11 12) 2     ; 39.330 <- 5.407 rel 0.0131 AND 39.272 <- 5.407 rel 0.0176
+HMBC 15  2         ;      31.176  <- 5.407  rel 0.0131 snr  6.9
+HMBC  8 15         ;      50.417  <- 1.525  rel 0.0260 snr 13.6
+HMBC 16  6         ;      25.405  <- 1.362  rel 0.0200 snr 10.5
+;
+; --- COSY (peak-derived vicinal H-H, explicit 3-bond range = ELIM-immune) ---
+;     carried forward from iteration_01:
+COSY  3  4 3 3     ; H3.210/H3.571 rel 0.090 -> vicinal carbinols C75.62-C71.67
+COSY  4  9 3 3     ; H3.571/H2.060 rel 0.179 (+H3.571/H1.010 rel 0.177)
+COSY  3 11 3 3     ; H3.210/H2.292 rel 1.000 - strongest COSY in the dataset
+;                    [this is the ONE permitted WLOG symmetry-break on {11,12}]
+;     carried forward from iteration_02:
+COSY  6 16 3 3     ; H1.362/H1.676 rel 0.1621 + reciprocal 2J HMBC 25.405<-1.362
+;     [ITER3-RELAXATION] COSY 14 19 and COSY 8 19 REMAIN REMOVED (both refuted
+;      on the raw peak lists; both were excluding the whole 5-6-6-6 family).
+;
+;     *** NEW in iteration 4 -- recovered by raw-list re-curation ***
+COSY 14  2 3 3     ; H14a / H2.  Raw COSY (1.9898, 5.4070) snr 894.1 -- the 6th
+;                    strongest off-diagonal peak in the whole experiment --
+;                    plus its antiphase lobe (1.9782, 5.3722) snr 115.7.
+;                    Intensity-weighted centroid = (1.9885, 5.4030).
+;                    This peak is ABSENT from the curated 82-peak COSY list.
+;                    H-side  5.4030 -> H2 (5.4070), 0.3 F2 pt; next anchor 150 pt.
+;                    C-side  1.9885 -> H14a: C14's proton centre is 2.0073
+;                      (raw HSQC lobes 1.9782 + 2.0363 at f1 31.652, snr 11.8/12.2),
+;                      i.e. 1.6 F2 pt from the centre and 0.9 pt from its lower lobe.
+;                      Nearest competitor H9a centre 2.0596 (lobes 2.0363/2.0828,
+;                      f1 45.349) = 6.1 F2 pt (43 Hz) away, 4.1 pt from its lobe.
+;                      Margin >= 4 F2 pt -- passes the 2-pt (14 Hz) test 2x over.
+;                    INDEPENDENT CORROBORATION: in the H9a-free HMBC window
+;                      F2 1.955-2.002, the only carbon response is
+;                      (139.612, 1.9985) snr 6.9 = H14a -> C1, which is 3J only
+;                      if C14-C2 and C1=C2.  Two experiments, same answer.
+;                    CHEMICAL BACKSTOP: C9 is already valence-saturated
+;                      (H, H, C13 via BOND 13 9, C4 via COSY 4 9) so it could
+;                      not accept C2 even if the F2 read were wrong.
+;
+; --- BOND: C-C bonds read directly off the two saturating methyl fans.
+;     (carried forward VERBATIM from iteration_01 - DA verdict: all 9 SAFE) ---
+BOND 10 21         ; Cq 42.089 - CH3 11.162   (2J, rel 0.828)
+BOND 10  7         ; Cq 42.089 - CH 56.209    (3J, rel 0.507)
+BOND 10  6         ; Cq 42.089 - CH 57.914    (3J, rel 0.424)
+BOND 13 20         ; Cq 37.806 - CH3 19.410   (2J, rel 1.000)
+BOND 13  1         ; Cq 37.806 - C  139.797   (3J, rel 0.975)
+BOND 13  8         ; Cq 37.806 - CH 50.417    (3J, rel 0.719)
+BOND 13  9         ; Cq 37.806 - CH2 45.448   (3J, rel 0.489)
+BOND  5 18         ; CH-OH 69.434 - CH3 22.364 (2J rel 0.642 + COSY + CH3 doublet)
+BOND  5  6         ; CH-OH 69.434 - CH 57.914 (3J rel 0.475 + COSY 1.362/3.652)
+;
+; --- BOND: C-OH.  Three secondary hydroxyls on the three carbinol CH.
+;     The three O atoms are interchangeable (identical MULT) -> WLOG. ---
+BOND  3 22
+BOND  4 23
+BOND  5 24
+;
+; --- Ring exclusion (3- and 4-membered rings). No epoxide possible.
+;     PRESERVED VERBATIM per DA WARNING-3.  The apparent schema collision
+;     (deff_fexp.status=none vs grep -c "^DEFF F" = 2) is NOT a stale fragment
+;     reference: deff_fexp tracks the GOODLIST (never searched, fragment DB
+;     absent), F1/F2 are the BADLIST.  Deleting these lines IS Bug 1. ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

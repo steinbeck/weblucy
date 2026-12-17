@@ -1,0 +1,103 @@
+; Ailsa benchmark, dataset CASE17, C15H18N2O3
+; NMR data: nmrXiv study S78 (https://nmrxiv.org/S78); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_01); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 10 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------
+; Atom inventory: C15 H18 N2 O3 (DBE 8)
+;  1-15 carbons (13C table order, descending shift)
+;  16-17 nitrogens (both carry 1 exchangeable H)
+;  18-20 oxygens (2 carbonyl sp2 + 1 sp3 divalent, 0 H total)
+; sp2 count = 10 C + 2 O = 12 (EVEN)
+; H budget  = 16 C-bound + 2 N-bound = 18 (matches formula)
+; ---------------------------------------------------------------
+;
+; --- carbons ---
+MULT 1 C 2 0     ; 172.101 Cq  ester C=O
+MULT 2 C 2 0     ; 169.327 Cq  amide C=O
+MULT 3 C 2 0     ; 136.113 Cq  aromatic
+MULT 4 C 2 0     ; 127.116 Cq  aromatic
+MULT 5 C 2 1     ; 123.641 CH  aromatic (H 7.154, d J2.2)
+MULT 6 C 2 1     ; 120.956 CH  aromatic (H 7.073, ddd)
+MULT 7 C 2 1     ; 118.382 CH  aromatic (H 6.995, ddd)
+MULT 8 C 2 1     ; 117.998 CH  aromatic (H 7.500, d J7.9)
+MULT 9 C 2 1     ; 111.409 CH  aromatic (H 7.346, d J8.0)
+MULT 10 C 2 0    ; 109.529 Cq  aromatic, shielded
+MULT 11 C 3 2    ; 60.323 CH2  (H 4.012, q J7.1)
+MULT 12 C 3 1    ; 53.217 CH   (H 4.488, ddd)
+MULT 13 C 3 2    ; 27.165 CH2  (H 3.130/3.030, diastereotopic)
+MULT 14 C 3 3    ; 22.312 CH3  (H 1.826, s)
+MULT 15 C 3 3    ; 13.899 CH3  (H 1.076, t J7.1)
+; --- nitrogens (each 1 H, 3 single bonds) ---
+MULT 16 N 3 1    ; NH-a  H 10.860 br s (exchangeable)
+MULT 17 N 3 1    ; NH-b  H 8.296 d J7.5 (exchangeable)
+; --- oxygens ---
+MULT 18 O 2 0    ; carbonyl O on C1
+MULT 19 O 3 0    ; divalent sp3 O, 0 H (placement left OPEN)
+MULT 20 O 2 0    ; carbonyl O on C2
+;
+; --- HSQC / 1J C-H (ALL HSQC BEFORE ANY HMBC) ---
+HSQC 5 5
+HSQC 6 6
+HSQC 7 7
+HSQC 8 8
+HSQC 9 9
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+; heteroatom-H declarations (information-free: declare H exists on N,
+; required before any HMBC that uses these protons -- omission = error 250)
+HSQC 16 16       ; declares H16 = NH-a 10.860
+HSQC 17 17       ; declares H17 = NH-b 8.296
+;
+; --- HMBC batch 1 (8 correlations, standard 2-3J, no explicit range) ---
+HMBC 10 16       ; NH-a 10.860 -> 109.529  SNR 1391
+HMBC 4 16        ; NH-a 10.860 -> 127.116  SNR 1084
+HMBC 3 16        ; NH-a 10.860 -> 136.113  SNR  624
+HMBC 5 16        ; NH-a 10.860 -> 123.641  SNR  467
+HMBC 2 17        ; NH-b  8.296 -> 169.327  SNR 1657
+HMBC 12 17       ; NH-b  8.296 ->  53.217  SNR  621
+HMBC 2 14        ; H 1.826 -> 169.327  SNR 17567 (strongest in dataset)
+HMBC 1 11        ; H 4.012 -> 172.101  SNR 2062
+;
+; --- HMBC batch 2 (18 correlations; ZERO F1-degeneracy risk:
+;     neither proton nor carbon is 118.382/117.998 and proton is
+;     never 7.500 or 6.995) ---
+HMBC 3 5         ; H 7.154 -> 136.113  SNR 3521
+HMBC 4 5         ; H 7.154 -> 127.116  SNR 3327
+HMBC 10 5        ; H 7.154 -> 109.529  SNR 3277
+HMBC 13 5        ; H 7.154 ->  27.165  SNR  186
+HMBC 4 9         ; H 7.346 -> 127.116  SNR 2550
+HMBC 1 12        ; H 4.488 -> 172.101  SNR 1978
+HMBC 13 12       ; H 4.488 ->  27.165  SNR 1379
+HMBC 10 12       ; H 4.488 -> 109.529  SNR  921
+HMBC 2 12        ; H 4.488 -> 169.327  SNR  488
+HMBC 10 13       ; H 3.030 -> 109.529  SNR 2844 (H 3.130 dup 2645)
+HMBC 12 13       ; H 3.030 ->  53.217  SNR 2527 (H 3.130 dup 1460)
+HMBC 5 13        ; H 3.030 -> 123.641  SNR 2184 (H 3.130 dup 2120)
+HMBC 4 13        ; H 3.030 -> 127.116  SNR 1730 (H 3.130 dup 1446)
+HMBC 1 13        ; H 3.030 -> 172.101  SNR 1686 (H 3.130 dup 1075)
+HMBC 13 17       ; NH-b  8.296 ->  27.165  SNR  342
+HMBC 1 17        ; NH-b  8.296 -> 172.101  SNR   63 (weak, DA-listed)
+HMBC 15 11       ; H 4.012 ->  13.899  SNR 1855
+HMBC 11 15       ; H 1.076 ->  60.323  SNR 6999
+;
+; --- COSY from peak data (explicit 3-bond range => ELIM-immune) ---
+COSY 11 15 3 3   ; 4.012 <-> 1.076  ethyl OCH2-CH3  ; peak-data COSY
+COSY 12 13 3 3   ; 4.488 <-> 3.030  alpha-CH-CH2    ; peak-data COSY
+COSY 8 7 3 3     ; 7.500 <-> 6.995  aromatic ortho   ; peak-data COSY
+COSY 9 6 3 3     ; 7.346 <-> 7.073  aromatic ortho   ; peak-data COSY
+COSY 17 12 3 3   ; 8.296 <-> 4.488  amide NH-alpha-CH ; peak-data COSY (DA-mandated)
+;
+; --- carbonyl BOND constraints (convergent-evidence exception) ---
+BOND 1 18
+BOND 2 20
+;
+; --- ring-size exclusion (MUST persist across all iterations) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"

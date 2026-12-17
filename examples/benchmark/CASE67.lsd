@@ -1,0 +1,145 @@
+; Ailsa benchmark, dataset CASE67, C22H27NO2
+; NMR data: nmrXiv study S1563 (https://nmrxiv.org/S1563); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 148 constitution(s); the published structure is among them.
+;
+;
+; C22H27NO2, DBE 10. Accounted: pyridine ring 4 + ketone C=O 1 + trisubst. C=C 1 = 6
+; Deficit 4 -> four additional saturated carbocycles (LSD must close these; no ring BOND forced).
+; sp2 atoms: C1 C2 C3 C4 C5 C6 C7 C8 N23 O24 = 10 (EVEN)
+; H budget: 8 CH + 12 CH2 + 6 CH3 = 26 C-H, + 1 O-H on O25 = 27 (EXACT)
+; No fragment goodlist (F3+) this iteration - fragment DB absent. F1/F2 reserved for ring exclusion.
+
+; Atom definitions
+MULT 1 C 2 0     ; 213.537  Cq  ketone C=O
+MULT 2 C 2 0     ; 160.641  Cq  pyridine C2 (N-substituted)
+MULT 3 C 2 1     ; 146.410  CH  pyridine C6-H (alpha to N), H 8.538 d 4.3
+MULT 4 C 2 0     ; 142.569  Cq  olefinic, trisubstituted C=C
+MULT 5 C 2 1     ; 138.012  CH  pyridine C4-H, H 7.787 d 7.9
+MULT 6 C 2 0     ; 132.492  Cq  pyridine C3 (C-substituted)
+MULT 7 C 2 1     ; 123.065  CH  olefinic CH of trisubstituted C=C, H 5.624
+MULT 8 C 2 1     ; 120.380  CH  pyridine C5-H, H 7.062 dd 7.9,4.3
+MULT 9 C 3 1     ; 71.411   CH  carbinol C-OH, H 3.625
+MULT 10 C 3 1    ; 54.943   CH  H 2.674
+MULT 11 C 3 0    ; 51.321   Cq  sp3 quaternary bearing CH3 19.008
+MULT 12 C 3 1    ; 46.968   CH  H 1.945
+MULT 13 C 3 2    ; 42.921   CH2 H 2.411 / 2.180
+MULT 14 C 3 0    ; 42.112   Cq  sp3 quaternary bearing CH3 19.452 (no HSQC response)
+MULT 15 C 3 2    ; 39.422   CH2 H 2.272 / 1.585
+MULT 16 C 3 2    ; 37.208   CH2 H 2.615 / 2.265 (AB Jgem ~18, alpha to ketone)
+MULT 17 C 3 1    ; 32.781   CH  H 2.140
+MULT 18 C 3 2    ; 31.745   CH2 H 1.990 / 1.575
+MULT 19 C 3 2    ; 30.911   CH2 H 2.180 / 1.915
+MULT 20 C 3 2    ; 20.711   CH2 H 2.005 / 1.705
+MULT 21 C 3 3    ; 19.452   CH3 H 0.853 singlet
+MULT 22 C 3 3    ; 19.008   CH3 H 1.392 singlet
+MULT 23 N 2 0    ; ring-internal pyridine nitrogen, no NH (sp2, 0H)
+MULT 24 O 2 0    ; ketone oxygen (sp2, 0H)
+MULT 25 O 3 1    ; hydroxyl oxygen (sp3, 1H) - the single exchangeable H
+
+; Chemical shifts (informational, for solution traceability)
+SHIX 1 213.54
+SHIX 2 160.64
+SHIX 3 146.41
+SHIX 4 142.57
+SHIX 5 138.01
+SHIX 6 132.49
+SHIX 7 123.07
+SHIX 8 120.38
+SHIX 9 71.41
+SHIX 10 54.94
+SHIX 11 51.32
+SHIX 12 46.97
+SHIX 13 42.92
+SHIX 14 42.11
+SHIX 15 39.42
+SHIX 16 37.21
+SHIX 17 32.78
+SHIX 18 31.75
+SHIX 19 30.91
+SHIX 20 20.71
+SHIX 21 19.45
+SHIX 22 19.01
+
+; Direct C-H correlations (HSQC) - ALL HSQC precede ALL HMBC/COSY
+HSQC 3 3         ; H 8.538
+HSQC 5 5         ; H 7.787
+HSQC 7 7         ; H 5.624
+HSQC 8 8         ; H 7.062
+HSQC 9 9         ; H 3.625
+HSQC 10 10       ; H 2.674
+HSQC 12 12       ; H 1.945
+HSQC 13 13       ; H 2.411 / 2.180
+HSQC 15 15       ; H 2.272 / 1.585
+HSQC 16 16       ; H 2.615 / 2.265
+HSQC 17 17       ; H 2.140
+HSQC 18 18       ; H 1.990 / 1.575
+HSQC 19 19       ; H 2.180 / 1.915
+HSQC 20 20       ; H 2.005 / 1.705
+HSQC 21 21       ; H 0.853
+HSQC 22 22       ; H 1.392
+
+; Long-range C-H correlations (HMBC) - batch 1 (14 correlations, no explicit bond range)
+; set 1: CH3 H 1.392 (on C22) - pins the C11 quaternary environment
+HMBC 11 22       ; H1.392 -> C51.32   2J  (SNR 64)
+HMBC 1 22        ; H1.392 -> C213.54  3J  (SNR 89)
+HMBC 2 22        ; H1.392 -> C160.64  3J  (SNR 63)
+HMBC 12 22       ; H1.392 -> C46.97   3J  (SNR 44)
+; set 2: CH3 H 0.853 (on C21) - pins the C14 quaternary environment
+HMBC (13 14) 21  ; H0.853 -> Cobs 42.19  2J; F1 FWHM 1.39 ppm cannot separate C42.921/C42.112
+HMBC 10 21       ; H0.853 -> C54.94   3J  (SNR 67)
+HMBC 4 21        ; H0.853 -> C142.57  3J  (SNR 64)
+HMBC 15 21       ; H0.853 -> C39.42   3J  (SNR 50)
+; set 3: pyridine H4 7.787 (on C5)
+HMBC 3 5         ; H7.787 -> C146.41  3J  (SNR 73)
+HMBC 2 5         ; H7.787 -> C160.64  3J  (SNR 61)
+HMBC 10 5        ; H7.787 -> C54.94   3J  (SNR 19) - attaches C10 to pyridine C3
+; set 4: pyridine H5 7.062 (on C8)
+HMBC 6 8         ; H7.062 -> C132.49  3J  (SNR 89)
+; set 5: CH2 H 2.411 (on C13)
+HMBC 9 13        ; H2.411 -> C71.41   2J  (SNR 59)
+HMBC 7 13        ; H2.411 -> C123.07  3J  (SNR 49)
+
+; Long-range C-H correlations (HMBC) - batch 2 (8 correlations; 9 built, 1 removed as 4J)
+; batch-2 selection rule: every H-side is a single resolved F2 column in hmbc_table
+; (1.945 and 1.915 appear as SEPARATE rows to the SAME carbons at different SNR, so F2
+; does resolve them) and every C-side is >1.39 ppm (the F1 FWHM) from its nearest
+; 13C neighbour, so none of the nine needs grouped notation.
+; set 6: pyridine H6 8.538 (on C3) - RING CLOSURE, highest-leverage line of the run
+HMBC 2 3         ; H8.538 -> C160.64  3J across N (rank 64). With the existing HMBC 2 5, C2
+; must be 3 bonds from BOTH chain ends C3 and C5 of the COSY chain
+; C5-C8-C3; C8 is valence-full, so C2 bonds a free neighbour of C5 and one
+; of C3. The only ring-eligible atoms left are C6 and N23 -> the six-ring
+; closes and N23 is pinned by elimination.
+; set 7: H 2.674 (on C10) - locks C10 onto pyridine C3, reciprocal of HMBC 10 5
+; NOTE: rank 38 (H2.674 -> C213.54, SNR 27) REMOVED within iteration 2 - diagnosed 4J, see inventory.
+HMBC 6 10        ; H2.674 -> C132.49  2J  (rank 32, SNR 30)
+; set 8: H 1.945 (on C12)
+HMBC 11 12       ; H1.945 -> C51.32   2J  (rank 19, SNR 47)
+HMBC 10 12       ; H1.945 -> C54.94   3J  (rank 39, SNR 23)
+; set 9: H 2.615 (on C16, the AB CH2 alpha to the ketone)
+HMBC 1 16        ; H2.615 -> C213.54  2J  (rank 23, SNR 42)
+HMBC 12 16       ; H2.615 -> C46.97   3J  (rank 3, SNR 81 - 3rd strongest in the table)
+; set 10: H 1.915 (on C19)
+HMBC 7 19        ; H1.915 -> C123.07  3J  (rank 45, SNR 19)
+; set 11: H 2.005 (on C20)
+HMBC 11 20       ; H2.005 -> C51.32   3J  (rank 31, SNR 31)
+
+; H-H correlations (COSY) - peak-data vicinal couplings, explicit 3-bond range (ELIM-immune)
+COSY 9 13 3 3    ; 3.625 <-> 2.411 (SNR 4761) AND 3.625 <-> 2.180 (SNR 8197): BOTH geminal partners of C42.921  ; peak-data 3J
+COSY 5 8 3 3     ; pyridine H4 <-> H5, J = 7.9 Hz (SNR 51110)  ; peak-data 3J
+COSY 3 8 3 3     ; pyridine H6 <-> H5, J = 4.3 Hz (SNR 10719)  ; peak-data 3J
+
+; Required bonds (derived from spectroscopic data)
+BOND 1 24        ; C=O: Cq confirmed by HSQC absence + 213.537 ppm (160-220) + isolated AB CH2 alpha (Jgem 18) + O in formula -> convergent carbonyl exception
+BOND 9 25        ; C-OH: protonated sp3 C at 71.411 ppm is >16 ppm downfield of every other sp3 C (next 54.943); formula has exactly 2 O, one consumed by BOND 1 24; exact H budget (27 = 26 C-H + 1) forces the 2nd O to carry 1 H -> hydroxyl, and C9 is the only possible carrier. Formula + shift-range + H-budget convergence, NOT a detection value (all detection has_data:false).
+BOND 11 22       ; CH3 19.008 is a sharp singlet (FWHM ~1.5 Hz, zero real COSY) -> its parent bears no H; 2J HMBC H1.392 -> Cobs 51.53 identifies that parent as C11 unambiguously (nearest other C 46.968, 4.35 ppm away)
+BOND 14 21       ; CH3 19.452 is a sharp singlet -> parent bears no H; only two sp3 Cq exist (C11, C14) and C11 is taken by C22 (no H0.853 -> 51.3 cross-peak); 2J Cobs 42.19 matches C42.112
+
+; Ring exclusion filters
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

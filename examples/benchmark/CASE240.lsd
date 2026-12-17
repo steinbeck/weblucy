@@ -1,0 +1,123 @@
+; Ailsa benchmark, dataset CASE240, C18H26N4O2
+; NMR data: nmrXiv study S727 (https://nmrxiv.org/S727); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 13 constitution(s); the published structure is among them.
+;
+;
+; --------------------------------------------------------------------------
+; CASE240  C18H26N4O2  DBE 8   iteration 02
+; NO HSQC / NO DEPT exist for this sample. The HSQC lines below encode the
+; carbon<->proton map inferred by the nmr-chemist from 13C peak area, a
+; closed H budget (23 C-H + 3 N-H = 26) and COSY/HMBC topology.
+; N-N BONDING IS REQUIRED AND IS ALLOWED: LSD 3.5.3 imposes no hetero-hetero
+; prohibition (verified by control run), so no permissive command is needed.
+;
+; W2 (DA, iter 01): the ring-exclusion DEFF/FEXP block previously sat AFTER the
+; first MULT. It is moved here, ahead of every atom definition, per LSD
+; workflow order. Iteration 01 happened to work (0/260 solutions carried a
+; 3- or 4-ring) but that was luck, not order-correctness.
+; --------------------------------------------------------------------------
+;
+; ---- ring exclusion (MUST persist in every iteration; now pre-MULT) -------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+; ---- atom status ---------------------------------------------------------
+MULT 1 C 2 0     ; 173.04  Cq sp2   primary amide C=O
+MULT 2 C 2 0     ; 162.72  Cq sp2   heteroaryl carboxamide C=O
+MULT 3 C 2 0     ; 140.84  Cq sp2   N-bearing ring-fusion C
+MULT 4 C 2 0     ; 136.48  Cq sp2   heteroaryl C bearing the 162.72 C=O
+MULT 5 C 2 1     ; 126.55  CH sp2   H 7.385
+MULT 6 C 2 0     ; 122.84  Cq sp2   ring-fusion C (lowest 13C area, 0.28)
+MULT 7 C 2 1     ; 122.57  CH sp2   H 7.266
+MULT 8 C 2 1     ; 122.42  CH sp2   H 8.263
+MULT 9 C 2 1     ; 109.38  CH sp2   H 7.435  (benzo chain terminus D; INFO/DA:
+                 ;   the iter-01 comment "alpha to ring N" was WRONG - this is
+                 ;   the C7-type carbon, alpha to the C7a ring-fusion carbon,
+                 ;   i.e. it is peri to N, not bonded to N)
+MULT 10 C 3 1    ; 59.56   CH sp3   H 4.701 (d, J 9.6 - couples only to NH)
+MULT 11 C 3 2    ; 49.27   CH2 sp3  H 4.393 (t) N-CH2 of n-butyl
+MULT 12 C 3 0    ; 34.69   Cq sp3   C(CH3)3 quaternary
+MULT 13 C 3 2    ; 31.78   CH2 sp3  H 1.927 (quintet)
+MULT 14 C 3 3    ; 26.77   CH3 sp3  H 1.163 (9H s)
+MULT 15 C 3 3    ; 26.77   CH3 sp3  H 1.163
+MULT 16 C 3 3    ; 26.77   CH3 sp3  H 1.163
+MULT 17 C 3 2    ; 20.05   CH2 sp3  H 1.355 (sextet)
+MULT 18 C 3 3    ; 13.63   CH3 sp3  H 0.960 (t)
+MULT 19 N 3 2    ; primary amide NH2  (6.754 / 5.825, mutually COSY-coupled)
+MULT 20 N 3 1    ; secondary amide NH (7.712, d J 9.4)
+MULT 21 N 3 0    ; ring N, alkylated (carries the n-butyl)
+MULT 22 N 2 0    ; ring N, sp2 (C=N)
+MULT 23 O 2 0    ; carbonyl O on C1
+MULT 24 O 2 0    ; carbonyl O on C2
+; sp2 ledger: C1 C2 C3 C4 C5 C6 C7 C8 C9 (9) + N22 (1) + O23 O24 (2) = 12  EVEN
+;
+; ---- proton definition (HSQC substitute - inferred, see header) -----------
+HSQC 5 5
+HSQC 7 7
+HSQC 8 8
+HSQC 9 9
+HSQC 10 10
+HSQC 11 11
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19         ; declares the NH2 protons (information-free, required for HMBC/COSY on N19)
+HSQC 20 20         ; declares the NH proton  (information-free, required for HMBC/COSY on N20)
+;
+; ---- COSY (3J H-H, curated; all 4J/relayed entries omitted) ---------------
+COSY 8 7           ; 8.263 <-> 7.266  snr 1868  benzo ortho A-B
+COSY 7 5           ; 7.266 <-> 7.385  snr  842  benzo ortho B-C
+COSY 5 9           ; 7.385 <-> 7.435  snr 1579  benzo ortho C-D
+COSY 20 10         ; 7.712 <-> 4.701  snr 2706  amide N-H to methine  => N20-C10
+COSY 11 13         ; 4.393 <-> 1.927  snr 2285  n-butyl
+COSY 13 17         ; 1.927 <-> 1.355  snr 1320  n-butyl
+COSY 17 18         ; 1.355 <-> 0.960  snr 3649  n-butyl
+;
+; ---- HMBC batch 1 (5 correlations, carried forward verbatim) --------------
+HMBC 3 11          ; 140.84 <- H 4.393  snr 125   *** N-N driver: the ONLY sp2
+                   ;   correlation from the N-CH2; no correlation to 136.48
+                   ;   (snr 2.5 = ridge) => alkylated N has one C neighbour only
+HMBC 10 14         ; 59.56  <- H 1.163  snr 1901  tert-butyl -> methine (3J)
+HMBC 1 10          ; 173.04 <- H 4.701  snr 120   methine -> CONH2 (2J)
+HMBC 2 10          ; 162.72 <- H 4.701  snr 62    methine -> NH-C=O (3J)
+HMBC 3 8           ; 140.84 <- H 8.263  snr 221   benzo ring closure onto C7a
+;
+; ---- HMBC batch 2 (8 correlations, DA-prioritised items 1-8) --------------
+HMBC 4 8           ; 136.48 <- H 8.263  snr  25   atom 4 was COMPLETELY
+                   ;   unconstrained in iter 01. 3J from H4-type benzo proton
+                   ;   anchors the carboxamide-bearing heteroaryl Cq to the
+                   ;   C3a fusion side and closes the 5-membered ring.
+HMBC (6 7) 8       ; H 8.263 -> 122-window. GROUPED: HMBC F1 = 0.215 ppm/pt so
+                   ;   122.84/122.57/122.42 are inseparable. Self-member 8
+                   ;   excluded (that would be a 1J breakthrough). Only handle
+                   ;   we have on atom 6 (122.84).
+HMBC 9 7           ; 109.38 <- H 7.266  snr 207   makes the W1 benzo relabelling
+                   ;   FALSIFIABLE inside LSD instead of asserted in prose.
+HMBC 5 8           ; 126.55 <- H 8.263  snr 195   locks benzo chain orientation
+                   ;   independently of the COSY chain.
+HMBC (6 8) 7       ; H 7.266 -> 122-window. GROUPED, self-member 7 excluded.
+                   ;   Completes the 122-window pair; cheap, low risk.
+HMBC 2 20          ; 162.72 <- NH 7.712 snr  25   joins the two halves of the
+                   ;   molecule at the secondary amide nitrogen (2J).
+HMBC 12 10         ; 34.69  <- H 4.701  snr  98   reinforces tBu-CH from the
+                   ;   methine side, independent of the 1.163 t1 ridge (2J).
+HMBC 10 19         ; 59.56  <- NH2 5.825 snr 32   second independent line of
+                   ;   evidence for the C1-C10 bond (3J through the amide N).
+;
+; ---- hard bonds (convergent evidence only) --------------------------------
+BOND 1 23          ; C=O  173.04: Cq + 160-220 ppm + NH2 2J + O2 in formula
+BOND 2 24          ; C=O  162.72: Cq + 160-220 ppm + NH 2J + O2 in formula
+BOND 1 19          ; primary carboxamide: exchangeable 2H pair on one N, both 2J -> 173.04
+BOND 12 14         ; tert-butyl (native equivalence encoding)
+BOND 12 15         ; tert-butyl
+BOND 12 16         ; tert-butyl
+;
+; ---- execution ------------------------------------------------------------
+MAXT 900
+EXIT

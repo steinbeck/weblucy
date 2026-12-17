@@ -1,0 +1,107 @@
+; Ailsa benchmark, dataset CASE18, C9H11BrN2O
+; NMR data: nmrXiv study S1246 (https://nmrxiv.org/S1246); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 15 constitution(s); the published structure is among them.
+;
+;
+; Molecular formula C9H11BrN2O, DBE 5 (benzene ring 4 + C=O 1).
+; NOTE: LSD has no FORM command; the formula is encoded implicitly and exactly
+; by the MULT block below (9 C + 1 O + 2 N + 1 Br; 7 C-H + 4 N-H = H11).
+; Br is a covalent substituent, NOT an HBr counter-ion (a salt would need DBE 6).
+;
+; --- atom status (MULT index element hybridisation nH) ---
+MULT 1  C  2 0   ; 199.34 Cq  sp2  ketone/conjugated C=O
+MULT 2  C  2 0   ; 142.93 Cq  sp2  aromatic, substituted
+MULT 3  C  2 1   ; 138.64 CH  sp2  aromatic, H 7.630 dd (8.4, 2.1)
+MULT 4  C  2 1   ; 134.55 CH  sp2  aromatic, H 8.085 d (2.1)
+MULT 5  C  2 0   ; 124.59 Cq  sp2  aromatic, substituted
+MULT 6  C  2 1   ; 123.84 CH  sp2  aromatic, H 7.095 d (8.4)
+MULT 7  C  2 0   ; 114.22 Cq  sp2  aromatic, substituted (strikingly upfield)
+MULT 8  C  3 2   ; 37.25  CH2 sp3  H 3.477 t (6.2)
+MULT 9  C  3 2   ; 35.88  CH2 sp3  H 3.345 t (6.2)
+MULT 10 O  2 0   ; carbonyl oxygen (the only O; sp2) -> keeps sp2 atom count EVEN (8)
+MULT 11 N  3 2   ; sp3 N, 2 exchangeable H
+MULT 12 N  3 2   ; sp3 N, 2 exchangeable H
+MULT 13 Br 3 0   ; covalent bromine substituent
+; sp2 atoms: C1 C2 C3 C4 C5 C6 C7 + O10 = 8 (EVEN, OK)
+; H budget: C-H 1+1+1+2+2 = 7 ; N-H 2+2 = 4 ; total 11 = H11 (OK, no O-H)
+; N-H partition: 4 exchangeable H over 2 neutral sp3 N forces (2,2); a (3,1)
+; partition would require a cationic/free NH3, which is excluded for a neutral
+; species. Connectivity of both N is left FULLY OPEN for LSD to enumerate.
+;
+; --- one-bond correlations (HSQC) : ALL HSQC BEFORE ANY HMBC/COSY ---
+HSQC 3 3         ; C 138.64 / H 7.630
+HSQC 4 4         ; C 134.55 / H 8.085
+HSQC 6 6         ; C 123.84 / H 7.095
+HSQC 8 8         ; C 37.25  / H 3.477
+HSQC 9 9         ; C 35.88  / H 3.345
+;
+; --- proton-proton correlations (COSY) ---
+COSY 8 9         ; H3.477 / H3.345, 3J vicinal CH2-CH2 (J = 6.2 Hz) -> C8-C9 bonded
+COSY 3 6         ; H7.630 / H7.095, 3J aromatic ortho (J = 8.4 Hz)
+COSY 4 3 4 4     ; H8.085 / H7.630, 4J aromatic META (J = 2.1 Hz): explicit
+;                4-bond path - a plain COSY would wrongly force C4-C3 adjacency
+; NOTE (iteration 02, item c): the C4/C6 PARA relationship is NOT encoded as a
+;                COSY line. "COSY 4 6 5 5" was written and TESTED first and LSD
+;                3.5.3 REJECTS it: "error 293 - The very long-range correlation
+;                H-4 H-6 [5-5] cannot be eliminated. Consider adding an ELIM
+;                command". Adding ELIM would license the solver to DISCARD up to
+;                P1 genuine HMBC correlations, which is a net loss of evidence.
+;                The para relationship is therefore encoded STRUCTURALLY, as two
+;                ASGN lines inside the F3 goodlist fragment file "benz6"
+;                (ASGN S1 4 / ASGN S4 6 = para ring positions). Same geometry,
+;                no correlation loss, no ELIM. See the benz6 file header.
+;
+; --- long-range correlations (HMBC), batch 1 = ranks 1, 3, 10, 4, 7 ---
+HMBC 1 8         ; rank 1  H3.477 -> C199.34, SNR 113.5  CH2 -> C=O
+HMBC 1 9         ; rank 3  H3.345 -> C199.34, SNR 79.9   CH2 -> C=O
+HMBC 1 4         ; rank 10 H8.085 -> C199.34, SNR 46.2   ArH -> C=O (only ring-acyl link)
+HMBC 2 4         ; rank 4  H8.085 -> C142.93, SNR 74.9   ArH -> ArCq
+HMBC 7 6         ; rank 7  H7.095 -> C114.22, SNR 54.1   ArH -> ArCq
+;
+; --- long-range correlations (HMBC), batch 2 = ranks 2, 5, 6, 8, 9, 11, 12, 13 ---
+; (iteration 02, item a: the 8 curated correlations that were still unencoded;
+;  six of them - ranks 5, 8, 9, 11, 12, 13 - are the intra-aromatic ArH->ArC
+;  correlations that define the ring's internal connectivity.)
+HMBC 9 8         ; rank 2  H3.477 -> C35.88,  SNR 100.5  CH2 -> CH2 (2J)
+HMBC 7 4         ; rank 5  H8.085 -> C114.22, SNR 58.7   ArH -> ArCq
+HMBC 8 9         ; rank 6  H3.345 -> C37.25,  SNR 54.5   CH2 -> CH2 (2J)
+HMBC 3 4         ; rank 8  H8.085 -> C138.64, SNR 52.8   ArH -> ArCH (3J meta)
+HMBC 5 6         ; rank 9  H7.095 -> C124.59, SNR 52.3   ArH -> ArCq
+HMBC 2 3         ; rank 11 H7.630 -> C142.93, SNR 38.8   ArH -> ArCq
+HMBC 4 3         ; rank 12 H7.630 -> C134.55, SNR 19.9   ArH -> ArCH (3J meta)
+HMBC 7 3         ; rank 13 H7.630 -> C114.22, SNR 12.7   ArH -> ArCq (Medium conf)
+; All 13 curated HMBC correlations are now encoded (13/13).
+; HELD BACK (do not re-add): rank 14 H7.095->C199.34 (SNR 7.4, F1 tail of the
+; intense 199 column) and rank 15 H8.085->C123.84 (SNR 7.2, would be 4J/para).
+; The ring/chain junction is deliberately left OPEN: the expected 3J from the
+; alpha-CH2 to the acyl ipso carbon is ABSENT from the data (SNR <= 2.9), so no
+; ipso carbon is hard-coded.
+;
+; --- hard bonds ---
+BOND 1 10        ; C=O. Carbonyl exception (convergent evidence, not statistics):
+;                Cq confirmed by HSQC absence + 199.34 ppm inside 160-220 +
+;                unambiguous ketone context (both CH2 and ArH 8.085 HMBC into it)
+;                + exactly one O in the formula.
+; No hard BOND/PROP to N or Br: statistical detection returned has_data:false
+; for every carbon, so per FIX-10 nitrogen and bromine placement stay FREE.
+;
+; --- substructure filters: badlist F1/F2 (ring exclusion) + goodlist F3 (benzene) ---
+DEFF F1 "ring3"  ; BADLIST - exclude 3-membered rings
+DEFF F2 "ring4"  ; BADLIST - exclude 4-membered rings
+DEFF F3 "benz6"  ; GOODLIST (iteration 02, items b + c) - REQUIRE one all-carbon
+;                6-membered sp2 ring. Rationale: HMBC is a 2-3 bond experiment
+;                and provably cannot discriminate a benzene ring from a
+;                cross-conjugated 5-/7-/8-/9-membered sp2 ring bearing exocyclic
+;                sp2 carbons. Iteration 01 asserted the ring only implicitly via
+;                DBE arithmetic ("exactly one ring", placed anywhere) and only
+;                9/81 solutions contained a genuine benzene. The ring is now
+;                ASSERTED. The same fragment also pins atoms 4 and 6 to PARA
+;                ring positions via ASGN (item c). Fragment file is hand-written.
+FEXP "F3 AND NOT F1 AND NOT F2"
+;
+; No ELIM on this run (elim_budget = 0). If ELIM is ever added, INFO-2 applies:
+; P2 must be >= 3, because a 4-bond COSY exists and the manual caps COSY path
+; length at P2+1. The explicit-range COSY 4 3 4 4 line is ELIM-proof.
+EXIT

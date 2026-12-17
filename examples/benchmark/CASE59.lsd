@@ -1,0 +1,110 @@
+; Ailsa benchmark, dataset CASE59, C16H23BrO2
+; NMR data: nmrXiv study S1535 (https://nmrxiv.org/S1535); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02b_relaxed); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 10 constitution(s); the published structure is among them.
+;
+
+; ---------------------------------------------------------------
+; Atom definitions (16 C + 2 O + 1 Br = 19 heavy atoms)
+; The two 2C signals (125.83, 115.68) are expanded into TWO atoms each.
+; sp2 atoms: 1,2,3,4,5,6 -> count = 6 (EVEN, one benzene ring)
+; H budget: 22 C-H + 1 phenolic O-H = 23  (C16H23BrO2)
+; ---------------------------------------------------------------
+MULT 1  C  2 0    ; 153.91  Cq  aromatic, bears the phenolic O
+MULT 2  C  2 0    ; 146.29  Cq  aromatic, second ipso (O- or C-substituted: OPEN)
+MULT 3  C  2 1    ; 125.83  CH  aromatic (2C pair, copy a)  dH 6.741
+MULT 4  C  2 1    ; 125.83  CH  aromatic (2C pair, copy b)  dH 6.741
+MULT 5  C  2 1    ; 115.68  CH  aromatic (2C pair, copy a)  dH 6.659
+MULT 6  C  2 1    ; 115.68  CH  aromatic (2C pair, copy b)  dH 6.659
+MULT 7  C  3 0    ; 81.48   Cq  sp3, O-bearing
+MULT 8  C  3 1    ; 58.30   CH  dH 4.846  (best Br candidate - NOT hard-bonded)
+MULT 9  C  3 1    ; 50.81   CH  dH 1.746
+MULT 10 C  3 2    ; 45.02   CH2 dH 2.018/1.619
+MULT 11 C  3 2    ; 34.76   CH2 dH 1.784/1.048
+MULT 12 C  3 1    ; 27.40   CH  dH 1.917
+MULT 13 C  3 3    ; 24.47   CH3 dH 1.169
+MULT 14 C  3 3    ; 24.05   CH3 dH 1.188
+MULT 15 C  3 2    ; 22.98   CH2 dH 1.822/1.562
+MULT 16 C  3 3    ; 21.93   CH3 dH 0.896
+MULT 17 O  3 1    ; phenolic OH oxygen (broad 1H at 9.05-9.20, no HSQC partner)
+MULT 18 O  3 0    ; second oxygen - placement DELIBERATELY OPEN
+MULT 19 Br 3 0    ; bromine
+
+; ---------------------------------------------------------------
+; HSQC (one-bond C-H) -- MUST precede every HMBC/COSY line
+; ---------------------------------------------------------------
+HSQC 3  3         ; 125.88 / 6.741
+HSQC 4  4         ; 125.88 / 6.741  (symmetry copy)
+HSQC 5  5         ; 115.63 / 6.659
+HSQC 6  6         ; 115.63 / 6.659  (symmetry copy)
+HSQC 8  8         ; 58.17  / 4.846
+HSQC 9  9         ; 50.86  / 1.746
+HSQC 10 10        ; 45.20  / 2.018 and 45.10 / 1.619 (diastereotopic, one index)
+HSQC 11 11        ; 34.86  / 1.784 and 34.76 / 1.048 (diastereotopic, one index)
+HSQC 12 12        ; 27.54  / 1.917
+HSQC 13 13        ; 24.42  / 1.169
+HSQC 14 14        ; 24.13  / 1.188
+HSQC 15 15        ; 23.15  / 1.822 and 23.25 / 1.562 (diastereotopic, one index)
+HSQC 16 16        ; 21.98  / 0.896
+
+; ---------------------------------------------------------------
+; HMBC batch 1 -- ONLY proton columns above 5 sigma (6.75 / 6.66 / 1.17-1.19 / 0.90)
+; All written as plain "HMBC X Y" (no explicit bond range) so they stay ELIM-eligible later.
+; 1J self-correlations are avoided; the one 1J-overlapping entry (gem-CH3 <-> gem-CH3 at
+; 24.2/24.7) is written with parenthesised ambiguity so LSD may satisfy it with the OTHER methyl.
+; ---------------------------------------------------------------
+HMBC 1 3          ; ArH 6.752 -> 153.91   3J  (14.2%, 23 sigma)
+HMBC 1 4          ; ArH 6.752 -> 153.91   3J  (symmetry copy)
+HMBC 2 5          ; ArH 6.657 -> 146.29   3J  (6.4%, 12 sigma)
+HMBC 2 6          ; ArH 6.657 -> 146.29   3J  (symmetry copy)
+HMBC 7 13         ; gem-CH3 1.170 -> 81.48  (93.7%, 71 sigma)
+HMBC 7 14         ; gem-CH3 1.190 -> 81.48  (90.0%, 59 sigma)
+HMBC 10 16        ; CH3 0.896 -> 45.02      (74.0%, 72 sigma)
+HMBC 11 16        ; CH3 0.896 -> 34.76      (65.9%, 64 sigma)
+HMBC 12 16        ; CH3 0.896 -> 27.40  2J  (42.7%, 42 sigma)
+HMBC (13 14) 13   ; 24.2 / 1.170 - the two gem-methyls are UNRESOLVED and overlap 1J
+HMBC (13 14) 14   ; 24.7 / 1.190 - ditto
+
+; ---------------------------------------------------------------
+; COSY -- genuine 3J connectivity only.
+; Geminal cross-peaks (2.019/1.626 and 2.031/1.588 on C10; 1.790/1.030 and 1.841/1.042 on C11)
+; are NOT encoded: both protons already share one atom index via MULT/HSQC.
+; ---------------------------------------------------------------
+COSY 5 4 3 3      ; aromatic CH pair equivalence  ; equiv-pair  (from lucy detect aromatic-cosy)
+COSY 6 3 3 3      ; aromatic CH pair equivalence  ; equiv-pair  (from lucy detect aromatic-cosy)
+COSY 8 10         ; 4.846 <-> 2.057   CH(58.30) - CH2(45.02)
+COSY 9 15         ; 1.752 <-> 1.562   CH(50.81) - CH2(22.98)
+COSY 11 15        ; 1.841 <-> 1.575   CH2(34.76) - CH2(22.98)
+COSY 12 16        ; 1.917 <-> 0.903   CH(27.40) - CH3(21.93)
+
+; ---------------------------------------------------------------
+; Lists and environment constraints (no hard BOND anywhere in iteration 1)
+; ---------------------------------------------------------------
+LIST L1 1 2            ; aromatic quaternary carbons
+ELEM L2 C              ; all carbon atoms
+LIST L3 1 2 3 4 5 6    ; all aromatic carbons
+ELEM L4 O              ; all oxygen atoms
+
+PROP 17 1 L1           ; phenolic OH oxygen is attached to an aromatic Cq (either one - OPEN)
+PROP 19 1 L2           ; Br is bonded to a carbon
+PROP 19 0 L3 -         ; Br is NOT on an aromatic carbon (aryl-Br excluded by 13C evidence)
+PROP 7  1 L4 +         ; sp3 Cq at 81.48 ppm carries at least one oxygen (family-neutral)
+
+; --- iteration 2: para / AA'BB' ring-substitution symmetry (DA CRITICAL-1 fix) ---
+; Deduction, not preference: two substituents on benzene give two 2C-equivalent CH pairs
+; ONLY for the 1,4 pattern. Ortho leaves two CH with ZERO L1 neighbours; meta gives one CH
+; with TWO. 'exactly one neighbour from L1 = {C1, C2}' is satisfied by para and para alone.
+PROP 3  1 L1           ; each aromatic CH has exactly ONE aromatic-quaternary neighbour
+PROP 4  1 L1           ; (true only for para)
+PROP 5  1 L1
+PROP 6  1 L1
+
+; ---------------------------------------------------------------
+; Ring exclusion (native goodlist/badlist filters) - MUST persist across ALL iterations
+; ---------------------------------------------------------------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

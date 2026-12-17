@@ -1,0 +1,184 @@
+; Ailsa benchmark, dataset CASE159, C20H18O5
+; NMR data: nmrXiv study S290 (https://nmrxiv.org/S290); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 3 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; CASE159  C20H18O5  DBE 12   iteration 2
+; Batches A (degeneracy resolved), B (missing HMBC 15 12), C (symmetry mirrors),
+; D (COSY 4 4 tightening), E (oxygenation census).  Batch F NOT applied.
+; 20 carbons (18 unique 13C signals; 131.41 = 2C, 116.23 = 2C), 5 oxygens
+; ---------------------------------------------------------------------------
+;
+; --- MULT: carbons -----------------------------------------------------------
+MULT 1 C 2 0     ; 182.58  Cq sp2  conjugated C=O
+MULT 2 C 2 0     ; 163.25  Cq sp2  oxygenated aromatic C
+MULT 3 C 2 0     ; 161.40  Cq sp2  oxygenated aromatic C
+MULT 4 C 2 0     ; 158.76  Cq sp2  oxygenated aromatic C (para ring)
+MULT 5 C 2 0     ; 156.81  Cq sp2  oxygenated aromatic C
+MULT 6 C 2 1     ; 154.81  CH sp2  H 8.100 s   (O-CH= type)
+MULT 7 C 2 0     ; 132.41  Cq sp2  trisubstituted olefin (prenyl)
+MULT 8 C 2 1     ; 131.41  CH sp2  H 7.367 d 8.8  (AA' - equivalent pair member 1)
+MULT 9 C 2 1     ; 131.41  CH sp2  H 7.367 d 8.8  (AA' - equivalent pair member 2)
+MULT 10 C 2 0    ; 124.33  Cq sp2
+MULT 11 C 2 0    ; 123.44 +/- 0.05  Cq sp2  (weak; existence rests on the 20-C count + HMBC multiplicity)
+MULT 12 C 2 1    ; 123.40  CH sp2  H 5.198 br t  (prenyl olefinic CH)
+MULT 13 C 2 1    ; 116.23  CH sp2  H 6.838 d 8.8  (BB' - equivalent pair member 1)
+MULT 14 C 2 1    ; 116.23  CH sp2  H 6.838 d 8.8  (BB' - equivalent pair member 2)
+MULT 15 C 2 0    ; 107.90  Cq sp2  aromatic C bearing the CH2
+MULT 16 C 2 0    ; 106.23  Cq sp2  ring-fusion Cq
+MULT 17 C 2 1    ; 99.51   CH sp2  H 6.257 s   (isolated aromatic CH)
+MULT 18 C 3 3    ; 25.91   CH3 sp3 H 1.667 s 3H
+MULT 19 C 3 2    ; 22.27   CH2 sp3 H 3.396 d 7.2 2H  (NEGATIVE edited HSQC)
+MULT 20 C 3 3    ; 17.91   CH3 sp3 H 1.798 s 3H
+;
+; --- MULT: oxygens -----------------------------------------------------------
+; 5 O total. H budget forces exactly 3 O-H (18 formula H - 15 CH-bound H = 3).
+; 17 sp2 carbons is ODD, so the number of sp2 O (= number of C=O) must be odd;
+; 3 C=O would need 6 O > 5, hence EXACTLY ONE C=O, on 182.58.
+; The 5th O has 0 H, cannot be sp2 (slot spent) and cannot be a 1-C alkoxide in a
+; neutral molecule, so it BRIDGES two carbons.
+MULT 21 O 2 0    ; sp2 carbonyl oxygen (partner of C1)
+MULT 22 O 3 1    ; hydroxyl O  - on one of atoms 2-6 (which one OPEN)
+MULT 23 O 3 1    ; hydroxyl O  - on one of atoms 2-6 (which one OPEN)
+MULT 24 O 3 1    ; hydroxyl O  - on one of atoms 2-6 (which one OPEN)
+MULT 25 O 3 0    ; ether O (0 H) - bridges two of atoms 2-6 (which two OPEN)
+;
+; --- HSQC (ALL HSQC before ANY HMBC) ----------------------------------------
+HSQC 6 6         ; H 8.100 on C 154.81
+HSQC 8 8         ; H 7.367 on C 131.41 (A)
+HSQC 9 9         ; H 7.367 on C 131.41 (A')
+HSQC 12 12       ; H 5.198 on C 123.40
+HSQC 13 13       ; H 6.838 on C 116.23 (B)
+HSQC 14 14       ; H 6.838 on C 116.23 (B')
+HSQC 17 17       ; H 6.257 on C 99.51
+HSQC 18 18       ; H 1.667 on C 25.91  (CH3)
+HSQC 19 19       ; H 3.396 on C 22.27  (CH2)
+HSQC 20 20       ; H 1.798 on C 17.91  (CH3)
+;
+; --- COSY --------------------------------------------------------------------
+; Symmetry encoding of the AA'BB' para-disubstituted ring (SYME is NOT native).
+; Cross-ring pairs from `lucy detect aromatic-cosy` -> [[3,2],[4,1]]; local
+; indices 1,2 = 131.41 pair (atoms 8,9); 3,4 = 116.23 pair (atoms 13,14).
+; Explicit 3 3 range -> ELIM-immune (manual line 521).
+COSY 13 9 3 3    ; aromatic CH pair equivalence  ; equiv-pair
+COSY 14 8 3 3    ; aromatic CH pair equivalence  ; equiv-pair
+;
+; Genuine vicinal coupling, CH2-CH= of the prenyl unit (J = 7.2 Hz; H5.198 br t).
+COSY 19 12 3 3   ; 3.396 <-> 5.198, 3-bond H-C-C-H
+;
+; --- batch D: allylic couplings TIGHTENED 3 4 -> 4 4 -------------------------
+; Path is H-C12=C7-C18-H = exactly 4 bonds. The 3-bond alternative would require
+; a methyl directly on C12, but HSQC makes C12 an sp2 CH whose three slots are
+; H, =C7 and C19; both methyls are 3H broad singlets with no 7 Hz coupling.
+COSY 12 18 4 4   ; 5.198 <-> 1.667 allylic, provably 4 bonds
+COSY 12 20 4 4   ; 5.198 <-> 1.798 allylic, provably 4 bonds
+;
+; NOT encoded (4J/5J, per nmr-chemist): 3.396<->1.667, 3.396<->1.798, 1.798<->1.667
+;
+; --- HMBC batch 1 (5 correlations, all non-degenerate, none 4J-suspect) ------
+HMBC 15 19       ; C 107.90 / H 3.396  SNR 580  2J - anchors CH2 onto aromatic Cq
+HMBC 2 19        ; C 163.25 / H 3.396  SNR 363  3J - ortho neighbour of 107.90
+HMBC 5 19        ; C 156.81 / H 3.396  SNR 389  3J - other ortho neighbour of 107.90
+HMBC 1 6         ; C 182.58 / H 8.100  SNR 550  3J - links sp2 CH 154.81 to C=O
+HMBC 4 8         ; C 158.76 / H 7.367  SNR 671  3J - oxygenated para position of AA'BB'
+;
+; --- HMBC batch 2 (19 correlations; coordinator/DA-endorsed, all strong SNR, ---
+; --- F1-non-degenerate, not 4J-flagged, not 1J leakage) ----------------------
+; H6.257 set - the ONLY anchors for the pentasubstituted ring
+HMBC 16 17       ; C 106.23 / H 6.257  SNR 318
+HMBC 3 17        ; C 161.40 / H 6.257  SNR 250
+HMBC 15 17       ; C 107.90 / H 6.257  SNR 235
+HMBC 2 17        ; C 163.25 / H 6.257  SNR 101
+; C 132.41 set - three strongest HMBC peaks in the dataset
+HMBC 7 18        ; C 132.41 / H 1.667  SNR 1280
+HMBC 7 20        ; C 132.41 / H 1.798  SNR 1212
+HMBC 7 19        ; C 132.41 / H 3.396  SNR 454
+; gem-dimethyl pair (methyl-to-methyl 3J across the olefinic Cq)
+HMBC 20 18       ; C 17.91  / H 1.667  SNR 777
+HMBC 18 20       ; C 25.91  / H 1.798  SNR 740
+; H8.100 set
+HMBC 10 6        ; C 124.33 / H 8.100  SNR 643
+HMBC 5 6         ; C 156.81 / H 8.100  SNR 568
+; para-ring set
+HMBC 10 8        ; C 124.33 / H 7.367  SNR 252
+HMBC 4 13        ; C 158.76 / H 6.838  SNR 136
+HMBC 14 8        ; C 116.23 / H 7.367  SNR 42  (ortho partner, consistent with COSY 14 8)
+; prenyl H5.198 set
+HMBC 20 12       ; C 17.91  / H 5.198  SNR 103
+HMBC 18 12       ; C 25.91  / H 5.198  SNR 89
+HMBC 19 12       ; C 22.27  / H 5.198  SNR 32
+; meta correlations through the ipso carbon (genuine 3J under the asserted AA'BB' topology)
+HMBC 9 8         ; C 131.41 / H 7.367  meta 3J
+HMBC 14 13       ; C 116.23 / H 6.838  meta 3J
+;
+; --- HMBC batch 3 REVISED (batch A): the five 123.44 peaks, now RESOLVED -----
+; The iteration-1 parenthesised (11 12) forms are DELETED. A pseudo-Voigt F1
+; lineshape model (sigma 0.858 pt, eta 0.031) calibrated on 22 non-degenerate
+; cross-peaks gives sd 0.0116 ppm - better than the 0.070 ppm target split - so
+; each of these five is assignable to a single carbon.
+HMBC 12 18       ; C 123.40 / H 1.667  F1 123.405 (0.4 sd from 12, 5.6 sd from 11); C18 hangs only off C7 whose slots are full
+HMBC 12 20       ; C 123.40 / H 1.798  F1 123.408 (0.7 / 5.3); same reachability argument
+HMBC 12 19       ; C 123.40 / H 3.396  F1 123.398 (0.2 / 6.2); C19's <=3-bond carbon set {12,15,7,2,5} excludes 11
+HMBC 11 13       ; C 123.44 / H 6.838  SNR 645 - MULTIPLICITY call: H6.838's dominant partner must be a ring ipso Cq, and C12 is a CH inside a COSY-closed prenyl chain. NOTE F1 measures 123.397 (6.3 sd from 123.47) - measurement and chemistry DISAGREE here; FIRST line to revert to `HMBC (11 12) 13` if 0 solutions.
+HMBC 11 6        ; C 123.44 / H 8.100  reachability-hard: C6 has one single-bond slot and C12's neighbours are saturated and disjoint; F1 supports (123.436 deconvolved)
+;
+; --- HMBC batch 4 (batches B + C) --------------------------------------------
+; B: genuine correlation present in the iteration-1 held list but ABSENT from the
+;    iteration-1 LSD file. Clean 3J H-C12-C19-C15, sole feature in its column;
+;    welds the prenyl chain onto the aromatic ring.
+HMBC 15 12       ; C 107.90 / H 5.198  SNR ~10-15  3J
+; C: AA'BB' symmetry mirrors of correlations already asserted. Under the
+;    equivalence that COSY 13 9 / COSY 14 8 already encode these carry no new
+;    chemical risk - they merely restore left/right symmetry of the same peaks.
+HMBC 4 9         ; mirror of HMBC 4 8
+HMBC 4 14        ; mirror of HMBC 4 13
+HMBC 10 9        ; mirror of HMBC 10 8
+HMBC 11 14       ; mirror of HMBC 11 13
+HMBC 13 9        ; mirror of HMBC 14 8
+; HMBC 8 13      ; EXCLUDED by bisection - see below. Proposed as a batch-C mirror,
+;                ; but it is 4J, not 3J: under the AA'BB' topology that COSY 13 9 /
+;                ; COSY 14 8 encode (ring order C4-C13-C9-C10-C8-C14), H13 reaches C8
+;                ; only via H13-C13-C9-C10-C8 or H13-C13-C4-C14-C8 = 4 bonds either way.
+;                ; The true 3J mirror of HMBC 9 8 is HMBC 8 9, not HMBC 8 13.
+;                ; Empirically solution-excluding: with it 0 solutions, without it 3.
+;
+; --- BOND --------------------------------------------------------------------
+; Only defensible hard heteroatom BOND (convergent multi-source evidence:
+; Cq confirmed by HSQC absence + 182.58 ppm inside 160-220 + 3J HMBC from the
+; enol-ether CH at 8.100 + O present in C20H18O5).
+BOND 1 21        ; C 182.58 = O  (conjugated carbonyl)
+;
+; --- batch E: OXYGENATION CENSUS ---------------------------------------------
+; Requested as `BOND 2 L1` etc.; a read-only LSD-3.5.3 parse probe REJECTED a list
+; on the right-hand side of BOND (error 116, "Cannot read integer value", exit 255;
+; manual line 424 defines BOND as `BOND I I`, two integers). The equivalent PROP
+; form was probed and confirmed to parse and to be active. Used here.
+;
+; L1 = the four single-bonded oxygens. Their total heavy-atom capacity is
+; 1 + 1 + 1 + 2 = 5 slots exactly.
+LIST L1 22 23 24 25
+; The C-O shift window holds EXACTLY five carbons - 163.25, 161.40, 158.76,
+; 156.81, 154.81 - and then a 22 ppm gap down to 132.41. Five candidates, five
+; slots: each of atoms 2-6 bears exactly one single-bonded O. Which two of them
+; share the ether O25 is left OPEN (10 arrangements survive).
+PROP 2 1 L1
+PROP 3 1 L1
+PROP 4 1 L1
+PROP 5 1 L1
+PROP 6 1 L1
+; L2 = the fifteen carbons that therefore bear NO single-bonded oxygen. This is a
+; strict logical consequence of slot exhaustion above, not an extra assumption;
+; it is stated explicitly so LSD can prune on it early.
+LIST L2 1 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+PROP L2 0 L1 -
+;
+; --- Ring exclusion (MUST persist in EVERY iteration) ------------------------
+DEFF F1 "ring3"  ; exclude 3-membered rings
+DEFF F2 "ring4"  ; exclude 4-membered rings
+FEXP "NOT F1 AND NOT F2"
+;
+; --- no ELIM (elim_budget = 0; ELIM would widen the accepted set) ------------
+EXIT

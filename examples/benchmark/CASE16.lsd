@@ -1,0 +1,127 @@
+; Ailsa benchmark, dataset CASE16, C16H21NO4
+; NMR data: nmrXiv study S77 (https://nmrxiv.org/S77); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_03); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 12 constitution(s); the published structure is among them.
+;
+;
+; FORM C16H21NO4
+;   (FORM is NOT a native LSD 3.5.x command - a bare FORM line aborts with
+;    error 102 "Unknown command name: FORM", so the formula is carried as a
+;    comment. The atom inventory below reproduces it exactly:
+;    C16 = atoms 1-16, H21 = 20 CH-bound + 1 NH, N1 = atom 17, O4 = atoms 18-21.)
+;
+; ---------------------------------------------------------------------------
+; ATOM MAP (13C shift -> LSD atom index)
+;   1  171.86 Cq  sp2   ester C=O            18  O sp2  (=O on C1)
+;   2  169.66 Cq  sp2   amide/acetyl C=O     19  O sp2  (=O on C2)
+;   3  157.78 Cq  sp2   aryl C-O             20  O sp3  (open)
+;   4  133.32 CH  sp2   vinyl CH   (H 6.03)  21  O sp3  (aryl ether, on C3)
+;   5  130.38 CH  sp2   ArH        (H 7.00)  17  N sp3, 1H (NH 5.92, open)
+;   6  130.38 CH  sp2   ArH        (H 7.00)   <- 2C symmetry partner of atom 5
+;   7  128.12 Cq  sp2   aryl ipso (alkyl)
+;   8  117.77 CH2 sp2   vinyl =CH2 (H 5.41/5.28)
+;   9  114.82 CH  sp2   ArH        (H 6.82)
+;  10  114.82 CH  sp2   ArH        (H 6.82)   <- 2C symmetry partner of atom 9
+;  11   68.85 CH2 sp3   OCH2       (H 4.50)
+;  12   61.56 CH2 sp3   OCH2       (H 4.16)
+;  13   53.35 CH  sp3   CH         (H 4.81)
+;  14   37.12 CH2 sp3   CH2        (H 3.04)
+;  15   23.26 CH3 sp3   CH3        (H 1.97)
+;  16   14.24 CH3 sp3   CH3        (H 1.24)
+; sp2 atoms: 1,2,3,4,5,6,7,8,9,10,18,19 = 12 (EVEN)
+; H budget : 1+1+1+2+1+1+2+2+1+2+3+3 (C) + 1 (NH) = 21 (matches C16H21NO4)
+; ---------------------------------------------------------------------------
+
+; --- MULT: atom definitions (16 C, 1 N, 4 O) ---
+MULT 1 C 2 0     ; 171.86 Cq, ester carbonyl
+MULT 2 C 2 0     ; 169.66 Cq, amide carbonyl
+MULT 3 C 2 0     ; 157.78 Cq, aryl C-O
+MULT 4 C 2 1     ; 133.32 CH, vinyl CH
+MULT 5 C 2 1     ; 130.38 CH, ArH (2C pair a)
+MULT 6 C 2 1     ; 130.38 CH, ArH (2C pair b)
+MULT 7 C 2 0     ; 128.12 Cq, aryl ipso
+MULT 8 C 2 2     ; 117.77 CH2, terminal vinyl =CH2
+MULT 9 C 2 1     ; 114.82 CH, ArH (2C pair a)
+MULT 10 C 2 1    ; 114.82 CH, ArH (2C pair b)
+MULT 11 C 3 2    ; 68.85 CH2, oxygenated CH2
+MULT 12 C 3 2    ; 61.56 CH2, oxygenated CH2
+MULT 13 C 3 1    ; 53.35 CH
+MULT 14 C 3 2    ; 37.12 CH2
+MULT 15 C 3 3    ; 23.26 CH3
+MULT 16 C 3 3    ; 14.24 CH3
+MULT 17 N 3 1    ; NH (delta_H 5.92, exchangeable); placement left OPEN
+MULT 18 O 2 0    ; carbonyl O
+MULT 19 O 2 0    ; carbonyl O
+MULT 20 O 3 0    ; sp3 O, placement left OPEN
+MULT 21 O 3 0    ; sp3 O, aryl ether
+
+; --- HSQC: one-bond C-H (ALL HSQC before any COSY/HMBC) ---
+HSQC 4 4         ; C133.32 / H6.03
+HSQC 5 5         ; C130.38 / H7.00
+HSQC 6 6         ; C130.38 / H7.00
+HSQC 8 8         ; C117.77 / H5.41,5.28
+HSQC 9 9         ; C114.82 / H6.82
+HSQC 10 10       ; C114.82 / H6.82
+HSQC 11 11       ; C68.85  / H4.50
+HSQC 12 12       ; C61.56  / H4.16
+HSQC 13 13       ; C53.35  / H4.81
+HSQC 14 14       ; C37.12  / H3.04
+HSQC 15 15       ; C23.26  / H1.97
+HSQC 16 16       ; C14.24  / H1.24
+
+; --- COSY: AA'BB' equivalence pairs ---
+COSY 9 6 3 3     ; aromatic CH pair equivalence  ; equiv-pair
+COSY 10 5 3 3    ; aromatic CH pair equivalence  ; equiv-pair
+
+; --- COSY: peak-list vicinal 3J (batch 3) ---
+COSY 4 8         ; H6.03 <-> H5.41/H5.28  vinyl CH=CH2 3J
+COSY 11 4        ; H4.50 <-> H6.03        OCH2-CH= 3J (allyl ether)
+COSY 13 14       ; H4.81 <-> H3.04        CH-CH2 3J
+COSY 12 16       ; H4.16 <-> H1.24        OCH2-CH3 3J (ethyl ester)
+
+; --- HMBC batch 1 (5 physical correlations, 7 lines after AA'BB' duplication) ---
+HMBC 2 15        ; 169.66 <- H1.97   SNR 2038 (rank 1)
+HMBC 3 5         ; 157.78 <- H7.00   SNR 552  (rank 2)
+HMBC 3 6         ; 157.78 <- H7.00   SNR 552  (rank 2, AA'BB' partner)
+HMBC 12 16       ; 61.56  <- H1.24   SNR 496  (rank 3)
+HMBC 7 9         ; 128.12 <- H6.82   SNR 398  (rank 4)
+HMBC 7 10        ; 128.12 <- H6.82   SNR 398  (rank 4, AA'BB' partner)
+HMBC 4 11        ; 133.32 <- H4.50   SNR 326  (rank 5)
+
+; --- HMBC batch 2 (7 physical correlations, 10 lines after AA'BB' duplication) ---
+HMBC 3 9         ; 157.78 <- H6.82   SNR 286  (rank 6)
+HMBC 3 10        ; 157.78 <- H6.82   SNR 286  (rank 6, AA'BB' partner)
+HMBC 5 14        ; 130.38 <- H3.04   SNR 279  (rank 7)
+HMBC 6 14        ; 130.38 <- H3.04   SNR 279  (rank 7, AA'BB' partner)
+HMBC 8 11        ; 117.77 <- H4.50   SNR 237  (rank 8)
+HMBC 13 14       ; 53.35  <- H3.04   SNR 230  (rank 9)
+HMBC 1 14        ; 171.86 <- H3.04   SNR 209  (rank 10)
+HMBC 9 6         ; 114.82 <- H7.00   SNR 198  (rank 11; pairing per (9 6)/(10 5) AA'BB' convention)
+HMBC 10 5        ; 114.82 <- H7.00   SNR 198  (rank 11, AA'BB' partner)
+HMBC 3 11        ; 157.78 <- H4.50   SNR 176  (rank 12; supports BOND 3 21 aryl ether)
+
+; --- HMBC batch 3 (10 physical correlations, 11 lines after AA'BB' duplication) ---
+HMBC 14 5        ; 37.12  <- H7.00   SNR 134  (rank 13)
+HMBC 14 6        ; 37.12  <- H7.00   SNR 134  (rank 13, AA'BB' partner)
+HMBC 16 12       ; 14.24  <- H4.16   SNR 123  (rank 14)
+HMBC 1 12        ; 171.86 <- H4.16   SNR 85   (rank 15)
+HMBC 11 8        ; 68.85  <- H5.28   SNR 81   (rank 16; rank 19 68.85<-H5.41 is the same C-H pair)
+HMBC 1 13        ; 171.86 <- H4.81   SNR 57   (rank 17)
+HMBC 14 13       ; 37.12  <- H4.81   SNR 56   (rank 18)
+HMBC 11 4        ; 68.85  <- H6.03   SNR 37   (rank 20)
+HMBC 4 8         ; 133.32 <- H5.41   SNR 28   (rank 21)
+HMBC 7 5         ; 128.12 <- H7.00   SNR 17   (rank 22)
+HMBC 7 6         ; 128.12 <- H7.00   SNR 17   (rank 22, AA'BB' partner)
+
+; --- BOND: direct-evidence heteroatom constraints only ---
+BOND 1 18        ; C171.86=O  : Cq (JMOD) + 160-220 ppm + ester context + O in formula
+BOND 2 19        ; C169.66=O  : Cq (JMOD) + 160-220 ppm + acetyl/amide context + O in formula
+BOND 3 21        ; C157.78-O  : HMBC H4.50(OCH2 68.85) -> C157.78 = 3J through the ether O
+
+; --- Ring exclusion (3- and 4-membered rings forbidden) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

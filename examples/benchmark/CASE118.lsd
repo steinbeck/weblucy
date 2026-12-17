@@ -1,0 +1,96 @@
+; Ailsa benchmark, dataset CASE118, C10H16O
+; NMR data: nmrXiv study S1289 (https://nmrxiv.org/S1289); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02_corrected); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+;
+; Atom map (index = 13C rank order, high to low):
+;   1  204.216  Cq  sp2  ketone C=O
+;   2  141.804  Cq  sp2  olefinic (tetrasubstituted C=C)
+;   3  131.855  Cq  sp2  olefinic (tetrasubstituted C=C)
+;   4   50.856  CH2 sp3  dH 2.490/2.032  isolated AB, Jgem 13 Hz
+;   5   32.803  CH2 sp3  dH 1.870/1.370
+;   6   31.591  CH  sp3  dH 2.000
+;   7   28.619  CH2 sp3  dH 2.715/2.275
+;   8   22.984  CH3 sp3  dH 1.980 (s)
+;   9   22.092  CH3 sp3  dH 1.778 (s)
+;  10   21.756  CH3 sp3  dH 0.996 (d, J 6.25)
+;  11   O            sp2  carbonyl oxygen on C1
+;
+; Validation: C = 10 (atoms 1-10); O = 1 (atom 11)
+;             sp2 = atoms 1,2,3,11 = 4 (EVEN)
+;             H   = 0+0+0+2+2+1+2+3+3+3 = 16 -> C10H16O MATCHES
+;             DBE = 3 = C=O + C=C + 1 ring
+;
+; === MULT: atom definitions (carried forward verbatim from iteration_01) ===
+MULT 1 C 2 0    ; 204.216 ketone C=O (quaternary sp2)
+MULT 2 C 2 0    ; 141.804 olefinic quaternary sp2
+MULT 3 C 2 0    ; 131.855 olefinic quaternary sp2
+MULT 4 C 3 2    ; 50.856 CH2 (isolated AB)
+MULT 5 C 3 2    ; 32.803 CH2
+MULT 6 C 3 1    ; 31.591 CH
+MULT 7 C 3 2    ; 28.619 CH2
+MULT 8 C 3 3    ; 22.984 CH3 (singlet, olefinic Me)
+MULT 9 C 3 3    ; 22.092 CH3 (singlet, olefinic Me)
+MULT 10 C 3 3   ; 21.756 CH3 (doublet J 6.25, Me on CH)
+MULT 11 O 2 0   ; carbonyl oxygen (sp2)
+
+; === HSQC: direct C-H (carried forward verbatim; MUST precede HMBC) ===
+HSQC 4 4        ; C 50.856 <-> H 2.490/2.032
+HSQC 5 5        ; C 32.803 <-> H 1.870/1.370
+HSQC 6 6        ; C 31.591 <-> H 2.000
+HSQC 7 7        ; C 28.619 <-> H 2.715/2.275
+HSQC 8 8        ; C 22.984 <-> H 1.980
+HSQC 9 9        ; C 22.092 <-> H 1.778
+HSQC 10 10      ; C 21.756 <-> H 0.996
+
+; === COSY: hard vicinal 3J H,H skeleton (carried forward verbatim, ELIM-immune) ===
+COSY 5 7 3 3    ; H1.870/1.370 <-> H2.715/2.275 (SNR 96-447) => C5-C7 adjacency
+COSY 5 6 3 3    ; H1.870/1.370 <-> H2.000 (SNR 58-456)      => C5-C6 adjacency
+COSY 6 10 3 3   ; H2.000 <-> H0.996 (SNR 1021, Me d J 6.25)  => C6-C10 adjacency
+; NOT encoded (geminal, intra-carbon): 2.715/2.275, 1.870/1.370, 2.490/2.032
+; NOT encoded (long-range allylic 4J): 2.715<->1.980, 2.715<->1.778, 1.980<->1.778,
+;                                      1.870<->1.778, 1.980<->1.370
+
+; === HMBC batch 1 (carried forward verbatim from iteration_01) ===
+HMBC 1 4        ; C 204.216 <- H 2.495 (H2 of C4 50.856)  SNR 61
+HMBC 1 7        ; C 204.216 <- H 2.715 (H2 of C7 28.619)  SNR 44
+HMBC 2 8        ; C 141.804 <- H 1.980 (Me C8 22.984)     SNR 77
+HMBC 3 9        ; C 131.855 <- H 1.778 (Me C9 22.092)     SNR 57
+HMBC 4 10       ; C 50.856  <- H 0.996 (Me C10 21.756)    SNR 69
+
+; === HMBC batch 2: cross-correlations (alkene substitution test) ===
+HMBC 2 9        ; C 141.804 <- H 1.778 (Me C9 22.092)     SNR 56
+HMBC 3 8        ; C 131.855 <- H 1.980 (Me C8 22.984)     SNR 58
+HMBC 2 7        ; C 141.804 <- H 2.715 (H2 C7 28.619)     SNR 45
+HMBC 3 7        ; C 131.855 <- H 2.715 (H2 C7 28.619)     SNR 42
+HMBC 3 4        ; C 131.855 <- H 2.495 (H2 C4 50.856)     SNR 21
+
+; === HMBC batch 2: grouped entries, mandatory parenthesised P1 notation ===
+; Group A = {32.803, 31.591} = atoms (5 6); Group B = {22.984, 22.092, 21.756} = atoms (8 9 10)
+; HMBC F1 resolution 1.64 ppm/pt, FWHM 3.1 ppm -- these carbons are NOT separable in F1.
+HMBC (5 6) 7    ; C 32.803/31.591 <- H 2.715 (H2 C7)      SNR 39
+HMBC (5 6) 4    ; C 32.803/31.591 <- H 2.495 (H2 C4)      SNR 47
+HMBC (5 6) 10   ; C 32.803/31.591 <- H 0.996 (Me C10)     SNR 75
+HMBC (8 9 10) 4 ; C 22.984/22.092/21.756 <- H 2.495       SNR 30
+
+; === HMBC batch 2: aliphatic-region correlations ===
+; NOTE: HMBC 7 4 (SNR 17) REMOVED -- diagnosed sole cause of the 0-solution collapse (see inventory).
+HMBC 4 5        ; C 50.856  <- H 1.870/1.370 (H2 C5)      SNR 11/42
+HMBC 7 5        ; C 28.619  <- H 1.870/1.370 (H2 C5)      SNR 13/23
+
+; DROPPED from the requested batch-2 list (documented in inventory pending_from_detection):
+;   HMBC 1 6   204.216 <- H 2.000  SNR 37 -- chemist-tagged "(F2 overlap)"; H2.000 sits inside
+;              the 13 Hz cluster 2.032/2.000/1.980 and C1's correlation there is already
+;              accounted for by H4 (HMBC 1 4). Assigning it to C6 would be a guess.
+;   HMBC 7 10  28.619  <- H 0.996  SNR 18 -- provably 4J: C10 is CH3 with C6 as its only heavy
+;              neighbour, so H10->C7 is 4 bonds unless C6-C7 closes a ring3 (excluded by F1).
+
+; === Heteroatom constraint (carried forward verbatim) ===
+BOND 1 11       ; C=O: Cq (APT neg + no HSQC) + 204.216 ppm + ketone context + O in formula
+
+; === Ring exclusion (carried forward verbatim; MUST persist across ALL iterations) ===
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"

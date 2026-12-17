@@ -1,0 +1,92 @@
+; Ailsa benchmark, dataset CASE124, C10H12O2
+; NMR data: nmrXiv study S1290 (https://nmrxiv.org/S1290); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 2 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; CASE124  -  C10H12O2, DBE 5   -   ITERATION 2 (batch 1 + batch 2 HMBC)
+; DBE budget: 2 C=O + 2 C=C + 1 ring
+; Atom map (LSD index -> 13C shift / multiplicity / 1H shift)
+;    1 : 188.61  Cq  sp2 (C=O)     -
+;    2 : 187.43  Cq  sp2 (C=O)     -
+;    3 : 154.95  Cq  sp2           -
+;    4 : 145.17  Cq  sp2           -
+;    5 : 133.84  CH  sp2           6.595
+;    6 : 130.36  CH  sp2           6.525
+;    7 :  26.52  CH  sp3           3.030
+;    8 :  21.39  CH3 sp3           1.130   (gem-dimethyl, atom A)
+;    9 :  21.39  CH3 sp3           1.130   (gem-dimethyl, atom B - equivalent to 8)
+;   10 :  15.35  CH3 sp3           2.038
+;   11 :  O      sp2 (carbonyl O on C1)
+;   12 :  O      sp2 (carbonyl O on C2)
+; Formula check: C10 H12 O2  (LSD has no FORM command - formula is implicit in MULT)
+; sp2 atoms: 1,2,3,4,5,6,11,12  = 8  (EVEN, OK)
+; H budget:  5(1)+6(1)+7(1)+8(3)+9(3)+10(3) = 12  (== H12, OK)
+; C count: atoms 1-10 = 10 (OK).  O count: atoms 11-12 = 2 (OK).
+; ---------------------------------------------------------------------------
+;
+; --- atom definitions (MULT) ---   [carried forward verbatim from iteration_01]
+MULT 1 C 2 0     ; 188.61 Cq sp2 carbonyl
+MULT 2 C 2 0     ; 187.43 Cq sp2 carbonyl
+MULT 3 C 2 0     ; 154.95 Cq sp2 olefinic
+MULT 4 C 2 0     ; 145.17 Cq sp2 olefinic
+MULT 5 C 2 1     ; 133.84 CH sp2 olefinic, H 6.595
+MULT 6 C 2 1     ; 130.36 CH sp2 olefinic, H 6.525
+MULT 7 C 3 1     ; 26.52 CH sp3, H 3.030 (isopropyl methine)
+MULT 8 C 3 3     ; 21.39 CH3 sp3, H 1.130 (gem-dimethyl A)
+MULT 9 C 3 3     ; 21.39 CH3 sp3, H 1.130 (gem-dimethyl B)
+MULT 10 C 3 3    ; 15.35 CH3 sp3, H 2.038 (vinyl/enedione methyl)
+MULT 11 O 2 0    ; carbonyl oxygen
+MULT 12 O 2 0    ; carbonyl oxygen
+;
+; --- one-bond C-H (HSQC) : MUST precede all HMBC/COSY ---  [carried forward]
+HSQC 5 5         ; 133.84 / 6.595
+HSQC 6 6         ; 130.36 / 6.525
+HSQC 7 7         ; 26.52 / 3.030
+HSQC 8 8         ; 21.39 / 1.130 (gem-dimethyl A)
+HSQC 9 9         ; 21.39 / 1.130 (gem-dimethyl B)
+HSQC 10 10       ; 15.35 / 2.038
+;
+; --- HMBC batch 1 (carried forward verbatim from iteration_01) ---
+HMBC 4 10        ; rank 1  H2.038 -> 145.17  SNR 221  2J  : anchors CH3(15.35) on C4
+HMBC 5 10        ; rank 2  H2.038 -> 133.84  SNR 199  3J  : C4-C5 adjacency
+HMBC (1 2) 10    ; rank 3  H2.038 -> 188.61/187.43 unresolved (dC 1.18 ppm < F1 FWHM 1.5 ppm)
+HMBC 3 8         ; rank 4  H1.130 -> 154.95  SNR 135  3J  : isopropyl -> C3 (gem-Me A)
+HMBC 3 9         ; rank 4  duplicate of above for equivalent gem-Me B
+HMBC 3 7         ; rank 11 H3.030 -> 154.95  SNR  82  2J  : anchors isopropyl CH on C3
+;
+; --- HMBC batch 2 (NEW this iteration) ---
+HMBC 8 7         ; rank 5  H3.030 ->  21.39  SNR 134  2J  intra-iPr (gem-Me A) - free, implied by COSY 7 8
+HMBC 9 7         ; rank 5  duplicate for equivalent gem-Me B
+HMBC 7 8         ; rank 6  H1.130 ->  26.52  SNR 130  2J  intra-iPr (gem-Me A) - free, implied by COSY 7 8
+HMBC 7 9         ; rank 6  duplicate for equivalent gem-Me B
+HMBC 4 6         ; rank 7  H6.525 -> 145.17  SNR 113  3J
+HMBC (1 2) 6     ; rank 8  H6.525 -> 187.43  SNR 102  : carbonyl pair unresolved -> grouped (DA policy)
+HMBC (1 2) 5     ; rank 9  H6.595 -> 188.61  SNR  99  : carbonyl pair unresolved -> grouped (DA policy)
+HMBC 7 6         ; rank 10 H6.525 ->  26.52  SNR  99  3J
+HMBC 10 5        ; rank 12 H6.595 ->  15.35  SNR  80  3J
+HMBC 3 5         ; rank 13 H6.595 -> 154.95  SNR  71  3J
+HMBC 6 7         ; rank 14 H3.030 -> 130.36  SNR  58  3J
+HMBC (1 2) 7     ; rank 15 H3.030 -> 187.43  SNR  36  Med : carbonyl pair unresolved -> grouped (DA policy)
+; NOT encoded: ranks 16, 17 DEFERRED by nmr-chemist (SNR 12 / 11, likely 4J)
+;
+; --- COSY (genuine 3J vicinal only) ---  [carried forward verbatim]
+COSY 7 8         ; H3.030 <-> H1.130 isopropyl 3J vicinal (gem-Me A)
+COSY 7 9         ; duplicate for equivalent gem-Me B
+; NOT encoded: 6.595<->2.038 and 6.525<->3.030 are 4J ALLYLIC (nmr-chemist ruling)
+; NOT present: 6.595<->6.525 absent -> the two sp2 CH are NOT mutually adjacent
+;
+; --- hard bonds (carbonyl exception: convergent multi-source evidence) ---  [carried forward]
+BOND 1 11        ; C1=O  (188.61 Cq, APT neg, 160-220 ppm, 2 O in formula, no exchangeable H)
+BOND 2 12        ; C2=O  (187.43 Cq, APT neg, 160-220 ppm, 2 O in formula, no exchangeable H)
+; No aromatic ring BONDs imposed (emergent-ring policy; no escalation triggered)
+;
+; --- ring exclusion (strained rings forbidden) ---  [carried forward]
+DEFF F1 "ring3"  ; exclude 3-membered rings
+DEFF F2 "ring4"  ; exclude 4-membered rings
+FEXP "NOT F1 AND NOT F2"
+;
+; No ELIM on iteration 2 (elim_budget = 0)
+EXIT

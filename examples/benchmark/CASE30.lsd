@@ -1,0 +1,134 @@
+; Ailsa benchmark, dataset CASE30, C17H25NO4
+; NMR data: nmrXiv study S1269 (https://nmrxiv.org/S1269); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_04A2); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+; *** BRANCH 4A2 -- UNBIASED REGIOCHEMISTRY TEST: BOTH HMBC 1 3 and HMBC 4 3 withheld (no commitment as to which is the 4J). BOND 3 18 + PROP kept. peroxo active.
+
+; ---- atom definitions (17 C + 1 N + 4 O = 22 heavy atoms) ----
+MULT 1  C 2 0    ; 165.954 Cq  sp2  ring C4 (O-substituted)
+MULT 2  C 2 0    ; 160.090 Cq  sp2  ring C2 lactam C=O
+MULT 3  C 2 1    ; 134.934 CH  sp2  ring C6-H (1J 186 Hz, alpha to N)
+MULT 4  C 2 0    ; 111.085 Cq  sp2  ring C3 (alkyl-substituted)
+MULT 5  C 2 1    ; 100.883 CH  sp2  ring C5-H
+MULT 6  C 3 1    ;  88.610 CH  sp3  O-CH(CH3)-
+MULT 7  C 3 0    ;  70.090 Cq  sp3  oxygenated quaternary
+MULT 8  C 3 3    ;  65.347 CH3 sp3  OCH3 (1J 146 Hz, ZERO HMBC)
+MULT 9  C 3 1    ;  51.164 CH  sp3
+MULT 10 C 3 2    ;  49.30  CH2 sp3  (under CD3OD, from HSQC F1)
+MULT 11 C 3 2    ;  48.078 CH2 sp3  isolated AB
+MULT 12 C 3 0    ;  37.397 Cq  sp3  all-carbon quaternary
+MULT 13 C 3 3    ;  32.994 CH3 sp3  singlet
+MULT 14 C 3 1    ;  25.537 CH  sp3
+MULT 15 C 3 3    ;  25.123 CH3 sp3  doublet J=6.0
+MULT 16 C 3 3    ;  16.676 CH3 sp3  singlet
+MULT 17 C 3 3    ;  16.148 CH3 sp3  doublet J=6.5
+MULT 18 N 3 0    ; ring nitrogen, three single bonds (N-OMe lactam N)
+MULT 19 O 2 0    ; sp2 carbonyl oxygen (parity partner for the 5 sp2 carbons)
+MULT 20 O 3 0    ; methoxy oxygen
+MULT 21 O 3 0    ; ether oxygen (placement OPEN)
+MULT 22 O 3 1    ; hydroxyl oxygen, carries the single exchangeable H (placement OPEN)
+
+; ---- one-bond C-H (ALL HSQC before ANY HMBC) ----
+HSQC 3  3
+HSQC 5  5
+HSQC 6  6
+HSQC 8  8
+HSQC 9  9
+HSQC 10 10
+HSQC 11 11
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+
+; ---- hard bonds (evidence documented in inventory notes) ----
+BOND 2  19       ; lactam C=O (carbonyl exception: Cq + 160.09 ppm + 2-pyridinone context + O in formula)
+BOND 8  20       ; O-CH3 : 1J(CH)=145.6 Hz diagnostic of methyl-on-oxygen
+BOND 18 20       ; N-O   : OCH3 has ZERO HMBC -> O20's other partner is not carbon
+BOND 3  18       ; C134.934-N : 1J(CH)=186 Hz places this sp2 CH alpha to nitrogen (NEW at iteration 3)
+
+; ---- valence-closure oxygenation of C88.610 and C70.090 (NEW at iteration 3) ----
+; Does NOT pre-select option (i) vs (ii): both satisfy it.
+LIST L1 6 7
+ELEM L2 O
+PROP L1 1 L2
+
+; ---- HMBC batch 1: methyl-anchored + pyridinone ring protons (18 correlations) ----
+; H 0.824 / CH3 16.676 (atom 16)
+HMBC 12 16
+HMBC 6  16
+HMBC 9  16
+HMBC 11 16
+; H 1.210 / CH3 32.994 (atom 13)
+HMBC 7  13
+HMBC 10 13
+HMBC 11 13
+; H 1.198 / CH3 16.148 (atom 17)
+HMBC 6  17
+HMBC 12 17
+; H 1.151 / CH3 25.123 (atom 15)
+HMBC 14 15
+HMBC 9  15
+HMBC 10 15
+; H 5.897 / CH 100.883 (atom 5)   -- all three independently verified 2-3J in a 6-ring
+HMBC 4  5
+HMBC 1  5
+HMBC 3  5
+; H 7.636 / CH 134.934 (atom 3)   -- 2 3 / 5 3 / 1 3 independently verified 2-3J in a 6-ring
+HMBC 2  3
+HMBC 5  3
+; REMOVED: HMBC 4 3 (H7.636 -> C111.085). Genuine correlation but 4J by BOTH paths in any
+; 2-pyridinone. LSD caps the HMBC range at 3 bonds ('4 4' -> error 293; '2 4'/'3 4' silently
+; clamped to 3), so it cannot be expressed as 4J and must be omitted rather than widened.
+
+; ---- HMBC batch 2: aliphatic-ring + side-chain fans (28 correlations) ----
+; H 2.053 / CH 51.164 (atom 9)   -- the two suspected 4J/5J entries stay DEFERRED
+HMBC 4  9
+HMBC 2  9
+HMBC 1  9
+HMBC 12 9
+HMBC 6  9
+HMBC 16 9
+HMBC 14 9
+HMBC 10 9
+; H 1.098 + H 1.738 / CH2 48.078 (atom 11)
+HMBC 6  11
+HMBC 12 11
+HMBC 16 11
+HMBC 7  11
+HMBC 9  11
+HMBC 10 11
+HMBC 13 11
+; H 1.044 + H 1.855 / CH2 49.30 (atom 10)
+HMBC 14 10
+HMBC 9  10
+HMBC 7  10
+HMBC 13 10
+; H 4.102 / CH 88.610 (atom 6)
+HMBC 16 6
+HMBC 12 6
+HMBC 9  6
+HMBC 11 6
+HMBC 1  6         ; O-PLACEMENT DISCRIMINATOR (option i vs ii) -- default window, DO NOT ELIMINATE
+; H 2.841 / CH 25.537 (atom 14)
+HMBC 15 14
+HMBC 9  14
+HMBC 10 14
+HMBC 4  14
+
+; ---- COSY (high-confidence 3J H-H only; explicit 3 3 range = ELIM-immune) ----
+COSY 3  5  3 3   ; H7.636 - H5.897, J 7.7, vicinal sp2 ring CH=CH
+COSY 6  17 3 3   ; H4.102 - H1.198, J 6.5, CH-CH3
+COSY 14 15 3 3   ; H2.841 - H1.151, J 6.0, CH-CH3
+COSY 14 10 3 3   ; H2.841 - H1.855/1.044, CH-CH2
+
+; ---- ring exclusion (MUST persist across all iterations) ----
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+DEFF F3 "peroxo"
+FEXP "NOT F1 AND NOT F2 AND NOT F3"
+
+EXIT

@@ -1,0 +1,130 @@
+; Ailsa benchmark, dataset CASE238, C20H19FINO
+; NMR data: nmrXiv study S725 (https://nmrxiv.org/S725); licence of the record applies.
+; LSD input written by the Ailsa agents (run _da_P20_noCI_add15_7); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 19 constitution(s); the published structure is among them.
+;
+;
+; ---------- ATOM DEFINITIONS (20 C + F + I + N + O = 24) ----------
+; sp2 carbons: C1 (ketone C=O) + C2..C15 (14 aromatic) = 15
+; sp2 heteroatoms: O24 (carbonyl) = 1   -> TOTAL sp2 = 16 (EVEN)
+; H budget: 9 CH + 5 CH2 x 2 = 19 = C20H19FINO exactly. N and O carry NO hydrogen.
+MULT 1  C 2 0    ; 191.345 Cq  ketone C=O
+MULT 2  C 2 0    ; 146.379 Cq  aromatic ipso bearing C=O (NO oxygen here)
+MULT 3  C 2 1    ; 139.670 CH  H 7.927
+MULT 4  C 2 1    ; 137.988 CH  H 7.302  isolated singlet
+MULT 5  C 2 0    ; 137.071 Cq
+MULT 6  C 2 1    ; 130.521 CH  H 7.158
+MULT 7  C 2 1    ; 128.081 CH  H 7.393
+MULT 8  C 2 1    ; 127.770 CH  H 7.436
+MULT 9  C 2 0    ; 126.759 Cq  ring-fusion
+MULT 10 C 2 1    ; 123.777 CH  H 7.348
+MULT 11 C 2 1    ; 123.033 CH  H 8.331
+MULT 12 C 2 1    ; 122.889 CH  H 7.341
+MULT 13 C 2 0    ; 115.516 Cq
+MULT 14 C 2 1    ; 109.948 CH  H 7.373
+MULT 15 C 2 0    ; 92.610  Cq  aromatic C-I
+MULT 16 C 3 2    ; 83.595  CH2 H 4.411  C-F  1J(CF)=164.9 Hz
+MULT 17 C 3 2    ; 47.132  CH2 H 4.134  N-CH2
+MULT 18 C 3 2    ; 29.863  CH2 H 1.699  2J(CF)=19.6 Hz
+MULT 19 C 3 2    ; 29.455  CH2 H 1.906
+MULT 20 C 3 2    ; 22.807  CH2 H 1.453  3J(CF)=5.1 Hz
+MULT 21 F 3 0    ; fluorine, monovalent terminal
+MULT 22 I 3 0    ; iodine, monovalent terminal
+MULT 23 N 3 0    ; nitrogen, trisubstituted, NO hydrogen
+MULT 24 O 2 0    ; ketone oxygen, sp2, NO hydrogen
+
+; ---------- HSQC (ALL HSQC BEFORE ANY HMBC) ----------
+HSQC 3  3     ; H 7.927
+HSQC 4  4     ; H 7.302
+HSQC 6  6     ; H 7.158
+HSQC 7  7     ; H 7.393
+HSQC 8  8     ; H 7.436
+HSQC 10 10    ; H 7.348
+HSQC 11 11    ; H 8.331
+HSQC 12 12    ; H 7.341
+HSQC 14 14    ; H 7.373
+HSQC 16 16    ; H 4.411 (CH2-F)
+HSQC 17 17    ; H 4.134 (N-CH2)
+HSQC 18 18    ; H 1.699
+HSQC 19 19    ; H 1.906
+HSQC 20 20    ; H 1.453
+
+; ---------- HETEROATOM / SKELETAL BONDS ----------
+BOND 16 21    ; C16-F   DIRECT EVIDENCE: 1J(CF)=164.9 Hz, 1H dt 2J(HF)=47.1 Hz
+BOND 1  24    ; C1=O    carbonyl exception (Cq + 191.345 + ketone context + only O in formula)
+BOND 17 23    ; N-C17   DIRECT EVIDENCE (non-circular): H4.134->C137.988 rel 1.00 (strongest HMBC in dataset)
+              ;         + reciprocal H7.302->C47.132 rel 0.165; no COSY and no shared 2J between them,
+              ;         so a mutual 2-3J reciprocal pair demands an H-free bridging heteroatom;
+              ;         O is consumed by the 191.345 ketone (H budget exactly 19, no OH) => N.
+; BOND 15 22 REMOVED IN THIS CONTROL RUN (no C-I assumption) - see iteration_02/compound.lsd
+
+; ---------- omega-FLUOROPENTYL CHAIN (COSY + J(CF) ladder) ----------
+; F-C16-C18-C20-C19-C17-N
+BOND 16 18    ; COSY H1.699/H4.411 ; 2J(CF)=19.6 Hz at C18
+BOND 18 20    ; 3J(CF)=5.1 Hz at C20 ; HMBC H1.458->C16
+BOND 20 19    ; COSY H1.453/H1.906
+BOND 19 17    ; COSY H1.906/H4.134 (strongest COSY, rel 1.00)
+
+; ---------- COSY SPIN SYSTEMS (explicit 3 3 range = ELIM-immune) ----------
+; Admission rule: vicinal-CH-CH structural admissibility FIRST, then rel >= 0.13.
+; Ring A contiguous CH run: C3-C6-C8-C7
+COSY 3  6  3 3    ; H 7.927 / H 7.158  rel 0.796
+COSY 6  8  3 3    ; H 7.158 / H 7.436  rel 0.390
+COSY 8  7  3 3    ; H 7.436 / H 7.393  rel 0.131  (vicinal in ring A; corroborated by HMBC 6 8 / 6 7)
+; (7.158,7.393,0.051) NOT encoded: below 0.13 AND meta/4J-W in ring A, not vicinal.
+; (7.302,7.393,0.138) NOT encoded: 7.302 is the ring-B isolated singlet, 7.393 is a ring-A CH;
+;   they are separated by the ketone, so a 3J vicinal COSY is a 6-bond impossibility. Per DA INFO-3
+;   the true partner of the 7.302 proton is H7.373 (indole H2<->H7 5J W-coupling across N), mis-binned
+;   across the 7.373/7.393 overlap. A 5J W-coupling is NOT expressible as COSY x y 3 3.
+; Ring B: C11-C12 only. The 12-10 and 10-14 lines of iteration 1 are DELETED (DA CRITICAL-1):
+;   they exist in neither cosy_curated.json nor cosy.json (both lie under the diagonal).
+;   The ring-B ordering they encoded is now carried by real HMBC data (HMBC (11 12) 14 and HMBC 10 11),
+;   which is weaker than a vicinal COSY - see SOLUTION-SET ATTRIBUTION in the inventory (7 -> 19).
+COSY 11 12 3 3    ; H 8.331 / H 7.341  ; bins 7.341(0.256) and 7.348(0.407) are ONE cross-peak
+                  ; (0.007 ppm = 2.8 Hz apart, inside a single J=7-8 Hz ddd multiplet); carbon side
+                  ; fixed by HMBC (11 12) 14, not by COSY intensity.
+
+; ---------- HMBC BATCH 1 (iteration 1, carried forward verbatim) ----------
+HMBC 13 4         ; H 7.302 -> C 115.516  rel 0.905
+HMBC 5  4         ; H 7.302 -> C 137.071  rel 0.855
+HMBC 9  4         ; H 7.302 -> C 126.759  rel 0.846
+HMBC 17 4         ; H 7.302 -> C 47.132   rel 0.165
+HMBC 1  4         ; H 7.302 -> C 191.345  rel 0.096 (3J into C=O)
+HMBC 2  3         ; H 7.927 -> C 146.379  rel 0.421
+HMBC 2  8         ; H 7.436 -> C 146.379  rel 0.523
+HMBC 3  8         ; H 7.436 -> C 139.670  rel 0.406
+HMBC 15 6         ; H 7.158 -> C 92.610   rel 0.222
+HMBC 1  7         ; H 7.393 -> C 191.345  rel 0.151 (bin 7.402; 3J into C=O)
+
+; ---------- HMBC BATCH 2 (19 new; all curated rel >= 0.09 with unambiguous proton) ----------
+; aliphatic chain
+HMBC 19 20        ; H 1.453 -> C 29.455   rel 0.344
+HMBC 17 20        ; H 1.453 -> C 47.132   rel 0.216
+HMBC 16 20        ; H 1.453 -> C 83.595   rel 0.104
+HMBC 19 18        ; H 1.699 -> C 29.455   rel 0.134 (bin 1.712)
+HMBC 16 18        ; H 1.699 -> C 83.595   rel 0.130 (bin 1.712)
+HMBC 17 19        ; H 1.906 -> C 47.132   rel 0.320 (bin 1.920)
+HMBC 20 19        ; H 1.906 -> C 22.807   rel 0.278 (bin 1.920)
+HMBC 18 19        ; H 1.906 -> C 29.863   rel 0.162 (bin 1.920)
+HMBC 4  17        ; H 4.134 -> C 137.988  rel 1.000 (bin 4.136; strongest HMBC in dataset)
+HMBC 20 17        ; H 4.134 -> C 22.807   rel 0.795
+HMBC 19 17        ; H 4.134 -> C 29.455   rel 0.672
+; CH2F: bins 4.355 and 4.477 are the two 2J(HF)=47.1 Hz halves of the SINGLE H4.411 resonance
+HMBC 20 16        ; H 4.411 -> C 22.807   rel 0.558/0.634 (one correlation, two doublet halves)
+HMBC 18 16        ; H 4.411 -> C 29.863   rel 0.122/0.105 (one correlation, two doublet halves)
+; aromatics
+HMBC 7  6         ; H 7.158 -> C 128.081  rel 0.482
+HMBC (11 12) 14   ; H 7.373 -> C 122.889  rel 0.394 (bin 7.379; proton fixed by graph-distance)
+HMBC 6  7         ; H 7.393 -> C 130.521  rel 0.297 (bin 7.402)
+HMBC 6  8         ; H 7.436 -> C 130.521  rel 0.155
+HMBC 8  3         ; H 7.927 -> C 127.770  rel 0.523
+HMBC 10 11        ; H 8.331 -> C 123.777  rel 0.290
+HMBC 15 7
+; WITHHELD: bin 7.379 -> C 92.610 (rel 0.327) - bin provably contains >=2 protons, un-encodable.
+; EXCLUDED 1J: 4.136->47.132, 7.341->109.948, 7.379->123.777.
+
+; ---------- RING EXCLUSION (must persist across ALL iterations) ----------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"

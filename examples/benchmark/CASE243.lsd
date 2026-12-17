@@ -1,0 +1,167 @@
+; Ailsa benchmark, dataset CASE243, C19H23N3O4
+; NMR data: nmrXiv study S733 (https://nmrxiv.org/S733); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_04); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 234 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; Atom map (index : 13C ppm : multiplicity)
+;   1 171.29 Cq C=O   |  2 169.88 Cq C=O  |  3 168.79 Cq C=O (ester)
+;   4 132.51 Cq ipso  |  5 131.32 CH ortho|  6 131.32 CH ortho
+;   7 128.75 CH meta  |  8 128.75 CH meta |  9 128.22 CH para
+;  10  84.21 Cq       | 11  74.61 Cq      | 12  73.24 CH (H 5.251 q)
+;  13  61.59 CH (H 3.651 s) | 14 47.58 CH2 (H 3.256 AB) | 15 41.01 CH (H 1.556)
+;  16  21.85 CH2 (H 1.63/0.92) | 17 21.22 CH3 (H 1.692 d)
+;  18  12.64 CH3 (H 0.719 d)   | 19 12.15 CH3 (H 0.854 t)
+;  20 N sp3 1H (NH)   | 21 N sp3 1H (NH) | 22 N sp3 0H
+;  23 O sp2 (C=O)     | 24 O sp2 (C=O)   | 25 O sp2 (C=O)  | 26 O sp3 (ester)
+; H budget: C-bound 21 + NH 2 = 23 = formula H. sp2 atoms = 9 C + 3 O = 12 (EVEN).
+; ---------------------------------------------------------------------------
+
+; --- MULT: carbons ---
+MULT 1 C 2 0     ; 171.29 C=O
+MULT 2 C 2 0     ; 169.88 C=O
+MULT 3 C 2 0     ; 168.79 C=O ester
+MULT 4 C 2 0     ; 132.51 aromatic ipso
+MULT 5 C 2 1     ; 131.32 aromatic CH (ortho, 2C pair member)
+MULT 6 C 2 1     ; 131.32 aromatic CH (ortho, 2C pair member)
+MULT 7 C 2 1     ; 128.75 aromatic CH (meta, 2C pair member)
+MULT 8 C 2 1     ; 128.75 aromatic CH (meta, 2C pair member)
+MULT 9 C 2 1     ; 128.22 aromatic CH (para)
+MULT 10 C 3 0    ; 84.21 quaternary, proton-free
+MULT 11 C 3 0    ; 74.61 quaternary, proton-free
+MULT 12 C 3 1    ; 73.24 CH
+MULT 13 C 3 1    ; 61.59 CH
+MULT 14 C 3 2    ; 47.58 CH2
+MULT 15 C 3 1    ; 41.01 CH
+MULT 16 C 3 2    ; 21.85 CH2
+MULT 17 C 3 3    ; 21.22 CH3
+MULT 18 C 3 3    ; 12.64 CH3
+MULT 19 C 3 3    ; 12.15 CH3
+
+; --- MULT: heteroatoms (N3 O4 from formula) ---
+MULT 20 N 3 1    ; NH (exchangeable, one observed broad 7.13)
+MULT 21 N 3 1    ; NH (exchangeable, second not observed)
+MULT 22 N 3 0    ; N, no H
+MULT 23 O 2 0    ; carbonyl O
+MULT 24 O 2 0    ; carbonyl O
+MULT 25 O 2 0    ; carbonyl O
+MULT 26 O 3 0    ; sp3 ester O
+
+; --- HSQC (all one-bond C-H; MUST precede every HMBC) ---
+HSQC 5 5
+HSQC 6 6
+HSQC 7 7
+HSQC 8 8
+HSQC 9 9
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+
+; --- COSY: proven spin systems (peak data, exp 3) ---
+COSY 12 17       ; H5.251 q <-> H1.692 d, J=7.2 : CH(73.24)-CH3(21.22)
+COSY 15 18       ; H1.556 <-> H0.719 d       : CH(41.01)-CH3(12.64)
+COSY 16 15       ; H0.92  <-> H1.556         : CH2(21.85)-CH(41.01)
+COSY 16 19       ; H1.63/0.92 <-> H0.854 t   : CH2(21.85)-CH3(12.15)
+
+; --- COSY: aromatic CH pair equivalence (lucy detect aromatic-cosy, cross-ring only) ---
+COSY 7 6 3 3     ; aromatic CH pair equivalence  ; equiv-pair
+COSY 8 5 3 3     ; aromatic CH pair equivalence  ; equiv-pair
+
+; --- HMBC batch 1: highest-confidence, isolated targets ---
+HMBC 10 18       ; H0.719 -> C84.21  VERY STRONG, target isolated (nearest C 9.6 ppm)
+HMBC 10 16       ; H1.63  -> C84.21  reinforces sec-butyl attachment, isolated target
+HMBC 14 5        ; H7.2 (ortho) -> C47.58  isolated target (nearest 6.6 ppm), benzylic 3J
+HMBC 14 6        ; H7.2 (ortho, 2C partner) -> C47.58  symmetry expansion of same peak
+HMBC 1 13        ; H3.651 -> C171.29 links isolated CH(61.59) to a carbonyl
+HMBC 11 13       ; H3.651 -> C74.61  links isolated CH(61.59) to proton-free Cq
+HMBC 11 14       ; H3.256 -> C74.61  links isolated CH2(47.58) to same proton-free Cq
+HMBC (2 3) 12    ; H5.251 -> carbonyl; grouped over 169.88/168.79 (dC 1.09, F1 0.739 ppm/pt)
+
+; --- HMBC batch 2: core linkage + spin-system confirmation + ring closure ---
+HMBC 13 17       ; H1.692 (CH3 21.22) -> C61.59, isolated target; 3J implies C12-C13 linkage
+HMBC 12 13       ; H3.651 -> C73.24 (weak 2J), reciprocal of C12-C13 linkage
+HMBC 13 12       ; H5.251 -> C61.59, isolated target, reciprocal again
+HMBC 1 12        ; H5.251 -> C171.29
+HMBC (11 12) 17  ; H1.692 -> C73.24; grouped over borderline 74.61/73.24 (dC 1.37)
+HMBC 15 18       ; H0.719 -> C41.01, isolated target (sec-butyl)
+HMBC 15 19       ; H0.854 -> C41.01, isolated target (sec-butyl)
+HMBC 15 16       ; H1.63  -> C41.01, isolated target (sec-butyl)
+HMBC (16 17) 18  ; H0.719 -> C21.85; grouped over unresolvable 21.85/21.22 (dC 0.63)
+HMBC (18 19) 16  ; H1.63  -> C12.15; grouped over unresolvable 12.64/12.15 (dC 0.49)
+; REMOVED (ladder step 1): HMBC 18 19  -- H0.854 -> C12.64 is 4J (H-C19-C16-C15-C18);
+;   chemist flagged "weak"; directly contradicts COSY 16 19 / 16 15 / 15 18.
+HMBC (2 3) 14    ; H3.256 -> carbonyl; grouped over 169.88/168.79
+HMBC (4 5 6) 14  ; H3.256 -> C131.32; grouped with ipso 132.51 (dC 1.19 borderline)
+HMBC (7 8 9) 5   ; H7.2 (ortho) -> C128.22; grouped over unresolvable 128.75/128.22
+HMBC (7 8 9) 6   ; H7.2 (ortho, 2C partner) -> same, symmetry expansion
+HMBC (4 5 6) 7   ; H7.32 -> C131.32; grouped with ipso (H-side meta)
+HMBC (4 5 6) 8   ; H7.32 -> C131.32; symmetry expansion
+HMBC (4 5 6) 9   ; H7.32 -> C131.32; H-side para
+
+; --- HMBC batch 3: DA W3 remedy - intra-ring aromatic 3J (were dropped wholesale in iter 1) ---
+HMBC (4 6) 5     ; H7.2  -> C131.32 (ortho->ortho 3J via ipso); grouped w/ ipso 132.51, self excluded
+HMBC (4 5) 6     ; H7.2  -> C131.32, symmetry expansion, self excluded
+HMBC (8 9) 7     ; H7.32 -> C128.75 (meta->meta 3J via para); grouped w/ para 128.22, self excluded
+HMBC (7 9) 8     ; H7.32 -> C128.75, symmetry expansion, self excluded
+HMBC (7 8) 9     ; H7.32 (para) -> C128.75 (2J); self excluded
+HMBC (16 17) 13  ; H3.651 -> C21.22 (3J H-C13-C12-C17); grouped over unresolvable 21.85/21.22
+HMBC (16 17) 19  ; H0.854 -> C21.85 (2J); grouped over unresolvable 21.85/21.22
+
+; --- HMBC batch 4 (iteration_03): the ONE reserved weak row that is compatible with the data ---
+; REMOVED (iteration_04 probe, analyst finding): HMBC (2 3) 13  -- H3.651 -> C168.79 "very weak".
+;   It acted as a TOPOLOGY-CLASS SWITCH, not a filter: it deleted the entire [1,3,3] class
+;   (one carbonyl at 2J from H3.651, the other two at 4J) and with it the two best-fitting
+;   N-N-free structures from iteration_02. A "very weak" row is equally consistent with a 4J
+;   leak, and which of 169.88/168.79 is the ester is NOT established (DA W3).
+;   The two other reserved rows were probed singly and BOTH give 0 solutions:
+;     H1.63 -> 73.24  (probeB1, 0 sol)  and  H1.63 -> 61.59 (probeB2, 0 sol).
+;   Diagnosis (not a fudge): H1.63 sits 0.062 ppm from H1.692, the CH3 doublet on C12. The
+;   H1.692 rows -> 73.24 and -> 61.59 are ALREADY encoded (HMBC (11 12) 17 / HMBC 13 17) and are
+;   strong. H1.63 is the sec-butyl CH2 (C16), whose 3-bond reach is C15,C19,C10,C18 only - it
+;   cannot see C12/C13 without contradicting COSY 16 15 / 16 19 + BOND 10 15. These two rows are
+;   therefore F2 bleed from the adjacent strong H1.692 row, i.e. duplicates, not new information.
+
+; --- BOND: carbonyl C=O (carbonyl exception: Cq by HSQC absence + 160-220 ppm + 3 C=O context + O in formula) ---
+BOND 1 23        ; 171.29 C=O
+BOND 2 24        ; 169.88 C=O
+BOND 3 25        ; 168.79 C=O
+
+; --- BOND: ester O (confirmed subunit 3: dC 73.24 + dH 5.251 + clean q J=7.2 + HMBC across O to carbonyl) ---
+BOND 3 26        ; ester closure C168.79-O26 (chemist: atom3 = "ester carbonyl (3J from H5.25)", conf High;
+;                  ; O26 is sp3 0H - both exchangeables are NH - so it must bridge; H5.251->168.79 is exactly 3J H-C12-O26-C3)
+BOND 12 26       ; C73.24 - O(sp3).  MOST-REMOVABLE constraint; drop first on zero solutions.
+
+; --- BOND: C-C skeleton bonds established by reciprocal HMBC (direct connectivity evidence) ---
+BOND 4 14        ; ipso(132.51)-CH2(47.58). Both ortho-H 7.20 -> C47.58 (3J) AND H3.256 -> C131.32 (3J, strong).
+;                ; In a monosubstituted ring the only arrangement 3 bonds from BOTH ortho carbons is attachment at ipso.
+BOND 10 15       ; C84.21-CH(41.01). H0.719 -> 84.21 (STRONG 3J via C15) AND H1.63 -> 84.21 (3J via C15).
+;                ; Two independent 3J paths that both require C15-C10.
+BOND 12 13       ; C73.24-C61.59. Three HMBC: H3.651->73.24 (2J), H5.251->61.59, H1.692->61.59 (3J via C12);
+;                ; plus weak COSY 5.251<->3.651 (small 3J, ~90 deg dihedral).
+
+; --- PROP: HARD NO-KETONE CONSTRAINT (evidence: all three C=O observed at 168-172 ppm) ---
+; A true ketone (both non-oxo substituents = carbon) is predicted near 200 ppm; the observed
+; 171.29 / 169.88 / 168.79 are a ~30 ppm mismatch with that. Each carbonyl carbon must therefore
+; carry at least one N or O IN ADDITION to its own carbonyl oxygen (amide / ester / carbamate / urea).
+; Semantics verified on an LSD control (methyl acetate skeleton): a double-bonded O counts as
+; exactly ONE neighbour, so "2 or more" = own C=O oxygen + one further heteroatom.
+ELEM L1 N
+ELEM L2 O
+UNIO L1 L2 L3     ; L3 = all N and all O
+PROP 1 2 L3 +     ; C171.29 has >=2 N/O neighbours -> not a ketone
+PROP 2 2 L3 +     ; C169.88 has >=2 N/O neighbours -> not a ketone
+PROP 3 2 L3 +     ; C168.79 has >=2 N/O neighbours -> not a ketone
+
+; --- Ring exclusion baseline (MUST persist across every iteration) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

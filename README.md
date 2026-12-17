@@ -52,6 +52,17 @@ partial matrices are completed once, and Bredt's rule and `ELIM` work as in LSD.
 On all teaching examples and on ten datasets of the 1995 thesis, WebLucy finds the same constitutions as LSD.
 WebLucy takes path lengths literally where LSD couples them to `ELIM`; see the About page in the app.
 
+## Real datasets from the Ailsa benchmark
+
+Besides the teaching examples and the LUCY datasets of the 1995 thesis, WebLucy offers 138 real datasets of organic
+compounds from [nmrXiv](https://nmrxiv.org). Their LSD input files were written by the language-model agents of
+[Ailsa](https://github.com/steinbeck/ailsa) while solving the datasets blind; they come from the
+[Ailsa benchmark explorer](https://steinbeck.github.io/ailsa-benchmark/) (CC BY 4.0). Included are the cases in
+which the published structure is among the solutions and WebLucy finds all solutions within ten seconds (median
+0.1 s). The published structure is shown only on request. Spectra and structures belong to the linked nmrXiv
+records; work that uses the data should cite LSD and Ailsa. `tools/import-benchmark.py` rebuilds
+`examples/benchmark/` from a clone of the explorer.
+
 ## Supported LSD commands
 
 `MULT`, `HSQC`/`HMQC`, `HMBC` (with path lengths and atom groups), `COSY`, `BOND`, `ELIM`, `SHIX`, `SHIH`,

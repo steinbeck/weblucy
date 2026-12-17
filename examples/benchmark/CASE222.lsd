@@ -1,0 +1,120 @@
+; Ailsa benchmark, dataset CASE222, C21H30N2O
+; NMR data: nmrXiv study S709 (https://nmrxiv.org/S709); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 15 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; Atom map (21 C + 2 N + 1 O = 24 heavy atoms; C21H30N2O, DBE 8)
+;   1 =170.579 Cq sp2 (C=O)     2 =136.474 Cq sp2       3 =127.541 Cq sp2
+;   4 =127.296 CH  sp2 H7.020   5 =121.930 CH  H7.234   6 =119.403 CH  H7.119
+;   7 =118.963 CH  H7.520       8 =109.662 CH  H7.333   9 =107.524 Cq sp2
+;  10 = 48.001 CH  H3.749      11 = 46.340 CH2 H4.095  12 = 33.580 CH2 H3.689
+;  13 = 32.851 CH2 (2C, a)     14 = 32.851 CH2 (2C, b) 15 = 29.883 CH2 H1.834
+;  16 = 29.139 CH2 H1.278      17 = 25.413 CH2         18 = 24.691 CH2 (2C, a)
+;  19 = 24.691 CH2 (2C, b)     20 = 22.308 CH2 H1.331  21 = 13.953 CH3 H0.881
+;  22 = N (amide NH, H5.596)   23 = N (OPEN - not placed)  24 = O (carbonyl)
+; sp2 atoms: 1,2,3,4,5,6,7,8,9,24 = 10 (EVEN)
+; H budget: 3 (CH3) + 20 (10 x CH2) + 6 (CH) + 1 (NH) = 30 = H in C21H30N2O
+; ---------------------------------------------------------------------------
+
+; --- MULT: atom definitions --- (unchanged from iteration 1, copied verbatim)
+MULT 1 C 2 0     ; 170.579 Cq sp2, carbonyl
+MULT 2 C 2 0     ; 136.474 Cq sp2 aromatic
+MULT 3 C 2 0     ; 127.541 Cq sp2 aromatic
+MULT 4 C 2 1     ; 127.296 CH sp2 aromatic, H 7.020 (isolated singlet)
+MULT 5 C 2 1     ; 121.930 CH sp2 aromatic, H 7.234 ddd
+MULT 6 C 2 1     ; 119.403 CH sp2 aromatic, H 7.119 ddd
+MULT 7 C 2 1     ; 118.963 CH sp2 aromatic, H 7.520 d 7.9
+MULT 8 C 2 1     ; 109.662 CH sp2 aromatic, H 7.333 d 8.3
+MULT 9 C 2 0     ; 107.524 Cq sp2 aromatic
+MULT 10 C 3 1    ; 48.001 CH sp3, H 3.749 m
+MULT 11 C 3 2    ; 46.340 CH2 sp3, H 4.095 t 7.1
+MULT 12 C 3 2    ; 33.580 CH2 sp3, H 3.689 s
+MULT 13 C 3 2    ; 32.851 CH2 sp3 (2C signal, copy a) H 1.762/0.900
+MULT 14 C 3 2    ; 32.851 CH2 sp3 (2C signal, copy b) H 1.762/0.900
+MULT 15 C 3 2    ; 29.883 CH2 sp3, H 1.834
+MULT 16 C 3 2    ; 29.139 CH2 sp3, H 1.278
+MULT 17 C 3 2    ; 25.413 CH2 sp3, H 1.529/0.999
+MULT 18 C 3 2    ; 24.691 CH2 sp3 (2C signal, copy a) H 1.529/1.270
+MULT 19 C 3 2    ; 24.691 CH2 sp3 (2C signal, copy b) H 1.529/1.270
+MULT 20 C 3 2    ; 22.308 CH2 sp3, H 1.331
+MULT 21 C 3 3    ; 13.953 CH3 sp3, H 0.881 t 7.1
+MULT 22 N 3 1    ; amide N-H, exchangeable H 5.596 br d J 7.8
+MULT 23 N 3 0    ; second N - position OPEN, no constraint imposed
+MULT 24 O 2 0    ; carbonyl oxygen (only O in formula)
+
+; --- HSQC: one-bond C-H (and NH declaration) --- (unchanged, copied verbatim)
+HSQC 4 4         ; 127.296 / 7.020
+HSQC 5 5         ; 121.930 / 7.234
+HSQC 6 6         ; 119.403 / 7.119
+HSQC 7 7         ; 118.963 / 7.520
+HSQC 8 8         ; 109.662 / 7.333
+HSQC 10 10       ; 48.001 / 3.749
+HSQC 11 11       ; 46.340 / 4.095
+HSQC 12 12       ; 33.580 / 3.689
+HSQC 13 13       ; 32.851 / 1.762,0.900
+HSQC 14 14       ; 32.851 / 1.762,0.900 (2C partner)
+HSQC 15 15       ; 29.883 / 1.834
+HSQC 16 16       ; 29.139 / 1.278
+HSQC 17 17       ; 25.413 / 1.529,0.999
+HSQC 18 18       ; 24.691 / 1.529,1.270
+HSQC 19 19       ; 24.691 / 1.529,1.270 (2C partner)
+HSQC 20 20       ; 22.308 / 1.331
+HSQC 21 21       ; 13.953 / 0.881
+HSQC 22 22       ; NH declaration only (heteroatom H at 5.596) - required before HMBC 1 22
+
+; --- COSY iteration 1 (carried forward verbatim) ---
+COSY 7 6         ; H 7.520 <-> 7.119 ortho (rel int 0.928)
+COSY 6 5         ; H 7.119 <-> 7.234 ortho (rel int 0.434)
+COSY 5 8         ; H 7.234 <-> 7.333 ortho (rel int 0.574)
+COSY 22 10       ; NH 5.596 <-> H 3.749 - amide-defining (rel int 0.183)
+
+; --- COSY batch 2 (new) ---
+COSY 21 20       ; H 0.881 (CH3) <-> H 1.331 - chain terminus (rel int 1.000)
+COSY 15 11       ; H 1.834 <-> H 4.095 - N-CH2 to next CH2 (rel int 0.961)
+COSY (13 14) 10  ; H 0.900 <-> H 3.749 (rel int 0.320) - GROUPED/AMBIGUOUS:
+                 ; the 32.851 signal is 2C (13 and 14); mirror symmetry is NOT
+                 ; asserted, only that at least one of 13/14 neighbours atom 10.
+                 ; Grouped-COSY semantics verified empirically on LSD-3.5.3.
+
+; --- HMBC batch 1 (carried forward verbatim) ---
+HMBC 1 12        ; 170.579 <- H 3.689 (C12)  SNR 1302  C=O / benzylic CH2
+HMBC 9 12        ; 107.524 <- H 3.689 (C12)  SNR 1306  CH2 to aromatic Cq
+HMBC 9 4         ; 107.524 <- H 7.020 (C4)   SNR  492  isolated ArH to Cq
+HMBC 2 4         ; 136.474 <- H 7.020 (C4)   SNR  461  isolated ArH to Cq
+HMBC 1 22        ; 170.579 <- NH 5.596       SNR 10.5  amide-defining
+
+; --- HMBC batch 2 (new, all Tier A) ---
+; benzo ring closure
+HMBC 2 7         ; 136.474 <- H 7.520 (C7)   SNR 318.7
+HMBC 5 7         ; 121.930 <- H 7.520 (C7)   SNR 296.6
+HMBC 9 7         ; 107.524 <- H 7.520 (C7)   SNR  75.3
+HMBC 6 8         ; 119.403 <- H 7.333 (C8)   SNR 279.3
+HMBC 8 6         ; 109.662 <- H 7.119 (C6)   SNR 276.5
+HMBC 2 5         ; 136.474 <- H 7.234 (C5)   SNR 251.2
+; F1 127.5 region: 127.541 (C3, Cq) and 127.296 (C4, CH) unresolved (span 0.245 < 0.32 ppm)
+HMBC 3 4         ; 127.541 <- H 7.020 (C4)   SNR 487.0  SPLIT, not grouped:
+                 ; H 7.020 is the HSQC partner of C4, so the (3 4) alternative
+                 ; would be a 1J self-correlation and is excluded a priori.
+HMBC (3 4) 12    ; F1 127.5 <- H 3.689 (C12) SNR 1680.3 grouped (ambiguous partner)
+HMBC (3 4) 11    ; F1 127.5 <- H 4.095 (C11) SNR  429.5 grouped (ambiguous partner)
+HMBC (3 4) 8     ; F1 127.5 <- H 7.333 (C8)  SNR  218.6 grouped (ambiguous partner)
+; N-alkyl chain
+HMBC 15 11       ; 29.883  <- H 4.095 (C11)  SNR 449.8
+HMBC 2 11        ; 136.474 <- H 4.095 (C11)  SNR 322.8  N-CH2 onto aromatic Cq
+HMBC 11 15       ; 46.340  <- H 1.834 (C15)  SNR 123.5  reciprocal of 15 11
+HMBC 16 15       ; 29.139  <- H 1.834 (C15)  SNR 134.4
+HMBC 20 15       ; 22.308  <- H 1.834 (C15)  SNR  83.1
+HMBC 16 21       ; 29.139  <- H 0.881 (C21)  SNR 763.0
+HMBC 20 21       ; 22.308  <- H 0.881 (C21)  SNR 597.5
+HMBC 16 20       ; 29.139  <- H 1.331 (C20)  SNR 248.0
+
+; --- Hard bond: carbonyl C=O (convergent evidence, sp2/sp2 pair) ---
+BOND 1 24        ; C 170.579 = O
+
+; --- Ring exclusion (3- and 4-membered rings) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"

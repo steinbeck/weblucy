@@ -1,0 +1,119 @@
+; Ailsa benchmark, dataset CASE27, C17H28N2O2
+; NMR data: nmrXiv study S1264 (https://nmrxiv.org/S1264); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_04); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 2 constitution(s); the published structure is among them.
+;
+
+; ---- atom definitions (17 C + 2 N + 2 O) ----
+MULT 1 C 2 0    ; 173.28 Cq sp2 - amide/lactam C=O
+MULT 2 C 2 1    ; 137.07 CH sp2 - vinyl CH
+MULT 3 C 2 2    ; 115.53 CH2 sp2 - terminal =CH2
+MULT 4 C 3 1    ; 76.94 CH sp3 - O-CH (dH 5.99)
+MULT 5 C 3 2    ; 62.15 CH2 sp3 - O-CH2 (ethoxy)
+MULT 6 C 3 2    ; 57.62 CH2 sp3 - N-CH2 (butenyl)
+MULT 7 C 3 2    ; 56.87 CH2 sp3
+MULT 8 C 3 2    ; 54.72 CH2 sp3
+MULT 9 C 3 1    ; 53.35 CH sp3
+MULT 10 C 3 1   ; 39.85 CH sp3
+MULT 11 C 3 1   ; 32.13 CH sp3
+MULT 12 C 3 2   ; 31.30 CH2 sp3 - allylic
+MULT 13 C 3 2   ; 30.21 CH2 sp3
+MULT 14 C 3 2   ; 28.94 CH2 sp3   <- grouped with 15 in HMBC
+MULT 15 C 3 2   ; 28.63 CH2 sp3   <- grouped with 14 in HMBC
+MULT 16 C 3 2   ; 19.00 CH2 sp3
+MULT 17 C 3 3   ; 15.28 CH3 sp3 - ethoxy CH3
+MULT 18 N 3 0   ; tertiary N (no exchangeable H)
+MULT 19 N 3 0   ; tertiary N (no exchangeable H)
+MULT 20 O 2 0   ; sp2 carbonyl O
+MULT 21 O 3 0   ; sp3 ether O
+; sp2 atoms: 1, 2, 3, 20 = 4 (EVEN)
+; H on carbon: 1+2+1+2+2+2+2+1+1+1+2+2+2+2+2+3 = 28 = formula H (zero exchangeable)
+
+; ---- HSQC (all protonated carbons) ----
+HSQC 2 2
+HSQC 3 3
+HSQC 4 4
+HSQC 5 5
+HSQC 6 6
+HSQC 7 7
+HSQC 8 8
+HSQC 9 9
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+
+; ---- HMBC batch 1 (carried forward from iteration_01) ----
+HMBC 5 17       ; H1.169 (C17) -> C5 62.15   2J  1.43M
+HMBC 17 5       ; H3.375 (C5)  -> C17 15.28  2J  215k
+HMBC 4 5        ; H3.375 (C5)  -> C4 76.94   3J  189k across ether O
+HMBC 5 4        ; H5.990 (C4)  -> C5 62.15   3J  47k reciprocal
+HMBC 2 12       ; H2.165 (C12) -> C2 137.07  2J  305k
+HMBC 3 12       ; H2.165 (C12) -> C3 115.53  3J  259k
+HMBC 8 6        ; H2.30  (C6)  -> C8 54.72   3J  249k via N
+
+; ---- HMBC batch 2 (carried forward from iteration_02) ----
+HMBC 2 6        ; H2.344 (C6)  -> C2 137.07  3J  243k
+HMBC 9 8        ; H2.018 (C8)  -> C9 53.35       240k
+HMBC 6 12       ; H2.165 (C12) -> C6 57.62   2J  235k
+HMBC 7 6        ; H2.348 (C6)  -> C7 56.87   3J  230k via N
+HMBC 1 7        ; H2.109 (C7)  -> C1 173.28      287k  strongest C=O correlation
+HMBC 12 3       ; H4.944 (C3)  -> C12 31.30  3J  156k
+HMBC 8 7        ; H3.120 (C7)  -> C8 54.72   3J   97k via N
+HMBC (14 15) 7  ; H3.131 (C7)  -> C14/C15    3J   96k  GROUPED (F1-unresolved pair)
+HMBC 10 7       ; H3.131 (C7)  -> C10 39.85       74k
+HMBC (14 15) 8  ; H1.992 (C8)  -> C14/C15    3J   93k  GROUPED (F1-unresolved pair)
+HMBC 7 8        ; H3.055 (C8)  -> C7 56.87   3J   75k via N
+HMBC 16 4       ; H5.990 (C4)  -> C16 19.00       70k
+HMBC 8 9        ; H3.646 (C9)  -> C8 54.72   3J   79k
+HMBC 12 2       ; H5.757 (C2)  -> C12 31.30  2J   59k
+HMBC 11 9       ; H3.638 (C9)  -> C11 32.13  2J   55k
+HMBC 6 2        ; H5.753 (C2)  -> C6 57.62   3J   39k
+HMBC 2 3        ; H4.989 (C3)  -> C2 137.07  2J   32k
+HMBC 1 9        ; H3.638 (C9)  -> C1 173.28  3J   31k
+HMBC 1 10       ; H2.579 (C10) -> C1 173.28  3J   25k
+
+; ---- HMBC batch 3 (NEW in iteration_03) ----
+HMBC 16 13      ; H1.534 (C13) -> C16 19.00       98k  row 17
+HMBC 9 4        ; H5.999 (C4)  -> C9 53.35   3J   49k  row 33
+HMBC 6 8        ; H3.029 (C8)  -> C6 57.62   3J   48k  row 34, reciprocal of HMBC 8 6
+HMBC 11 10      ; H2.590 (C10) -> C11 32.13  2J   27k  row 39
+HMBC 4 16       ; H1.606 (C16) -> C4 76.94        42k  row 43
+
+; ---- HMBC batch 4 (NEW in iteration_04) ----
+HMBC 1 4        ; H5.980 (C4)  -> C1 173.28  3J   23k  row 40 (Medium)
+HMBC 13 4       ; H5.980 (C4)  -> C13 30.21  3J   15k  row 44 (Medium)
+HMBC 16 9       ; H3.604 (C9)  -> C16 19.00  3J    5k  row 49 (Low)
+HMBC (14 15) 9  ; H3.604 (C9)  -> C14/C15    3J    7k  row 48 (Low) GROUPED
+
+; ---- COSY (High-confidence, information-bearing) ----
+COSY 7 10       ; H3.128 <-> H2.590   147k  High
+COSY 9 11       ; H3.642 <-> H1.955   150k  High
+COSY (13 14) 4  ; H5.988 <-> H1.508   222k  High  (source H ambiguous C13/C14 -> grouped on P1)
+COSY (14 15) 9  ; H3.627 <-> H1.705   187k  High  (partner H in unresolved C14/C15 pair)
+COSY (15 16) 10 ; H2.590 <-> H1.856    92k  High  (NEW iteration_03; 1.856 is C15 or C16 -> grouped)
+COSY (13 16) 4  ; H5.996 <-> H1.864    82k  High  (NEW iteration_03; 1.864 is C13 or C16 -> grouped)
+
+; ---- BOND constraints (established substructures) ----
+BOND 1 20       ; C=O  (Cq + 173.28 + amide context + O in formula)
+BOND 17 5       ; ethoxy CH3-CH2
+BOND 5 21       ; CH2-O
+BOND 21 4       ; O-CH (C4)
+BOND 2 12       ; vinyl CH - allylic CH2
+BOND 12 6       ; allylic CH2 - N-CH2
+
+; ---- heteroatom environment ----
+ELEM L1 N
+PROP 6 1 L1     ; C6 (57.62) has exactly one N neighbour; both O are consumed by C=O and ether
+PROP 1 1 L1     ; C1 (173.28) is an amide/lactam carbonyl: ketone excluded by shift, ester/acid
+                ; excluded because both O are already assigned and there is no exchangeable H
+
+; ---- ring exclusion (MUST persist in every iteration) ----
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"

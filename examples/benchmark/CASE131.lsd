@@ -1,0 +1,81 @@
+; Ailsa benchmark, dataset CASE131, C10H14N2
+; NMR data: nmrXiv study S1310 (https://nmrxiv.org/S1310); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 7 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; C10H14N2, DBE 5. 10 carbons, no symmetry. All 14 H on carbon (no NH/OH).
+; Atom map (index : 13C shift : multiplicity : attached 1H)
+;   1 = 149.59 CH  sp2  H 8.55      6 = 68.87 CH  sp3  H 3.08
+;   2 = 148.65 CH  sp2  H 8.49      7 = 57.02 CH2 sp3  H 3.24/2.30
+;   3 = 138.80 Cq  sp2  --          8 = 40.39 CH3 sp3  H 2.17 (N-CH3)
+;   4 = 134.82 CH  sp2  H 7.69      9 = 35.26 CH2 sp3  H 2.19/1.77
+;   5 = 123.55 CH  sp2  H 7.25     10 = 22.64 CH2 sp3  H 1.95/1.84
+;  11 = N sp2 (pyridine-type, N_A)  12 = N sp3 tertiary amine (N_B)
+; sp2 atom count = 1,2,3,4,5,11 = 6 (EVEN, required by LSD)
+; H budget = 1+1+0+1+1+1+2+3+2+2 = 14 = formula H (EXACT)
+; DBE 5 = aromatic ring (4) + one saturated ring (1). No C=O, no alkene.
+; ---------------------------------------------------------------------------
+;
+; --- Atom definitions (MULT) --- [carried forward verbatim from iteration_01]
+MULT 1 C 2 1     ; 149.59 CH sp2, H 8.55, 1J 176 Hz (alpha to ring N)
+MULT 2 C 2 1     ; 148.65 CH sp2, H 8.49, 1J 178 Hz (alpha to ring N)
+MULT 3 C 2 0     ; 138.80 Cq sp2 (only quaternary; ring substitution point)
+MULT 4 C 2 1     ; 134.82 CH sp2, H 7.69, 1J 160 Hz
+MULT 5 C 2 1     ; 123.55 CH sp2, H 7.25, 1J 163 Hz
+MULT 6 C 3 1     ; 68.87 CH sp3, H 3.08, 1J 132 Hz
+MULT 7 C 3 2     ; 57.02 CH2 sp3, H 3.24 / 2.30
+MULT 8 C 3 3     ; 40.39 CH3 sp3, H 2.17, 1J 133 Hz
+MULT 9 C 3 2     ; 35.26 CH2 sp3, H 2.19 / 1.77
+MULT 10 C 3 2    ; 22.64 CH2 sp3, H 1.95 / 1.84
+MULT 11 N 2 0    ; N_A pyridine-type sp2 ring N (15N HMQC: ring H only)
+MULT 12 N 3 0    ; N_B sp3 tertiary amine (15N HMQC: H 2.17 + H 3.25/3.27); no NH
+;
+; --- One-bond C-H (HSQC-equivalent, derived; ALL HSQC BEFORE ANY HMBC) ---
+; [carried forward verbatim from iteration_01]
+HSQC 1 1         ; C 149.59 / H 8.55  (High)
+HSQC 2 2         ; C 148.65 / H 8.49  (High)
+HSQC 4 4         ; C 134.82 / H 7.69  (High)
+HSQC 5 5         ; C 123.55 / H 7.25  (High)
+HSQC 6 6         ; C 68.87  / H 3.08  (High)
+HSQC 7 7         ; C 57.02  / H 3.24+2.30 (CH2)
+HSQC 8 8         ; C 40.39  / H 2.17  (High, N-CH3)
+HSQC 9 9         ; C 35.26  / H 2.19+1.77 (CH2)
+HSQC 10 10       ; C 22.64  / H 1.95+1.84 (CH2)
+;
+; --- HMBC batch 1 (carried forward verbatim from iteration_01, unchanged) ---
+HMBC 2 1         ; C 148.65 <- H 8.55  SNR 77 : strongest peak; 3J across the ring N
+HMBC 3 1         ; C 138.80 <- H 8.55  SNR 73 : 3J to the sole quaternary = substitution point
+HMBC 5 2         ; C 123.55 <- H 8.49  SNR 72 : 3J closing the opposite ring edge
+HMBC 1 6         ; C 149.59 <- H 3.08  SNR 55 : aliphatic CH -> aromatic ring junction
+HMBC 4 6         ; C 134.82 <- H 3.08  SNR 55 : second junction 3J -> pins attachment at C3
+;
+; --- HMBC batch 2 (NEW this iteration; 5 correlations, all High confidence) ---
+HMBC 8 6         ; C 40.39  <- H 3.08  SNR 48 : N-CH3 relay, 3J through N_B  -> anchors saturated ring
+HMBC 6 8         ; C 68.87  <- H 2.17  SNR 24 : reciprocal of the above, 3J through N_B
+HMBC 2 4         ; C 148.65 <- H 7.69  SNR 58 : 3J C4->C2 via C5, closes ring far side
+HMBC 1 2         ; C 149.59 <- H 8.49  SNR 55 : 3J across the ring N (reciprocal of HMBC 2 1)
+HMBC 3 5         ; C 138.80 <- H 7.25  SNR 43 : 3J C5->C3 via C4, completes ring circuit
+;
+; --- COSY (carried forward verbatim from iteration_01, unchanged) ---
+COSY 4 5         ; H 7.69 / H 7.25 rel 0.056 : vicinal aromatic CH-CH
+COSY 2 5         ; H 8.49 / H 7.25 rel 0.041 : vicinal aromatic CH-CH
+COSY 6 9         ; H 3.08 / H 1.77 rel 0.015 : vicinal aliphatic CH-CH2
+; geminal COSY pairs (3.24/2.30 on C7; 1.84/1.97 on C10) intentionally NOT written
+; 3.24/3.08 (Low, 4J W) and Medium CH2 pairs 3.24/1.95, 2.30/1.95 deferred
+;
+; --- Heteroatom bond (carried forward verbatim from iteration_01, unchanged) ---
+BOND 12 8        ; N_B-CH3 : 1H-15N HMQC H2.17->N_B (SNR 36) + 40.39 ppm CH3, 1J 133 Hz
+                 ; + formula has NO oxygen -> only N can account for the 40 ppm CH3
+; No N-N bond (HHB negative) and no other hard heteroatom constraint: heteroatom
+; placement for C6/C7 left OPEN for LSD to explore (FIX-10 / G-PROP-EVIDENCE).
+;
+; --- Ring exclusion (carried forward verbatim; MUST persist in every iteration) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+; Still no ELIM (elim_budget = 0). ELIM escalation only after all HMBC added.
+EXIT

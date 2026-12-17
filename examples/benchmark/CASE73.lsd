@@ -1,0 +1,122 @@
+; Ailsa benchmark, dataset CASE73, C19H24O6
+; NMR data: nmrXiv study S1656 (https://nmrxiv.org/S1656); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_04/diagnostics/ctrl_B_batch5_minus_5_13); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 12 constitution(s); the published structure is among them.
+;
+; FORM C19H24O6
+;
+; ---------------------------------------------------------------------------
+; Atom map (13C descending; 2C signals 129.45 and 113.65 expanded to 2 atoms)
+;   1 169.36 Cq sp2      2 166.98 Cq sp2      3 159.09 Cq sp2 (ArC-OMe)
+;   4 138.46 CH sp2      5 130.85 Cq sp2      6 129.45 CH sp2   7 129.45 CH sp2
+;   8 125.82 CH sp2      9 113.65 CH sp2     10 113.65 CH sp2  11 105.49 Cq sp2
+;  12  73.97 CH         13  72.36 CH2        14  67.71 CH(OH)  15  60.89 CH2
+;  16  56.03 CH3 (OMe)  17  55.29 CH3 (ArOMe)
+;  18  29.92 CH2        19  23.30 CH3
+;  20 O (OMe ether O on C1)      21 O (ArOMe ether O on C3)
+;  22 O-H (hydroxyl on C14)      23 O sp2 (the single C=O; placement left OPEN)
+;  24 O free                     25 O free
+; sp2 atoms: C1-C11 (11) + O23 (1) = 12  -> EVEN
+; H budget: 23 H on carbon + 1 OH (atom 22) = 24  -> matches C19H24O6
+; DBE 8 = benzene 4 + C=C 1 + tetrasub C=C 1 + C=O 1 + 1 further ring (left free)
+; ---------------------------------------------------------------------------
+
+MULT 1 C 2 0
+MULT 2 C 2 0
+MULT 3 C 2 0
+MULT 4 C 2 1
+MULT 5 C 2 0
+MULT 6 C 2 1
+MULT 7 C 2 1
+MULT 8 C 2 1
+MULT 9 C 2 1
+MULT 10 C 2 1
+MULT 11 C 2 0
+MULT 12 C 3 1
+MULT 13 C 3 2
+MULT 14 C 3 1
+MULT 15 C 3 2
+MULT 16 C 3 3
+MULT 17 C 3 3
+MULT 18 C 3 2
+MULT 19 C 3 3
+MULT 20 O 3 0
+MULT 21 O 3 0
+MULT 22 O 3 1
+MULT 23 O 2 0
+MULT 24 O 3 0
+MULT 25 O 3 0
+
+HSQC 4 4
+HSQC 6 6
+HSQC 7 7
+HSQC 8 8
+HSQC 9 9
+HSQC 10 10
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+
+BOND 20 16    ; CH3 56.03/3.848 is a methoxy: deshielded CH3, no N in formula => O-CH3
+BOND 1 20     ; HMBC H3.848 -> C 169.36 (SNR 192) is 3J through that O => C1-O-CH3
+BOND 21 17    ; CH3 55.29/3.816 is a methoxy: deshielded CH3, no N in formula => O-CH3
+BOND 3 21     ; HMBC H3.816 -> C 159.09 (SNR 163) is 3J through that O => ArC3-O-CH3
+BOND 14 22    ; exchangeable OH d 1.66 (J 4.8) COSY to H 4.394 => OH on carbinol C 67.71
+
+COSY 14 19    ; H4.396 (CH 67.71) <-> H1.319 (CH3 23.30), 3J vicinal, J = 6.5
+COSY 12 18    ; H4.826 (CH 73.97) <-> H2.688 (CH2 29.92), 3J vicinal
+COSY 8 12     ; H5.830 (=CH 125.82) <-> H4.813 (CH 73.97), 3J vicinal
+COSY 4 14     ; H5.947 (=CH 138.46) <-> H4.369 (CH 67.71), 3J vicinal
+COSY 4 8      ; alkene 3J J = 15.6 Hz (E) => C 138.46 = C 125.82
+COSY 9 7 3 3  ; aromatic CH pair equivalence / ortho 7.316<->6.886  ; equiv-pair
+COSY 10 6 3 3 ; aromatic CH pair equivalence / ortho 7.316<->6.886  ; equiv-pair
+
+; --- batch 1 (iteration_01, carried forward unchanged) ---
+HMBC 6 13     ; H4.514 (CH2 72.36) -> 129.45, SNR 224 (benzylic -> ring CH)
+HMBC 7 13     ; same peak, second equivalent 129.45 carbon
+HMBC 1 16     ; H3.848 (OMe 56.03) -> 169.36, SNR 192
+HMBC 14 19    ; H1.313 (CH3 23.30) -> 67.71, SNR 176
+HMBC 3 17     ; H3.816 (ArOMe 55.29) -> 159.09, SNR 163
+HMBC 4 19     ; H1.313 (CH3 23.30) -> 138.46, SNR 137
+
+; --- batch 2: the CH2 hub (60.89) and the benzylic ether bridge ---
+HMBC 2 15     ; H4.317 (CH2 60.89) -> 166.98, SNR 128, 3J to carbonyl
+HMBC 11 15    ; H4.317 (CH2 60.89) -> 105.49, SNR 95, 2J to quaternary sp2
+HMBC 1 15     ; H4.317 (CH2 60.89) -> 169.36, SNR 93, 3J across C=C
+HMBC 15 13    ; H4.514 (CH2 72.36) -> 60.89, SNR 93, 3J across benzylic ether O
+HMBC 13 15    ; H4.317 (CH2 60.89) -> 72.36, SNR 74, reciprocal 3J across same O
+
+; --- batch 3: aryl ring closure + the 29.92 CH2 hub ---
+HMBC 3 6      ; H7.311 (ArH on 129.45) -> 159.09, SNR 43, 3J to C-OMe
+HMBC 3 7      ; same peak, second equivalent 129.45 proton (symmetry expansion)
+HMBC 5 9      ; H6.885 (ArH on 113.65) -> 130.85, SNR 38, 3J to ipso Cq
+HMBC 5 10     ; same peak, second equivalent 113.65 proton (symmetry expansion)
+HMBC 1 18     ; H2.614 (CH2 29.92) -> 169.36, SNR 35, 2J/3J to enol-ether C
+HMBC 12 18    ; H2.614 (CH2 29.92) -> 73.97, SNR 31, 2J to adjacent CH-O
+HMBC 11 18    ; H2.614/2.677 (CH2 29.92) -> 105.49, SNR 26, 2J/3J to quaternary sp2
+
+; --- batch 4: reciprocal aryl->benzylic + meta-ArH ring closure + alkene anchors ---
+HMBC 13 6     ; H7.298 (ArH on 129.45) -> 72.36, SNR 15.2, 3J ortho-ArH to benzylic CH2
+HMBC 13 7     ; same peak, second equivalent 129.45 proton (symmetry expansion)
+HMBC 3 9      ; H6.866 (ArH on 113.65) -> 159.09, SNR 12.4, 2J to C-OMe
+HMBC 3 10     ; same peak, second equivalent 113.65 proton (symmetry expansion)
+HMBC 8 18     ; H2.614 (CH2 29.92) -> 125.82, SNR 13.4, anchors CH2 to alkene terminus
+HMBC 4 8      ; H5.804 (=CH 125.82) -> 138.46, SNR 13.7, alkene 2J
+HMBC 14 8     ; H5.798 (=CH 125.82) -> 67.71, SNR 14.5, 3J across the alkene
+
+HMBC 8 4
+HMBC 14 4
+HMBC 12 8
+HMBC 12 4     ; CTRL-B: batch5 minus the discriminator
+
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

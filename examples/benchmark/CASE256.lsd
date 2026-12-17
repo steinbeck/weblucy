@@ -1,0 +1,120 @@
+; Ailsa benchmark, dataset CASE256, C19H28O3
+; NMR data: nmrXiv study S864 (https://nmrxiv.org/S864); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02b); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 8 constitution(s); the published structure is among them.
+;
+;
+; *** VARIANT 02b: identical to 02a EXCEPT the questioned COSY 7 17 (44.76-19.84) is REMOVED. ***
+; Twin of iteration_02a. Removal reason: the 1.512/1.271 cross-peak sits 0.020 ppm from the exact
+; geminal position of CH2 19.84 (1.492/1.270) - the only well-separated CH2 with no geminal peak
+; listed - and its HMBC corroboration (44.76 <- H1.270, R=35) is unidirectional. Union 02a+02b ranked.
+;
+; CASE256  C19H28O3  DBE 6 = 1 ketone C=O + 1 C=C (enone) + 4 rings
+; Atom map (index = nmr-chemist carbon number C1..C19; O = 20,21,22)
+;   1=198.13 Cq sp2 (ketone)      2=168.25 Cq sp2 (enone beta)  3=122.86 CH sp2 (enone alpha)
+;   4=80.41 CH-O                  5=70.77 CH-O                  6=50.64 CH
+;   7=44.76 CH                    8=43.12 CH2                   9=43.03 Cq
+;  10=42.80 Cq                   11=36.65 CH2                  12=35.19 CH
+;  13=32.69 CH2                  14=30.90 CH2                  15=29.98 CH2
+;  16=23.51 CH2                  17=19.84 CH2                  18=18.51 CH3 (s)
+;  19=11.63 CH3 (s)              20=ketone O                   21,22=hydroxyl O
+;
+; --- atom definitions (22 heavy atoms; sp2 = 1,2,3,20 -> 4, EVEN) ---
+MULT 1 C 2 0     ; 198.13 Cq sp2 ketone
+MULT 2 C 2 0     ; 168.25 Cq sp2 enone beta-C
+MULT 3 C 2 1     ; 122.86 CH sp2 enone alpha-CH (H 5.588)
+MULT 4 C 3 1     ; 80.41 CH-O (H 3.426)
+MULT 5 C 3 1     ; 70.77 CH-O (H 3.876)
+MULT 6 C 3 1     ; 50.64 CH (H 0.877)
+MULT 7 C 3 1     ; 44.76 CH (H 1.520)
+MULT 8 C 3 2     ; 43.12 CH2 (H 2.655/2.282)
+MULT 9 C 3 0     ; 43.03 Cq
+MULT 10 C 3 0    ; 42.80 Cq
+MULT 11 C 3 2    ; 36.65 CH2 (H 1.708/0.940)
+MULT 12 C 3 1    ; 35.19 CH (H 1.470)
+MULT 13 C 3 2    ; 32.69 CH2 (H 2.322/2.244)
+MULT 14 C 3 2    ; 30.90 CH2 (H 1.676/0.845)
+MULT 15 C 3 2    ; 29.98 CH2 (H 1.815/1.327)
+MULT 16 C 3 2    ; 23.51 CH2 (H 1.498/1.175)
+MULT 17 C 3 2    ; 19.84 CH2 (H 1.492/1.270)
+MULT 18 C 3 3    ; 18.51 CH3 singlet
+MULT 19 C 3 3    ; 11.63 CH3 singlet
+MULT 20 O 2 0    ; ketone oxygen (sp2)
+MULT 21 O 3 1    ; hydroxyl O
+MULT 22 O 3 1    ; hydroxyl O
+;
+; --- HSQC one-bond correlations (ALL HSQC before ANY HMBC) ---
+HSQC 3 3
+HSQC 4 4
+HSQC 5 5
+HSQC 6 6
+HSQC 7 7
+HSQC 8 8
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+;
+; --- HMBC batch 1 (5 correlations: strongest, F1-unambiguous, methyl-anchored) ---
+HMBC 2 18        ; 168.25 <- H3C 18.51  R=171 strong 3J ; F1 isolated
+HMBC 5 18        ; 70.77  <- H3C 18.51  R=234 strong 3J ; F1 isolated
+HMBC 7 18        ; 44.76  <- H3C 18.51  R=214 strong 3J ; F1 deconvolved (R exceeds the G1 parent
+;                  R=190, which a Lorentzian wing cannot do) - not a bleed
+HMBC 4 19        ; 80.41  <- H3C 11.63  R=95  strong 3J ; F1 isolated
+HMBC 6 19        ; 50.64  <- H3C 11.63  R=80  strong 3J ; F1 isolated
+;
+; --- HMBC batch 2 (7 correlations: Tier A + enone set) ---
+HMBC 1 8         ; 198.13 <- H 2.655/2.282 (CH2 43.12) R=118/53 ; F1 isolated, both diastereotopic H
+HMBC 13 3        ; 32.69  <- H 5.588 (CH 122.86) R=246 ; F1 clean, allylic CH2 on the C=C
+HMBC (8 9 10) 3  ; 43.x   <- H 5.588 R=505 strongest peak ; F1 group G1 -> ambiguous notation
+HMBC 1 5         ; 198.13 <- H 3.876 (CH 70.77) R=51 (3J)
+HMBC 2 5         ; 168.25 <- H 3.876 (CH 70.77) R=35 (3J) ; with the line above, fixes CH 70.77
+;                  between the two enone termini
+HMBC (8 9 10) 18 ; 43.03  <- H3C 18.51 R=190 (2J) ; F1 group G1 -> ambiguous notation; completes hub
+HMBC (8 9 10) 19 ; 42.80  <- H3C 11.63 R=104 (2J) ; F1 group G1 -> ambiguous notation; completes hub
+;
+; --- COSY: peak-data vicinal H-H (High confidence only; each corroborated by HMBC 2J) ---
+COSY 4 15        ; 80.41-29.98  S=5063
+COSY 5 8         ; 70.77-43.12  S=1554/1399
+COSY 15 16       ; 29.98-23.51  S=2996
+COSY 16 6        ; 23.51-50.64  S=1319
+COSY 17 11       ; 19.84-36.65  S=2715
+COSY 13 14       ; 32.69-30.90  S=1818
+;
+; --- heteroatom placement ---
+BOND 1 20        ; ketone C=O (carbonyl exception: Cq by DEPT-135/DEPT-90 absence + 198.13 ppm
+;                  + conjugated enone context 198/168/123 + O in formula = convergent evidence)
+LIST L1 21 22    ; the two hydroxyl oxygens
+PROP 4 1 L1      ; CH 80.41 (H 3.426) bears exactly one OH
+PROP 5 1 L1      ; CH 70.77 (H 3.876) bears exactly one OH
+;
+; --- enone skeleton (3 hard bonds, convergent evidence) ---
+BOND 3 2         ; C=C: only 2 sp2 C remain after C1=O20 is fixed -> forced by sp2 parity (verified
+;                  in 100% of the 1029 iteration-1 solutions); written explicitly
+BOND 1 3         ; C=O attached to the SHIELDED alkene terminus: 122.86 = alpha-CH, 168.25 = beta-Cq.
+;                  The 168/123 polarisation is only possible with the carbonyl on C3; an O-substituted
+;                  alkene is excluded (all 3 O assigned: 1 ketone + 2 carbinol OH)
+BOND 1 8         ; CH2 43.12 alpha to the ketone. 2J from BOTH diastereotopic H (R=118/53) + 43.1 ppm
+;                  is textbook alpha-to-C=O. The 3J alternative (C1 on the COSY partner C5) is
+;                  EXCLUDED: C5's four valences are already spent (O, H, C8 by COSY, C9 required by the
+;                  strong 3J 70.77<-H3C 18.51 R=234 through the methyl's quaternary parent).
+;                  Corroborated by 122.86 <- H 2.282 (R=20), which is 3J only via C1.
+;
+; --- methyl singlet evidence: both CH3 1H signals are clean SINGLETS -> quaternary parent ---
+LIST L2 1 2 9 10 ; the four quaternary carbons (2 sp2 + 2 sp3)
+PROP 18 1 L2     ; CH3 18.51 (1.087 s): its single heavy neighbour is a quaternary C
+PROP 19 1 L2     ; CH3 11.63 (0.655 s): its single heavy neighbour is a quaternary C
+;                  Non-committal: does NOT choose WHICH quaternary. Removes the solutions that
+;                  put a methyl on a CH (which would give an observable doublet).
+;
+; --- ring exclusion (kept: epoxide ruled out, all 3 O accounted for by H-balance) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+EXIT

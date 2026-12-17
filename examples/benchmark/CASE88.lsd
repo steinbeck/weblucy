@@ -1,0 +1,111 @@
+; Ailsa benchmark, dataset CASE88, C15H10O4
+; NMR data: nmrXiv study S1855 (https://nmrxiv.org/S1855); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_05); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 4 constitution(s); the published structure is among them.
+;
+;
+; Atom map (index : 13C shift : mult : attached 1H)
+;  1 182.75 Cq      |  2 166.24 Cq      |  3 163.83 Cq      |  4 163.20 Cq
+;  5 158.61 Cq      |  6 131.96 CH 7.500|  7 131.84 Cq      |  8 129.35 CH 7.467
+;  9 129.35 CH 7.467| 10 126.77 CH 7.944| 11 126.77 CH 7.944| 12 106.20 CH 7.001
+; 13 105.21 Cq      | 14 100.23 CH 6.772| 15  95.01 CH 6.838
+; 16 O sp2 (C=O)    | 17 O sp3 0H       | 18 O sp3 1H (OH 13.592, HMBC-active)
+; 19 O sp3 1H (OH 13.36, broad, HMBC-silent)
+;
+; --- atom definitions ---
+MULT 1 C 2 0    ; 182.75 Cq
+MULT 2 C 2 0    ; 166.24 Cq
+MULT 3 C 2 0    ; 163.83 Cq
+MULT 4 C 2 0    ; 163.20 Cq
+MULT 5 C 2 0    ; 158.61 Cq
+MULT 6 C 2 1    ; 131.96 CH
+MULT 7 C 2 0    ; 131.84 Cq
+MULT 8 C 2 1    ; 129.35 CH (2C-equivalent)
+MULT 9 C 2 1    ; 129.35 CH (2C-equivalent)
+MULT 10 C 2 1   ; 126.77 CH (2C-equivalent)
+MULT 11 C 2 1   ; 126.77 CH (2C-equivalent)
+MULT 12 C 2 1   ; 106.20 CH
+MULT 13 C 2 0   ; 105.21 Cq
+MULT 14 C 2 1   ; 100.23 CH
+MULT 15 C 2 1   ; 95.01 CH
+MULT 16 O 2 0   ; carbonyl O (sp2) -- makes total sp2 count 16 = EVEN
+MULT 17 O 3 0   ; ether / ring O
+MULT 18 O 3 1   ; hydroxyl O, chelated OH dH 13.592
+MULT 19 O 3 1   ; hydroxyl O, broad OH dH 13.36
+;
+; --- HSQC (ALL HSQC before ANY HMBC) ---
+HSQC 6 6
+HSQC 8 8
+HSQC 9 9
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 14 14
+HSQC 15 15
+HSQC 18 18    ; declares exchangeable H on O18 (required before HMBC ? 18); information-free
+;
+; --- HMBC batch A (H 7.001 = H12, the busiest and most isolated donor) ---
+HMBC 1 12     ; 7.001 -> 182.75  2J  SNR 221
+HMBC 3 12     ; 7.001 -> 163.83  2J  SNR 739 (strongest genuine long-range peak)
+HMBC 13 12    ; 7.001 -> 105.21  3J  SNR 399
+HMBC 7 12     ; 7.001 -> 131.84  3J  SNR 299
+; --- HMBC batch B (chelated OH H18, dH 13.592; all SNR > 380) ---
+HMBC 4 18     ; OH13.60 -> 163.20  2J  SNR 475
+HMBC 13 18    ; OH13.60 -> 105.21  3J  SNR 386
+HMBC 14 18    ; OH13.60 -> 100.23  3J  SNR 501
+; --- HMBC batch C (H15, dH 6.838) ---
+HMBC 13 15    ; 6.838 -> 105.21  3J  SNR 269
+HMBC 14 15    ; 6.838 -> 100.23  3J  SNR 247
+HMBC 5 15     ; 6.838 -> 158.61  2J  SNR 183
+HMBC 2 15     ; 6.838 -> 166.24  2J  SNR 163
+; --- HMBC batch D (H14, dH 6.772) ---
+HMBC 13 14    ; 6.772 -> 105.21  3J  SNR 253
+HMBC 15 14    ; 6.772 ->  95.01  3J  SNR 229
+HMBC 4 14     ; 6.772 -> 163.20  3J  SNR 138
+; --- HMBC batch E (monosubstituted phenyl; equivalent protons expanded to both indices) ---
+HMBC 6 10     ; 7.944 -> 131.96  3J  SNR 668
+HMBC 6 11     ; 7.944 -> 131.96  3J  (equivalent partner)
+HMBC 3 10     ; 7.944 -> 163.83  3J  SNR 331
+HMBC 3 11     ; 7.944 -> 163.83  3J  (equivalent partner)
+HMBC 10 6     ; 7.500 -> 126.77  3J  SNR 331
+HMBC 11 6     ; 7.500 -> 126.77  3J  (equivalent partner)
+HMBC 7 8      ; 7.467 -> 131.84  3J  SNR 275
+HMBC 7 9      ; 7.467 -> 131.84  3J  (equivalent partner)
+; --- HMBC batch F (MEDIUM confidence) ---
+HMBC 2 14        ; 6.772 -> 166.24  2J  SNR 70, weak but clean, no leakage source nearby
+HMBC (10 11) 8   ; 7.467 -> 126.77  2J  SNR 55; grouped: only ONE of the two ortho C is 2 bonds from H8
+HMBC (10 11) 9   ; 7.467 -> 126.77  2J  (equivalent partner, same grouping)
+HMBC 7 10        ; 7.944 -> 131.84  2J  SNR 587; flagged as possible F1 bleed from 131.96 but ortho->ipso 2J is unambiguous in a monosubstituted phenyl
+HMBC 7 11        ; 7.944 -> 131.84  2J  (equivalent partner)
+;
+; --- equivalence of the monosubstituted phenyl (lucy detect aromatic-cosy) ---
+COSY 10 9 3 3   ; aromatic CH pair equivalence  ; equiv-pair
+COSY 11 8 3 3   ; aromatic CH pair equivalence  ; equiv-pair
+;
+; --- bonds ---
+BOND 1 16       ; C=O: Cq (no HSQC) + 182.75 ppm + chelated-OH carbonyl context + O in formula
+;
+; --- heteroatom-heteroatom exclusion (HHB advisory: no O-O) ---
+ELEM L1 O
+PROP L1 0 L1 -
+;
+; --- EXCLUSIONARY oxygen placement from 13C shift (no O on these carbons) ---
+; An sp2 C-H directly bonded to O resonates >= 140 ppm (enol ether / furan C2 / chromone C2-H
+; at 150-155). All eight CH here are 95.01-131.96 ppm => none of them carries O.
+; An aromatic/olefinic Cq bonded to O resonates >= 145 ppm (ipso O-substituent effect +26 ppm).
+; Cq 131.84 (atom 7) and Cq 105.21 (atom 13) are far below that => neither carries O.
+; This is shift evidence (exclusion only, it never PLACES a heteroatom); detect-neighbours was
+; unavailable (empty element table) and is NOT used here.
+LIST L2 6 7 8 9 10 11 12 13 14 15
+PROP L2 0 L1 -
+;
+; --- carbonyl 182.75 is a ketone, not an ester/lactone ---
+; Ester / lactone carbonyls resonate 160-172 ppm; 182.75 ppm with an intramolecular
+; O-H...O=C chelate (dH 13.592) is a conjugated aryl ketone => exactly ONE O on atom 1.
+PROP 1 1 L1
+;
+; --- ring exclusion filters ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"

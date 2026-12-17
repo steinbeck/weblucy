@@ -1,0 +1,146 @@
+; Ailsa benchmark, dataset CASE116, C17H21NO4
+; NMR data: nmrXiv study S1280 (https://nmrxiv.org/S1280); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+;
+; -------------------------------------------------------------------------
+; CASE116  C17H21NO4  DBE 8 = phenyl(4) + 2 C=O(2) + 2 saturated rings(2)
+; Atom map (index / dC / mult / dH):
+;   1  170.76 Cq  sp2  --      methyl-ester C=O
+;   2  166.21 Cq  sp2  --      benzoate C=O
+;   3  132.93 CH  sp2  7.561   para
+;   4  130.31 Cq  sp2  --      ipso
+;   5  129.73 CH  sp2  8.040   ortho a
+;   6  129.73 CH  sp2  8.040   ortho b
+;   7  128.33 CH  sp2  7.434   meta a
+;   8  128.33 CH  sp2  7.434   meta b
+;   9   66.93 CH  sp3  5.266   benzoyloxy methine
+;  10   64.87 CH  sp3  3.576   N-methine
+;  11   61.61 CH  sp3  3.312   N-methine
+;  12   51.45 CH3 sp3  3.732   OCH3
+;  13   50.23 CH  sp3  3.039   CH bearing CO2CH3
+;  14   41.17 CH3 sp3  2.248   NCH3
+;  15   35.57 CH2 sp3  1.886 / 2.453
+;  16   25.45 CH2 sp3  1.740 / 2.131   (unresolved pair with 17)
+;  17   25.28 CH2 sp3  1.740 / 2.131   (unresolved pair with 16)
+;  18   N   sp3 0H     tertiary amine, no NH (zero exchangeable H)
+;  19   O   sp2 0H     C1 carbonyl oxygen
+;  20   O   sp3 0H     C1-O-C12 ester oxygen
+;  21   O   sp2 0H     C2 carbonyl oxygen
+;  22   O   sp3 0H     C2-O-C9 ester oxygen
+; H budget: 6 (2xCH3) + 6 (3xCH2) + 9 (CH) = 21  -> matches C17H21NO4
+; sp2 atoms: C1,C2,C3,C4,C5,C6,C7,C8 (8) + O19,O21 (2) = 10  -> EVEN
+; -------------------------------------------------------------------------
+;
+; --- MULT: atom definitions (22 heavy atoms) ---
+MULT 1 C 2 0     ; 170.76 Cq sp2  methyl-ester C=O
+MULT 2 C 2 0     ; 166.21 Cq sp2  benzoate C=O
+MULT 3 C 2 1     ; 132.93 CH sp2  para
+MULT 4 C 2 0     ; 130.31 Cq sp2  ipso
+MULT 5 C 2 1     ; 129.73 CH sp2  ortho a
+MULT 6 C 2 1     ; 129.73 CH sp2  ortho b
+MULT 7 C 2 1     ; 128.33 CH sp2  meta a
+MULT 8 C 2 1     ; 128.33 CH sp2  meta b
+MULT 9 C 3 1     ;  66.93 CH sp3
+MULT 10 C 3 1    ;  64.87 CH sp3
+MULT 11 C 3 1    ;  61.61 CH sp3
+MULT 12 C 3 3    ;  51.45 CH3 OCH3
+MULT 13 C 3 1    ;  50.23 CH sp3
+MULT 14 C 3 3    ;  41.17 CH3 NCH3
+MULT 15 C 3 2    ;  35.57 CH2
+MULT 16 C 3 2    ;  25.45 CH2
+MULT 17 C 3 2    ;  25.28 CH2
+MULT 18 N 3 0    ; tertiary amine N, 0H
+MULT 19 O 2 0    ; carbonyl O on C1
+MULT 20 O 3 0    ; ester bridging O, C1-O-C12
+MULT 21 O 2 0    ; carbonyl O on C2
+MULT 22 O 3 0    ; ester bridging O, C2-O-C9
+;
+; --- HSQC: 14 protonated carbons (MUST precede all HMBC) ---
+HSQC 3 3         ; 132.93 / 7.561
+HSQC 5 5         ; 129.73 / 8.040
+HSQC 6 6         ; 129.73 / 8.040
+HSQC 7 7         ; 128.33 / 7.434
+HSQC 8 8         ; 128.33 / 7.434
+HSQC 9 9         ;  66.93 / 5.266
+HSQC 10 10       ;  64.87 / 3.576
+HSQC 11 11       ;  61.61 / 3.312
+HSQC 12 12       ;  51.45 / 3.732
+HSQC 13 13       ;  50.23 / 3.039
+HSQC 14 14       ;  41.17 / 2.248
+HSQC 15 15       ;  35.57 / 1.886, 2.453
+HSQC 16 16       ;  25.45 / 1.740, 2.131
+HSQC 17 17       ;  25.28 / 1.740, 2.131
+;
+; --- HMBC batch 1: HIGH-CONFIDENCE only (24 correlations) --- CARRIED FORWARD UNCHANGED
+; ester / aliphatic block
+HMBC 1 12        ; 3.732 -> 170.76  OCH3 3J across ester O
+HMBC 2 9         ; 5.266 -> 166.21  benzoate 3J across ester O
+HMBC 1 9         ; 5.266 -> 170.76  (hmbc_final: High)
+HMBC 15 9        ; 5.266 ->  35.57
+HMBC 13 9        ; 5.266 ->  50.23
+HMBC 10 14       ; 2.248 ->  64.87  NCH3 3J across N
+HMBC 11 14       ; 2.248 ->  61.61  NCH3 3J across N
+HMBC 1 13        ; 3.039 -> 170.76  places CO2CH3 on C50.23
+; aromatic block (monosubstituted benzoate)
+HMBC 2 5         ; 8.040 -> 166.21
+HMBC 2 6         ; 8.040 -> 166.21
+HMBC 3 5         ; 8.040 -> 132.93
+HMBC 3 6         ; 8.040 -> 132.93
+HMBC 4 5         ; 8.040 -> 130.31
+HMBC 4 6         ; 8.040 -> 130.31
+HMBC (7 8) 5     ; 8.040 -> 128.33  (equivalent meta pair, ambiguous target)
+HMBC (7 8) 6     ; 8.040 -> 128.33
+HMBC 4 7         ; 7.434 -> 130.31
+HMBC 4 8         ; 7.434 -> 130.31
+HMBC 3 7         ; 7.434 -> 132.93
+HMBC 3 8         ; 7.434 -> 132.93
+HMBC (5 6) 7     ; 7.434 -> 129.73  (equivalent ortho pair, ambiguous target)
+HMBC (5 6) 8     ; 7.434 -> 129.73
+HMBC (5 6) 3     ; 7.561 -> 129.73
+HMBC (7 8) 3     ; 7.561 -> 128.33
+;
+; --- COSY: aromatic equivalence pairs only (explicit 3-bond range = ELIM-immune) ---
+; derived with: lucy detect aromatic-cosy (cross-ring pairs, never within-group)
+COSY 7 6 3 3     ; aromatic CH pair equivalence  ; equiv-pair
+COSY 8 5 3 3     ; aromatic CH pair equivalence  ; equiv-pair
+;
+; --- COSY batch 2 (NEW in iteration 2): real peak-data aliphatic couplings ---
+; Iteration 1 withheld the COSY channel; the DA identified it as the decisive evidence.
+; Each line below was ablation-verified. Parenthesised set is legal ONLY as first
+; argument (COSY 10 (16 17) -> LSD error 116); grouped lines written accordingly.
+; Geminal pairs (2.453/1.886 on C15; 2.131/1.740 within C16/C17) deliberately OMITTED --
+; MULT already defines both protons on each carbon. Aromatic ring couplings omitted
+; (ring already solved). Low/artifact rows 5.266<->2.248 and 3.732<->3.576 omitted.
+COSY 9 13        ; 5.266 <-> 3.039   C66.93 (OBz methine) - C50.23 (CO2Me methine)  [High]
+COSY 9 15        ; 5.266 <-> 2.453 and 1.886   C66.93 - CH2 35.57  [High, DECISIVE]
+COSY 10 13       ; 3.576 <-> 3.039   N-CH 64.87 - C50.23  [High]
+COSY (16 17) 10  ; 3.576 <-> 2.131   N-CH 64.87 - unresolved CH2 pair  [High]
+COSY (16 17) 11  ; 3.312 <-> 2.131   N-CH 61.61 - unresolved CH2 pair  [High]
+COSY 11 15       ; 3.312 <-> 2.453   N-CH 61.61 - CH2 35.57  [Medium]
+;
+; --- BOND: heteroatom constraints with DIRECT evidence only --- CARRIED FORWARD UNCHANGED
+; NOTE: lucy detect neighbours returned has_data:false for EVERY shift, so NOTHING
+; below is derived from statistical detection (G-PROP-EVIDENCE compliant).
+BOND 1 19        ; C=O: Cq + 170.76 ppm + ester context + O in formula (convergent)
+BOND 2 21        ; C=O: Cq + 166.21 ppm + aroyl ester context + O in formula (convergent)
+BOND 1 20        ; ester O: HMBC 3.732->170.76 is 3J H-C12-O-C1, one heteroatom in path
+BOND 12 20       ; OCH3 on that ester O (dC 51.45 / dH 3.732 diagnostic; C-CH3 would be ~20 ppm)
+BOND 2 22        ; ester O: HMBC 5.266->166.21 is 3J H-C9-O-C2; 166.21 cannot be amide (N is 3xC-substituted, no NH)
+BOND 9 22        ; C9 (66.93 CH / 5.266) carries the benzoyloxy O
+BOND 14 18       ; NCH3 on N: dC 41.17/dH 2.248 (not OCH3 ~52/3.7, not C-CH3 ~20/1.0);
+                 ; all 4 O consumed by the two esters + zero exchangeable H -> N is the only
+                 ; heteroatom left; two distinct 3J partners require a >=3-connected attachment atom.
+; C10-N and C11-N deliberately left OPEN: encoded as HMBC 10 14 / 11 14 above so LSD explores,
+; ranking discriminates (no hard BOND without unambiguous 2-bond evidence).
+;
+; --- Ring-size exclusion (MUST persist in every iteration) ---
+; ring3 retained: the 45-55 ppm epoxide exception does NOT apply here because all 4 O
+; are consumed by the two esters (zero exchangeable H) - no O is available for an epoxide.
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

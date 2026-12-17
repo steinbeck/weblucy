@@ -1,0 +1,115 @@
+; Ailsa benchmark, dataset CASE229, C21H31N3O3
+; NMR data: nmrXiv study S716 (https://nmrxiv.org/S716); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; C21H31N3O3, DBE 8.  21 C + 3 N + 3 O = 27 heavy atoms.
+; H budget: 5 CH3 (15) + 5 CH2 (10) + 5 CH (5) = 30 C-H, + 1 N-H = 31.  MATCHES.
+; sp2 count: C1-C9 (9) + N24 (1) + O25,O26 (2) = 12.  EVEN.
+; ---------------------------------------------------------------------------
+
+; --- Atom definitions ---
+MULT 1 C 2 0    ; 171.68  ester C=O
+MULT 2 C 2 0    ; 162.37  amide C=O
+MULT 3 C 2 0    ; 140.83  aromatic Cq (N-bearing / ring fusion)
+MULT 4 C 2 0    ; 136.65  aromatic Cq
+MULT 5 C 2 1    ; 126.56  aromatic CH   H 7.41
+MULT 6 C 2 0    ; 122.91  aromatic Cq (ring fusion)
+MULT 7 C 2 1    ; 122.80  aromatic CH   H 8.34
+MULT 8 C 2 1    ; 122.51  aromatic CH   H 7.25
+MULT 9 C 2 1    ; 109.23  aromatic CH   H 7.41
+MULT 10 C 3 2   ; 60.93   O-CH2 (ethyl ester)  H 4.18/4.26
+MULT 11 C 3 1   ; 59.46   alpha CH  H 4.73 (d, J 9.6)
+MULT 12 C 3 2   ; 49.45   N-CH2 (pentyl C1)  H 4.37/4.41
+MULT 13 C 3 0   ; 35.17   C(CH3)3 quaternary
+MULT 14 C 3 2   ; 29.42   chain CH2  H 1.93/1.98
+MULT 15 C 3 2   ; 28.93   chain CH2  H ~1.35
+MULT 16 C 3 3   ; 26.73   tBu CH3 (equivalent 1/3)  H 1.09
+MULT 17 C 3 3   ; 26.73   tBu CH3 (equivalent 2/3)  H 1.09
+MULT 18 C 3 3   ; 26.73   tBu CH3 (equivalent 3/3)  H 1.09
+MULT 19 C 3 2   ; 22.23   chain CH2  H ~1.32
+MULT 20 C 3 3   ; 14.25   ester O-CH2-CH3  H 1.31 (t)
+MULT 21 C 3 3   ; 13.93   pentyl C5 CH3  H 0.90 (t)
+MULT 22 N 3 1   ; amide N-H  H 7.565 (d, J 9.6)
+MULT 23 N 3 0   ; aromatic ring N (pyrrole-type, sp3 trivalent) - position OPEN
+MULT 24 N 2 0   ; aromatic ring N (pyridine-type, sp2) - position OPEN
+MULT 25 O 2 0   ; ester carbonyl O
+MULT 26 O 2 0   ; amide carbonyl O
+MULT 27 O 3 0   ; sp3 ester ether O (bonded to C1 and C10 from iteration 2)
+
+; --- HSQC (one-bond) : ALL HSQC BEFORE ANY HMBC ---
+HSQC 5 5
+HSQC 7 7
+HSQC 8 8
+HSQC 9 9
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+HSQC 21 21
+HSQC 22 22   ; declares the exchangeable amide N-H (required before HMBC 2 22)
+
+; --- COSY (3J H-H, curated) ---
+COSY 20 10        ; 1.31 <-> 4.22  ester CH3-CH2
+COSY 14 12        ; 1.95 <-> 4.39  pentyl C2-C1
+COSY 11 22        ; 4.73 <-> 7.58  alpha CH <-> amide NH
+COSY 8 7          ; 7.25 <-> 8.34  aromatic ortho
+COSY (15 19) 21   ; 0.90 <-> 1.35/1.38  chain (P1 grouped: 28.93 or 22.23)
+COSY (15 19) 14   ; 1.35 <-> 1.95  chain (P1 grouped)
+COSY (5 9) 8      ; 7.25 <-> 7.41  aromatic (P1 grouped: 126.56 or 109.23)
+
+; --- HMBC batch 1 (23 correlations, high-confidence only) ---
+HMBC 3 7          ; 8.34 -> 140.83  SNR 103.9
+HMBC 5 7          ; 8.34 -> 126.56  SNR 103.0
+HMBC 3 9          ; 7.41 -> 140.83  SNR 45.9 (DROP-FIRST per DA C1)
+HMBC 7 5          ; 7.41 -> 122.80  SNR 64.8
+HMBC 9 8          ; 7.25 -> 109.23  SNR 122.2
+HMBC 6 8          ; 7.25 -> 122.91  SNR 26.0
+HMBC 1 11         ; 4.73 -> 171.68  SNR 100.7
+HMBC 2 11         ; 4.73 -> 162.37  SNR 29.8
+HMBC 13 11        ; 4.73 -> 35.17   SNR 59.8
+HMBC (16 17 18) 11 ; 4.73 -> 26.73  SNR 91.2
+HMBC 3 12         ; 4.39 -> 140.83  SNR 81.9
+HMBC (14 15) 12   ; 4.39 -> 29.42/28.93  SNR 231.7
+HMBC 1 10         ; 4.22 -> 171.68  SNR 18.1
+HMBC 20 10        ; 4.22 -> 14.25   SNR 16.2
+HMBC 12 14        ; 1.95 -> 49.45   SNR 48.3
+HMBC 15 14        ; 1.95 -> 28.93   SNR 58.1
+HMBC 19 14        ; 1.95 -> 22.23   SNR 43.0
+HMBC 10 20        ; 1.31 -> 60.93   SNR 310.8
+HMBC 11 16        ; 1.09 -> 59.46   SNR 1492.8
+HMBC 13 16        ; 1.09 -> 35.17   SNR 1303.2
+HMBC 15 21        ; 0.90 -> 28.93   SNR 299.4
+HMBC 19 21        ; 0.90 -> 22.23   SNR 245.2
+HMBC 2 22         ; NH 7.56/7.59 -> 162.37  SNR 9.0/7.6
+HMBC 4 7          ; ITER2: 8.34 -> 136.65  SNR 8.6  3J to the 5-ring Cq (least-constrained aromatic C)
+HMBC 5 8          ; ITER2: 7.25 -> 126.56  SNR 5.6  2J, closes the benzo CH sequence
+
+; --- Hard bonds ---
+BOND 1 25         ; ester C=O
+BOND 2 26         ; amide C=O
+BOND 13 16        ; tert-butyl equivalence
+BOND 13 17        ; tert-butyl equivalence
+BOND 13 18        ; tert-butyl equivalence
+BOND 11 13        ; ITER2: alpha CH - tBu Cq (HMBC 2J 4.73->35.17 SNR 59.8; reciprocal 1.09->59.46 SNR 1492.8)
+BOND 11 22        ; ITER2: alpha CH - amide N (COSY 4.73<->7.58, J 9.6 doublet pair)
+BOND 11 1         ; ITER2: alpha CH - ester C=O (HMBC 2J 4.73->171.68 SNR 100.7)
+BOND 22 2         ; ITER2: amide N - amide C=O (HMBC NH->162.37 2J)
+BOND 10 27        ; ITER2: ester O-CH2 - ether O (60.93 requires heteroatom; all N excluded)
+BOND 1 27         ; ITER2: ester C=O - ether O (completes -C(=O)-O-CH2-CH3)
+
+; --- Ring exclusion filters ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

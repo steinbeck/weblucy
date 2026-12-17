@@ -1,0 +1,131 @@
+; Ailsa benchmark, dataset CASE165, C20H30O3
+; NMR data: nmrXiv study S308 (https://nmrxiv.org/S308); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_07); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+;
+; --- Atom definitions (20 C + 3 O) ---
+; sp2 carbons: 1 2 3 4 5 ; sp2 oxygen: 21 -> total sp2 = 6 (EVEN)
+; H budget: 4 CH3 (12) + 5 CH2 (10) + 6 CH (6) = 28 C-H + 2 OH = 30 H
+MULT 1  C 2 0    ; 181.95 Cq sp2  COOH carbonyl
+MULT 2  C 2 0    ; 145.86 Cq sp2  olefinic
+MULT 3  C 2 0    ; 136.49 Cq sp2  olefinic
+MULT 4  C 2 1    ; 123.92 CH sp2  dH 5.783
+MULT 5  C 2 1    ; 121.64 CH sp2  dH 5.365
+MULT 6  C 3 1    ;  65.13 CH sp3  carbinol dH 3.870
+MULT 7  C 3 1    ;  52.67 CH sp3  dH 1.977
+MULT 8  C 3 0    ; ~48.81 Cq sp3  solvent-buried +/-0.5
+MULT 9  C 3 2    ;  48.66 CH2 dH 2.180 / 1.094
+MULT 10 C 3 2    ;  46.94 CH2 dH 1.912 / 1.725
+MULT 11 C 3 1    ;  46.20 CH  dH 2.041
+MULT 12 C 3 0    ;  37.35 Cq sp3
+MULT 13 C 3 1    ;  36.17 CH  iPr methine dH 2.240
+MULT 14 C 3 2    ;  28.22 CH2 dH 2.130 / 2.055
+MULT 15 C 3 2    ;  26.29 CH2 dH 2.041 / 1.911
+MULT 16 C 3 2    ;  23.82 CH2 dH 1.875 / 1.230
+MULT 17 C 3 3    ;  21.83 CH3 d 6.9 dH 1.039
+MULT 18 C 3 3    ;  21.28 CH3 d 6.9 dH 1.035
+MULT 19 C 3 3    ;  18.59 CH3 s   dH 1.279
+MULT 20 C 3 3    ;  15.34 CH3 s   dH 0.892
+MULT 21 O 2 0    ; carbonyl oxygen (=O) sp2 -- pairs with C1 to make sp2 count even
+MULT 22 O 3 1    ; hydroxyl oxygen  (exchangeable H #1)
+MULT 23 O 3 1    ; hydroxyl oxygen  (exchangeable H #2)
+;
+; --- HSQC (one-bond C-H); ALL HSQC before ANY HMBC ---
+HSQC 4  4
+HSQC 5  5
+HSQC 6  6
+HSQC 7  7
+HSQC 9  9
+HSQC 10 10
+HSQC 11 11
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+;
+; --- HMBC batch 1 ---
+HMBC 13 17   ; SNR 844  2J  CH3-17 -> C13 isopropyl methine
+HMBC 13 18   ; SNR 844  2J  CH3-18 -> C13 isopropyl methine
+HMBC 2  17   ; SNR 831  3J  iPr methyls -> olefinic Cq C2
+HMBC 2  18   ; SNR 831  3J  iPr methyls -> olefinic Cq C2
+HMBC 1  19   ; SNR 766  3J  CH3-19 singlet -> sole carbonyl C1
+HMBC 12 20   ; SNR 754  2J  CH3-20 singlet -> sp3 Cq C12
+HMBC 7  20   ; SNR 650  3J  CH3-20 -> C7
+;
+; --- HMBC batch 2 (C8/C9 bin F1-unresolvable -> grouped notation) ---
+HMBC (8 9) 19   ; SNR 816
+HMBC 10 19      ; SNR 581
+HMBC 11 19      ; SNR 480
+HMBC (8 9) 20   ; SNR 518
+HMBC 11 20      ; SNR 509
+;
+; --- HMBC batch 3 (olefinic H4 + iPr methine H13; both protons unique in F2) ---
+HMBC 13 4       ; SNR 63.6  H4 -> C13
+HMBC 7  4       ; SNR 54.7  H4 -> C7
+HMBC 14 4       ; SNR 51.3  H4 -> C14
+HMBC 5  4       ; SNR 51.0  H4 -> C5
+HMBC 3  4       ; SNR 31.9  H4 -> C3
+HMBC 2  13      ; SNR 52.5  H13 -> C2 (iPr on olefinic Cq)
+HMBC (17 18) 13 ; SNR 36.6  H13 -> C17 or C18 (degenerate in BOTH dimensions)
+HMBC 4  13      ; SNR 36.2  H13 -> C4
+;
+; --- HMBC batch 4 (H9b dH 1.094 and H10b dH 1.725; both unique, non-degenerate in F2) ---
+HMBC 20 9       ; SNR 95.6  H9b -> C20  (3J via C9-C12-C20)
+HMBC 6  9       ; SNR 94.5  H9b -> C6   (2J, corroborates COSY 6 9)
+HMBC 12 9       ; SNR 88.4  H9b -> C12  (2J)
+HMBC 7  9       ; SNR 72.5  H9b -> C7   (3J via C12)
+HMBC 10 9       ; SNR 50.9  H9b -> C10  (3J via C6)
+HMBC (8 9) 10   ; SNR 137.7 H10b -> C8 or C9 (48.7 bin)
+HMBC 19 10      ; SNR 106.5 H10b -> C19  (3J via C8)
+HMBC 6  10      ; SNR 96.1  H10b -> C6   (2J, corroborates COSY 6 10)
+HMBC 1  10      ; SNR 65.8  H10b -> C1   (3J via C8)
+;
+; --- HMBC batch 5 (C2 / C13 / C14 / C16 cluster; all mutually reciprocal) ---
+HMBC 14 13      ; SNR 22.6  H13 -> C14 (3J via C2)
+HMBC 13 14      ; SNR  8.3  H14a -> C13 (3J via C2, reciprocal of the above)
+HMBC 2  14      ; SNR 12.9  H14a -> C2  (2J)
+HMBC 16 14      ; SNR  9.6  H14a -> C16 (2J)
+HMBC 14 16      ; SNR 29.0  H16b -> C14 (2J, reciprocal)
+HMBC 2  16      ; SNR 23.1  H16a -> C2  (3J via C14)
+;
+; --- HMBC batch 6 (olefinic H5 + H14a/H16b spokes onto C7 and the C3=C5 olefin) ---
+HMBC 7  5       ; SNR 22.9  H5 -> C7
+HMBC 4  5       ; SNR 15.6  H5 -> C4  (reciprocal of HMBC 5 4)
+HMBC 15 5       ; SNR  8.7  H5 -> C15
+HMBC 7  14      ; SNR 11.8  H14a -> C7
+HMBC 4  14      ; SNR  9.0  H14a -> C4 (3J via C2)
+HMBC 7  16      ; SNR 21.9  H16b -> C7
+HMBC 3  16      ; SNR 17.4  H16b -> C3
+;
+; --- COSY (3J H-H; explicit 3 3 range -> asserts directly bonded carbons, ELIM-immune) ---
+; REMOVED in iteration 4: COSY 4 14 -- the H4<->H14 cross peak is ALLYLIC (H-C-C=C-H, 4 bonds),
+;   so encoding it as a 3J C4-C14 bond is chemically wrong. It was the sole source of the
+;   iteration-3 zero-solution result (with it: 0 solutions; without it: 16 solutions).
+COSY 6  9  3 3  ; H6 <-> H9a (2.20) and H9b (1.09), two independent cross peaks
+COSY 6  10 3 3  ; H6 <-> H10b (1.74), H10b unique in F2
+COSY 13 17 3 3  ; isopropyl methine <-> CH3 doublet (6.9 Hz)
+COSY 13 18 3 3  ; isopropyl methine <-> CH3 doublet (6.9 Hz)
+;
+; --- Heteroatom bonds (direct evidence only) ---
+; C1 181.95: Cq (absent from DEPT and HSQC) + 160-220 ppm + O in formula + no ketone-range
+;   shift and no enone protons -> carboxyl. H budget forces exactly 2 exchangeable OH
+;   (28 C-H observed, formula demands 30 H) and only 3 O exist, so O21 is the C=O and
+;   O22 is the acid OH on the same carbon.
+BOND 1 21    ; C=O  (carbonyl exception: convergent Cq + shift + formula + context)
+BOND 1 22    ; C-OH of the carboxylic acid (forced by the 2-OH H budget)
+; C6 65.13: HSQC-confirmed CH at dC 65.13 / dH 3.870 -- the only oxygenated sp3 carbon
+;   (every other sp3 C <= 52.7 ppm). Second exchangeable OH must sit here.
+BOND 6 23    ; secondary carbinol C-OH
+;
+; --- Ring exclusion (native goodlist/badlist filters) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

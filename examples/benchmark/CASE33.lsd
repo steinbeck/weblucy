@@ -1,0 +1,210 @@
+; Ailsa benchmark, dataset CASE33, C17H25NO3
+; NMR data: nmrXiv study S1275 (https://nmrxiv.org/S1275); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_04_da); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 4 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; ITERATION 4, VARIANT (a) "da" -- the devils-advocate's recommended control.
+; Base = iteration_02/compound.lsd read from disk (39 HMBC), with EXACTLY:
+;   - REMOVE  HMBC 4 3    (the 4J artefact identified by exhaustive enumeration)
+;   - KEEP    HMBC 1 6    (vindicated: integrated 1.96 M / ~178 sigma, see below)
+;   - KEEP    HMBC 1 8    (115 sigma, accepted tier)
+;   - ADD     HMBC 11 6   (285 sigma row lost in curation, recovered from hmbc.json)
+; Net HMBC count unchanged at 39. Strictly better-constrained than iteration_03_h3col,
+; which removed BOTH `1 3` and `4 3` and lacked `11 6`.
+; NO heteroatom BOND/PROP/LIST (FIX-10). NO ELIM.
+; ---------------------------------------------------------------------------
+;
+; Atom index map (13C, ppm) -- C1..C17 follow decreasing shift order
+;   1 165.906 Cq sp2   |  2 160.112 Cq sp2 |  3 134.990 CH sp2
+;   4 111.058 Cq sp2   |  5 101.051 CH sp2 |  6  87.899 CH  (O-CH)
+;   7  65.331 CH3      |  8  50.943 CH     |  9  46.873 CH2
+;  10  46.490 CH2      | 11  37.760 Cq sp3 | 12  29.381 CH
+;  13  27.418 CH       | 14  25.710 CH3    | 15  23.324 CH3
+;  16  16.174 CH3      | 17  15.104 CH3    | 18 N | 19 O(sp2) | 20 O | 21 O
+;
+; Hybridisation decision (unchanged, carried forward verbatim from iteration 2):
+;   Only 5 sp2 CARBONS exist -> an even sp2 count requires exactly one further
+;   sp2 heteroatom. Two mutually exclusive models:
+;     (A) sp2 N, all 3 O sp3
+;     (B) sp3 N + one sp2 O, i.e. a C=O
+;   MODEL B is retained; MODEL A is POSITIVELY REFUTED by direct spectral
+;   evidence (devils-advocate measurement, iteration 1), not merely unsupported.
+;   The decisive datum is the HMBC column at 1H 3.930 (the CH3 on dC 65.331)
+;   measured against sigma = 0.011 M: EVERY carbon is <= 0.17 M, versus 54-56 M
+;   for a normal 3J elsewhere in this spectrum.
+;     - Model B (H3C-O-N<, sp3 N): nearest carbon is 4 bonds away -> predicts
+;       essentially zero HMBC -> OBSERVED.
+;     - Model A as oxime ether (H3C-O-N=C): the oxime carbon is 3 bonds away ->
+;       a strong 3J is mandatory -> ABSENT -> REFUTED.
+;     - Model A as methyl ether (H3C-O-C): the ipso carbon is 2 bonds away ->
+;       mandatory -> ABSENT; and dC 65.3 is wrong for a C-OMe carbon -> REFUTED.
+;   Per FIX-10 no heteroatom BOND/PROP/LIST is emitted: placement stays OPEN.
+; ---------------------------------------------------------------------------
+;
+; --- Atom definitions (MULT) --- 21 atoms, unchanged from iterations 1-3
+MULT 1 C 2 0     ; 165.906 Cq sp2
+MULT 2 C 2 0     ; 160.112 Cq sp2
+MULT 3 C 2 1     ; 134.990 CH sp2  (H 7.637, d J=7.6)
+MULT 4 C 2 0     ; 111.058 Cq sp2
+MULT 5 C 2 1     ; 101.051 CH sp2  (H 5.901, d J=7.6)
+MULT 6 C 3 1     ;  87.899 CH      (H 4.143, q J=6.5)
+MULT 7 C 3 3     ;  65.331 CH3     (H 3.930, s)
+MULT 8 C 3 1     ;  50.943 CH      (H 2.021, d J=11.4)
+MULT 9 C 3 2     ;  46.873 CH2     (H 1.620 / 0.706)
+MULT 10 C 3 2    ;  46.490 CH2     (H 1.834 / 0.630)
+MULT 11 C 3 0    ;  37.760 Cq sp3
+MULT 12 C 3 1    ;  29.381 CH      (H 2.586)
+MULT 13 C 3 1    ;  27.418 CH      (H 1.635)
+MULT 14 C 3 3    ;  25.710 CH3     (H 1.133, d)
+MULT 15 C 3 3    ;  23.324 CH3     (H 0.911, d)
+MULT 16 C 3 3    ;  16.174 CH3     (H 1.211, d)
+MULT 17 C 3 3    ;  15.104 CH3     (H 0.670, s)
+MULT 18 N 3 0    ; N, no H (H budget closes at 25 H all on carbon)
+MULT 19 O 2 0    ; sp2 O -- pairs with the 5 sp2 carbons to give an EVEN sp2 count (6)
+MULT 20 O 3 0    ; sp3 O, no H
+MULT 21 O 3 0    ; sp3 O, no H
+;
+; --- HSQC (ALL HSQC before ANY HMBC) --- 13 lines, unchanged
+HSQC 3 3
+HSQC 5 5
+HSQC 6 6
+HSQC 7 7
+HSQC 8 8
+HSQC 9 9
+HSQC 10 10
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+;
+; --- COSY (experimental 3J H-H) --- 5 lines, unchanged
+COSY 3 5         ; H7.637 / H5.901  sp2 ortho pair J=7.6
+COSY 6 16        ; H4.143 / H1.211  O-CH-CH3 J=6.5
+COSY 12 14       ; H2.586 / H1.133  CH-CH3 J=5.8
+COSY 13 15       ; H1.635 / H0.911  CH-CH3 J=6.4
+COSY 8 12        ; H2.021 / H2.586  the J=11.4 d has exactly one vicinal partner
+;
+; --- HMBC batch 1 carried forward from iteration 1 (5) ---
+HMBC 1 5         ; 165.906 <- H5.901  (I  5.34 M)
+HMBC 2 3         ; 160.112 <- H7.637  (I  5.75 M)
+HMBC 2 8         ; 160.112 <- H2.021  (I  5.77 M)
+HMBC 4 8         ; 111.058 <- H2.021  (I  6.77 M)  strongest sp2 correlation
+HMBC 11 17       ;  37.760 <- H0.670  (I 54.04 M)
+;
+; --- HMBC batch 2 carried forward from iteration 2 (33 of the 34) ---
+HMBC 1 3         ; 165.906 <- H7.637  (I  1.55 M)  KEPT (unlike h3col)
+; [RELAXED IN THIS VARIANT] HMBC 4 3   ; 111.058 <- H7.637 (I 1.55 M)
+;   REMOVED as the solution-excluding 4J artefact. Two independent routes agree:
+;   (i) DA exhaustive enumeration of all 360 topologies (60 six-cycles of
+;       {C1..C5,N} x 6 exocyclic assignments) holding only hard evidence gives
+;       MINIMUM VIOLATIONS = 1 over EVERY possible six-ring -- ZERO topologies
+;       satisfy all 39 iteration-2 constraints. Leave-one-out: dropping `4 3`
+;       restores a valid, chemically sane ring; dropping `1 8` restores only a
+;       poor N-imide/lactim-ether ring; dropping `1 6` restores NOTHING.
+;   (ii) The iteration-3 experiments: `1 6` alone (control) gave 6 solutions,
+;       none with the ether; the ether family appeared only once the H7.637
+;       degenerate pair was relaxed (h3col).
+;   Measured basis: the H7.637 doublet column integrates (each correlation is
+;   detected on ONE line only, so multiplet summation changes nothing here)
+;   C2 5.75 / C5 3.17 / C1 1.55 / C4 1.55 -> cliff to 0.15. The two 1.55 M rows
+;   are an exact dead heat and cannot be discriminated by intensity; topology
+;   decides, and topology says C4 is the 4J.
+HMBC 3 5         ; 134.990 <- H5.901  (I  5.25 M)  sp2 ortho pair
+HMBC 4 5         ; 111.058 <- H5.901  (I  6.26 M)
+HMBC 5 3         ; 101.051 <- H7.637  (I  3.17 M)  sp2 ortho pair
+HMBC 6 17        ;  87.899 <- H0.670  (I 54.90 M)  CH3-17 hub -> C11 substituent
+HMBC 6 16        ;  87.899 <- H1.211  (I 34.40 M)  2J CH3-16 on C6
+HMBC 6 8         ;  87.899 <- H2.021  (I  6.52 M)
+HMBC 8 17        ;  50.943 <- H0.670  (I 56.31 M)  CH3-17 hub -> C11 substituent
+HMBC 8 14        ;  50.943 <- H1.133  (I 39.22 M)
+HMBC 11 16       ;  37.760 <- H1.211  (I 24.81 M)
+HMBC 11 8        ;  37.760 <- H2.021  (I  7.17 M)  2J, C8 on quaternary C11
+HMBC 12 14       ;  29.381 <- H1.133  (I 34.35 M)  2J CH3-14 on C12
+HMBC 12 8        ;  29.381 <- H2.021  (I  5.97 M)
+HMBC 13 15       ;  27.418 <- H0.911  (I 29.30 M)  2J CH3-15 on C13
+HMBC 14 8        ;  25.710 <- H2.021  (I  6.84 M)
+HMBC 14 12       ;  25.710 <- H2.586  (I  2.13 M)
+HMBC 17 8        ;  15.104 <- H2.021  (I  6.21 M)
+HMBC 17 6        ;  15.104 <- H4.135  (I  4.20 M)
+;
+; --- KEPT: the 115-sigma row reclassified by the DA at iteration 1 ---
+HMBC 1 8         ; 165.906 <- H2.021  (I  5.11 M) 464 sigma on the raw matrix.
+; H2.021 column vs sigma=0.011 M: C11 650s, C14 620s, C4 614s, C6 592s, C17 564s,
+; C12 541s, C2 524s, C1 464s | then C9/10 137s, C5 103s, C3 86s. C1 sits inside
+; the ACCEPTED tier with a 3.4x cliff below it. The genuine 4J artefacts are
+; C3 and C5, which remain EXCLUDED.
+;
+; --- Grouped notation, MANDATORY for the unresolvable {C9,C10} f1 pair (4) ---
+; HMBC f1 digital resolution is 4.36 pts/ppm; C9 46.873 and C10 46.490 are ~1.7 pts
+; apart and CANNOT be separated. Every correlation landing on that pair is grouped.
+HMBC (9 10) 17   ;  46.9 <- H0.670  (I 49.94 M) ratio favours C9, but not resolvable
+HMBC (9 10) 14   ;  46.5 <- H1.133  (I 33.39 M) ratio favours C10, but not resolvable
+HMBC (9 10) 15   ;  46.9/46.5 <- H0.911 (I 21.85 / 21.18 M) present on BOTH f1 rows
+HMBC (9 10) 6    ;  46.9 <- H4.143  (I  3.46 M)
+;
+; --- Well-resolved batch-2 rows (9) ---
+HMBC 8 6         ;  50.943 <- H4.143  (I 2.82 M)
+HMBC 8 12        ;  50.943 <- H2.586  (I 2.14 M)
+HMBC 16 6        ;  16.174 <- H4.143  (I 0.94 M)  2J
+HMBC 13 9        ;  27.418 <- H0.706  (I 3.62 M)
+HMBC 13 10       ;  27.418 <- H0.630  (I 3.49 M)
+HMBC 12 10       ;  29.381 <- H0.630  (I 4.01 M)
+HMBC 15 10       ;  23.324 <- H0.630  (I 2.08 M)
+HMBC 15 9        ;  23.324 <- H0.706  (I 1.30 M)
+HMBC 14 10       ;  25.710 <- H0.630  (I 2.20 M)
+;
+; --- KEPT and VINDICATED: HMBC 1 6 ---
+HMBC 1 6         ; 165.906 <- H4.143.
+; Iteration 2 recorded this as 0.93 M / ~85 sigma and nominated it as first
+; removal candidate. BOTH were wrong. H6 is a QUARTET (J=6.5 Hz) and its
+; intensity is split across its lines: the raw matrix holds f1 165.848 at
+; f2 4.1475 (0.93 M, 84s), 4.1309 (0.84 M, 76s) and 4.1600 (0.19 M, 17s)
+; => INTEGRATED 1.96 M, ~178 sigma. That is ABOVE both 1.55 M rows of the
+; H7.637 column, i.e. NOT bottom tier. It is also the only correlation tying
+; the aliphatic half to the sp2 half through an oxygen (H6-C6-O-C1 = exactly 3
+; bonds). The iteration-3 control removed it ALONE and got 6 solutions, none
+; containing the ether -- experimental proof it was never the excluder.
+; GENERAL RULE now applied throughout: sum multiplet intensity across all lines
+; before sigma-tiering, or every multiplet-borne correlation is under-ranked.
+;
+; --- NEW (batch 3): the 285-sigma row lost in curation (1) ---
+HMBC 11 6        ;  37.760 <- H4.143.
+; Recovered by re-auditing the RAW 400-peak matrix analysis/peaks/hmbc.json:
+; f1 37.918 / f2 4.1309, 3.14 M, SNR 285, plus a 0.08 M partner line at
+; f2 4.1558 => 3.22 M integrated. It is the 3rd-strongest row of the H4.143
+; column (4.20 / 3.46 / 3.22 / 2.82 / 1.96 / 0.94 M), i.e. ABOVE the already-
+; accepted 2.82 M `8 6` row, and it is ABSENT FROM curated_hmbc.csv ENTIRELY.
+; f1 assignment unambiguous: the nearest other carbon to 37.760 is 29.381,
+; 8.4 ppm (36 digital points) away. Clean 2J C6-C11.
+;
+; EXPLICITLY EXCLUDED (do not silently re-add):
+;   HMBC 3 8  (134.990 <- H2.021, 0.94 M,  86 sigma)  -- genuine 4J artefact
+;   HMBC 5 8  (101.051 <- H2.021, 1.13 M, 103 sigma)  -- genuine 4J artefact
+;   HMBC 6 9 / 11 9 (87.899 & 37.760 <- H0.706) -- H0.706 overlaps the CH3-17
+;      singlet at 0.670 whose C6/C11 correlations are 54.90/54.04 M. NOTE from the
+;      iteration-4 raw re-audit: these two curated rows (2.44 / 2.74 M) have NO
+;      counterpart at all in the >=5 sigma raw peak list between f2 0.700-0.723;
+;      the only real peaks in that region are at f2 0.6867/0.6908. Exclusion stands.
+;   HMBC 13 17 (27.418 <- H0.670, 3.55 M) -- true 4J (H17-C17-C11-C9-C13).
+;   HMBC 17 9  (C17 15.180 <- f2 0.6867, 4.97 M, 451 sigma) -- FOUND in the raw
+;      re-audit and DELIBERATELY NOT ADDED: its f1 is the proton's OWN carbon
+;      (C17 carries the 0.670 singlet) and its f2 is 0.017 ppm from that singlet,
+;      i.e. textbook diagonal / 1J-residual geometry. It is also information-free:
+;      C11's substituent set is already fully fixed by the H0.670 hub.
+;   HMBC 8 5   (C8 51.009 <- H5 5.9070, 0.86 M, 78 sigma) -- FOUND in the raw
+;      re-audit, missing from the curated table, and DELIBERATELY NOT ADDED:
+;      it is the bottom of the H5 column below a 6x cliff (6.26 / 5.34 / 5.25 ->
+;      0.86 -> 0.20) and sits BELOW both rows already excluded here as genuine
+;      4J (0.94 M / 86s and 1.13 M / 103s). Adding it would be inconsistent.
+;
+; --- Ring exclusion (MANDATORY, persist in every iteration) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

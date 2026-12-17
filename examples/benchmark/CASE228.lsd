@@ -1,0 +1,167 @@
+; Ailsa benchmark, dataset CASE228, C21H24N4O2
+; NMR data: nmrXiv study S715 (https://nmrxiv.org/S715); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_06); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 37 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; C21H24N4O2  DBE 12.  21 C: 6 Cq (one NOT OBSERVED, atom 6, no shift), 10 CH,
+; 4 CH2, 1 CH3.  H budget 21 C-H + 3 NH = 24 = formula EXACT.
+; sp2 inventory: C1-C15 (15) + N23 (1) + O26,O27 (2) = 18  -> EVEN, OK.
+; ITERATION 1 = timeout 900 s.  ITERATION 2 = 17684 solutions.
+; ITERATION 3 = phenyl ring + COSY-proven skeletons -> 1799 solutions (-89.8%).
+; ITERATION 4 = close the ortho-fused benzo ring (order derived exhaustively)
+;               and REMOVE HMBC rank 33 -> 205 solutions (-88.6%).
+; ITERATION 5 = fix the N-alkylation site: BOND 22 17 + BOND 22 3 -> 70 (-65.9%).
+; ITERATION 6 = close the phenylalaninamide backbone: BOND 1 16 (forced by
+;               rank 11 given BOND 4 18 + BOND 16 18) and BOND 16 24 (forced by
+;               the NH doublet J=7.3 / COSY 4.93<->7.51).
+; ---------------------------------------------------------------------------
+;
+; --- carbons: sp2 quaternary ---
+MULT 1 C 2 0     ; 173.11 Cq  carbonyl
+MULT 2 C 2 0     ; 162.84 Cq  sp2 (C=O / C=N / C-O ambiguous - left open)
+MULT 3 C 2 0     ; 140.86 Cq  aromatic (N-CH2 HMBC target, KEY)
+MULT 4 C 2 0     ; 136.76 Cq  monosubstituted-phenyl ipso
+MULT 5 C 2 0     ; 136.17 Cq  aromatic (2nd ring)
+MULT 6 C 2 0     ; UNOBSERVED Cq - declared, no shift constraint
+; --- carbons: aromatic CH ---
+MULT 7 C 2 1     ; 129.45 CH  phenyl ortho a
+MULT 8 C 2 1     ; 129.45 CH  phenyl ortho b
+MULT 9 C 2 1     ; 128.74 CH  phenyl meta a
+MULT 10 C 2 1    ; 128.74 CH  phenyl meta b
+MULT 11 C 2 1    ; 127.04 CH  phenyl para
+MULT 12 C 2 1    ; 126.74 CH  2nd ring
+MULT 13 C 2 1    ; 122.79 CH  2nd ring
+MULT 14 C 2 1    ; 122.49 CH  2nd ring (H 8.30 d J=8.0)
+MULT 15 C 2 1    ; 109.38 CH  2nd ring, upfield (ortho to N)
+; --- carbons: sp3 ---
+MULT 16 C 3 1    ; 53.81  CH   alpha-CH (H 4.93)
+MULT 17 C 3 2    ; 49.23  CH2  N-CH2 (H 4.37 t)
+MULT 18 C 3 2    ; 37.86  CH2  benzylic (H 3.30/3.25)
+MULT 19 C 3 2    ; 31.70  CH2  butyl C2'
+MULT 20 C 3 2    ; 20.02  CH2  butyl C3'
+MULT 21 C 3 3    ; 13.66  CH3  butyl C4' (H 0.96 t)
+; --- heteroatoms ---
+MULT 22 N 3 0    ; pyrrole-type / trisubstituted N, 0H (N-alkylated: bears C17)
+MULT 23 N 2 0    ; sp2 N (C=N), 0H
+MULT 24 N 3 1    ; NH, 1H  -> exchangeable 7.51 (d, J=7.3), COSY to alpha-CH
+MULT 25 N 3 2    ; NH2, 2H -> exchangeable 6.06 + 5.37 (mutually uncoupled br s)
+MULT 26 O 2 0    ; carbonyl O
+MULT 27 O 2 0    ; sp2 O
+;
+; --- HSQC (ALL HSQC before ANY HMBC) ---
+HSQC 7 7
+HSQC 8 8
+HSQC 9 9
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+HSQC 21 21
+HSQC 24 24    ; declares H on N24 (exchangeable 7.51) - required before any HMBC ? 24
+;
+; --- COSY: genuine peak data (COSY-proven spin systems) ---
+COSY 20 21    ; 1.35 <-> 0.96  butyl CH2-CH3
+COSY 19 20    ; 1.92 <-> 1.35  butyl CH2-CH2
+COSY 19 17    ; 1.92 <-> 4.37  butyl CH2-NCH2
+COSY 16 18    ; 4.93 <-> 3.30/3.25  alpha-CH - benzylic CH2
+COSY 16 24    ; 4.93 <-> 7.51  alpha-CH - NH   (KEY: NH sits on C16)
+COSY 13 14    ; 7.28 <-> 8.30  aromatic ortho, 2nd ring
+; --- COSY: aromatic equivalence pairs (lucy detect aromatic-cosy) ---
+COSY 8 9 3 3     ; aromatic CH pair equivalence  ; equiv-pair
+COSY 7 10 3 3    ; aromatic CH pair equivalence  ; equiv-pair
+;
+; --- HMBC batch 1 (carried forward verbatim) ---
+HMBC 3 17        ; rank 15 KEY  H 4.37 (N-CH2) -> C 140.86
+HMBC 1 16        ; rank 17      H 4.93 (alpha-CH) -> C 173.11
+HMBC 2 16        ; rank 29 KEY  H 4.93 (alpha-CH) -> C 162.84
+HMBC 1 18        ; rank 11      H 3.30 (benzylic) -> C 173.11
+HMBC (4 5) 18    ; rank 5       H 3.30 (benzylic) -> C 136.76 (F1 cannot separate 136.76/136.17)
+; --- HMBC batch 2 (carried forward verbatim) ---
+HMBC 19 21       ; rank 1   H 0.96 (CH3) -> C 31.70
+HMBC 20 21       ; rank 2   H 0.96 (CH3) -> C 20.02
+HMBC 20 17       ; rank 4   H 4.37 (NCH2) -> C 20.02
+HMBC 19 17       ; rank 7   H 4.37 (NCH2) -> C 31.70
+HMBC 17 19       ; rank 14  H 1.92 -> C 49.23
+HMBC 19 20       ; rank 16  H 1.35 -> C 31.70
+HMBC 20 19       ; rank 19  H 1.92 -> C 20.02
+HMBC 21 19       ; rank 20  H 1.92 -> C 13.66
+HMBC 21 20       ; rank 22  H 1.35 -> C 13.66
+HMBC 17 20       ; rank 24  H 1.35 -> C 49.23
+HMBC 16 18       ; rank 6   H 3.30 (benzylic) -> C 53.81
+HMBC 18 16       ; rank 18  H 4.93 (alpha-CH) -> C 37.86
+HMBC (4 5) 16    ; rank 26  H 4.93 (alpha-CH) -> C 136.76 (grouped 136.76/136.17)
+HMBC (7 8 9 10) 18   ; rank 3  H 3.30 (benzylic) -> C 129.45 (grouped 129.45/128.74)
+HMBC 15 13       ; rank 8   H 7.28 -> C 109.38 (2nd ring)
+HMBC (11 12) 14  ; rank 9   H 8.30 -> C 126.74 (grouped 126.74/127.04)
+HMBC 3 14        ; rank 10  H 8.30 -> C 140.86 (ring-fusion Cq)
+; HMBC (13 14) 24  ; rank 33 -- REMOVED at it04, see inventory "constraints_removed"
+HMBC 2 24        ; rank 36  NH 7.51/7.55 -> C 162.84
+;
+; --- bond constraints ---
+BOND 1 26        ; C=O at 173.11 (carbonyl exception: Cq + 160-220 ppm + amide context + O in formula)
+; --- BATCH 3 (new, it03): monosubstituted phenyl ring, closed explicitly ---
+; ordering ipso(4)-ortho(7)-meta(10)-para(11)-meta(9)-ortho(8)-ipso(4).
+; NOTE (LSD semantics, verified by error 283 on the first attempt): an explicit
+; range on COSY counts H...H bonds, so "COSY 8 9 3 3" ASSERTS H8-C8-C9-H9, i.e.
+; C8 and C9 are DIRECTLY BONDED (ortho), not para.  The ring order above is the
+; unique one consistent with the two ELIM-immune equiv-pairs (8 9) and (7 10).
+BOND 4 7
+BOND 7 10
+BOND 10 11
+BOND 11 9
+BOND 9 8
+BOND 8 4
+BOND 4 18        ; ipso - benzylic CH2 (rank 5 2J SNR 57.8 + rank 3 3J SNR 106.9 + ranks 28/31 reciprocal)
+; --- BATCH 3: COSY-proven carbon skeletons ---
+BOND 16 18       ; alpha-CH - benzylic CH2 (COSY 4.93/3.30 + 4.93/3.25 + 2J HMBC ranks 6, 18)
+BOND 17 19       ; N-CH2 - butyl C2' (COSY 4.37/1.92 + 2J HMBC ranks 7, 14)
+BOND 19 20       ; butyl C2' - C3'  (COSY 1.92/1.35 + 2J HMBC ranks 16, 19)
+BOND 20 21       ; butyl C3' - CH3  (COSY 1.35/0.96 + 2J HMBC ranks 2, 22)
+; --- BATCH 4 (new, it04): ortho-fused benzo ring, closed explicitly ---
+; C5(136.17)-C14(122.49)-C13(122.79)-C12(126.74)-C15(109.38)-C3(140.86)-C5
+; unique ordering surviving: H8.30 = d J=8.0 (one ortho CH); COSY 13-14 and
+; 13-(7.42); rank 8 / 9 / 10 all as 3J.  C15 (109.38, upfield) ends up ortho to
+; C3 (140.86), the N-CH2 HMBC target -> consistent with a CH ortho to an
+; N-substituted ring-fusion carbon.
+BOND 5 14
+BOND 14 13
+BOND 13 12
+BOND 12 15
+BOND 15 3
+BOND 3 5
+; --- BATCH 5 (new, it05): N-alkylation site ---
+BOND 22 17       ; N22 - N-CH2 (49.23/4.37 t; too upfield for O-CH2, too downfield for C-CH2-C;
+                 ; N22 is the only N with a free valence and no H)
+BOND 22 3        ; N22 - C3 (140.86): rank 15 KEY 3J H4.37 -> 140.86 is H-C17-N22-C3
+; --- BATCH 6 (new, it06): phenylalaninamide backbone ---
+BOND 1 16        ; C=O(173.11) - alpha-CH.  FORCED: rank 11 (H3.30 -> 173.11, SNR 37.7)
+                 ; can only reach C1 through C16, since C18's other neighbour C4 and
+                 ; C4's neighbours C7/C8 are all already fixed and are not 173.11.
+BOND 16 24       ; alpha-CH - NH.  FORCED: NH 7.51 is a d, J = 7.3 Hz with the alpha-CH
+                 ; at 4.93 as its sole COSY partner -> 3-bond H-N-C-H vicinal coupling.
+;
+; --- heteroatom-neighbour constraint (it06): N25 and O27 each need a C neighbour ---
+; N25: 6.06 + 5.37 are two INEQUIVALENT, mutually uncoupled 1H broad singlets
+;      -> restricted rotation -> N25 sits on an sp2 carbon, not on a nitrogen.
+; O27: sp2, 0H -> doubly bonded; its only non-carbon option is N23, which (being
+;      declared sp2 0H) would make a C-nitroso group - unsupported by any datum.
+LIST L1 25 27
+ELEM L2 C
+PROP L1 1 L2
+;
+; --- ring exclusion (MUST persist across ALL iterations) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

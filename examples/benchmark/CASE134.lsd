@@ -1,0 +1,117 @@
+; Ailsa benchmark, dataset CASE134, C16H12O5
+; NMR data: nmrXiv study S1313 (https://nmrxiv.org/S1313); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 2 constitution(s); the published structure is among them.
+;
+; FORM C16H12O5
+; DBE 11 = 1 C=O + 6 C=C + 4 rings (tetracyclic)
+;
+; --- atom status: 16 C (0 CH3, 2 CH2, 5 CH, 9 Cq) + 5 O ---
+; index by decreasing 13C shift; O follow
+MULT 1 C 2 0     ; 179.350 Cq  conjugated C=O
+MULT 2 C 2 0     ; 162.150 Cq  O-substituted (ring A)
+MULT 3 C 2 0     ; 158.940 Cq
+MULT 4 C 2 0     ; 157.679 Cq  O-substituted, ether C (ring A)
+MULT 5 C 2 0     ; 152.343 Cq
+MULT 6 C 2 0     ; 151.522 Cq  CRUX carbon - no O available
+MULT 7 C 2 1     ; 130.525 CH  H 7.807 d 8.8
+MULT 8 C 2 0     ; 126.021 Cq
+MULT 9 C 2 1     ; 117.498 CH  H 6.320 s
+MULT 10 C 2 1    ; 110.815 CH  H 6.566 dd 8.8,2.2
+MULT 11 C 2 0    ; 110.793 Cq  ring A ipso (overlaps C10 in F1)
+MULT 12 C 2 1    ; 104.055 CH  H 7.104 s
+MULT 13 C 2 1    ; 102.816 CH  H 6.355 d 2.2
+MULT 14 C 3 0    ; 74.179  Cq  sp3 oxygenated quaternary
+MULT 15 C 3 2    ; 72.904  CH2 O-CH2, AB J=11.7 (4.458/4.007)
+MULT 16 C 3 2    ; 39.500  CH2 AB J=18.6 (2.864/2.836)
+MULT 17 O 2 0    ; carbonyl oxygen (sp2)
+MULT 18 O 3 0    ; ether oxygen
+MULT 19 O 3 1    ; OH, H 10.369
+MULT 20 O 3 1    ; OH, H 5.657 (tertiary, on C14)
+MULT 21 O 3 1    ; OH, H 9.158
+;
+; sp2 atom count = 13 C (1-13) + 1 O (17) = 14  -> EVEN  OK
+; H budget = 5 CH + 2x2 CH2 = 9 C-bound + 3 OH = 12  -> C16H12O5  OK
+;
+; --- HSQC one-bond correlations (ALL HSQC BEFORE ANY HMBC) ---
+HSQC 7 7         ; 130.525 / 7.807
+HSQC 9 9         ; 117.498 / 6.320
+HSQC 10 10       ; 110.815 / 6.566
+HSQC 12 12       ; 104.055 / 7.104
+HSQC 13 13       ; 102.816 / 6.355
+HSQC 15 15       ; 72.904  / 4.458 + 4.007 (diastereotopic, same H index)
+HSQC 16 16       ; 39.500  / 2.864 + 2.836 (diastereotopic, same H index)
+HSQC 19 19       ; defines exchangeable H19 on O19 (OH 10.369)
+HSQC 20 20       ; defines exchangeable H20 on O20 (OH 5.657)
+HSQC 21 21       ; defines exchangeable H21 on O21 (OH 9.158)
+;
+; --- easily deduced bonds (direct HMBC / HSQC connectivity evidence) ---
+BOND 1 17        ; C=O  carbonyl exception (Cq + 179.35 ppm + O in formula + DBE)
+BOND 14 15       ; H4.458/H4.007 2J -> 74.179 (SNR 171/37)
+BOND 14 16       ; H2.850 2J -> 74.179 (SNR 169)
+BOND 14 20       ; OH 5.657 3J -> 72.904 / 151.522 / 39.500 = the 3 C-neighbours of C14
+BOND 15 18       ; O-CH2: pure AB, no vicinal H, delta_C 72.9
+BOND 4 18        ; H4.458 3J -> 157.679 (SNR 201) = H-C15-O-C4
+;
+; --- COSY (genuine 3J vicinal, peak data) ---
+COSY 7 10        ; H7.807 <-> H6.566 ortho, J = 8.8 Hz (SNR 771)
+;
+; --- COSY batch 2: 4J with EXPLICIT bond range (legal, ELIM-immune) ---
+COSY 13 10 4 4   ; H6.355 <-> H6.566 meta 4J, J = 2.2 Hz (SNR 4594/7241, strongest COSY)
+COSY 16 9 4 4    ; H2.850 <-> H6.320 benzylic 4J (SNR 1368/1729)
+;
+; --- HMBC batch 1: 5 highest-SNR HIGH-confidence, no 1J artifacts, no 4J suspects ---
+HMBC 3 12        ; H 7.104 -> C 158.940  SNR 420
+HMBC 1 12        ; H 7.104 -> C 179.350  SNR 386
+HMBC 4 7         ; H 7.807 -> C 157.679  SNR 295
+HMBC 5 12        ; H 7.104 -> C 152.343  SNR 290
+HMBC 2 7         ; H 7.807 -> C 162.150  SNR 259
+;
+; --- HMBC batch 2a: CRUX correlations pinning C6/151.522 to the C14 sp3 cluster ---
+HMBC 6 15        ; H 4.458 -> C 151.522  SNR 149
+HMBC 6 20        ; OH 5.657 -> C 151.522 SNR 58
+HMBC 6 16        ; H 2.850 -> C 151.522  SNR 51
+;
+; --- HMBC batch 2b: OH-proton long-range (H19 / H20 / H21) ---
+HMBC 13 19       ; OH 10.369 -> C 102.816  SNR 64
+HMBC (10 11) 19  ; OH 10.369 -> C 110.804  SNR 60  (unresolved C10/C11 - grouped)
+HMBC 2 19        ; OH 10.369 -> C 162.150  SNR 36
+HMBC 12 21       ; OH 9.158 -> C 104.055   SNR 177
+HMBC 5 21        ; OH 9.158 -> C 152.343   SNR 76
+HMBC 1 21        ; OH 9.158 -> C 179.350   SNR 61
+HMBC 15 20       ; OH 5.657 -> C 72.904    SNR 104
+HMBC 16 20       ; OH 5.657 -> C 39.500    SNR 16
+;
+; --- HMBC batch 2c: remaining HIGH/MED aromatic + benzylic rows ---
+HMBC 6 7         ; H 7.807 -> C 151.522  SNR 133
+HMBC 8 12        ; H 7.104 -> C 126.021  SNR 48
+; HMBC 2 12      ; H 7.104 -> C 162.150 SNR 23 - REMOVED: proven sole zero-solution
+;                ; blocker by leave-one-out bisect (drop it alone -> 2 solutions).
+;                ; Topologically unsatisfiable: C2 is a ring-A carbon, H12 is on the
+;                ; second ring, >3 bonds apart under every ring-A layout consistent
+;                ; with COSY 7 10 / 13 10 and the OH-HMBC network. 4J/tail artifact -
+;                ; 162.150 already flagged twice as an artifact generator
+;                ; (2.850->162.150, 6.566->162.150 both excluded by DA).
+HMBC 13 10       ; H 6.566 -> C 102.816  SNR 79
+HMBC 4 13        ; H 6.355 -> C 157.679  SNR 82
+HMBC 2 13        ; H 6.355 -> C 162.150  SNR 60
+HMBC 8 9         ; H 6.320 -> C 126.021  SNR 173
+HMBC 5 9         ; H 6.320 -> C 152.343  SNR 123
+HMBC 16 9        ; H 6.320 -> C 39.500   SNR 59
+HMBC 4 15        ; H 4.458 -> C 157.679  SNR 201
+HMBC 3 16        ; H 2.850 -> C 158.940  SNR 295
+HMBC 8 16        ; H 2.850 -> C 126.021  SNR 91
+HMBC 9 16        ; H 2.850 -> C 117.498  SNR 86
+;
+; --- HMBC batch 2d: the unresolved 110.804 F1 row, remaining protons ---
+HMBC 11 10       ; H 6.566 -> C 110.804  SNR 157; H10 sits on C10 so this row can only
+; be expressed as C11 (grouping would be a 1J artifact)
+HMBC (10 11) 13  ; H 6.355 -> C 110.804  SNR 186  (unresolved C10/C11 - grouped)
+HMBC (10 11) 7   ; H 7.807 -> C 110.804  SNR 35   (unresolved C10/C11 - grouped)
+;
+; --- ring exclusion (MANDATORY, persists across all iterations) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+EXIT

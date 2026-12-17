@@ -1,0 +1,185 @@
+; Ailsa benchmark, dataset CASE62, C22H29NO2
+; NMR data: nmrXiv study S1554 (https://nmrxiv.org/S1554); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_06c); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 12 constitution(s); the published structure is among them.
+;
+;
+; CASE62  C22H29NO2  MW 339.5  DBE 9
+; Iteration 5 (REVISED) = iteration 5 minus the 5 weakest HMBC (rel <= 0.20) plus the two
+; methyl-singlet BONDs, ELIM 2.  Supersedes iteration_05/ (whose unique solution violated
+; the dH 0.966 singlet).
+; Iteration 3 (37 HMBC + ELIM 1 0) -> 536 solutions in ~25 s.  Iteration 4 adds batch 3 (12
+; correlations, chiefly the alkene C142.25/C123.44 anchors) keeping ELIM at rung 1.
+; Iteration 2 (37 HMBC + 8 BOND, no ELIM) -> "No solution found" (clean exit) => over-constrained.
+; Iteration 3 = iteration 2 verbatim + ELIM 1 0 (first rung of the documented ELIM escalation).
+; Iteration 1 (7 HMBC + pyridine ring only) TIMED OUT at 600 s with 0 solutions emitted
+; -> severely under-constrained; batch 2 is deliberately large (30 correlations) to make the
+;    search tractable.  All iteration-1 constraints copied forward verbatim from
+;    analysis/iteration_01/compound.lsd (read from FILE, not memory).
+;
+; sp2 bookkeeping: 7 sp2 C (atoms 1-7) + 1 sp2 pyridine N (atom 23) = 8 -> EVEN
+; H budget: 2 CH3 (6) + 6 CH2 (12) + 9 CH (9) = 27 on C, + 2 OH (2) = 29 -> matches C22H29NO2
+;
+; Atom definitions (index : dC : assignment)
+MULT  1 C 2 0    ; 167.56 Cq sp2  pyridine C2
+MULT  2 C 2 1    ; 146.02 CH sp2  pyridine C6   dH 8.303 d 4.0
+MULT  3 C 2 0    ; 142.25 Cq sp2  trisubstituted alkene
+MULT  4 C 2 1    ; 137.87 CH sp2  pyridine C4   dH 7.775 d 8.0
+MULT  5 C 2 0    ; 131.96 Cq sp2  pyridine C3
+MULT  6 C 2 1    ; 123.44 CH sp2  alkene CH     dH 5.613
+MULT  7 C 2 1    ; 120.34 CH sp2  pyridine C5   dH 7.058 dd 8.0/4.5
+MULT  8 C 3 1    ;  78.22 CH sp3  carbinol O-CH dH 4.009
+MULT  9 C 3 1    ;  71.35 CH sp3  carbinol O-CH dH 3.635
+MULT 10 C 3 1    ;  55.31 CH sp3                dH 2.589
+MULT 11 C 3 0    ;  47.63 Cq sp3
+MULT 12 C 3 1    ;  45.29 CH sp3                dH 1.505
+MULT 13 C 3 2    ;  42.82 CH2 sp3               dH 2.411 / 2.209
+MULT 14 C 3 0    ;  41.85 Cq sp3
+MULT 15 C 3 2    ;  39.46 CH2 sp3               dH 2.310 / 1.613
+MULT 16 C 3 1    ;  33.70 CH sp3                dH 2.094
+MULT 17 C 3 2    ;  31.68 CH2 sp3               dH 2.101 / 2.012
+MULT 18 C 3 2    ;  31.65 CH2 sp3               dH 1.803 / 1.613
+MULT 19 C 3 2    ;  28.35 CH2 sp3               dH 2.132 / 1.708
+MULT 20 C 3 2    ;  22.16 CH2 sp3               dH 1.689 / 1.511
+MULT 21 C 3 3    ;  19.40 CH3 sp3               dH 0.966 s
+MULT 22 C 3 3    ;  15.01 CH3 sp3               dH 1.213 s
+MULT 23 N 2 0    ; pyridine-type ring N, no N-H
+MULT 24 O 3 1    ; hydroxyl O
+MULT 25 O 3 1    ; hydroxyl O
+
+; Direct C-H correlations (HSQC) -- 17 protonated carbons
+HSQC  2  2
+HSQC  4  4
+HSQC  6  6
+HSQC  7  7
+HSQC  8  8
+HSQC  9  9
+HSQC 10 10
+HSQC 12 12
+HSQC 13 13
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+HSQC 21 21
+HSQC 22 22
+
+; ---- HMBC BATCH 1 (carried forward from iteration_01) ----
+HMBC  1 22           ; dH 1.213 (CH3 15.01) -> C 167.56  rel 1.00
+HMBC  8 22           ; dH 1.213 (CH3 15.01) -> C  78.22  rel 0.85
+HMBC 11 22           ; dH 1.213 (CH3 15.01) -> C  47.63  rel 0.92 (2J anchor)
+HMBC 10 21           ; dH 0.966 (CH3 19.40) -> C  55.31  rel 1.00
+HMBC (13 14 15) 21   ; dH 0.966 (CH3 19.40) -> F1 blob A {42.82,41.85,39.46} rel 0.97
+HMBC 10  4           ; dH 7.775 (pyridine H4) -> C 55.31 rel 0.33 (3J)
+HMBC  5 10           ; dH 2.589 (CH 55.31) -> C 131.96   rel 0.52 (2J)
+
+; ---- HMBC BATCH 2 (new, 30 correlations) ----
+; dH 4.009 column (C 78.22, atom 8)
+HMBC  1  8           ; -> C 167.56  rel 0.58
+HMBC 19  8           ; -> C  28.35  rel 0.31
+HMBC 22  8           ; -> C  15.01  rel 1.00
+; dH 2.589 column (C 55.31, atom 10)
+HMBC  1 10           ; -> C 167.56  rel 0.90
+HMBC (13 14 15) 10   ; -> F1 blob A {42.82,41.85,39.46} rel 0.96
+HMBC (17 18) 10      ; -> F1 blob B {31.68,31.65} rel 1.00
+HMBC 21 10           ; -> C  19.40  rel 0.67
+; dH 2.132 / 1.708 column (C 28.35, atom 19)
+HMBC  8 19           ; -> C  78.22  rel 1.00 / 0.95
+HMBC 10 19           ; -> C  55.31  rel 0.33
+HMBC 11 19           ; -> C  47.63  rel 0.96 / 1.00
+HMBC 20 19           ; -> C  22.16  rel 0.60 / 0.43
+HMBC (13 14 15) 19   ; -> F1 blob A (peak at 39.46) rel 0.42
+; dH 1.689 column (C 22.16, atom 20)
+HMBC  8 20           ; -> C  78.22  rel 0.73
+HMBC 11 20           ; -> C  47.63  rel 1.00
+HMBC 19 20           ; -> C  28.35  rel 0.38
+; dH 2.094 column (C 33.70, atom 16)
+HMBC 10 16           ; -> C  55.31  rel 0.99
+HMBC 12 16           ; -> C  45.29  rel 0.94
+HMBC (13 14 15) 16   ; -> F1 blob A (peak at 41.85) rel 0.55
+; dH 2.012 column (C 31.68, atom 17)
+HMBC  9 17           ; -> C  71.35  rel 0.52
+HMBC (13 14 15) 17   ; -> F1 blob A (peak at 41.85) rel 1.00
+; dH 2.411 / 2.209 column (C 42.82, atom 13)
+HMBC  9 13           ; -> C  71.35  rel 1.00
+HMBC (17 18) 13      ; -> F1 blob B {31.68,31.65} rel 0.58
+HMBC (14 15) 13      ; -> blob A MINUS self carbon 13 (1J-artefact guard) rel 0.89
+; dH 2.310 column (C 39.46, atom 15)
+HMBC  9 15           ; -> C  71.35  rel 1.00
+HMBC (13 14) 15      ; -> blob A MINUS self carbon 15 (1J-artefact guard) rel 0.68
+; dH 1.803 column (C 31.65, atom 18)
+HMBC  6 18           ; -> C 123.44  rel 1.00
+HMBC 16 18           ; -> C  33.70  rel 0.63
+; dH 1.505 column (C 45.29, atom 12)
+HMBC 20 12           ; -> C  22.16  rel 0.62
+; dH 5.613 column (C 123.44, atom 6)
+HMBC (13 14 15) 6    ; -> F1 blob A (peak at 42.82) rel 1.00
+HMBC 16  6           ; -> C  33.70  rel 0.55
+
+; ---- HMBC BATCH 3 (new, 12 correlations) ----
+; Alkene anchoring: C3 (142.25) carried ZERO correlations through iteration 3, which is the
+; main residual degree of freedom behind the 536-solution count.  The '4J-flagged' 142.25/123.44
+; correlations are re-admitted because under the nmr-chemist anchor model they are genuine
+; 2J/3J: C41.85 bears the alkene Cq, and C42.82 / C33.70 sit on the C142.25=C123.44 unit.
+; STILL EXCLUDED as genuine 4J: dH 1.803 -> C142.25 (rel 0.62; 123.44 is dominant at 1.00 in
+; that column, so C31.65 is 2-3J from C123.44 and therefore 4J from C142.25), and
+; dH 8.303 -> C131.96 (proven intra-pyridine 4J).
+HMBC  3 21           ; dH 0.966 (CH3 19.40) -> C 142.25 rel 0.81  (3J CH3-C41.85-C142.25; was 4J-flagged, model says 3J)
+HMBC  3 15           ; dH 2.310 (C 39.46)   -> C 142.25 rel 0.74  (3J via C41.85)
+HMBC  6 16           ; dH 2.094 (C 33.70)   -> C 123.44 rel 1.00
+HMBC  3 13           ; dH 2.411/2.209 (C 42.82) -> C 142.25 rel 0.73/0.75
+HMBC  6 13           ; dH 2.411/2.209 (C 42.82) -> C 123.44 rel 0.60/0.52
+HMBC  4 10           ; dH 2.589 (C 55.31)   -> C 137.87 rel 0.14  (3J C55.31-C131.96-C137.87 across the pyridine)
+
+; 4J tolerance -- ELIM escalation rung 2 (P2=0, no bond-distance limit)
+; With the 5 weakest correlations removed and the two methyl BONDs enforced:
+;   N=1 -> 0 solutions, N=2 -> 77 solutions.  Smallest N yielding >=1 solution.
+; ELIM deliberately NOT taken to N=4 (which gives 45 solutions on the un-relaxed set):
+; the N<=3 cap is respected and relaxation is done by removing weak correlations instead.
+HMBC (17 18) 15      ; dH 2.310 -> F1 blob B  rel 0.38 (DA C2: silently omitted)
+HMBC 21 15           ; dH 2.310 -> C 19.40    rel 0.36 (DA C2: reciprocal of (13 14 15) 21)
+
+ELIM 2 0
+
+; Required bonds -- 2,3-disubstituted pyridine ring closure (carried forward)
+; Evidence: 3 coupled aromatic CH with J = 8.0 (H4-H5) and 4.0-4.5 (H5-H6, diagnostic alpha-N),
+; dC pattern C2 167.56 Cq / C3 131.96 Cq / C4 137.87 CH / C5 120.34 CH / C6 146.02 CH,
+; closed reciprocal HMBC cycle, and only one N in the formula carrying no H.
+BOND 23  1           ; N1-C2
+BOND  1  5           ; C2-C3
+BOND  5  4           ; C3-C4
+BOND  4  7           ; C4-C5
+BOND  7  2           ; C5-C6
+BOND  2 23           ; C6-N1
+
+; Carbinol oxygens (NEW in iteration 2) -- convergent DIRECT evidence, not a detect-neighbours value:
+;  (i)  HSQC/DEPT prove both 78.22 and 71.35 are CH (not Cq, not CH2);
+;  (ii) they are the only two sp3 carbons above 55.31 ppm -- the classic secondary-carbinol window;
+;  (iii) formula has exactly 2 O and the H budget leaves exactly 2 exchangeable H;
+;  (iv) the single N is a pyridine-type ring N with no N-H (2,3-disubstitution J pattern, 0-H ring N),
+;       so neither exchangeable H can be N-H;
+;  (v)  there is no carbonyl (167.56 is proven pyridine C2 by reciprocal 3J HMBC from both ring
+;       protons, and DBE closes at 9 without a C=O).
+; => both oxygens are secondary hydroxyls and C8/C9 are the only possible carriers.
+; O24 vs O25 assignment is arbitrary (the two O atoms are identical MULT O 3 1).
+; Methyl attachment (NEW in iteration 5 revised) -- direct 1H-multiplicity + 2J HMBC evidence:
+;   dH 1.213 is a SINGLET -> its CH3 (C 15.01) parent bears no proton.  Its 2J-range partner
+;   is Cq 47.63 (rel 0.92), with 3J to 167.56 and 78.22 -> BOND 11 22.
+;   dH 0.966 is a SINGLET -> its CH3 (C 19.40) parent bears no proton.  Its only quaternary
+;   candidate inside F1 blob A is Cq 41.85 (39.46 and 42.82 are both CH2) -> BOND 14 21.
+; Without these, LSD's unique ELIM-3 answer in iteration_05 put CH3 19.40 on CH 55.31,
+; which would make dH 0.966 a doublet.  Not a detect-neighbours inference (FIX-10 safe).
+BOND 11 22           ; Cq 47.63 - CH3 15.01
+BOND 14 21           ; Cq 41.85 - CH3 19.40
+BOND  8 24           ; C 78.22 - OH
+BOND  9 25           ; C 71.35 - OH
+
+; Ring exclusion filters
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

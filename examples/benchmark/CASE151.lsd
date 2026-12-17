@@ -1,0 +1,109 @@
+; Ailsa benchmark, dataset CASE151, C10H12O4
+; NMR data: nmrXiv study S1292 (https://nmrxiv.org/S1292); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_01); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 5 constitution(s); the published structure is among them.
+;
+;
+; CASE151  C10H12O4  DBE 5  --  2-fold symmetric, two identical C5H6O2 halves
+; Atom map (half A = 1-5, half B = 6-10, oxygens 11-14):
+;   1 / 6   dC 175.94  Cq sp2  ester/lactone C=O
+;   2 / 7   dC  84.77  CH      O-CH   (dH 4.728)
+;   3 / 8   dC  55.28  Cq sp3  fully substituted quaternary
+;   4 / 9   dC  23.44  CH2     diastereotopic (dH 1.83 / 1.76)
+;   5 / 10  dC  12.71  CH3     sharp singlet (dH 1.245)
+;  11 / 13  carbonyl O (sp2, =O)
+;  12 / 14  ester sp3 O (-O-)
+;
+; ---------- ATOM DEFINITIONS (MULT) ----------
+MULT 1 C 2 0     ; C=O 175.94 half A (sp2, quaternary)
+MULT 2 C 3 1     ; O-CH 84.77 half A
+MULT 3 C 3 0     ; Cq 55.28 half A (sp3, fully substituted)
+MULT 4 C 3 2     ; CH2 23.44 half A
+MULT 5 C 3 3     ; CH3 12.71 half A
+MULT 6 C 2 0     ; C=O 175.94 half B (sp2, quaternary)
+MULT 7 C 3 1     ; O-CH 84.77 half B
+MULT 8 C 3 0     ; Cq 55.28 half B (sp3, fully substituted)
+MULT 9 C 3 2     ; CH2 23.44 half B
+MULT 10 C 3 3    ; CH3 12.71 half B
+MULT 11 O 2 0    ; carbonyl oxygen (=O) of C1
+MULT 12 O 3 0    ; ester sp3 oxygen, half A
+MULT 13 O 2 0    ; carbonyl oxygen (=O) of C6
+MULT 14 O 3 0    ; ester sp3 oxygen, half B
+;
+; ---------- ONE-BOND CORRELATIONS (HSQC) ----------
+; multiplicity-edited HSQC; 175.94 and 55.28 have NO cross-peak (Cq)
+HSQC 2 2         ; 84.77 / 4.728  CH (+)
+HSQC 4 4         ; 23.44 / 1.83 + 1.76  CH2 (-) diastereotopic, one H index
+HSQC 5 5         ; 12.71 / 1.245  CH3 (+)
+HSQC 7 7         ; 84.77 / 4.728  CH (+)   symmetry mate
+HSQC 9 9         ; 23.44 / 1.83 + 1.76  CH2 (-)  symmetry mate
+HSQC 10 10       ; 12.71 / 1.245  CH3 (+)  symmetry mate
+;
+; ---------- LONG-RANGE CORRELATIONS (HMBC) -- batch 1 ----------
+; Each observed correlation is degenerate under the 2-fold symmetry: it is written
+; once per equivalent proton, with the carbon target as an ambiguous list (n m)
+; covering BOTH symmetry-equivalent carbons, so neither the intra-half nor the
+; inter-half pathway is forbidden.
+; corr 1: dH 1.247 (CH3) -> dC 55.28 (Cq), ratio 21.5, High -- strongest peak in the spectrum
+HMBC (3 8) 5
+HMBC (3 8) 10
+; corr 2: dH 4.728 (CH) -> dC 23.44 (CH2), ratio 24.3, High, COSY-corroborated
+HMBC (4 9) 2
+HMBC (4 9) 7
+; corr 3: dH 1.247 (CH3) -> dC 175.94 (C=O), ratio 11.9, High
+HMBC (1 6) 5
+HMBC (1 6) 10
+; corr 4: dH 1.247 (CH3) -> dC 84.77 (O-CH), ratio 11.3, High
+HMBC (2 7) 5
+HMBC (2 7) 10
+; corr 5: dH 1.78 (CH2) -> dC 55.28 (Cq), ratio 13.8, High
+HMBC (3 8) 4
+HMBC (3 8) 9
+; corr 6: dH 1.77 (CH2) -> dC 84.77 (O-CH), ratio 7.3, High, 2J, COSY-corroborated
+HMBC (2 7) 4
+HMBC (2 7) 9
+; HELD BACK for batch 2: corr 7 (CH -> Cq 55.28, 5.9, Medium) and
+;                        corr 8 (CH -> C=O 175.94, 2.7, Medium-Low)
+;HMBC (3 8) 2
+;HMBC (3 8) 7
+;HMBC (1 6) 2
+;HMBC (1 6) 7
+;
+; ---------- PROTON-PROTON CORRELATIONS (COSY) ----------
+; validated 3J vicinal H4.728 <-> H1.755 / H1.825  =>  C 84.77 - C 23.44 are bonded.
+; Written with the ambiguous target list so the partner CH2 may belong to either half,
+; and with an explicit 3 3 bond range so the pair is immune to any later ELIM.
+; (The H1.755 <-> H1.825 geminal COSY needs no command: both protons are on one CH2.)
+COSY (4 9) 2 3 3
+COSY (4 9) 7 3 3
+;
+; ---------- HETEROATOM CONSTRAINTS ----------
+; FIX-10 carbonyl exception: Cq (no HSQC cross-peak, APT negative) + dC 175.94 in the
+; 160-220 window + ester/lactone context forced by the total absence of exchangeable H
+; + O in the formula. Four independent sources converge.
+BOND 1 11        ; C=O, half A
+BOND 6 13        ; C=O, half B
+;
+ELEM L1 O        ; all four oxygens
+LIST L2 1 6      ; the two equivalent carbonyl carbons (175.94)
+LIST L3 2 7      ; the two equivalent oxygenated methines (84.77)
+LIST L4 4 9      ; the two equivalent CH2 carbons (23.44)
+LIST L5 5 10     ; the two equivalent CH3 carbons (12.71)
+QUAT L6          ; all carbons bearing no hydrogen = 1 3 6 8
+; No exchangeable H anywhere in the 1H spectrum -> no OH and no COOH; no N in the
+; formula -> both carbonyls are ester/lactone C(=O)-O, i.e. exactly 2 O neighbours.
+PROP L2 2 L1
+; A methine at dC 84.77 / dH 4.728 must carry the only available heteroatom, O
+; (formula has no N). Stated as the minimal claim: at least one O neighbour.
+PROP L3 1 L1 +
+; The CH3 1H is a sharp singlet (FWHM 1.97 Hz vs 1.64 Hz TMS, no resolvable J) with no
+; COSY partner -> its single heavy neighbour carries no hydrogen.
+PROP L5 1 L6 +
+;
+; ---------- RING EXCLUSION (native DEFF/FEXP badlist) ----------
+DEFF F1 "ring3"  ; exclude 3-membered rings
+DEFF F2 "ring4"  ; exclude 4-membered rings
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

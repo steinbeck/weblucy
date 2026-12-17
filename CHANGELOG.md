@@ -3,6 +3,13 @@
 The version number is shown at the top left next to “WebLucy”. Set a new version with
 `tools/bump-version.sh X.Y.Z`.
 
+## 2.5.0 (2026-12-17)
+
+- 138 real datasets from the Ailsa benchmark (nmrXiv data, LSD input by the Ailsa agents, CC BY 4.0) in a
+  separate menu. WebLucy solves each within ten seconds (median 0.1 s); the published structure is among the
+  solutions and is shown and marked in the gallery only on request.
+- LSD execution commands `MAXT`, `CCLA`, `COUF`, `STOF` are accepted silently.
+
 ## 2.4.1 (2026-12-17)
 
 - A click on the logo “WebLucy” at the top left leads to the front page (a `?lang=` in the link is kept).

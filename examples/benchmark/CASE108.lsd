@@ -1,0 +1,137 @@
+; Ailsa benchmark, dataset CASE108, C20H30O2
+; NMR data: nmrXiv study S174 (https://nmrxiv.org/S174); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_08/08d_diene_elim6_5); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 263 constitution(s); the published structure is among them.
+;
+; LSD input file: CASE108
+; Molecular formula: C20H30O2  (DBE 6 = 1 C=O + 2 C=C + 3 rings)
+; Atom map: 1=184.78 2=145.31 3=135.56 4=122.35 5=120.49 6=50.91 7=46.31 8=44.88
+;           9=38.25 10=37.17 11=34.87 12=34.45 13=27.45 14=25.60 15=22.46
+;           16=21.42 17=20.87 18=18.04 19=16.72 20=14.03 21=O(carbonyl) 22=O(hydroxyl)
+
+; Atom definitions  (5 sp2 C + 1 sp2 O = 6 sp2 atoms, EVEN)
+
+
+
+
+ELIM 6 5
+
+MULT 1 C 2 0    ; 184.78 COOH quaternary
+MULT 2 C 2 0    ; 145.31 olefinic Cq
+MULT 3 C 2 0    ; 135.56 olefinic Cq
+MULT 4 C 2 1    ; 122.35 olefinic CH  H 5.767
+MULT 5 C 2 1    ; 120.49 olefinic CH  H 5.370
+MULT 6 C 3 1    ; 50.91 CH   H 1.930
+MULT 7 C 3 0    ; 46.31 Cq
+MULT 8 C 3 1    ; 44.88 CH   H 2.062
+MULT 9 C 3 2    ; 38.25 CH2  H 1.867/1.136
+MULT 10 C 3 2   ; 37.17 CH2  H 1.657/1.782
+MULT 11 C 3 1   ; 34.87 CH   H 2.210 (septet, iPr methine)
+MULT 12 C 3 0   ; 34.45 Cq
+MULT 13 C 3 2   ; 27.45 CH2  H 2.077
+MULT 14 C 3 2   ; 25.60 CH2  H 2.070/1.867
+MULT 15 C 3 2   ; 22.46 CH2  H 1.797/1.206
+MULT 16 C 3 3   ; 21.42 CH3  H 1.011 d
+MULT 17 C 3 3   ; 20.87 CH3  H 0.996 d
+MULT 18 C 3 2   ; 18.04 CH2  H 1.579/1.424
+MULT 19 C 3 3   ; 16.72 CH3  H 1.253 s
+MULT 20 C 3 3   ; 14.03 CH3  H 0.827 s
+MULT 21 O 2 0   ; carbonyl oxygen (sp2)
+MULT 22 O 3 1   ; hydroxyl oxygen, bears the single exchangeable H
+
+; Chemical shifts
+SHIX 1 184.78
+SHIX 2 145.31
+SHIX 3 135.56
+SHIX 4 122.35
+SHIX 5 120.49
+SHIX 6 50.91
+SHIX 7 46.31
+SHIX 8 44.88
+SHIX 9 38.25
+SHIX 10 37.17
+SHIX 11 34.87
+SHIX 12 34.45
+SHIX 13 27.45
+SHIX 14 25.60
+SHIX 15 22.46
+SHIX 16 21.42
+SHIX 17 20.87
+SHIX 18 18.04
+SHIX 19 16.72
+SHIX 20 14.03
+
+; Direct C-H correlations (HSQC) -- must precede all HMBC
+HSQC 4 4
+HSQC 5 5
+HSQC 6 6
+HSQC 8 8
+HSQC 9 9
+HSQC 10 10
+HSQC 11 11
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+
+; Long-range C-H correlations (HMBC) -- batch 1: three methyl anchors
+HMBC 1 19 2 3         ; ELIM-immune (explicit default range) ; H1.253 -> 184.78  ridge 49.5x
+HMBC 7 19 2 3         ; ELIM-immune (explicit default range) ; H1.253 -> 46.31   ridge 43.3x
+HMBC 10 19 2 3        ; ELIM-immune (explicit default range) ; H1.253 -> 37.17   ridge 36.7x
+HMBC 12 20 2 3        ; ELIM-immune (explicit default range) ; H0.827 -> 34.45   ridge 51.7x
+HMBC 6 20 2 3         ; ELIM-immune (explicit default range) ; H0.827 -> 50.91   ridge 50.0x
+HMBC 9 20 2 3         ; ELIM-immune (explicit default range) ; H0.827 -> 38.25   ridge 45.9x
+HMBC 8 20 2 3         ; ELIM-immune (explicit default range) ; H0.827 -> 44.88   ridge 38.9x
+HMBC 2 16 2 3         ; ELIM-immune (explicit default range) ; H1.011 -> 145.31  ridge 58.2x (3J via iPr methine)
+HMBC 2 17 2 3         ; ELIM-immune (explicit default range) ; H0.996 -> 145.31  ridge 58.2x (3J via iPr methine)
+; --- batch 2 ---
+HMBC (11 12) 4 2 3    ; ELIM-immune (explicit default range) ; H5.767 -> 34.87 ridge 43.2x (F1-unresolvable pair 34.87/34.45)
+HMBC 6 4 2 3          ; ELIM-immune (explicit default range) ; H5.767 -> 50.91 ridge 37.1x
+HMBC 13 4         ; H5.767 -> 27.45 ridge 26.7x
+HMBC 3 4          ; H5.767 -> 135.56 ridge 23.3x
+HMBC 6 5 2 3          ; ELIM-immune (explicit default range) ; H5.370 -> 50.91 ridge 36.5x
+; --- batch 3 ---
+HMBC 14 5         ; H5.370 -> 25.60 ridge 24.5x
+HMBC 8 5          ; H5.370 -> 44.88 ridge 23.9x
+HMBC 2 11 2 3         ; ELIM-immune (explicit default range) ; H2.210 -> 145.31 ridge 54.9x
+HMBC 13 11        ; H2.210 -> 27.45 ridge 26.9x
+HMBC 10 15        ; H1.206 -> 37.17 ridge 24.4x
+; --- batch 4 ---
+HMBC 7 15         ; H1.206 -> 46.31 ridge 26.5x
+HMBC 8 15         ; H1.206 -> 44.88 ridge 9.1x  [4J-suspect: mutually exclusive with HMBC 6 15]
+HMBC 6 15         ; H1.206 -> 50.91 ridge 7.7x  [4J-suspect: mutually exclusive with HMBC 8 15]
+HMBC 20 9         ; H1.136 -> 14.03 ridge 14.1x
+HMBC 7 9          ; H1.136 -> 46.31 ridge 13.2x
+; --- batch 5 ---
+HMBC 10 9         ; H1.136 -> 37.17 ridge 12.6x
+HMBC 12 9         ; H1.136 -> 34.45 ridge 12.4x
+HMBC 1 9          ; H1.136 -> 184.78 ridge 11.7x
+HMBC 6 9          ; H1.136 -> 50.91 ridge 11.5x
+HMBC 7 10         ; H1.657 -> 46.31 ridge 15.2x
+; --- batch 6 ---
+HMBC 8 10         ; H1.657 -> 44.88 ridge 14.2x
+HMBC 20 8         ; H2.062 -> 14.03 ridge 38.0x
+HMBC 19 8         ; H2.062 -> 16.72 ridge 36.2x
+HMBC 7 8          ; H2.062 -> 46.31 ridge 36.7x
+HMBC 12 8         ; H2.062 -> 34.45 ridge 36.3x
+; --- batch 7: reciprocal olefinic pair (heteroannular diene test) ---
+HMBC 5 4 2 3          ; ELIM-immune (explicit default range) ; H5.767(CH-122.35) -> C120.49  ridge 36.0x  [reciprocal diene pair]
+HMBC 4 5 2 3          ; ELIM-immune (explicit default range) ; H5.370(CH-120.49) -> C122.35  ridge 30.1x  [reciprocal diene pair]
+
+; Required bonds (derived from spectroscopic data)
+BOND 1 21      ; C=O of carboxylic acid: Cq (APT/HSQC) + 184.78 ppm + O2 formula + 1 exchangeable H
+BOND 1 22      ; C-OH of carboxylic acid: no carbon in 50-90 ppm excludes every sp3 C-O placement
+BOND 11 16     ; isopropyl: COSY 2.210<->1.011 32.5%, CH3 d J=6.6, CH septet
+BOND 11 17     ; isopropyl: COSY 2.210<->0.996 58.0%, CH3 d J=6.6, CH septet
+
+; Ring exclusion filters
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

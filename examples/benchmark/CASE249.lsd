@@ -1,0 +1,363 @@
+; Ailsa benchmark, dataset CASE249, C18H20N2
+; NMR data: nmrXiv study S50 (https://nmrxiv.org/S50); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+; ============================================================================
+; CASE249  --  C18H20N2  (DBE 10)  --  ITERATION 02  (AMENDED)
+; Built by READING analysis/iteration_01/compound.lsd and carrying every constraint
+; forward verbatim (MULT 20, HSQC 14, COSY 6, HMBC 10, ring exclusion DEFF F1/F2 +
+; FEXP, symmetry mirroring), then ADDING:
+;   * HMBC batch 2  --  7 unique -> 14 mirrored lines
+;   * HMBC batch 3  --  2 unique ->  4 mirrored lines  (coordinator [AMEND], pulled
+;     forward from my iteration-03 recommendation; batch numbering is kept separate
+;     from batch 2 so the amendment stays mechanically diffable)
+;   * LIST L1 + 6 multiplet-derived carbon-only PROP constraints
+; -> 14/18 unique HMBC. Nothing from iteration 01 was reconstructed from memory and
+; nothing was removed. BLIND run: no dereplication, no ground truth consulted.
+;
+; ITERATION-01 OUTCOME: solver flooded. solncounter reached 35353 and LSD was still
+; running when the 420 s timeout killed it (compound.sol 29.3 MB, truncated). The
+; count is a LOWER BOUND, not a converged value. Batches 2+3 target the ring region,
+; which is where the combinatorics were coming from (only 1 of the 5 batch-1
+; correlations touched a ring carbon).
+;
+; CORRECTION (DA complement testing, added after the run -- COMMENT ONLY, no command
+; line was touched): the PROP block did NOT tame the combinatorics. Deleting the whole
+; PROP block leaves the solution count UNCHANGED under BOTH the intra-half HMBC set of
+; this file AND the cross-half relaxed set -- it removes ZERO solutions. The iteration-01
+; flood was killed by HMBC batches 2 and 3 alone. Every claim elsewhere in this header
+; that credits PROP with the reduction is hereby WITHDRAWN.
+;
+; ITERATION-02 OUTCOME (this file, run after DA approval, md5 at approval time
+; 9ec9970408db061caff08e96d24a9773): LSD ran to EXHAUSTION in under 1 s and reported
+; "1 solution found" -- an exhaustive count, not a truncated one:
+;   CCc1ccccc1C=NN=Cc1ccccc1CC   (C18H20N2; two benzene rings; 9 distinct 13C
+;                                 environments for 18 carbons, i.e. genuinely C2)
+; The cross-half coverage variant analysis/iteration_02_relaxed/compound.lsd returned 2
+; solutions, a STRICT SUPERSET: the same structure plus one non-aromatic bridged
+; bicyclic (11+11-membered) alternative that becomes reachable only when an HMBC is
+; allowed to cross the half-half junction. The intra-half assumption in this file is
+; therefore not solution-excluding for any aromatic candidate.
+; ============================================================================
+;
+; ---------------------------------------------------------------------------
+; SYMMETRY ENCODING (C2, symmetry factor 2)   [carried forward verbatim]
+; ---------------------------------------------------------------------------
+; Only 9 unique 13C signals are observed for 18 carbons -> the molecule consists of
+; two chemically identical C9H10N halves. LSD has no native symmetry command
+; (SYME is NOT an LSD command), so the symmetry is expressed EXPLICITLY:
+;
+;   * All 18 carbons AND both nitrogens are declared with their own MULT line
+;     (20 heavy atoms, no atom is "folded away").
+;   * Half A = atoms  1.. 9 (C) + 10 (N)
+;     Half B = atoms 11..19 (C) + 20 (N)
+;     MIRROR MAP: atom i (half A)  <-->  atom i+10 (half B).  Exact +10 offset for
+;     every atom, so later iterations can mirror a new constraint mechanically.
+;   * EVERY experimental correlation (HSQC, COSY, HMBC) and every PROP is written
+;     TWICE: once on half A and once on the mirrored half-B indices. The observed
+;     9-signal spectrum is the superposition of two identical halves, so each
+;     observed cross peak / multiplet is physically present in both halves.
+;   * Correlations are assigned INTRA-HALF (H of half A -> C of half A). Rationale:
+;     the two halves are identical, so the partition into halves is a labelling
+;     choice; an intra-half mirrored pair reproduces the C2 topology. RESERVED
+;     RELAXATION: if an iteration gives 0 solutions, individual HMBC lines can be
+;     relaxed to the ambiguous form  HMBC (3 13) 1  ("C3 of either half"), which
+;     also permits a correlation that crosses the half-half junction.
+;   * CAVEAT carried forward from the DA (finding 6): duplicating constraints does
+;     NOT enforce symmetry. Genuinely asymmetric solutions can survive and must be
+;     rejected at ranking -- any correct solution must predict 9 distinct 13C
+;     shifts, not 18.
+;
+; ---------------------------------------------------------------------------
+; ATOM TABLE  (per half; half B index = half A index + 10)   [carried forward]
+; ---------------------------------------------------------------------------
+;  idx   13C ppm   mult   1H ppm    hyb   note
+;   1 /11  160.80   CH     8.976     sp2   1J(C-H) = 162.3 Hz; 1H SINGLET
+;   2 /12  145.76   Cq     -         sp2   aromatic quaternary
+;   3 /13  132.62   Cq     -         sp2   aromatic quaternary
+;   4 /14  131.67   CH     7.359     sp2   aromatic; 1H TRIPLET J 7.4
+;   5 /15  130.21   CH     7.269     sp2   aromatic; 1H "m" inside 7.26 2H envelope
+;   6 /16  128.46   CH     8.075     sp2   aromatic; 1H DOUBLET J 7.0
+;   7 /17  126.91   CH     7.253     sp2   aromatic; 1H "m" inside 7.26 2H envelope
+;   8 /18   26.47   CH2    2.921     sp3   negative in edited HSQC
+;   9 /19   16.71   CH3    1.238     sp3
+;  10 /20   ---     N      -         sp2   fully substituted, NO N-H (see below)
+;
+; ---------------------------------------------------------------------------
+; NITROGEN POLICY (deliberately minimal)   [carried forward verbatim]
+; ---------------------------------------------------------------------------
+; Encoded facts ONLY: 2 nitrogens, each with 0 attached hydrogens (no exchangeable
+; H / no N-H observed). NO N-N bond, NO C=N bond, NO PROP/LIST/BOND on nitrogen is
+; written -- LSD enumerates the nitrogen environment freely. (The PROP block added
+; below is carbon-only: it constrains protonated-carbon neighbour COUNTS and says
+; nothing about where the nitrogens go.)
+; MULT requires a hybridisation value (LSD manual: P3 must be 1, 2 or 3 -- there is
+; no "unknown" token), so a choice is unavoidable. Both N are set sp2 because:
+;   (a) PARITY: 14 sp2 carbons are evidence-based. 14 + 2 (both N sp2) = 16, EVEN.
+;       Making only ONE N sp2 gives 15 = ODD -> impossible in LSD, so the two N must
+;       share the same hybridisation anyway (which the C2 symmetry also demands).
+;   (b) DIRECT EVIDENCE (DA-corrected: the DBE ledger ALONE does NOT force this --
+;       1 double bond + 1 extra ring also consumes the remaining 2 DBE). What forces
+;       it is the observed 160.80 / 8.976 CH with 1J(C-H) = 162.3 Hz and NO oxygen in
+;       the formula: the sp3-N alternative requires an N-CH=CH-N enediamine bridge
+;       whose CH would resonate near dH 6-7, not 8.98. The remaining 2 DBE are
+;       therefore two C=N-type double bonds, one per nitrogen.
+;   (c) sp2 N does NOT prejudge the connectivity: LSD may build C=N, N=N, or N=C(ar).
+; CONDITIONAL-MANDATORY ALTERNATIVE FAMILY (DA, status OPEN -- see the JSON field
+; da_conditional_mandatory_search): both N sp3 (14 sp2 atoms, 3 rings) MUST be run as
+; iteration_NN_Nsp3 before ACCEPT if any of the 4 registered triggers fires. This
+; item may not be closed narratively.
+;
+; ---------------------------------------------------------------------------
+; HMBC BATCH 1 (iteration 01, carried forward -- 5 unique / 10 mirrored lines)
+; ---------------------------------------------------------------------------
+;   1.238 -> 145.76  SNR 889   |   1.238 ->  26.47  SNR 685
+;   2.921 -> 145.76  SNR 518   |   2.921 ->  16.71  SNR 478
+;   8.976 -> 132.62  SNR 412
+;
+; ---------------------------------------------------------------------------
+; HMBC BATCH 2 (added in iteration 02 -- 7 unique / 14 mirrored lines)
+; ---------------------------------------------------------------------------
+; All 7 have an UNAMBIGUOUS proton (8.976 singlet, 8.075 doublet, 7.359 triplet --
+; all resolved outside the 7.26 envelope) and every one constrains ring connectivity.
+;   8.976 -> 145.76  SNR 117   (H1 -> C2)
+;   8.976 -> 128.46  SNR 329   (H1 -> C6)
+;   8.075 -> 160.80  SNR  84   (H6 -> C1)
+;   8.075 -> 145.76  SNR 149   (H6 -> C2)
+;   8.075 -> 131.67  SNR 163   (H6 -> C4)
+;   7.359 -> 145.76  SNR 184   (H4 -> C2)
+;   7.359 -> 128.46  SNR 174   (H4 -> C6)
+;
+; ---------------------------------------------------------------------------
+; HMBC BATCH 3 (coordinator [AMEND], added in iteration 02 -- 2 unique / 4 lines)
+; ---------------------------------------------------------------------------
+; The last two genuine correlations whose proton is fully resolved. Both start from
+; the CH2 at 2.921, which sits on C2 (145.76) by batch 1, so their 3J reaches exactly
+; the two carbons ortho to C2. Together they PIN THE AROMATIC CHAIN ORDER:
+;   2.921 -> 132.62  SNR 381   (H8 -> C3)  : C3 is ortho to C2  (the two Cq adjoin)
+;   2.921 -> 130.21  SNR 461   (H8 -> C5)  : C5 is therefore the CH ortho to C2 = P4
+; With C6 = P1 (from HMBC 8.976 -> 128.46, batch 2) and C4 interior at P3, the chain
+; resolves to  C3 - C6 - C7 - C4 - C5 - C2, i.e. 6-7-4-5. This is the evidence that
+; the multiplet data could NOT supply, and it is why the COSY split was declined.
+;
+; ---------------------------------------------------------------------------
+; COSY RING-CHAIN SPLIT: STILL DECLINED -- BOTH LINES STAY AMBIGUOUS
+; ---------------------------------------------------------------------------
+; Retained decision (coordinator concurred). The multiplet evidence licenses only:
+;   F2  H6 (8.075) DOUBLET J 7.0   -> C6 has exactly ONE protonated ortho neighbour
+;                                     -> C6 is a chain END.
+;   F3  H4 (7.359) TRIPLET J 7.4   -> C4 has exactly TWO protonated ortho neighbours
+;                                     -> C4 is INTERIOR.
+;   F4  H5 (7.269) and H7 (7.253) are both unresolved "m" inside the 7.26 2H
+;       envelope -> the multiplet data says NOTHING about which is which.
+;   F5  No COSY cross peak between 8.075 and 7.359 (both well resolved, outside the
+;       envelope) -> C6 and C4 are NOT adjacent.
+; F2+F5 plus batch-2 HMBC give  C3 - C6(P1) - E1(P2) - C4(P3) - E2(P4) - C2 with
+; {E1,E2} = {C5,C7} unresolved BY MULTIPLETS. Splitting COSY (5 7) 6 into "COSY 5 6"
+; would have encoded a bond that batch 3 now shows does not exist (E1 = C7), i.e. it
+; would have been SOLUTION-EXCLUDING. The set forms below remain literally true under
+; either assignment and are now redundant-but-harmless, since batch 3 pins the chain
+; through the HMBC route instead.
+;   * COSY (5 7) 6 : H6's single ortho partner is E1 -- kept AMBIGUOUS.
+;   * COSY (5 7) 4 : H4 at P3 is ortho to BOTH envelope protons; one observed cross
+;     peak cannot select one, and asserting both would over-claim -- kept AMBIGUOUS.
+;
+; ---------------------------------------------------------------------------
+; MULTIPLET-DERIVED PROP BLOCK (NEW; carbon-only, no heteroatom involvement)
+; ---------------------------------------------------------------------------
+; SYNTAX VERIFIED against the LSD manual before writing (PROP B I Ln H, "environment
+; of atoms"; P2 = exact number of neighbours; P4 = optional sign). The manual's own
+; examples are reproduced here so the DA can check the encoding line by line:
+;     "PROP 12 1 L3    : Atom 12 has exactly 1 neighbor in L3."
+;     "PROP 12 0 L3 -  : Atom 12 has 0 or less (meaning exactly 0) neighbor in L3."
+; TRAP AVOIDED: a bare P2 = 0 does NOT mean zero -- the manual states "The value 0
+; stands for 'all'", so "PROP 1 0 L1" would assert that ALL of C1's neighbours are
+; protonated carbons, the exact opposite of the singlet. The zero case is therefore
+; written with the documented trailing "-" sign.
+;
+; L1 is the list of every PROTONATED carbon in the molecule (both halves), built with
+; the documented "LIST Ln S" command: atoms 1,4,5,6,7,8,9 and their +10 mirrors.
+; The 4 quaternary carbons (2,3,12,13) and both nitrogens (10,20 -- 0 H) are excluded,
+; so "neighbour in L1" == "neighbour that carries at least one H". The list spans BOTH
+; halves as a matter of atom bookkeeping.
+;
+; CORRECTION -- THE ORIGINAL TEXT HERE WAS WRONG (DA finding; COMMENT ONLY, no command
+; line altered). This paragraph previously asserted that "neighbour in L1" is the same
+; thing as "neighbour that would produce a vicinal H-H coupling", justified by the claim
+; that "a vicinal coupling would be observed no matter which half the partner belongs
+; to". That claim is FALSE for exactly one case, the C2 mirror pair. Atom i and atom
+; i+10 are BY HYPOTHESIS the same chemical environment -- identical 13C shift AND
+; identical 1H shift. A scalar coupling between two ISOCHRONOUS protons is a strongly
+; coupled A2 pair: the coupling is physically real but produces NO observable splitting.
+; Observed multiplicity therefore counts only NON-ISOCHRONOUS partners, and a multiplet
+; can neither count nor exclude a bond from atom i to atom i+10 (1<->11, 4<->14, 6<->16).
+; Line by line, restated honestly:
+;   * PROP 1 0 L1 - / PROP 11 0 L1 -  OVER-CLAIM. A SINGLET at 8.976 does NOT exclude a
+;     C1-C11 bond, because that coupling would be silent. "Exactly 0 protonated
+;     neighbours" is not licensed by the multiplet alone.
+;   * PROP 6 1 L1 / PROP 16 1 L1      OVER-CLAIM. A DOUBLET at 8.075 does NOT exclude a
+;     second, silent coupling to C16, so 2 protonated neighbours (one of them the
+;     mirror) fits the data as well as 1 does.
+;   * PROP 4 2 L1 / PROP 14 2 L1      SURVIVES the caveat. A TRIPLET requires two
+;     OBSERVABLE couplings; MULT 4 C 2 1 leaves exactly 2 heavy neighbours, so both are
+;     protonated and neither can be C4's mirror (a mirror partner would have been silent
+;     and the signal would have appeared as a doublet).
+; The two over-claiming lines are LEFT IN PLACE in this file: it is the DA-approved and
+; already-executed artifact, and its command block must not change after approval. They
+; are DROPPED in analysis/iteration_02_relaxed/compound.lsd, where the cross-half
+; relaxation makes the flaw live. Empirically the distinction is free -- see the PROP
+; complement-testing correction at the top of this header: PROP removes zero solutions.
+;
+; Licensing, one line per constraint:
+;   PROP 6 1 L1 / PROP 16 1 L1   H 8.075 is a clean doublet, single J = 7.0 Hz ->
+;       exactly one vicinal H -> exactly one protonated neighbour. A CH2/CH3
+;       neighbour would have produced a triplet/quartet, an aromatic-CH neighbour a
+;       second ~7-8 Hz doublet coupling; neither is present.
+;   PROP 4 2 L1 / PROP 14 2 L1   H 7.359 is a triplet, J = 7.4 Hz (one J value, two
+;       equal couplings) -> exactly two vicinal H -> exactly two protonated
+;       neighbours.
+;   PROP 1 0 L1 - / PROP 11 0 L1 -   H 8.976 is a SINGLET (and sharp enough for its
+;       13C satellites to be measured at 1J = 162.3 Hz) -> no vicinal coupling at all
+;       -> zero protonated neighbours. Every neighbour of C1 must be quaternary C or
+;       N. Note this does NOT say which -- nitrogen placement stays open.
+; NOT ENCODED: no PROP for C5/C7 (H5, H7 are unresolved "m" in the envelope -- their
+; neighbour counts are NOT licensed), and no PROP for C8/C9 (the ethyl multiplets are
+; already fully expressed by COSY 8 9 + the HMBC pair).
+;
+; ---------------------------------------------------------------------------
+; STILL WITHHELD (per coordinator; unchanged)
+; ---------------------------------------------------------------------------
+;   * the four 7.26-envelope HMBC correlations (ambiguous PROTON: LSD permits an
+;     ambiguous carbon list, never an ambiguous proton)
+;   * the COSY ring-chain split
+;   * ELIM (zero-solution response only; elim_budget stays 0)
+;   * the HMBC (3 13) 1 cross-axis relaxation (zero-solution response only)
+;   * any ring-forcing BOND (would need 3 consecutive non-aromatic iterations plus a
+;     logged CASE-PROGRESS escalation)
+; Artifacts flagged by the nmr-chemist are NOT encoded and must never be re-added --
+; they are machine-checkable in the rejected_correlations array below.
+; Fragment goodlist: still none (fragment database unavailable in this build).
+;
+; ---------------------------------------------------------------------------
+; HUMAN-READABLE CONSTRAINT INVENTORY (copy forward VERBATIM into iteration 03+)
+; ---------------------------------------------------------------------------
+;  MULT   : 20  (18 C + 2 N) -- 2 x [CH(160.8) Cq(145.8) Cq(132.6) CH(131.7)
+;                CH(130.2) CH(128.5) CH(126.9) CH2(26.5) CH3(16.7) N]
+;  HSQC   : 14  (7 per half: 1-1 4-4 5-5 6-6 7-7 8-8 9-9  + mirror 11..19)
+;  COSY   :  6  (3 unique x 2 halves) -- UNCHANGED since iteration 01
+;             8/9      ethyl CH2-CH3 (J 7.5)       -> mirror 18/19      [specific]
+;             (5 7)/6  H8.075 to the 7.26 envelope -> mirror (15 17)/16 [ambiguous]
+;             (5 7)/4  H7.359 to the 7.26 envelope -> mirror (15 17)/14 [ambiguous]
+;  HMBC   : 28  (14 unique x 2 halves) = batch 1 (10) + batch 2 (14) + batch 3 (4)
+;  LIST   :  1  L1 = 14 protonated carbons (1 4 5 6 7 8 9 + mirrors)
+;  PROP   :  6  (3 unique x 2 halves) -- carbon-only, multiplet-derived
+;  BOND   :  0  (no heteroatom BOND: no C=O context, formula has no O)
+;  ELIM   : none (elim_budget = 0)
+;  RING EXCLUSION: DEFF F1 "ring3" + DEFF F2 "ring4" + FEXP "NOT F1 AND NOT F2"
+;                  (MUST persist in every future iteration)
+;  DEFF/FEXP goodlist: none (fragment DB unavailable)
+;  sp2 atoms: 16 (14 C + 2 N) -> EVEN, OK
+;  H budget : 20 (per half 5xCH + CH2 + CH3 = 10) -> matches C18H20N2, OK
+;  HMBC+COSY total: 34 lines (LSD limit is 100) -> OK
+; ============================================================================
+
+
+; --- Atom definitions: half A (atoms 1-10) ---
+MULT 1 C 2 1      ; 160.80 CH  sp2  (H 8.976, 1J 162.3 Hz)
+MULT 2 C 2 0      ; 145.76 Cq  sp2  aromatic
+MULT 3 C 2 0      ; 132.62 Cq  sp2  aromatic
+MULT 4 C 2 1      ; 131.67 CH  sp2  (H 7.359)
+MULT 5 C 2 1      ; 130.21 CH  sp2  (H 7.269)
+MULT 6 C 2 1      ; 128.46 CH  sp2  (H 8.075)
+MULT 7 C 2 1      ; 126.91 CH  sp2  (H 7.253)
+MULT 8 C 3 2      ; 26.47  CH2 sp3  (H 2.921)
+MULT 9 C 3 3      ; 16.71  CH3 sp3  (H 1.238)
+MULT 10 N 2 0     ; nitrogen, fully substituted (no N-H)
+
+; --- Atom definitions: half B (atoms 11-20), C2 mirror of half A (+10) ---
+MULT 11 C 2 1     ; 160.80 CH  sp2  (H 8.976)
+MULT 12 C 2 0     ; 145.76 Cq  sp2
+MULT 13 C 2 0     ; 132.62 Cq  sp2
+MULT 14 C 2 1     ; 131.67 CH  sp2  (H 7.359)
+MULT 15 C 2 1     ; 130.21 CH  sp2  (H 7.269)
+MULT 16 C 2 1     ; 128.46 CH  sp2  (H 8.075)
+MULT 17 C 2 1     ; 126.91 CH  sp2  (H 7.253)
+MULT 18 C 3 2     ; 26.47  CH2 sp3  (H 2.921)
+MULT 19 C 3 3     ; 16.71  CH3 sp3  (H 1.238)
+MULT 20 N 2 0     ; nitrogen, fully substituted (no N-H)
+
+; --- HSQC (one-bond C-H); ALL HSQC precede all HMBC ---
+HSQC 1 1          ; 160.80 / 8.976
+HSQC 4 4          ; 131.67 / 7.359
+HSQC 5 5          ; 130.21 / 7.269
+HSQC 6 6          ; 128.46 / 8.075
+HSQC 7 7          ; 126.91 / 7.253
+HSQC 8 8          ; 26.47  / 2.921
+HSQC 9 9          ; 16.71  / 1.238
+HSQC 11 11        ; mirror of 1
+HSQC 14 14        ; mirror of 4
+HSQC 15 15        ; mirror of 5
+HSQC 16 16        ; mirror of 6
+HSQC 17 17        ; mirror of 7
+HSQC 18 18        ; mirror of 8
+HSQC 19 19        ; mirror of 9
+
+; --- COSY (3 unique cross peaks, each mirrored onto both halves) [UNCHANGED] ---
+COSY 8 9          ; 2.918 / 1.244  ethyl CH2-CH3, J 7.5
+COSY 18 19        ; mirror
+COSY (5 7) 6      ; 8.074 / 7.270  ortho; partner inside the 7.26 envelope (H5 or H7) -- split NOT licensed
+COSY (15 17) 16   ; mirror
+COSY (5 7) 4      ; 7.346 / 7.261  ortho; H4 is ortho to BOTH envelope protons -- split NOT licensed
+COSY (15 17) 14   ; mirror
+
+; --- HMBC batch 1: 5 unique correlations, each mirrored (10 lines) [carried forward] ---
+HMBC 2 9          ; H 1.238 (CH3) -> C 145.76   SNR 889
+HMBC 12 19        ; mirror
+HMBC 8 9          ; H 1.238 (CH3) -> C 26.47    SNR 685
+HMBC 18 19        ; mirror
+HMBC 2 8          ; H 2.921 (CH2) -> C 145.76   SNR 518
+HMBC 12 18        ; mirror
+HMBC 9 8          ; H 2.921 (CH2) -> C 16.71    SNR 478
+HMBC 19 18        ; mirror
+HMBC 3 1          ; H 8.976 (CH=) -> C 132.62   SNR 412
+HMBC 13 11        ; mirror
+
+; --- HMBC batch 2: 7 unique aromatic correlations, each mirrored (14 lines) ---
+HMBC 2 1          ; H 8.976 (CH=)    -> C 145.76   SNR 117
+HMBC 12 11        ; mirror
+HMBC 6 1          ; H 8.976 (CH=)    -> C 128.46   SNR 329
+HMBC 16 11        ; mirror
+HMBC 1 6          ; H 8.075 (ar CH)  -> C 160.80   SNR  84
+HMBC 11 16        ; mirror
+HMBC 2 6          ; H 8.075 (ar CH)  -> C 145.76   SNR 149
+HMBC 12 16        ; mirror
+HMBC 4 6          ; H 8.075 (ar CH)  -> C 131.67   SNR 163
+HMBC 14 16        ; mirror
+HMBC 2 4          ; H 7.359 (ar CH)  -> C 145.76   SNR 184
+HMBC 12 14        ; mirror
+HMBC 6 4          ; H 7.359 (ar CH)  -> C 128.46   SNR 174
+HMBC 16 14        ; mirror
+
+; --- HMBC batch 3: 2 unique correlations, each mirrored (4 lines) [AMEND] ---
+HMBC 3 8          ; H 2.921 (CH2)    -> C 132.62   SNR 381
+HMBC 13 18        ; mirror
+HMBC 5 8          ; H 2.921 (CH2)    -> C 130.21   SNR 461
+HMBC 15 18        ; mirror
+
+; --- Multiplet-derived carbon-only PROP block (list defined before use) ---
+LIST L1 1 4 5 6 7 8 9 11 14 15 16 17 18 19   ; all protonated carbons, both halves
+PROP 6 1 L1       ; H 8.075 doublet J 7.0 -> C6 has exactly 1 protonated neighbour
+PROP 16 1 L1      ; mirror
+PROP 4 2 L1       ; H 7.359 triplet J 7.4 -> C4 has exactly 2 protonated neighbours
+PROP 14 2 L1      ; mirror
+PROP 1 0 L1 -     ; H 8.976 singlet -> C1 has exactly 0 protonated neighbours ("0 or less"; bare 0 would mean ALL)
+PROP 11 0 L1 -    ; mirror
+
+; --- Ring exclusion (MUST persist in every iteration) ---
+DEFF F1 "ring3"   ; exclude 3-membered rings
+DEFF F2 "ring4"   ; exclude 4-membered rings
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

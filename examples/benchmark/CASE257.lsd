@@ -1,0 +1,133 @@
+; Ailsa benchmark, dataset CASE257, C24H36O4
+; NMR data: nmrXiv study S861 (https://nmrxiv.org/S861); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_01); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 82 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; CASE257  C24H36O4  MW 388.55  DBE 7
+;   3 DBE = C=O (220.78 ketone, 210.38 ketone, 177.47 ester)
+;   0 DBE = C=C / aromatic  (NO carbon between 78 and 177 ppm)
+;   4 DBE = 4 SATURATED RINGS  -- enforced implicitly: exactly 6 sp2 atoms
+;           (C1,C2,C3 + O25,O26,O27) are declared, every other atom is sp3,
+;           so the 4 remaining degrees of unsaturation can ONLY be rings.
+;   H budget: 5 CH + 8 CH2 + 5 CH3 = 5 + 16 + 15 = 36 H, all carbon-bound.
+;             NO OH / NO NH / no exchangeable H -> no heteroatom HSQC lines.
+; ---------------------------------------------------------------------------
+;
+; --- atom definitions (24 C + 4 O = 28) ------------------------------------
+; sp2 carbonyl carbons
+MULT 1 C 2 0    ; 220.78 Cq  ketone C=O
+MULT 2 C 2 0    ; 210.38 Cq  ketone C=O
+MULT 3 C 2 0    ; 177.47 Cq  ester C=O (pivalate)
+; sp3 carbons
+MULT 4 C 3 1    ; 70.74  CH   O-CH (ester oxygen)      dH 4.865
+MULT 5 C 3 1    ; 51.13  CH                            dH 1.384/1.416
+MULT 6 C 3 0    ; 50.47  Cq
+MULT 7 C 3 0    ; 47.89  Cq
+MULT 8 C 3 1    ; 46.97  CH                            dH 1.384/1.410
+MULT 9 C 3 2    ; 43.81  CH2                           dH 2.842/2.564
+MULT 10 C 3 1   ; 42.17  CH                            dH 1.359/1.384
+MULT 11 C 3 0   ; 38.63  Cq   C(CH3)3 of pivalate
+MULT 12 C 3 2   ; 35.68  CH2                           dH 2.455/2.090
+MULT 13 C 3 1   ; 35.33  CH                            dH 1.492/1.511
+MULT 14 C 3 2   ; 33.30  CH2                           dH 1.892/1.815
+MULT 15 C 3 2   ; 31.41  CH2                           dH 1.752/1.432
+MULT 16 C 3 2   ; 29.83  CH2                           dH 1.796/0.972
+MULT 17 C 3 2   ; 27.26  CH2                           dH 1.568/1.449
+MULT 18 C 3 2   ; 21.77  CH2 (a) independent           dH 2.055/1.525
+MULT 19 C 3 2   ; 21.77  CH2 (b) independent           dH 2.038/1.942
+MULT 20 C 3 3   ; 27.08  CH3  t-Bu                     dH 1.201 (9H s)
+MULT 21 C 3 3   ; 27.08  CH3  t-Bu                     dH 1.201 (9H s)
+MULT 22 C 3 3   ; 27.08  CH3  t-Bu                     dH 1.201 (9H s)
+MULT 23 C 3 3   ; 14.04  CH3  singlet on Cq 47.89      dH 0.884
+MULT 24 C 3 3   ; 12.24  CH3  singlet on Cq 50.47      dH 1.226
+; oxygens (4, fully accounted)
+MULT 25 O 2 0   ; ketone O on C1 (220.78)
+MULT 26 O 2 0   ; ketone O on C2 (210.38)
+MULT 27 O 2 0   ; ester carbonyl O on C3 (177.47)
+MULT 28 O 3 0   ; ester single-bonded O, C3-O-C4
+;
+; sp2 tally: C1 C2 C3 O25 O26 O27 = 6 sp2 atoms -> EVEN  (OK)
+;
+; --- HSQC (all one-bond C-H; MUST precede every HMBC) ----------------------
+HSQC 4 4        ; 70.74 / 4.865
+HSQC 5 5        ; 51.13 / 1.40
+HSQC 8 8        ; 46.97 / 1.392
+HSQC 9 9        ; 43.81 / 2.842, 2.564
+HSQC 10 10      ; 42.17 / 1.36
+HSQC 12 12      ; 35.68 / 2.455, 2.090
+HSQC 13 13      ; 35.33 / 1.50
+HSQC 14 14      ; 33.30 / 1.892, 1.815
+HSQC 15 15      ; 31.41 / 1.752, 1.432
+HSQC 16 16      ; 29.83 / 1.796, 0.972
+HSQC 17 17      ; 27.26 / 1.568, 1.449
+HSQC 18 18      ; 21.77 / 2.055, 1.525
+HSQC 19 19      ; 21.77 / 2.038, 1.942
+HSQC 20 20      ; 27.08 / 1.201
+HSQC 21 21      ; 27.08 / 1.201
+HSQC 22 22      ; 27.08 / 1.201
+HSQC 23 23      ; 14.04 / 0.884
+HSQC 24 24      ; 12.24 / 1.226
+;
+; --- proven substructures as hard BOND constraints -------------------------
+; (1) PIVALATE ester  (CH3)3C(38.63)-C(=O)(177.47)-O-CH(70.74)
+;     H1.201 (9H s) -> C38.63 (2J), C27.08 (3J mutual), C177.47 (3J)
+;     H4.865 -> C177.47 (3J, through the ester oxygen)
+BOND 11 20      ; t-Bu methyl
+BOND 11 21      ; t-Bu methyl
+BOND 11 22      ; t-Bu methyl
+BOND 3 11       ; C(CH3)3 on the ester carbonyl   -> C11 SATURATED
+BOND 3 27       ; ester C=O
+BOND 3 28       ; ester C-O single               -> C3 SATURATED
+BOND 4 28       ; ester O on the O-CH C70.74
+; (2) Cq 47.89 quaternary centre -- SATURATED (4 heavy neighbours)
+;     H0.878 (3H s, must sit on a Cq) -> 47.89 / 220.78 / 51.13 / 31.41
+BOND 7 23       ; CH3 14.04 on Cq 47.89
+BOND 1 7        ; ketone 220.78 on Cq 47.89
+BOND 5 7        ; CH 51.13 on Cq 47.89
+BOND 7 15       ; CH2 31.41 on Cq 47.89          -> C7 SATURATED
+;                 WEAKEST BOND IN THE FILE: single evidence type (HMBC
+;                 intensity) in a column proven to leak 4J. Survives on the
+;                 5x gap 4841 (31.41) vs 961 (29.83). RELAX THIS FIRST if
+;                 the solver returns 0 solutions.
+; (3) Cq 50.47 quaternary centre -- SATURATED (4 heavy neighbours)
+;     H1.227 (3H s) -> 50.47 / 210.38 / 46.97 / 42.17
+BOND 6 24       ; CH3 12.24 on Cq 50.47
+BOND 2 6        ; ketone 210.38 on Cq 50.47
+BOND 6 8        ; CH 46.97 on Cq 50.47
+BOND 6 10       ; CH 42.17 on Cq 50.47           -> C6 SATURATED
+; (4) O-CH 70.74 -- SATURATED (O + 2 C + 1 H)
+;     COSY 4.865<->2.842/2.556 and 4.865<->1.885/1.815 (both ways) +
+;     reciprocal HMBC in both directions -- strongest BONDs in the file
+BOND 4 9        ; CH2 43.81
+BOND 4 14       ; CH2 33.30                      -> C4 SATURATED
+; (5) CH2 43.81 -- SATURATED;  HMBC 210.38 <- H2.842/2.556
+BOND 2 9        ; C43.81 on the 210.38 ketone    -> C9 SATURATED
+; (6) ketone 210.38 -- SATURATED (=O, C43.81, C50.47)
+BOND 2 26       ; C=O
+; (7) ketone 220.78 -- SATURATED (=O, C47.89, C35.68)
+;     all four C35.68 protons hit C220.78 = 2J signature
+BOND 1 25       ; C=O
+BOND 1 12       ; CH2 35.68 on the 220.78 ketone -> C1 SATURATED
+;
+; --- HMBC batch 1 (5 correlations; core connectivity, high SNR) ------------
+; No explicit bond range given -> these stay ELIM-eligible if escalation is
+; ever needed. elim_budget stays 0: only 5 of ~95 HMBC are in, and the
+; correct treatment of a PROVABLE 4J is withholding, not include-and-eliminate.
+HMBC 10 16         ; C42.17 <- H1.796  SNR 604 : C29.83 within 3 bonds of CH 42.17
+HMBC 10 14         ; C42.17 <- H1.815/1.892 SNR 363/96 : C33.30 within 3 bonds of CH 42.17
+HMBC 5 12          ; C51.13 <- H2.48/2.43  SNR 411/349 : C35.68 within 3 bonds of CH 51.13
+;                    non-forcing -- C5 has 2 free valences, C12 has 1
+HMBC (18 19) 15    ; C21.77 <- H1.752/1.417 SNR 257/267 : CH2 31.41 reaches a 21.77 CH2
+HMBC (18 19) 12    ; C21.77 <- H2.112/2.48  SNR 195/161 : CH2 35.68 reaches a 21.77 CH2
+;
+; --- ring exclusion (MUST persist in every iteration) ----------------------
+; The generic SSTR/LINK definition files ring3 and ring4 MUST be present in
+; this directory or LSD aborts with "error 401 - Cannot open file ring3".
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

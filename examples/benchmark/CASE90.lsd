@@ -1,0 +1,101 @@
+; Ailsa benchmark, dataset CASE90, C15H10O5
+; NMR data: nmrXiv study S1857 (https://nmrxiv.org/S1857); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 367 constitution(s); the published structure is among them.
+;
+; LSD input file: CASE90 iteration 02
+; FORM C15H10O5
+; Molecular formula: C15H10O5   DBE 11   solvent DMSO-d6
+; Atom map (LSD index -> 13C ppm / 1H ppm):   [UNCHANGED from iteration 01]
+;   1 = 180.11 Cq        2 = 164.16 Cq        3 = 161.89 Cq
+;   4 = 157.48 Cq        5 = 157.31 Cq        6 = 153.88 CH (H 8.324)
+;   7 = 130.05 CH (H 7.375)  [equiv pair a]   8 = 130.05 CH (H 7.375) [equiv pair b]
+;   9 = 122.17 Cq       10 = 121.10 Cq
+;  11 = 114.95 CH (H 6.820) [equiv pair c]   12 = 114.95 CH (H 6.820) [equiv pair d]
+;  13 = 104.36 Cq       14 =  98.86 CH (H 6.225)   15 = 93.56 CH (H 6.387)
+;  16 = O  sp2 0H (carbonyl O on C1)
+;  17 = O  sp3 1H (OH, dH 12.958 chelated)
+;  18 = O  sp3 1H (OH, dH  9.581)
+;  19 = O  sp3 1H (OH, dH 10.873)
+;  20 = O  sp3 0H (remaining divalent O; forced by arithmetic, placement OPEN)
+
+; Atom definitions  (15 C all sp2; 1 sp2 O + 4 sp3 O; sp2 total = 16, EVEN)   [carried forward verbatim]
+MULT 1 C 2 0     ; 180.11 Cq  conjugated chelated C=O
+MULT 2 C 2 0     ; 164.16 Cq
+MULT 3 C 2 0     ; 161.89 Cq
+MULT 4 C 2 0     ; 157.48 Cq
+MULT 5 C 2 0     ; 157.31 Cq
+MULT 6 C 2 1     ; 153.88 CH  (H 8.324 s)
+MULT 7 C 2 1     ; 130.05 CH  (H 7.375 d 8.4)  equivalent pair member a
+MULT 8 C 2 1     ; 130.05 CH  (H 7.375 d 8.4)  equivalent pair member b
+MULT 9 C 2 0     ; 122.17 Cq
+MULT 10 C 2 0    ; 121.10 Cq
+MULT 11 C 2 1    ; 114.95 CH  (H 6.820 d 8.4)  equivalent pair member c
+MULT 12 C 2 1    ; 114.95 CH  (H 6.820 d 8.4)  equivalent pair member d
+MULT 13 C 2 0    ; 104.36 Cq
+MULT 14 C 2 1    ;  98.86 CH  (H 6.225 d 2.1)
+MULT 15 C 2 1    ;  93.56 CH  (H 6.387 d 2.1)
+MULT 16 O 2 0    ; carbonyl O (sp2) - only sp2 heteroatom, keeps sp2 count even
+MULT 17 O 3 1    ; hydroxyl O, H 12.958 (chelated)
+MULT 18 O 3 1    ; hydroxyl O, H  9.581
+MULT 19 O 3 1    ; hydroxyl O, H 10.873
+MULT 20 O 3 0    ; divalent O, 0H - forced by H budget (7 CH + 3 OH = 10 H) and sp2 parity; connectivity OPEN
+
+; Direct C-H correlations (HSQC) - ALL HSQC before ANY HMBC
+HSQC 6 6
+HSQC 7 7
+HSQC 8 8
+HSQC 11 11
+HSQC 12 12
+HSQC 14 14
+HSQC 15 15
+HSQC 17 17    ; declares exchangeable H on O17 (dH 12.958) as an HMBC H-side; asserts NO connectivity
+HSQC 18 18    ; NEW it02: declares exchangeable H on O18 (dH  9.581) as an HMBC H-side; asserts NO connectivity
+
+; Long-range C-H correlations (HMBC) - BATCH 1 (5 experimental correlations, 7 LSD lines) [carried forward verbatim]
+HMBC 1 6         ; rank 4  H 8.324 -> C 180.11 ; isolated Cq (nearest C 16 ppm away), unique 1H
+HMBC 3 17        ; rank 3  OH 12.958 -> C 161.89 ; unique exchangeable 1H, Cq, nearest C 2.27 ppm
+HMBC 13 17       ; rank 6  OH 12.958 -> C 104.36 ; isolated Cq (nearest 10.6 ppm), unique 1H
+HMBC 10 11       ; rank 1  H 6.820 -> C 121.10 ; strongest crosspeak in the map (equiv proton c)
+HMBC 10 12       ; rank 1  H 6.820 -> C 121.10 ; same datum for equivalent proton d
+HMBC (4 5) 7     ; rank 2  H 7.375 -> C 157.31 ; 157.31/157.48 unresolved in HMBC F1 -> grouped (equiv proton a)
+HMBC (4 5) 8     ; rank 2  H 7.375 -> C 157.31 ; same datum for equivalent proton b
+
+; Long-range C-H correlations (HMBC) - BATCH 2 (10 experimental correlations, 13 LSD lines)  NEW it02
+HMBC 11 18       ; rank 5  OH 9.581 -> C 114.95 ; the 114.95 pair is symmetry-equivalent, so the single
+HMBC 12 18       ; rank 5  crosspeak applies to BOTH members (H18 can only reach 114.95 via the ipso carbon)
+HMBC 15 14       ; rank 7  H 6.225 -> C 93.56  ; CH->CH long-range, no antiphase partner -> not 1J leakage
+HMBC 9 6         ; rank 9  H 8.324 -> C 122.17 ; isolated Cq (nearest 1.07 ppm is 121.10 - see note below), unique 1H
+HMBC 13 14       ; rank 10 H 6.225 -> C 104.36 ; isolated Cq (nearest 10.6 ppm), unique 1H
+HMBC 9 7         ; rank 12 H 7.375 -> C 122.17 ; equiv proton a
+HMBC 9 8         ; rank 12 H 7.375 -> C 122.17 ; same datum for equivalent proton b
+HMBC (4 5) 15    ; rank 13 H 6.387 -> C 157.48 ; grouped: 157.48/157.31 unresolved in F1
+HMBC (4 5) 11    ; rank 14 H 6.820 -> C 157.31 ; grouped (equiv proton c)
+HMBC (4 5) 12    ; rank 14 same datum for equivalent proton d
+HMBC (4 5) 18    ; rank 15 OH 9.581 -> C 157.31 ; grouped
+HMBC 2 15        ; rank 16 H 6.387 -> C 164.16 ; isolated Cq (nearest 2.27 ppm), unique 1H
+HMBC 3 14        ; rank 17 H 6.225 -> C 161.89 ; isolated Cq (nearest 2.27 ppm), unique 1H
+; NOTE on C9/C10 (122.17 / 121.10, 1.07 ppm = 2.3 HMBC-F1 points apart): kept UNGROUPED.
+; They are resolved by >2 F1 points and, critically, they are populated by DIFFERENT 1H columns
+; (121.10 only from dH 6.820; 122.17 only from dH 8.324 and dH 7.375) with no cross-leakage
+; observed in either column, so no grouping is required.
+
+; H-H correlations (COSY) - all with explicit bond ranges => ELIM-immune
+COSY 11 8 3 3    ; aromatic CH pair equivalence  ; equiv-pair  (= J 8.4 Hz ORTHO 6.820<->7.375)
+COSY 12 7 3 3    ; aromatic CH pair equivalence  ; equiv-pair  (= J 8.4 Hz ORTHO 6.820<->7.375)
+COSY 14 15 4 4   ; NEW it02: J ~2.1 Hz META 6.225<->6.387, H-C-C-C-H = 4 bonds H..H
+
+; Required bonds (derived from spectroscopic data)
+BOND 1 16        ; C=O : Cq (HSQC/DEPT silent) + 180.11 ppm + chelated conjugated ketone (OH 12.958) + O in formula
+
+; Singlet constraint from 1H multiplicity  NEW it02
+LIST L1 7 8 11 12 14 15   ; every protonated carbon other than C6
+PROP 6 0 L1 -             ; dH 8.324 is a clean SINGLET -> C6 has ZERO CH neighbours
+
+; Ring exclusion filters
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

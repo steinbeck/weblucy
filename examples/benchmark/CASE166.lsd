@@ -1,0 +1,131 @@
+; Ailsa benchmark, dataset CASE166, C20H30O3
+; NMR data: nmrXiv study S309 (https://nmrxiv.org/S309); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_03); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 8 constitution(s); the published structure is among them.
+;
+;
+; Atom map (index -> 13C ppm / multiplicity / attached 1H):
+;   1=184.60 Cq(C=O)   2=151.46 CH 5.804   3=136.45 Cq       4=122.89 CH 5.337
+;   5=109.77 CH2 4.938/4.848              6= 65.63 CH 3.791  7= 53.67 CH 1.825
+;   8= 49.60 Cq        9= 49.25 CH2 2.110/1.095             10= 47.32 CH2 1.812/1.732
+;  11= 47.19 CH2 1.972/1.908             12= 46.48 CH 1.971 13= 37.93 Cq   14= 37.81 Cq
+;  15= 37.27 CH2 1.492/1.398             16= 26.02 CH2 1.962/1.762
+;  17= 21.97 CH3 0.858(s) 18= 21.25 CH2 1.610/1.424  19= 19.63 CH3 1.238(s) 20= 16.58 CH3 0.951(s)
+;  21= carboxyl C=O oxygen (sp2, 0H)  22= carboxyl OH oxygen (sp3, 1H)  23= secondary OH oxygen (sp3, 1H)
+;
+; GROUPING / LABEL-LOCK NOTE (updated for iteration 3):
+;   (13 14): identical MULT, nothing else distinguishes them. Every 37.9x HMBC stays grouped.
+;   (10 11): RETAINED as grouped. The justification was never the COSY label lock -- it is that the
+;     HMBC F1 axis is 0.103 ppm/point and 47.32/47.19 are 0.13 ppm apart, i.e. barely one point.
+;     The cross-peaks at "47.25" genuinely cannot be assigned to either carbon, so the grouped form
+;     is the honest encoding whether or not atom 10 is pinned elsewhere. Resolving them now would be
+;     solution-excluding without evidence. Atom 10 also remains softly referenced (it appears as one
+;     disjunct of COSY (10 16) 6), so 10 and 11 are not freely interchangeable labels either.
+;   NOTE: no HMBC line in this file uses a proton from the crowded 1.73-1.83 region -- all 13 use
+;     methyl (0.858/0.951/1.238) or olefinic (5.804/4.938/4.848) protons. The 0.030 ppm ambiguity
+;     therefore enters the problem through the COSY channel ONLY, and is now handled there.
+;
+; sp2 inventory: C1 C2 C3 C4 C5 + O21 = 6 sp2 atoms (EVEN).
+; H budget: 5 CH + 7x2 CH2 + 3x3 CH3 = 28 C-H, + OH(22) + OH(23) = 30 H  == C20H30O3.
+;
+; ---------- atom definitions (MULT) ---------- [23 lines, verbatim from iteration_02]
+MULT  1 C 2 0    ; 184.60 carboxyl C=O, quaternary sp2
+MULT  2 C 2 1    ; 151.46 olefinic CH (vinyl, dd J=17.4/10.8)
+MULT  3 C 2 0    ; 136.45 olefinic quaternary
+MULT  4 C 2 1    ; 122.89 olefinic CH (trisubstituted alkene)
+MULT  5 C 2 2    ; 109.77 terminal =CH2
+MULT  6 C 3 1    ;  65.63 carbinol CH-OH
+MULT  7 C 3 1    ;  53.67 CH
+MULT  8 C 3 0    ;  49.60 quaternary (under CD3OD septet, HMBC-located)
+MULT  9 C 3 2    ;  49.25 CH2 (under CD3OD septet, HSQC-negative)
+MULT 10 C 3 2    ;  47.32 CH2
+MULT 11 C 3 2    ;  47.19 CH2
+MULT 12 C 3 1    ;  46.48 CH
+MULT 13 C 3 0    ;  37.93 quaternary
+MULT 14 C 3 0    ;  37.81 quaternary
+MULT 15 C 3 2    ;  37.27 CH2
+MULT 16 C 3 2    ;  26.02 CH2
+MULT 17 C 3 3    ;  21.97 CH3 (1H singlet)
+MULT 18 C 3 2    ;  21.25 CH2
+MULT 19 C 3 3    ;  19.63 CH3 (1H singlet)
+MULT 20 C 3 3    ;  16.58 CH3 (1H singlet)
+MULT 21 O 2 0    ; carboxyl carbonyl oxygen -- sp2, makes sp2 count EVEN (5 C + 1 O = 6)
+MULT 22 O 3 1    ; carboxyl hydroxyl oxygen (exchangeable H)
+MULT 23 O 3 1    ; secondary hydroxyl oxygen (exchangeable H)
+;
+; ---------- one-bond C-H (HSQC) : MUST precede COSY/HMBC ---------- [15 lines, verbatim]
+HSQC  2  2
+HSQC  4  4
+HSQC  5  5
+HSQC  6  6
+HSQC  7  7
+HSQC  9  9
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+;
+; ---------- COSY (vicinal, 3-bond H-H spin systems) ----------
+COSY  2  5       ; [verbatim] 5.804 <-> 4.938/4.848  vinyl CH=CH2 (Jtrans 17.4, Jcis 10.8)  High
+COSY  4 16       ; [verbatim] 5.337 <-> 1.962/1.762  allylic; corroborated by 2J HMBC 26.02<-5.337
+COSY  6  9       ; [verbatim] 3.791 <-> 1.095/2.110  carbinol CH next to the 49.25 CH2       High
+COSY (10 16) 6   ; *** ONLY EDIT IN THIS ITERATION *** -- was "COSY 6 10" in iteration_02.
+                 ; The carbinol H6 (3.791) definitely couples to a second CH2 besides C9, but the
+                 ; partner cross-peak sits in an over-merged region: cosy_curated.tsv gives
+                 ; 3.791 <-> 1.762 and 3.791 <-> 1.825, which are 0.030 ppm from C10-Hb (1.732) and
+                 ; 0.013 ppm from C7-H (1.825) / C10-Ha (1.812), while C16-Hb is at exactly 1.762
+                 ; and C16-Ha at 1.962. Reading the peak as C10 or as C16 gave two DISJOINT 4-solution
+                 ; answer sets (DA leave-one-out study); the C7 reading gave 0 and is refuted.
+                 ; Encoding the either/or as a disjunction (manual: "COSY (4 6) 9" = H4 or H6 with H9)
+                 ; hands BOTH surviving readings to the ranker instead of silently picking one.
+                 ; Corroboration that the partner is real: 2J HMBC 65.63 <- 1.732 (snr 53) and
+                 ; 65.63 <- 1.762 (snr 33) -- the same unresolved pair, so it cannot arbitrate.
+COSY  7 18       ; [verbatim] 1.825 <-> 1.610/1.424  CH 53.67 next to the 21.25 CH2          High
+COSY 15 18       ; [verbatim] 1.492 <-> 1.424 and 1.610 <-> 1.492 -> 21.25 CH2 next to 37.27 CH2
+;
+; ---------- HMBC batch 1 ---------- [5 lines, verbatim from iteration_02]
+HMBC  1 19       ; 184.60 <- H3 1.238  snr 372  High  (methyl -> carboxyl)
+HMBC  8 19       ; 49.60  <- H3 1.238  snr 554  High  (2J: methyl on the 49.60 Cq)
+HMBC  2 17       ; 151.46 <- H3 0.858  snr 624  High  (methyl -> vinyl CH)
+HMBC (13 14) 20  ; 37.9x  <- H3 0.951  snr 659  High  (2J; grouped: F1 0.103 ppm/pt vs 0.12 ppm gap)
+HMBC  7 20       ; 53.67  <- H3 0.951  snr 546  High  (3J)
+;
+; ---------- HMBC batch 2 ---------- [8 lines, verbatim from iteration_02]
+HMBC (10 11) 19  ; 47.25grp <- H3 1.238  snr 489  High  (3J from the C19 methyl)
+HMBC (10 11) 17  ; 47.25grp <- H3 0.858  snr 499  High  (3J from the C17 methyl)
+HMBC  9 20       ; 49.25    <- H3 0.951  snr 428  High  (3J; 49.25 CH2 resolved from 49.60 Cq, 0.35 ppm)
+HMBC 12 19       ; 46.48    <- H3 1.238  snr 414  High  (3J; 46.48 resolved from 47.19, 0.71 ppm)
+HMBC 12 20       ; 46.48    <- H3 0.951  snr 371  High  (3J)
+HMBC 15 17       ; 37.27    <- H3 0.858  snr 396  High  (3J; 37.27 is NOT in the 37.93/37.81 group,
+                 ; 0.54 ppm clear of 37.81 at 0.103 ppm/pt, and is a CH2 not a Cq)
+HMBC (13 14) 5   ; 37.9x    <- 4.938/4.848 snr 91/43 High (3J: terminal =CH2 three bonds from the Cq)
+HMBC (13 14) 2   ; 37.9x    <- 5.804      snr 31    High (2J: the Cq carries the vinyl group)
+;
+; ---------- HMBC batch 3 : INTENTIONALLY EMPTY (widening iteration) ----------
+;
+; ---------- oxygen placement (direct evidence only) ---------- [3 lines, verbatim]
+BOND  1 21       ; C=O  carbonyl exception: Cq confirmed (HMBC-only, no HSQC) + 184.60 ppm in 160-220
+                 ; + O in formula + unambiguous carboxylic-acid context (no ketone: 184.6 too low in CD3OD)
+BOND  1 22       ; carboxyl C-OH: 3rd oxygen has no alternative carrier -- the only other O-bearing
+                 ; carbon in the 13C table is 65.63 (single, so no ether partner); 184.60 with one O
+                 ; only would be a ketone (205-215 ppm in CD3OD), contradicted by the observed shift
+BOND  6 23       ; secondary C-OH: HSQC-confirmed CH at 65.63 ppm, no N in formula -> C-O is the only
+                 ; assignment consistent with the shift; 1 exchangeable H accounted in the H budget
+;
+; ---------- methyl singlet rule ---------- [verbatim; order after MULT block is significant]
+LIST L1 17 19 20 ; the three CH3 carbons -- all three 1H resonances are singlets
+QUAT L2          ; every carbon bound to 0 hydrogen (atoms 1, 3, 8, 13, 14)
+PROP L1 0 L2     ; all neighbours of each methyl carbon are in L2 (LSD manual sec. "atom properties")
+;
+; ---------- ring-size exclusion (keep in EVERY iteration) ---------- [verbatim]
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

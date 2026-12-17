@@ -1,0 +1,182 @@
+; Ailsa benchmark, dataset CASE113, C22H25NO6
+; NMR data: nmrXiv study S1277 (https://nmrxiv.org/S1277); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_03); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; ITERATION 3 CHANGE LOG
+;  Iteration 2 (39 HMBC) returned 0 solutions. The devils-advocate reproduced
+;  the run in isolation and proved this is a TRUE CHEMICAL ZERO, not a tooling
+;  failure. IGNORE iteration_02/run.log -- its FIX-01A ring-filter diagnosis is
+;  WRONG. The DA bisected the conflict to exactly two HMBC lines:
+;      HMBC 14 20   ; 2.380 -> 107.37   DELETED
+;      HMBC 12 20   ; 2.380 -> 125.64   DELETED
+;  Root cause: F2 bleed from the 2.41 shoulder of C21 into the 2.380 row
+;  (C20 protons 2.38/1.97, C21 protons 2.55/2.41 -- only 0.03 ppm apart),
+;  making these 4J artifacts. Topological proof: C20 has exactly two heavy
+;  neighbours fixed by BOND 19 20 + BOND 20 21, so H-20 can reach at most TWO
+;  aromatic carbons at 2-3J, but the file demanded FOUR. The genuine trio
+;  {134.28, 125.64, 107.37} belongs to the H-2.530 row (C21), higher SNR.
+;  DA-verified: with exactly these two lines removed the solver returns 1 sol.
+;  NOTHING ELSE CHANGED: 29 MULT, 13 HSQC, 16 BOND, DEFF F1/F2, FEXP verbatim.
+; ---------------------------------------------------------------------------
+;
+; ---------------------------------------------------------------------------
+; SELF-RUN DEVILS-ADVOCATE CHECKLIST (iteration 3)
+;  1. DIFF vs iteration_02: the ONLY constraints absent are the two DA-approved
+;     deletions HMBC 14 20 and HMBC 12 20 (logged in constraints_removed).
+;     29/29 MULT carried, 13/13 HSQC carried, 16/16 BOND carried,
+;     6/6 batch-1 HMBC carried, 31/33 batch-2 HMBC carried,
+;     DEFF F1 "ring3" + DEFF F2 "ring4" + FEXP "NOT F1 AND NOT F2" carried.
+;  2. sp2 atom count = 14 C (atoms 1-14) + 2 carbonyl O (24, 25) = 16 -> EVEN. PASS
+;  3. H budget: 4 sp2 CH + 4x OCH3 (12) + 1 sp3 CH + 2x CH2 (4) + 1 CH3 (3)
+;     = 24 H on carbon, + 1 NH on N23 = 25 H -> matches C22H25NO6. PASS
+;  4. Ring exclusion DEFF F1/F2 + FEXP present; ring5/ring6/ring7 NOT excluded,
+;     so the expected cycloheptatrienone-type 7-ring remains ALLOWED. PASS
+;  5. HMBC ordering: all 13 HSQC lines precede every HMBC line. H23 (NH) is
+;     declared by HSQC 23 23 before HMBC 2 23 / 19 23 / 20 23. PASS
+;  6. 1J artifact scan: no HMBC X X line exists for any proton-bearing atom
+;     (9,11,13,14,15,16,17,18,19,20,21,22). PASS
+;  7. Grouped notation: no correlation targets C15 (61.60) or C16 (61.41),
+;     so no HMBC (15 16) X entry is required. PASS
+;  8. Deferred sets honoured: none of the 5 possible-4J and none of the
+;     MEDIUM correlations were added. PASS
+;  9. No ELIM (elim_budget 0) -- correct, ELIM only after all HMBC exhausted.
+; ---------------------------------------------------------------------------
+;
+; C22H25NO6, DBE 11.  14 sp2 C = 2 C=O + 6 C=C  => 8 pi DBE  => exactly 3 RINGS.
+; Atom map: 1..22 = carbons in descending 13C order, 23 = amide N,
+;           24 = O of C1=O (179.55), 25 = O of C2=O (170.12, amide),
+;           26/27/28/29 = the four methyl-ether oxygens.
+; ---------------------------------------------------------------------------
+;
+; --- MULT: atom definitions ---
+MULT 1 C 2 0     ; 179.55 Cq  sp2 C=O (ketone / tropone-type, environment OPEN)
+MULT 2 C 2 0     ; 170.12 Cq  sp2 amide C=O
+MULT 3 C 2 0     ; 164.05 Cq  sp2 C-OMe
+MULT 4 C 2 0     ; 153.57 Cq  sp2 aromatic C-OMe
+MULT 5 C 2 0     ; 152.56 Cq  sp2
+MULT 6 C 2 0     ; 151.20 Cq  sp2 aromatic C-OMe
+MULT 7 C 2 0     ; 141.69 Cq  sp2 aromatic C-OMe
+MULT 8 C 2 0     ; 136.99 Cq  sp2
+MULT 9 C 2 1     ; 135.63 CH  7.357 (d, J=10.8)
+MULT 10 C 2 0    ; 134.28 Cq  sp2
+MULT 11 C 2 1    ; 130.49 CH  7.626 (s)
+MULT 12 C 2 0    ; 125.64 Cq  sp2
+MULT 13 C 2 1    ; 112.93 CH  6.900 (d, J=10.8)
+MULT 14 C 2 1    ; 107.37 CH  6.544 (s)
+MULT 15 C 3 3    ;  61.60 OCH3 3.663
+MULT 16 C 3 3    ;  61.41 OCH3 3.949
+MULT 17 C 3 3    ;  56.46 OCH3 4.021
+MULT 18 C 3 3    ;  56.16 OCH3 3.913
+MULT 19 C 3 1    ;  52.73 CH  4.658  N-substituted (N-CH, not O-CH)
+MULT 20 C 3 2    ;  36.46 CH2 2.38/1.97
+MULT 21 C 3 2    ;  29.92 CH2 2.55/2.41
+MULT 22 C 3 3    ;  22.79 CH3 1.970 acetyl CH3
+MULT 23 N 3 1    ; secondary amide N-H (8.118); H23 also declared via HSQC 23 23 below
+MULT 24 O 2 0    ; carbonyl O on C1 (179.55)
+MULT 25 O 2 0    ; carbonyl O on C2 (170.12, amide)
+MULT 26 O 3 0    ; ether O: C15(OMe 61.60) - C6 (151.20)
+MULT 27 O 3 0    ; ether O: C18(OMe 56.16) - C4 (153.57)
+MULT 28 O 3 0    ; ether O: C16(OMe 61.41) - C7 (141.69)
+MULT 29 O 3 0    ; ether O: C17(OMe 56.46) - C3 (164.05)
+;
+; --- HSQC: one-bond C-H (and the exchangeable NH) --- ALL before any HMBC ---
+HSQC 9 9         ; 135.63 / 7.357
+HSQC 11 11       ; 130.49 / 7.626
+HSQC 13 13       ; 112.93 / 6.900
+HSQC 14 14       ; 107.37 / 6.544
+HSQC 15 15       ;  61.60 / 3.663
+HSQC 16 16       ;  61.41 / 3.949
+HSQC 17 17       ;  56.46 / 4.021
+HSQC 18 18       ;  56.16 / 3.913
+HSQC 19 19       ;  52.73 / 4.658
+HSQC 20 20       ;  36.46 / 2.380 + 1.970(Hb, buried under acetyl CH3)
+HSQC 21 21       ;  29.92 / 2.550 + 2.410
+HSQC 22 22       ;  22.79 / 1.970
+HSQC 23 23       ; NH 8.118 -- REQUIRED declaration of H23 before HMBC ? 23
+;
+; --- HMBC batch 1 (6 correlations, highest confidence only) --- CARRIED FORWARD
+HMBC 6 15        ; 3.663 [OMe 61.60] -> 151.20   3J via ether O26
+HMBC 4 18        ; 3.913 [OMe 56.16] -> 153.57   3J via ether O27
+HMBC 7 16        ; 3.949 [OMe 61.41] -> 141.69   3J via ether O28
+HMBC 3 17        ; 4.021 [OMe 56.46] -> 164.05   3J via ether O29
+HMBC 2 22        ; 1.970 [CH3 22.79] -> 170.12   2J acetamide, 100% rel. intensity
+HMBC 20 23       ; 8.118 [NH]        ->  36.46   3J NH-C19-C20
+;
+; --- HMBC batch 2 (31 surviving HIGH-confidence correlations; 2 removed at iter 3) ---
+; H-7.357 on C9 (135.63, d J=10.8)
+HMBC 12 9        ; 7.357 -> 125.64
+HMBC 3 9         ; 7.357 -> 164.05
+HMBC 5 9         ; 7.357 -> 152.56
+HMBC 8 9         ; 7.357 -> 136.99
+; H-6.900 on C13 (112.93, d J=10.8)
+HMBC 3 13        ; 6.900 -> 164.05
+HMBC 1 13        ; 6.900 -> 179.55
+HMBC 8 13        ; 6.900 -> 136.99
+HMBC 9 13        ; 6.900 -> 135.63   2J across the J=10.8 Hz CH=CH pair
+; H-6.544 on C14 (107.37, s)
+HMBC 7 14        ; 6.544 -> 141.69
+HMBC 12 14       ; 6.544 -> 125.64
+HMBC 21 14       ; 6.544 ->  29.92
+HMBC 4 14        ; 6.544 -> 153.57
+; H-7.626 on C11 (130.49, s)
+HMBC 3 11        ; 7.626 -> 164.05
+HMBC 19 11       ; 7.626 ->  52.73
+HMBC 5 11        ; 7.626 -> 152.56
+HMBC 8 11        ; 7.626 -> 136.99
+HMBC 1 11        ; 7.626 -> 179.55
+; H-2.530 on C21 (29.92, CH2) -- genuine home row of the {134.28, 125.64, 107.37} trio
+HMBC 12 21       ; 2.530 -> 125.64
+HMBC 10 21       ; 2.530 -> 134.28
+HMBC 14 21       ; 2.530 -> 107.37
+HMBC 19 21       ; 2.530 ->  52.73
+HMBC 20 21       ; 2.530 ->  36.46
+; H-2.380 on C20 (36.46, CH2)
+HMBC 10 20       ; 2.380 -> 134.28
+; REMOVED at iteration 3: HMBC 14 20  ; 2.380 -> 107.37  -- 4J F2 bleed from 2.41 shoulder of C21. DO NOT RE-ADD.
+HMBC 5 20        ; 2.380 -> 152.56
+; REMOVED at iteration 3: HMBC 12 20  ; 2.380 -> 125.64  -- 4J F2 bleed from 2.41 shoulder of C21. DO NOT RE-ADD.
+HMBC 19 20       ; 2.380 ->  52.73
+; H-4.658 on C19 (52.73, N-CH)
+HMBC 5 19        ; 4.658 -> 152.56
+HMBC 20 19       ; 4.658 ->  36.46
+HMBC 8 19        ; 4.658 -> 136.99
+HMBC 2 19        ; 4.658 -> 170.12
+; H-8.118 on N23 (NH)
+HMBC 2 23        ; 8.118 -> 170.12
+HMBC 19 23       ; 8.118 ->  52.73
+;
+; --- BOND: hard connectivity --- CARRIED FORWARD UNCHANGED
+; acetamide fragment CH3(22.79)-C(=O)(170.12)-NH-CH(52.73)
+BOND 2 25        ; C2 = O25 (amide carbonyl)
+BOND 2 22        ; C2 - CH3 (22.79)
+BOND 2 23        ; C2 - N23 (amide)
+BOND 23 19       ; N23 - CH (52.73)
+; second carbonyl (179.55), environment otherwise OPEN
+BOND 1 24        ; C1 = O24
+; four aryl methyl ethers, each anchored by its OMe 3J HMBC
+BOND 15 26
+BOND 26 6
+BOND 18 27
+BOND 27 4
+BOND 16 28
+BOND 28 7
+BOND 17 29
+BOND 29 3
+; COSY-derived saturated chain: CH(52.73)-CH2(36.46)-CH2(29.92)
+BOND 19 20
+BOND 20 21
+; COSY-derived vicinal olefinic pair, J(HH) = 10.8 Hz
+BOND 9 13
+;
+; --- ring-size exclusion: 3- and 4-membered rings only.
+; --- 7-membered rings deliberately NOT excluded (J=10.8 Hz CH-CH + 179.55 C=O
+; --- indicate a cycloheptatrienone-type ring is likely present).
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

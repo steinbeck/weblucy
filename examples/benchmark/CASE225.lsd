@@ -1,0 +1,171 @@
+; Ailsa benchmark, dataset CASE225, C20H28FN3O3
+; NMR data: nmrXiv study S712 (https://nmrxiv.org/S712); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_03); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 4 constitution(s); the published structure is among them.
+;
+;
+; Peak-data COSY (NOT equivalence-derived, therefore not in cosy_equiv_pairs):
+;   8 7 | (5 9) 8 | 11 22 | (10 13) 16 | (10 13) 15 | 16 20 | 15 20
+; tBu C3v equivalence encoded natively as BOND 14 17 / 14 18 / 14 19 (per equivalence table:
+;   "multiple CH3 on same parent -> BOND parent CH3_n"). No SYME command is written.
+; Excluded by nmr-chemist: 26.68/1.094 HMBC (1J breakthrough) - NOT re-added.
+;
+; ---------------- ATOM DEFINITIONS (27 heavy atoms = C20 F1 N3 O3) ----------------
+; sp2 tally: C1-C9 (9) + O25,O26 (2) + N24 (1) = 12  -> EVEN
+; H tally: C-bound 27 + N22-H 1 = 28  -> matches C20H28FN3O3
+;
+; --- carbonyl / aromatic sp2 carbons ---
+MULT 1 C 2 0    ; 172.19 Cq ester C=O
+MULT 2 C 2 0    ; 162.33 Cq amide C=O
+MULT 3 C 2 0    ; 140.83 Cq aromatic
+MULT 4 C 2 0    ; 136.75 Cq aromatic
+MULT 5 C 2 1    ; 126.76 CH aromatic  H 7.416
+MULT 6 C 2 0    ; 122.92 Cq aromatic
+MULT 7 C 2 1    ; 122.82 CH aromatic  H 8.345
+MULT 8 C 2 1    ; 122.65 CH aromatic  H 7.268
+MULT 9 C 2 1    ; 109.16 CH aromatic  H 7.407
+; --- sp3 carbons ---
+MULT 10 C 3 2   ; 83.73 CH2  H 4.434  1J(CF)=164.8 Hz -> bears F
+MULT 11 C 3 1   ; 59.52 CH   H 4.728
+MULT 12 C 3 3   ; 51.81 CH3  H 3.762
+MULT 13 C 3 2   ; 49.18 CH2  H 4.421
+MULT 14 C 3 0   ; 35.04 Cq sp3
+MULT 15 C 3 2   ; 29.89 CH2  H 1.775  2J(CF)=19.7 Hz
+MULT 16 C 3 2   ; 29.31 CH2  H 2.021
+MULT 17 C 3 3   ; 26.68 CH3  H 1.094
+MULT 18 C 3 3   ; 26.68 CH3  H 1.094 (equivalent to 17)
+MULT 19 C 3 3   ; 26.68 CH3  H 1.094 (equivalent to 17)
+MULT 20 C 3 2   ; 22.68 CH2  H 1.487  3J(CF)=5.1 Hz
+; --- heteroatoms ---
+MULT 21 F 3 0   ; fluorine, monovalent
+MULT 22 N 3 1   ; N-H  (H 7.553, d J=9.5, exchangeable-type amide NH)
+MULT 23 N 3 0   ; nitrogen, no H, sp3 (pyrrole-type / trisubstituted)
+MULT 24 N 2 0   ; nitrogen, no H, sp2 - REQUIRED for even sp2 parity (9 sp2 C + 2 sp2 O + 1 sp2 N = 12)
+MULT 25 O 2 0   ; carbonyl O
+MULT 26 O 2 0   ; carbonyl O
+MULT 27 O 3 0   ; ether/ester sp3 O
+;
+; ---------------- HSQC (ALL HSQC BEFORE ANY HMBC) ----------------
+HSQC 5 5
+HSQC 7 7
+HSQC 8 8
+HSQC 9 9
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+HSQC 22 22    ; declares H22 on N22 (NH) - MANDATORY before H22 is used in COSY/HMBC
+;
+; ---------------- COSY (experimental H-H, 3J) ----------------
+COSY 8 7          ; 7.268 <-> 8.345  ortho, 100%
+COSY (5 9) 8      ; 7.268 <-> 7.412  ortho, 71%  (7.41 envelope = H5 7.416 or H9 7.407)
+COSY 11 22        ; 4.728 <-> 7.553  alpha-CH <-> NH, 96%, J=9.5 Hz
+COSY (10 13) 16   ; 2.021 <-> 4.42/4.43 envelope, 96%/94% (H10 4.434 and H13 4.421 unresolved)
+COSY (10 13) 15   ; 1.775 <-> 4.434, 24% (same unresolved envelope)
+COSY 16 20        ; 1.487 <-> 2.021, 71%
+COSY 15 20        ; 1.487 <-> 1.775, 34%
+;
+; ---------------- HMBC batch 1 (Tier A, 5 strongest, all degeneracy-free) ----------------
+HMBC 1 12         ; H 3.762 -> C 172.19  z=111  strongest peak; C and H both isolated
+HMBC 9 8          ; H 7.268 -> C 109.16  z=108  C 109.16 isolated by 13.5 ppm
+HMBC 3 7          ; H 8.345 -> C 140.83  z=77   both unique
+HMBC 5 7          ; H 8.345 -> C 126.76  z=70   nearest other C 3.84 ppm away
+HMBC 1 11         ; H 4.728 -> C 172.19  z=72   quaternary target, unique
+;
+; ---------------- HMBC batch 2 (full remaining expressible set, 21 correlations) --------
+; --- aliphatic fluoropentyl chain ---
+HMBC (15 16) 20   ; H 1.487 -> C {29.31 or 29.89}  z=80  carbon-degenerate set (LSD V-type P1)
+HMBC 20 15        ; H 1.775 -> C 22.68  z=54
+HMBC 20 16        ; H 2.021 -> C 22.68  z=73
+HMBC 16 15        ; H 1.775 -> C 29.31  z=48. Source window {29.31,29.89}; member 15 dropped
+;   because C15-H15 is 1 bond and LSD's HMBC minimum path is 2 bonds,
+;   so (15 16) 15 is provably identical to 16 15.
+HMBC 15 16        ; H 2.021 -> C {29.31,29.89} window  z=43; member 16 dropped for the same
+;   1-bond reason -> provably identical to 15 16.
+HMBC 10 15        ; H 1.775 -> C 83.73  z=62  (both 13C-F lines observed, 84.55 / 82.91)
+HMBC 10 20        ; H 1.487 -> C 83.73  z=22
+HMBC 13 16        ; H 2.021 -> C 49.18  z=74
+HMBC 13 20        ; H 1.487 -> C 49.18  z=44
+; --- alkyl chain -> aromatic tether (the missing link of iteration 1) ---
+HMBC 3 13         ; H 4.421 -> C 140.83  z=39. Attributed to H13 (NCH2), NOT H10 (CH2F):
+;   C10 is fixed as F-CH2-CH2(15) by BOND 10 21 plus the J(CF) gradient
+;   164.8 / 19.7 / 5.1 Hz, so no 2-3J path from H10 reaches C3.
+;   4J heuristic flag over-rides: reciprocal ArH -> C3 correlations at
+;   z=77 / 78 and dC 49.18 / dH 4.42 = classic azole N-CH2 3J.
+; --- tert-leucine unit ---
+HMBC (17 18 19) 11 ; H 4.728 -> C 26.68  z=68  (three isochronous CH3, LSD V-type P1)
+HMBC 11 17        ; H 1.094 -> C 59.52  z=45  H17 used as representative of the C3v-equivalent
+;   methyl protons H17/H18/H19 (P2 must be a single integer)
+HMBC 14 17        ; H 1.094 -> C 35.04  z=43  same representative
+HMBC 14 11        ; H 4.728 -> C 35.04  z=38
+; --- amide / NH ---
+HMBC 2 22         ; H 7.553 -> C 162.33  z=40  NH -> amide C=O
+HMBC 2 11         ; H 4.728 -> C 162.33  z=21
+HMBC 11 22        ; H 7.553 -> C 59.52   z=13  NH -> alpha-CH
+HMBC 1 22         ; H 7.553 -> C 172.19  z=10
+; --- aromatic ---
+HMBC 5 8          ; H 7.268 -> C 126.76  z=35
+HMBC (6 7) 8      ; H 7.268 -> C {122.82 or 122.92}  z=29. Source window is
+;   {122.65,122.82,122.92}; member 8 dropped because C8-H8 is 1 bond.
+; REMOVED at iteration 3: HMBC 3 8   ; H 7.268 -> C 140.83  z=20
+;   Weakest applied aromatic correlation; same carbon as the DEFERRED 140.83/7.41 row
+;   (z=78, ~4x stronger, protons only 0.14 ppm apart) -> suspected F2 tailing / ridge
+;   leakage. It was the sole constraint capable of silently excluding a whole ring
+;   topology family (adjacent ring nitrogens). Removed to restore coverage.
+HMBC 4 7          ; H 8.345 -> C 136.75  z=10  only HMBC to 136.75 - low intensity but key
+;
+; ---------------- BOND constraints ----------------
+BOND 1 25         ; C=O  carbonyl exception: Cq (no HSQC) + 172.19 in 160-220 + ester context (OCH3 HMBC) + O in formula
+BOND 2 26         ; C=O  carbonyl exception: Cq (no HSQC) + 162.33 in 160-220 + amide context (NH HMBC) + O in formula
+BOND 10 21        ; C-F  direct one-bond J evidence: 1J(CF) = 164.8 Hz on C 83.73 (13C doublet 84.548/82.910)
+BOND 14 17        ; tBu equivalence (native encoding of 3 isochronous CH3 on sp3 Cq 35.04)
+BOND 14 18        ; tBu equivalence
+BOND 14 19        ; tBu equivalence
+BOND 12 27        ; O-CH3 ester ether. Direct evidence (FIX-10 criterion i): C12 is a CH3 by
+;   edited HSQC at dC 51.81 / dH 3.762 - a C-bound methyl alpha to a carbonyl
+;   is 26-30 ppm, an O-CH3 is 51-53 ppm; and the sole HMBC of H12 is the
+;   strongest cross peak in the spectrum (z=111) to the 172.19 ester C=O,
+;   i.e. the 3J H-C-O-C(=O) path. Third O of the formula, both other O placed.
+BOND 11 22        ; N22-C11 (amide N to alpha-CH). Direct evidence: COSY H22<->H11 as a resolved
+;   mutual doublet, J = 9.5 / 9.6 Hz (96%) = 3J H-N-C-H, which requires the
+;   N22-C11 bond; corroborated by HMBC 11 22 (2J NH -> C 59.52).
+BOND 2 22         ; N22-C2 (amide N to amide C=O). Direct evidence: HMBC 2 22 (z=40, NH -> 162.33).
+;   The 3J alternative (H22-N22-C11-C2) is excluded because C11's four
+;   valences are already filled by H, C14 (BOND 11 14), N22 (BOND 11 22) and
+;   the HMBC-required C1, so a C11-C2 bond is impossible. 162.33 + N-H +
+;   BOND 2 26 = amide.
+BOND 11 14        ; C11-C14. Forced, not guessed: HMBC (17 18 19) 11 (z=68) puts C11 2-3 bonds
+;   from a tBu methyl proton. A 2J (C17-C11) is impossible because C17 is a
+;   CH3 already bonded to C14 (BOND 14 17), so the path must be
+;   H17-C17-C14-C11. Reciprocally confirmed by HMBC 14 11 (z=38).
+;
+; ---------------- heteroatom environment (LIST / ELEM / PROP) ----------------
+LIST L1 3 13      ; C 140.83 (aromatic Cq) and C 49.18 (CH2)
+ELEM L2 N         ; all nitrogens
+PROP L1 1 L2 +    ; each of C3 / C13 has AT LEAST one N neighbour (the '+' sign makes this a
+;   lower bound, not an exact count - it does NOT say which N).
+; C13: dC 49.18 / dH 4.421 CH2 with 4J(CF) ~ 0; its two non-H valences are
+;   C16 (COSY 96%, HMBC 13 16 / 16 15 / 15 16 chain) and one heteroatom. All
+;   three O of the formula are already hard-bonded (O25=C1, O26=C2, O27-C12)
+;   and F is on C10, so the remaining partner can only be N. An O-CH2 would
+;   also be 65-70 ppm, not 49.
+; C3: given C13-N and C13-C16, H13 -> C3 (HMBC 3 13) cannot be 2J (C13 has no
+;   free valence for C3), so it is 3J through C13's only other substituent,
+;   which is the N. Hence N-C3.
+; N24 placement is deliberately left OPEN - no direct evidence. Nothing in this
+;   file constrains N23 or N24 to a particular partner, so an N23-N24 bond
+;   (adjacent ring nitrogens) is reachable.
+;
+; ---------------- ring-size exclusion ----------------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

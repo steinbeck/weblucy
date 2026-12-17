@@ -1,0 +1,75 @@
+; Ailsa benchmark, dataset CASE136, C10H6O3
+; NMR data: nmrXiv study S1316 (https://nmrxiv.org/S1316); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02/sensitivity_grouped); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 8 constitution(s); the published structure is among them.
+;
+;
+; --- Atom definitions: 10 C (5 CH + 5 Cq, ALL sp2, zero aliphatic) + 3 O ---
+; H budget: 5 CH-bound H + 1 exchangeable OH on O13 = 6 H  -> matches C10H6O3
+; sp2 count: 10 C(sp2) + 2 O(sp2 carbonyl) = 12 (EVEN)
+MULT 1 C 2 0     ; 184.58 Cq  C=O
+MULT 2 C 2 0     ; 181.28 Cq  C=O
+MULT 3 C 2 0     ; 159.69 Cq  O-bearing sp2
+MULT 4 C 2 1     ; 134.44 CH  H 7.823
+MULT 5 C 2 1     ; 133.17 CH  H 7.780
+MULT 6 C 2 0     ; 131.91 Cq
+MULT 7 C 2 0     ; 130.56 Cq
+MULT 8 C 2 1     ; 125.91 CH  H 7.980
+MULT 9 C 2 1     ; 125.37 CH  H 7.922
+MULT 10 C 2 1    ; 110.94 CH  H 6.148 (isolated olefinic singlet, 1J ~166 Hz)
+MULT 11 O 2 0    ; carbonyl O
+MULT 12 O 2 0    ; carbonyl O
+MULT 13 O 3 1    ; hydroxyl O - carries the 6th (exchangeable) H; position left OPEN
+;
+; --- HSQC (all HSQC before any COSY / HMBC) ---
+HSQC 4 4         ; 134.44 / 7.823
+HSQC 5 5         ; 133.17 / 7.780
+HSQC 8 8         ; 125.91 / 7.980
+HSQC 9 9         ; 125.37 / 7.922
+HSQC 10 10       ; 110.94 / 6.148
+;
+; --- COSY: the 6 OBSERVED aromatic cross peaks, RESTORED (DA action item 1) ---
+; Explicit range 3 5 = order-agnostic 3J(ortho) / 4J(meta) / 5J(para) H-H within one
+; ortho-disubstituted benzene. Explicit range also makes each line ELIM-immune.
+COSY 4 5 3 5     ; 7.823 <-> 7.780  ; cosy-data
+COSY 4 8 3 5     ; 7.823 <-> 7.980  ; cosy-data
+COSY 4 9 3 5     ; 7.823 <-> 7.922  ; cosy-data
+COSY 5 8 3 5     ; 7.780 <-> 7.980  ; cosy-data
+COSY 5 9 3 5     ; 7.780 <-> 7.922  ; cosy-data
+COSY 8 9 3 5     ; 7.980 <-> 7.922  ; cosy-data
+;
+; --- HMBC batch 1: the 10 high-confidence correlations (SNR 93-487) ---
+; Explicit 2 3 range on EVERY line (DA action item 2) -> ELIM-immune.
+HMBC 1 10 2 3    ; 6.148 -> 184.58
+HMBC 2 10 2 3    ; 6.148 -> 181.28
+HMBC 3 10 2 3    ; 6.148 -> 159.69
+HMBC 6 10 2 3    ; 6.148 -> 131.91
+HMBC (4 5) 8 2 3 ; grouped: 7.980 -> 133.17/134.44 (F1 marginal)
+HMBC 6 8 2 3     ; 7.980 -> 131.91
+HMBC 2 8 2 3     ; 7.980 -> 181.28
+HMBC (4 5) 9 2 3 ; grouped: 7.922 -> 133.17/134.44 (F1 marginal)
+HMBC 7 9 2 3     ; 7.922 -> 130.56
+HMBC 1 9 2 3     ; 7.922 -> 184.58
+;
+; --- ELIM as path-length-cap lifter only (P1 inert: all correlations carry explicit ranges) ---
+ELIM 1 5
+;
+; --- Spin-system topology from the same ABCD observation (co-constraint, not a COSY surrogate) ---
+LIST L1 4 5 8 9
+PROP 4 1 L1 +    ; contiguous ABCD chain: each ring CH has >=1 CH neighbour
+PROP 5 1 L1 +
+PROP 8 1 L1 +
+PROP 9 1 L1 +
+PROP 10 0 L1 -   ; 6.148 is a clean singlet: no CH neighbour among the ABCD ring
+;
+; --- Bonds: carbonyl exception only (convergent APT + shift + context + formula O) ---
+BOND 1 11        ; C 184.58 = O
+BOND 2 12        ; C 181.28 = O
+;
+; --- Ring exclusion (no 13C in 45-55 ppm, so no epoxide exception needed) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

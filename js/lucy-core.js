@@ -148,8 +148,8 @@
     }
 
     const LIST_KINDS_0 = ['CARB', 'HETE', 'SP3', 'SP2', 'SP', 'FULL', 'QUAT', 'CH', 'CH2', 'CH3'];
-    const IGNORED_SILENTLY = ['DUPL', 'MAXS', 'CNTD', 'BRUL', 'DISP', 'HIST', 'ENTR', 'STEP', 'WORK',
-        'MLEV', 'EXIT', 'SUBS', 'FILT', 'VALE'];
+    const IGNORED_SILENTLY = ['DUPL', 'MAXS', 'MAXT', 'CNTD', 'BRUL', 'DISP', 'HIST', 'ENTR', 'STEP', 'WORK',
+        'MLEV', 'EXIT', 'SUBS', 'FILT', 'VALE', 'CCLA', 'COUF', 'STOF'];
     const UNSUPPORTED = ['SSTR', 'LINK', 'SKEL', 'ASGN'];
     const LIST_KINDS_CHARGE = ['CHAR', 'CPOS', 'CNEG'];
     const LIST_KINDS_INDEX = ['GREQ', 'LEEQ', 'GRTH', 'LETH'];   // Ln and an atom number

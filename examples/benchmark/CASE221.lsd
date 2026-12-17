@@ -1,0 +1,193 @@
+; Ailsa benchmark, dataset CASE221, C25H24N2O2
+; NMR data: nmrXiv study S708 (https://nmrxiv.org/S708); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 26 constitution(s); the published structure is among them.
+;
+
+; ---------------------------------------------------------------
+; Atom definitions  (25 C + 2 N + 2 O = 29 heavy atoms; 24 H)
+; ---------------------------------------------------------------
+MULT 1 C 2 0     ; 163.34 Cq  (HMBC-orphan, t1-streak masked)
+MULT 2 C 2 1     ; 150.56 CH  dH 8.913 (d, J=4.1)
+MULT 3 C 2 0     ; 147.70 Cq
+MULT 4 C 2 0     ; 141.99 Cq
+MULT 5 C 2 0     ; 137.13 Cq
+MULT 6 C 2 1     ; 136.16/136.01 CH  dH 8.190 (d, J=7.5)
+MULT 7 C 2 1     ; 136.01/136.16 CH  dH 8.127 (s, isolated - no COSY partner)
+MULT 8 C 2 0     ; 129.60 Cq
+MULT 9 C 2 0     ; 127.24 Cq
+MULT 10 C 2 1    ; 126.32 CH  dH 7.60 (one of the 2H multiplet)
+MULT 11 C 2 1    ; 125.58 CH  dH 7.744 (d, J=7.8)
+MULT 12 C 2 1    ; 122.81 CH  dH 7.31
+MULT 13 C 2 1    ; 122.0x CH  dH 8.322 (dd, J=5.3,1.1)   [122.04-122.08 cluster]
+MULT 14 C 2 1    ; 122.0x CH  dH 7.60                     [122.04-122.08 cluster]
+MULT 15 C 2 1    ; 122.0x CH  dH 7.26                     [122.04-122.08 cluster]
+MULT 16 C 2 1    ; 121.57 CH  dH 7.41 (one of the 2H multiplet)
+MULT 17 C 2 1    ; 110.31 CH  dH 7.41 (one of the 2H multiplet)
+MULT 18 C 2 0    ; 105.83 Cq
+MULT 19 C 3 2    ; 53.68 CH2  dH 4.030 (d, J=7.0)  N-CH2 (an O-CH2 would be 60-75 ppm)
+MULT 20 C 3 1    ; 38.54 CH   dH 1.92
+MULT 21 C 3 2    ; 31.05 CH2  dH 1.70 / 1.04   [2C rotational-equivalence pair with 22]
+MULT 22 C 3 2    ; 31.05 CH2  dH 1.70 / 1.04   [2C rotational-equivalence pair with 21]
+MULT 23 C 3 2    ; 26.20 CH2  dH 1.70 / 1.19
+MULT 24 C 3 2    ; 25.66 CH2  dH 1.74 / 1.19   [2C rotational-equivalence pair with 25]
+MULT 25 C 3 2    ; 25.66 CH2  dH 1.74 / 1.19   [2C rotational-equivalence pair with 24]
+MULT 26 N 3 0    ; sp3 N (three single bonds) - required by the N-CH2 at 53.68 / dH 4.030
+MULT 27 N 2 0    ; sp2 N (pyridine-type) - required by 150.56 CH / dH 8.913 d J=4.1
+MULT 28 O 2 0    ; sp2 O - carbonyl oxygen (BOND 1 28)
+MULT 29 O 3 0    ; sp3 O (divalent) - spectroscopically silent; NOT placed
+
+; ---------------------------------------------------------------
+; One-bond C-H correlations (HSQC) - MUST precede all HMBC
+; No OH / NH: 1H is empty 9.4-16, 4.3-7.1 and 2.2-3.9 ppm, and the
+; H budget closes exactly at 24 C-bound H. No heteroatom HSQC needed.
+; ---------------------------------------------------------------
+HSQC 2 2
+HSQC 6 6
+HSQC 7 7
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 19 19
+HSQC 20 20
+HSQC 21 21
+HSQC 22 22
+HSQC 23 23
+HSQC 24 24
+HSQC 25 25
+
+; ---------------------------------------------------------------
+; COSY - explicit bond range on every line => ELIM-immune.
+; Aliphatic
+COSY 19 20 3 3         ; dH 4.030 <-> 1.924 (0.389)  N-CH2 - CH
+COSY 21 20 3 3         ; dH 1.038 (31.05) <-> 1.924 (38.54) (0.138)
+COSY 22 20 3 3         ; same cross-peak, second member of the 31.05 2C pair
+COSY (23 24 25) 21 3 3 ; dH 1.191 <-> 1.038 (0.134)
+COSY (24 25) 23 3 3    ; dH 1.740 <-> 1.191/1.695 (0.246 / 0.177)
+; Aromatic spin system A : 8.913 - 7.41 - 8.190
+COSY (16 17) 2 3 3     ; dH 7.41 <-> 8.913 (0.103)
+COSY (16 17) 6 3 3     ; dH 7.41 <-> 8.190 (0.392)
+; Aromatic spin system B : 8.322 - 7.26 - 7.31 - 7.41 (4 contiguous H)
+COSY 13 15 3 3         ; dH 8.322 <-> 7.26 (0.187)
+COSY 12 15 3 3         ; dH 7.31  <-> 7.26 (0.259)
+COSY (16 17) 12 3 3    ; dH 7.41  <-> 7.31 (0.436)
+; Aromatic spin system C : 7.744 - 7.60 - 7.60 (3 contiguous H)
+COSY (10 14) 11 3 3    ; dH 7.744 <-> 7.60 (0.332)
+COSY 10 14 3 3         ; dH 7.60  <-> 7.60 within the 7.56-7.65 2H multiplet (0.157)
+;   NOTE: tested in iteration 2 (trials/noc1014) - removing this line does NOT
+;   restore solutions, so it is not a conflict source. Retained.
+; --- NEW in iteration 2: the meta / 4J COSY cross-peaks, re-admitted with an
+; --- explicit 3-4 bond range (previously discarded outright in iteration 1).
+COSY 2 6 3 4           ; dH 8.913 <-> 8.190 (0.014) meta
+COSY (16 17) 15 3 4    ; dH 7.41  <-> 7.26 (0.133) meta
+COSY 13 12 3 4         ; dH 8.322 <-> 7.31 (0.134) 3J/4J overlapped
+; NOT applied: dH 8.190 <-> 7.31 (0.025) - the only COSY that connects the two
+; halves of the molecule and the weakest of the set; treated as an artefact.
+; NOTE: dH 8.127 (atom 7) has NO COSY partner - fully isolated aromatic singlet.
+
+; ---------------------------------------------------------------
+; HMBC batch 1 - aromatic core
+; ---------------------------------------------------------------
+HMBC 9 7         ; H 8.127 -> 127.24 Cq   (0.644)
+HMBC 5 7         ; H 8.127 -> 137.13 Cq   (0.642)
+HMBC 18 7        ; H 8.127 -> 105.83 Cq   (0.509)
+HMBC 2 6         ; H 8.190 -> 150.56 CH   (0.308)
+HMBC 4 6         ; H 8.190 -> 141.99 Cq   (0.210)
+
+; ---------------------------------------------------------------
+; HMBC batch 1b - saturated cyclohexylmethyl spin system
+; ---------------------------------------------------------------
+HMBC (21 22) 19  ; H 4.030 -> 31.05  (0.971)
+HMBC 20 19       ; H 4.030 -> 38.54  (0.364)
+HMBC (24 25) 21  ; H 1.04  -> 25.66  (0.112)
+HMBC 20 21       ; H 1.04  -> 38.54  (0.018)
+HMBC 20 24       ; H 1.74  -> 38.54  (0.023)
+
+; ---------------------------------------------------------------
+; HMBC batch 2 (iteration 1) - MINUS the two retracted correlations
+; ---------------------------------------------------------------
+HMBC (6 7) 2         ; H 8.913 -> 136.16/136.01 (0.125)
+HMBC 16 2            ; H 8.913 -> 121.57 (0.080)
+HMBC 4 2             ; H 8.913 -> 141.99 (0.047)
+HMBC 12 13           ; H 8.322 -> 122.81 (0.275)
+HMBC 5 13            ; H 8.322 -> 137.13 (0.085)
+HMBC 18 13           ; H 8.322 -> 105.83 (0.034)
+HMBC 11 6            ; H 8.190 -> 125.58 (0.144)
+; [RETRACTED] HMBC 9 6    ; H 8.190 -> 127.24 (0.037) - minimal conflict pair member
+;            re-tested as `HMBC 9 6 2 4` (4J allowed) in trials/z1 -> still 0. Genuine artefact.
+HMBC (13 14 15) 11   ; H 7.744 -> 122.04-122.08 cluster (0.381)
+HMBC 4 11            ; H 7.744 -> 141.99 (0.171)
+HMBC (6 7) 11        ; H 7.744 -> 136.16/136.01 (0.126)
+; [RETRACTED] HMBC 3 11  ; H 7.744 -> 147.70 (0.045) - weakest-tier correlation, mutually
+;            exclusive with the much stronger H 7.60 -> 129.60 (0.324). Keeping it forces a
+;            non-aromatic second ring system in every one of the 16 dH-7.60 assignment
+;            patterns. Discarded on the weakest-peak-loses rule.
+HMBC (13 14 15) 12   ; H 7.31 -> 122.04-122.08 cluster (0.088)
+HMBC 17 12           ; H 7.31 -> 110.31 (0.085)
+HMBC 5 12            ; H 7.31 -> 137.13 (0.050)
+; [RETRACTED] HMBC 9 12   ; H 7.31 -> 127.24 (0.042) - minimal conflict pair member
+;            re-tested as `HMBC 9 12 2 4` (4J allowed) in trials/z1 -> still 0. Genuine artefact.
+HMBC 17 15           ; H 7.26 -> 110.31 (0.079)
+HMBC 9 15            ; H 7.26 -> 127.24 (0.073)
+HMBC (6 7) 19        ; H 4.030 -> 136.16/136.01 (0.677)
+HMBC 5 19            ; H 4.030 -> 137.13 (0.601)
+HMBC (21 22) 23      ; H 1.70 -> 31.05 (0.043)
+
+; ---------------------------------------------------------------
+; HMBC batch 3 (NEW, iteration 2) - the dH 7.41 2H multiplet, whose
+; proton ambiguity (H16 121.57 vs H17 110.31) was resolved BY THE SOLVER:
+; each correlation was probed on both protons; exactly one of the two
+; gives solutions in every case, and the four verdicts are complementary.
+; ---------------------------------------------------------------
+HMBC 2 16            ; H 7.41 -> 150.56 (0.042)   H17 variant = 0 solutions
+HMBC 8 16            ; H 7.41 -> 129.60 (0.052)   H17 variant = 0 solutions
+HMBC 9 17            ; H 7.41 -> 127.24 (0.076)   H16 variant = 0 solutions
+HMBC (13 14 15) 17   ; H 7.41 -> 122.0x (0.411)   H16 variant = 0 solutions
+
+; ---------------------------------------------------------------
+; HMBC batch 4 (NEW, iteration 2) - the complete dH 7.60 correlation set.
+; dH 7.60 is a 2H multiplet (protons on C10 126.32 and on C14 122.0x) and LSD
+; forbids a list in the hydrogen slot. Rather than guess, ALL 16 assignment
+; patterns were enumerated and run (trials/p*). The union of all 16 solution
+; sets is exactly 26 structures, and the pattern written below reproduces that
+; union exactly - so this file commits to NO proton assignment in effect.
+; ---------------------------------------------------------------
+HMBC 8 10            ; H 7.60 -> 129.60 (0.324)
+HMBC 4 14            ; H 7.60 -> 141.99 (0.191)
+HMBC 3 14            ; H 7.60 -> 147.70 (0.206)
+HMBC 11 14           ; H 7.60 -> 125.58 (0.156)
+; NOT applied: H 7.60 -> 122.81 (0.030): adding it gives 0 solutions (trials/z2) - artefact.
+
+; ---------------------------------------------------------------
+; Bond constraint - carbonyl exception (FIX-10)
+; ---------------------------------------------------------------
+BOND 1 28        ; C 163.34 (Cq by HSQC absence, 160-220 ppm) = C=O.
+                 ; The sp2 oxygen must be doubly bonded to an sp2 atom; atom 1
+                 ; is the only carbon above 155 ppm and no sp3 carbon may bear O.
+
+; ---------------------------------------------------------------
+; Heteroatom EXCLUSION properties - derived from 13C shift ranges only
+; (negative constraints; no statistical detection value used - FIX-10 safe)
+; ---------------------------------------------------------------
+ELEM L1 O
+ELEM L2 N
+LIST L3 19 20 21 22 23 24 25   ; every sp3 carbon
+PROP L3 0 L1 -                 ; none of them bears an oxygen (25.66-53.68 ppm; O-CH2 = 60-75, O-CH = 65-85)
+LIST L4 20 21 22 23 24 25      ; the cyclohexyl carbons
+PROP L4 0 L2 -                 ; none of them bears a nitrogen (25.66-38.54 ppm; N-CH2 = 40-55, N-CH = 45-60)
+PROP 19 1 L2                   ; C19 (53.68 CH2 / dH 4.030) has exactly one N neighbour
+
+; ---------------------------------------------------------------
+; Ring exclusion (native DEFF filters; F1/F2 reserved)
+; ---------------------------------------------------------------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

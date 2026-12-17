@@ -1,0 +1,87 @@
+; Ailsa benchmark, dataset CASE248, C10H14O2
+; NMR data: nmrXiv study S49 (https://nmrxiv.org/S49); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 8 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; CASE248  C10H14O2  DBE 4.  Iteration 2 -- iteration 1 carried forward VERBATIM
+; (MULT 12, HSQC 8, HMBC 5, ring exclusion DEFF F1/F2 + FEXP) plus:
+;   (a) DA WARNING-1: aldehyde exclusion via LIST/PROP   (measured 1133 -> 479)
+;   (b) DA WARNING-2: BOND 3 4 / BOND 3 5 anchoring atom 3 (measured 479 -> 60)
+;   (c) HMBC batch 2: 4 new correlations (pentyl chain order + chain-to-sp2 join)
+;
+; Atom map (13C ppm / multiplicity / attached 1H):
+;   1 = 166.95 Cq  sp2            6 = 33.93 CH2  H 2.47
+;   2 = 163.10 Cq  sp2            7 = 31.24 CH2  H 1.31
+;   3 = 143.86 CH  sp2  H 7.25    8 = 26.69 CH2  H 1.65
+;   4 = 113.21 CH  sp2  H 6.14    9 = 22.43 CH2  H 1.32
+;   5 = 102.73 CH  sp2  H 5.96   10 = 14.03 CH3  H 0.89
+;  11 = O sp2 (the one C=O oxygen -- partner carbon still OPEN)
+;  12 = O sp3, 0 H  (second oxygen -- placement still OPEN)
+;
+; DATA DEFECT (unchanged): HMBC/COSY F2 window is 6.592..0.423 ppm, so H-7.25
+; (on atom 3) is OUTSIDE both experiments. The absence of correlations FROM H-7.25
+; carries NO chemical information and is NOT encoded as any negative constraint.
+; Atom 3 is anchored ONLY by 1D J-analysis (BOND 3 4 / BOND 3 5), which is
+; independent of the truncated long-range window.
+; ---------------------------------------------------------------------------
+;
+; --- atom definitions (MULT) -------------------------------------------------
+MULT 1  C 2 0    ; 166.95 Cq  sp2 (DEPT-135 silent, closed H budget)
+MULT 2  C 2 0    ; 163.10 Cq  sp2 (DEPT-135 silent, closed H budget)
+MULT 3  C 2 1    ; 143.86 CH  sp2, H 7.25 dd 9.5/6.4
+MULT 4  C 2 1    ; 113.21 CH  sp2, H 6.14 d 9.6
+MULT 5  C 2 1    ; 102.73 CH  sp2, H 5.96 d 6.6
+MULT 6  C 3 2    ; 33.93 CH2, H 2.47 t 7.8
+MULT 7  C 3 2    ; 31.24 CH2, H 1.31 m
+MULT 8  C 3 2    ; 26.69 CH2, H 1.65 quint 7.5
+MULT 9  C 3 2    ; 22.43 CH2, H 1.32 m
+MULT 10 C 3 3    ; 14.03 CH3, H 0.89 t 7.2
+MULT 11 O 2 0    ; sp2 O: exactly one C=O is required by the odd-sp2-carbon valence argument
+MULT 12 O 3 0    ; sp3 O, no H (H budget closes at 14 => both O non-protonated)
+; sp2 atom count = 1,2,3,4,5,11 = 6 (EVEN, ok)
+; MULT H sum = 0+0+1+1+1+2+2+2+2+3+0+0 = 14 = formula H (ok)
+;
+; --- one-bond correlations (HSQC) -- MUST precede all HMBC -------------------
+HSQC 3  3        ; H 7.25
+HSQC 4  4        ; H 6.14
+HSQC 5  5        ; H 5.96
+HSQC 6  6        ; H 2.47
+HSQC 7  7        ; H 1.31
+HSQC 8  8        ; H 1.65
+HSQC 9  9        ; H 1.32
+HSQC 10 10       ; H 0.89
+;
+; --- long-range correlations (HMBC) -- batch 1 (carried forward verbatim) -----
+HMBC 1 6         ; C 166.95 <- H 2.47   SNR 2561  KEY  (strongest Cq correlation in the map)
+HMBC 1 5         ; C 166.95 <- H 5.96   SNR 2051  KEY
+HMBC 4 5         ; C 113.21 <- H 5.96   SNR 1796  KEY
+HMBC 7 10        ; C  31.24 <- H 0.89   SNR 5817       (highest SNR of the whole table)
+HMBC 2 4         ; C 163.10 <- H 6.14   SNR  881  KEY  (sole skeletal anchor for atom 2)
+; --- long-range correlations (HMBC) -- batch 2: 4 new ------------------------
+HMBC 9 10        ; C  22.43 <- H 0.89   SNR 4648  2J  anchors atom 9 (previously UNCONSTRAINED); with HMBC 7 10 fixes C10-C9-C7
+HMBC 5 6         ; C 102.73 <- H 2.47   SNR 1540  3J  KEY: joins the pentyl chain to the sp2 system (C6-C1-C5 path)
+HMBC 8 6         ; C  26.69 <- H 2.47   SNR 1712  2J  C6-C8 chain bond
+HMBC 7 6         ; C  31.24 <- H 2.47   SNR 1540  3J  C7 two bonds from C6 => orders the chain as C6-C8-C7
+;
+; --- explicit bonds from 1D 1H J-analysis (DA WARNING-2) ---------------------
+BOND 3 4         ; H-7.25 dd(9.5,6.4) middle proton <-> H-6.14 d(9.6) on C4
+BOND 3 5         ; H-7.25 dd(9.5,6.4) middle proton <-> H-5.96 d(6.6) on C5
+;
+; --- aldehyde exclusion by MEASURED ABSENCE (DA WARNING-1) -------------------
+; No 1H above 7.25 ppm although HSQC F2 was acquired out to 10.67 ppm, and no 13C
+; above 166.95 ppm. Both regions were measured and are EMPTY => the single C=O
+; oxygen cannot sit on any of the three olefinic CH. LSD has no forbidden-bond
+; command (FBND => error 102), so the LIST/PROP idiom is used. LIST is defined
+; BEFORE the PROP that references it.
+LIST L1 3 4 5    ; the three olefinic CH: 143.86 / 113.21 / 102.73
+PROP 11 0 L1 -   ; sp2 O11 has 0 neighbours in L1 => no aldehyde C=O on C3/C4/C5
+;
+; --- small-ring exclusion ----------------------------------------------------
+DEFF F1 "ring3"  ; exclude 3-membered rings (no 13C in 45-55 ppm => no epoxide to protect)
+DEFF F2 "ring4"  ; exclude 4-membered rings
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

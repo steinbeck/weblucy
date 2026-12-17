@@ -1,0 +1,155 @@
+; Ailsa benchmark, dataset CASE82, C21H20O10
+; NMR data: nmrXiv study S1847 (https://nmrxiv.org/S1847); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 5 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------
+; CASE82  C21H20O10   DBE = 12
+; 21 carbons: 19 observed 13C signals, 128.37 and 115.87 are 2C each
+; 10 oxygens: 1 C=O + 7 OH (4 placed by exchangeable-H 2J HMBC,
+;             3 left open) + 2 ether O left open
+; H budget: 13 on carbon (HSQC) + 7 exchangeable OH = 20
+; sp2 atoms: C1-C15 (15) + O22 (1) = 16  -> EVEN
+;
+; ITERATION 2: large ADD pass. Root cause of the iteration-1 timeout is
+; combinatorial explosion, NOT over-constraint. Per LSD manual L1037-1039
+; DEFF/FEXP do SOLUTION FILTERING, not TREE PRUNING - all tree-cutting must
+; come from MULT / PROP / BOND / HMBC. Hence: +4 PROP, +1 BOND, +26 HMBC.
+; NO ELIM (prohibited in a non-termination regime).
+; ---------------------------------------------------------------
+;
+; --- Carbon skeleton (MULT) ---
+MULT 1  C 2 0   ; 181.85 Cq  conjugated chelated C=O
+MULT 2  C 2 0   ; 163.40 Cq  O-sp2
+MULT 3  C 2 0   ; 163.13 Cq  O-sp2
+MULT 4  C 2 0   ; 161.07 Cq  phenol C-OH (OH 10.350)
+MULT 5  C 2 0   ; 160.55 Cq  phenol C-OH (chelated OH 13.557)
+MULT 6  C 2 0   ; 156.10 Cq  O-aryl
+MULT 7  C 2 1   ; 128.37 CH  dH 7.931   (2C-equivalent A)
+MULT 8  C 2 1   ; 128.37 CH  dH 7.931   (2C-equivalent A')
+MULT 9  C 2 0   ; 120.99 Cq  aryl ipso
+MULT 10 C 2 1   ; 115.87 CH  dH 6.921   (2C-equivalent B)
+MULT 11 C 2 1   ; 115.87 CH  dH 6.921   (2C-equivalent B')
+MULT 12 C 2 0   ; 108.77 Cq  C-glycosylation site
+MULT 13 C 2 0   ; 103.31 Cq  ring fusion
+MULT 14 C 2 1   ; 102.69 CH  dH 6.781
+MULT 15 C 2 1   ;  93.50 CH  dH 6.511
+MULT 16 C 3 1   ;  81.47 CH  dH 3.166  sugar
+MULT 17 C 3 1   ;  78.83 CH  dH 3.190  sugar
+MULT 18 C 3 1   ;  72.93 CH  dH 4.575  (d, J~9.8) C-glycosidic methine
+MULT 19 C 3 1   ;  70.49 CH  dH 3.120  sugar
+MULT 20 C 3 1   ;  70.09 CH  dH 4.035  sugar
+MULT 21 C 3 2   ;  61.36 CH2 dH 3.671/3.401
+;
+; --- Oxygens ---
+MULT 22 O 2 0   ; carbonyl O on C1
+MULT 23 O 3 1   ; OH on C4  (161.07)  -- 2J from dH 10.350
+MULT 24 O 3 1   ; OH on C5  (160.55)  -- 2J from dH 13.557 (chelated)
+MULT 25 O 3 1   ; OH on C19 (70.49)   -- 2J from dH 4.857
+MULT 26 O 3 1   ; OH on C21 (61.36)   -- 2J from dH 4.478
+MULT 27 O 3 1   ; OH  position OPEN   -- H-side of HMBC 18 27 (dH 4.478 cluster)
+MULT 28 O 3 1   ; OH  position OPEN
+MULT 29 O 3 1   ; OH  position OPEN
+MULT 30 O 3 0   ; ether/ring O  position OPEN
+MULT 31 O 3 0   ; ether/ring O  position OPEN
+;
+; --- PROP block (DA G-PROP-EVIDENCE B2 / B4.1 / B4.2) ---
+; Placed after MULT, before HSQC. This is the principal tree-cutting device
+; for iteration 2: it removes 9 of 21 attachment targets for the floating O.
+ELEM L1 O
+CARB L2
+LIST L3 16 17 18 19 20 21
+LIST L4 1 2 3 4 5 6
+LIST L5 7 8 9 10 11 12 13 14 15
+PROP L3 1 L1          ; each sp3 C bears exactly one O
+PROP L4 1 L1          ; each O-sp2 Cq bears exactly one O
+PROP L5 0 L1 -        ; the nine non-oxygenated sp2 C bear ZERO O  <-- HIGHEST LEVERAGE
+PROP L1 0 L2          ; every O has ALL heavy neighbours in the carbon set (forbids O-O)
+;
+; --- HSQC (one-bond C-H); ALL HSQC precede ALL HMBC ---
+HSQC 7  7
+HSQC 8  8
+HSQC 10 10
+HSQC 11 11
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+HSQC 21 21
+; heteroatom H declarations (information-free; required before any HMBC from an OH proton)
+HSQC 23 23
+HSQC 24 24
+HSQC 25 25
+HSQC 26 26
+HSQC 27 27
+HSQC 28 28
+HSQC 29 29
+;
+; --- HMBC batch 1 (highest-confidence, skeleton-defining) ---
+HMBC 9  10      ; H 6.921 -> C 120.99  SNR 796  3J ipso
+HMBC 9  11      ; symmetry partner of the above (AA'BB')
+HMBC 6  15      ; H 6.511 -> C 156.10  SNR 642  2J
+HMBC 13 15      ; H 6.511 -> C 103.31  SNR 632  3J ring fusion
+HMBC 12 15      ; H 6.511 -> C 108.77  SNR 603  3J to glycosylation site
+HMBC 4  7       ; H 7.931 -> C 161.07  SNR 605  3J to para phenol
+HMBC 4  8       ; symmetry partner of the above (AA'BB')
+HMBC 12 18      ; H 4.575 -> C 108.77  SNR 339  KEY C-glycosidic 2J
+;
+; --- HMBC batch 2a: exchangeable-OH network (DA ruling B1, 7 of 9 authorised) ---
+HMBC 12 24      ; OH 13.557 -> C 108.77  SNR 499  3J
+HMBC 13 24      ; OH 13.557 -> C 103.31  SNR 589  3J
+HMBC 10 23      ; OH 10.350 -> C 115.87  SNR 134  3J
+HMBC 11 23      ; symmetry partner (distinct atom, both required)
+HMBC 16 25      ; OH 4.857  -> C 81.47   SNR 197  3J
+HMBC 17 25      ; OH 4.857  -> C 78.83   SNR  47  3J
+HMBC 16 26      ; OH 4.478  -> C 81.47   SNR  26  3J
+HMBC 18 27      ; OH 4.478 cluster -> C 72.93  SNR 154  (DA re-authorised form of the refused 18 26)
+;
+; --- HMBC batch 2b: sugar-chain closure (DA ruling B4.4) ---
+HMBC 16 18      ; H 4.575 -> C 81.47  SNR  70  3J
+HMBC 17 18      ; H 4.575 -> C 78.83  SNR  81  3J
+HMBC 20 18      ; H 4.575 -> C 70.09  SNR 182  2J
+HMBC 16 19      ; H 3.120 -> C 81.47  SNR  53  2J
+HMBC 17 19      ; H 3.120 -> C 78.83  SNR  38  2J
+HMBC 21 19      ; H 3.120 -> C 61.36  SNR  22  3J
+HMBC 16 21      ; H 3.401 -> C 81.47  SNR  59  2J
+;
+; --- HMBC batch 2c: aglycone. The (163.13,163.40) pair is UNRESOLVABLE
+;     (span 0.27 ppm vs 0.47 ppm/pt) -> parenthesised group syntax MANDATORY ---
+HMBC (2 3) 14   ; H 6.781 -> C 163.x  SNR 647  2J
+HMBC (2 3) 15   ; H 6.511 -> C 163.x  SNR 360  2J
+HMBC (2 3) 18   ; H 4.575 -> C 163.x  SNR 342  3J
+HMBC (2 3) 7    ; H 7.931 -> C 163.x  SNR 246
+HMBC (2 3) 8    ; symmetry partner (AA'BB')
+HMBC 13 14      ; H 6.781 -> C 103.31 SNR 484  3J
+HMBC 9  14      ; H 6.781 -> C 120.99 SNR 234  3J
+HMBC 1  14      ; H 6.781 -> C 181.85 SNR 177  2J to carbonyl
+HMBC 5  18      ; H 4.575 -> C 160.55 SNR 271  3J
+HMBC (10 11) 7  ; H 7.931 -> C 115.87 SNR 26 2J. Grouped: the 115.87 pair is 2C-DEGENERATE,
+HMBC (10 11) 8  ; so which of C10/C11 is the 2J partner is NOT observable. Writing both
+                ; "HMBC 10 7" and "HMBC 11 7" is PROVABLY unsatisfiable (in a para ring H7
+                ; is <=3 bonds from exactly ONE of C10/C11; the other is 4J) - same >=4-bond
+                ; false-constraint class the DA refused for HMBC 1 24. Grouped syntax per DA
+                ; doctrine for the (2 3) pair, applied here to the second degenerate pair.
+;
+; --- AA'BB' aromatic equivalence (lucy detect aromatic-cosy) ---
+COSY 8  10 3 3  ; aromatic CH pair equivalence  ; equiv-pair
+COSY 7  11 3 3  ; aromatic CH pair equivalence  ; equiv-pair
+;
+; --- Hard bonds from direct evidence only ---
+BOND 1  22      ; C=O : Cq + 181.85 ppm + chelated-OH 3J + O in formula
+BOND 4  23      ; OH on C 161.07 : exchangeable-H 2J HMBC 10.350
+BOND 5  24      ; OH on C 160.55 : exchangeable-H 2J HMBC 13.557
+BOND 19 25      ; OH on C 70.49  : exchangeable-H 2J HMBC 4.857
+BOND 21 26      ; OH on C 61.36  : exchangeable-H 2J HMBC 4.478
+BOND 16 21      ; C 81.47 - C 61.36 : forced by valence (DA B4.3), two independent High rows
+;
+; --- Ring exclusion (native filter files, MUST persist every iteration) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"

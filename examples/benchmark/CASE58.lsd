@@ -1,0 +1,38 @@
+; Ailsa benchmark, dataset CASE58, C10H17Br
+; NMR data: nmrXiv study S1532 (https://nmrxiv.org/S1532); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_01_relaxed_m_ringtest_before); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 23 constitution(s); the published structure is among them.
+;
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+; ---------- atoms (10 C + 1 Br; H sum = 0+2+1+1+2+2+1+2+3+3 = 17) ----------
+MULT 1  C 2 0    ; 146.15  Cq  sp2 olefinic quaternary
+MULT 2  C 2 2    ; 111.02  CH2 sp2 exocyclic =CH2
+MULT 3  C 3 1    ;  58.17  CH  sp3, C-Br (H 4.725)
+MULT 4  C 3 1    ;  48.09  CH  sp3
+MULT 5  C 3 2    ;  43.67  CH2 sp3
+MULT 6  C 3 2    ;  34.54  CH2 sp3
+MULT 7  C 3 1    ;  26.78  CH  sp3
+MULT 8  C 3 2    ;  24.94  CH2 sp3
+MULT 9  C 3 3    ;  21.72  CH3 (H 0.941 d, J=7.0)
+MULT 10 C 3 3    ;  21.68  CH3 (H 1.790 br s)
+MULT 11 Br 3 0   ; bromine, sole heteroatom
+;
+; ---------- HSQC (all protons are carbon-bound) ----------
+; (no HSQC for atom 1: C1 is quaternary, 146.15 ppm)
+HSQC 2 2
+HSQC 3 3
+HSQC 4 4
+HSQC 5 5
+HSQC 6 6
+HSQC 7 7
+HSQC 8 8
+HSQC 9 9
+HSQC 10 10
+;
+HMBC 5 9
+HMBC 6 9
+HMBC 1 10
+EXIT

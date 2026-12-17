@@ -1,0 +1,146 @@
+; Ailsa benchmark, dataset CASE184, C21H22O4
+; NMR data: nmrXiv study S432 (https://nmrxiv.org/S432); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 8 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; CASE184  C21H22O4  DBE 11   iteration 02
+; Carried forward VERBATIM from iteration_01/compound.lsd (read from disk, not
+; reconstructed). Batch-2 additions are marked "; <<< BATCH 2".
+; Atom numbering follows descending 13C shift; 128.72 and 125.94 are 2C signals
+; and therefore occupy TWO atom indices each (7/8 and 10/11).
+; ---------------------------------------------------------------------------
+;
+; --- MULT: 21 carbons ---
+MULT 1  C 2 0    ; 196.30 Cq  conjugated ketone C=O
+MULT 2  C 2 0    ; 165.78 Cq  oxygenated aromatic (bears OCH3)
+MULT 3  C 2 0    ; 162.64 Cq  oxygenated aromatic (bears chelated OH)
+MULT 4  C 2 0    ; 158.75 Cq  oxygenated aromatic
+MULT 5  C 2 0    ; 138.92 Cq  phenyl ipso
+MULT 6  C 2 0    ; 131.41 Cq  trisubstituted olefinic Cq
+MULT 7  C 2 1    ; 128.72 CH  phenyl meta (2C signal, atom 1 of 2)
+MULT 8  C 2 1    ; 128.72 CH  phenyl meta (2C signal, atom 2 of 2)
+MULT 9  C 2 1    ; 128.54 CH  phenyl para
+MULT 10 C 2 1    ; 125.94 CH  phenyl ortho (2C signal, atom 1 of 2)
+MULT 11 C 2 1    ; 125.94 CH  phenyl ortho (2C signal, atom 2 of 2)
+MULT 12 C 2 1    ; 122.41 CH  trisubstituted olefinic CH
+MULT 13 C 2 0    ; 109.03 Cq  aromatic
+MULT 14 C 2 0    ; 102.97 Cq  aromatic
+MULT 15 C 2 1    ;  92.51 CH  aromatic singlet
+MULT 16 C 3 1    ;  78.70 CH  sp3 O-CH (dd 12.9/3.0)
+MULT 17 C 3 3    ;  55.92 CH3 aryl OCH3
+MULT 18 C 3 2    ;  43.47 CH2 diastereotopic, alpha to C=O
+MULT 19 C 3 3    ;  25.81 CH3 olefinic methyl
+MULT 20 C 3 2    ;  21.64 CH2 allylic/benzylic
+MULT 21 C 3 3    ;  17.70 CH3 olefinic methyl
+;
+; --- MULT: 4 oxygens (formula O4) ---
+MULT 22 O 2 0    ; ketone oxygen (sp2) - double bond partner of C1
+MULT 23 O 3 1    ; phenolic hydroxyl oxygen, carries the exchangeable H (dH 12.135)
+MULT 24 O 3 0    ; methoxy ether oxygen
+MULT 25 O 3 0    ; 4th oxygen - DELIBERATELY UNPLACED, no BOND/PROP asserted
+;
+; sp2 tally: C1-C15 = 15 sp2 carbons + O22 = 16 sp2 atoms -> EVEN (8 double bonds)
+; H tally from MULT: 3 CH3 (9) + 2 CH2 (4) + 8 CH (8) + 1 OH (1) = 22 = formula H22
+;
+; --- HSQC (all before any HMBC) ---
+HSQC 7  7        ; dH 7.426
+HSQC 8  8        ; dH 7.426 (equivalent partner)
+HSQC 9  9        ; dH 7.379
+HSQC 10 10       ; dH 7.457
+HSQC 11 11       ; dH 7.457 (equivalent partner)
+HSQC 12 12       ; dH 5.145
+HSQC 15 15       ; dH 6.103
+HSQC 16 16       ; dH 5.414
+HSQC 17 17       ; dH 3.861
+HSQC 18 18       ; dH 3.050 / 2.855 (both protons of the CH2)
+HSQC 19 19       ; dH 1.651
+HSQC 20 20       ; dH 3.239
+HSQC 21 21       ; dH 1.624
+HSQC 23 23       ; dH 12.135 exchangeable OH - declaration only, REQUIRED before HMBC ? 23
+;
+; --- HMBC batch 1: High-confidence 2J/3J only (artifacts, 1J leakage and 4J candidates excluded) ---
+; from OH H 12.135 (on O23)
+HMBC 3  23       ; 12.135 -> 162.64  colSNR 81  2J
+HMBC 14 23       ; 12.135 -> 102.97  colSNR 82  3J
+HMBC 15 23       ; 12.135 ->  92.51  colSNR 64  3J
+; from phenyl ortho H 7.457 (on C10 / C11)
+HMBC (7 8 9) 10  ; 7.457 -> 128.7 group  colSNR 141  (F1 unresolved 128.72/128.54)
+HMBC (7 8 9) 11  ; equivalent partner
+HMBC 5  10       ; 7.457 -> 138.92  colSNR 29  2J
+HMBC 5  11       ; equivalent partner
+HMBC 16 10       ; 7.457 ->  78.70  colSNR 70  3J
+HMBC 16 11       ; equivalent partner
+; from phenyl meta H 7.426 (on C7 / C8)
+HMBC 5  7        ; 7.427 -> 138.92  colSNR 138  3J
+HMBC 5  8        ; equivalent partner
+HMBC (8 9) 7     ; 7.427 -> 128.7 group  colSNR 134  (self-index 7 removed: 1J leak)
+HMBC (7 9) 8     ; equivalent partner (self-index 8 removed)
+HMBC (10 11) 7   ; 7.427 -> 125.94  colSNR 28  3J (2C signal -> grouped)
+HMBC (10 11) 8   ; equivalent partner
+; from phenyl para H 7.379 (on C9)
+HMBC (10 11) 9   ; 7.379 -> 125.94  colSNR 160  3J (2C signal -> grouped)
+; from aromatic singlet H 6.103 (on C15)
+HMBC 3  15       ; 6.103 -> 162.64  colSNR 56  2J
+HMBC 2  15       ; 6.103 -> 165.78  colSNR 29  2J
+HMBC 14 15       ; 6.103 -> 102.97  colSNR 62  3J
+HMBC 13 15       ; 6.103 -> 109.03  colSNR 60  3J
+; from O-CH H 5.414 (on C16)
+HMBC (10 11) 16  ; 5.414 -> 125.94  colSNR 44  3J (2C signal -> grouped)
+HMBC 5  16       ; 5.414 -> 138.92  colSNR 24  2J
+; from olefinic H 5.145 (on C12)
+HMBC 19 12       ; 5.145 ->  25.81  colSNR 56  3J
+HMBC 21 12       ; 5.145 ->  17.70  colSNR 55  3J
+HMBC 20 12       ; 5.145 ->  21.64  colSNR 21  2J
+; from OCH3 H 3.861 (on C17)
+HMBC 2  17       ; 3.861 -> 165.78  colSNR 147  3J across the methoxy oxygen
+; from CH2 H 3.239 (on C20)
+HMBC 12 20       ; 3.239 -> 122.41  colSNR 77  2J
+HMBC 13 20       ; 3.239 -> 109.03  colSNR 71  2J
+HMBC 6  20       ; 3.239 -> 131.41  colSNR 57  3J
+HMBC 4  20       ; 3.239 -> 158.75  colSNR 44  3J
+HMBC 2  20       ; 3.239 -> 165.78  colSNR 43  3J
+; from diastereotopic CH2 H 3.050 / 2.855 (both on C18)
+HMBC 1  18       ; 3.050/2.855 -> 196.30  colSNR 67/91  2J
+HMBC 16 18       ; 3.050 ->  78.70  colSNR 66  2J
+HMBC 5  18       ; 3.050 -> 138.92  colSNR 44  3J  [batch 2 corroborates: 2.855 -> 138.92 colSNR 8, same atom pair - no duplicate line written]
+HMBC 14 18       ; 2.855 -> 102.97  colSNR 19  3J
+; from olefinic CH3 H 1.651 (on C19)
+HMBC 6  19       ; 1.651 -> 131.41  colSNR 102  2J
+HMBC 12 19       ; 1.651 -> 122.41  colSNR 97   3J
+HMBC 21 19       ; 1.651 ->  17.70  colSNR 65   3J across the C=C-bearing carbon
+; from olefinic CH3 H 1.624 (on C21)
+HMBC 6  21       ; 1.624 -> 131.41  colSNR 89  2J
+HMBC 12 21       ; 1.624 -> 122.41  colSNR 76  3J
+HMBC 19 21       ; 1.624 ->  25.81  colSNR 63  3J
+;
+; --- HMBC batch 2: promoted Medium-confidence 2J/3J (phenyl para/meta adjacency + two chain links) ---
+HMBC (7 8) 9     ; <<< BATCH 2  7.379 -> 128.72  colSNR 16  2J (128.7 group; self-index 9 stripped: 1J leak)
+HMBC 1  16       ; <<< BATCH 2  5.414 -> 196.30  colSNR 16  3J  H-C16 to carbonyl C1
+HMBC 13 12       ; <<< BATCH 2  5.145 -> 109.03  colSNR 6   3J  H-C12 to C13 via C20
+;
+; --- COSY: vicinal 3J only (geminal pair 3.050/2.855 is NOT encoded here) ---
+COSY 16 18       ; 5.414 <-> 3.050 (snr 164) and 5.414 <-> 2.855 (snr 30): vicinal H-C16-C18-H
+COSY 12 20       ; 5.145 <-> 3.239 (snr 200): vicinal H-C12-C20-H
+COSY 7  9        ; <<< BATCH 2  7.427 <-> 7.379 (snr 289) phenyl meta<->para vicinal, meta index 7
+COSY 8  9        ; <<< BATCH 2  7.427 <-> 7.379 (snr 289) phenyl meta<->para vicinal, meta index 8
+;
+; --- COSY: aromatic CH equivalence pairs (lucy detect aromatic-cosy, tol 0.05) ---
+COSY 10 8 3 3    ; aromatic CH pair equivalence  ; equiv-pair
+COSY 11 7 3 3    ; aromatic CH pair equivalence  ; equiv-pair
+;
+; --- BOND: only evidence-backed oxygen placements ---
+BOND 1  22       ; C=O ketone: Cq (no HSQC) + 196.30 ppm + 2J from CH2 H3.050/H2.855 + O in formula
+BOND 3  23       ; phenolic C-OH: exchangeable H 12.135 with 2J HMBC to 162.64 and 3J to 102.97/92.51
+BOND 17 24       ; OCH3: dC 55.92 / dH 3.861 singlet, aryl methoxy
+BOND 2  24       ; ArO-CH3: HMBC 3.861 -> 165.78 (colSNR 147) is 3J through this oxygen
+; atom 25 (4th oxygen) intentionally carries NO bond constraint - left OPEN for LSD
+;
+; --- Ring exclusion (native filter files, must persist across ALL iterations) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

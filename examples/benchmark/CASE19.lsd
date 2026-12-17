@@ -1,0 +1,94 @@
+; Ailsa benchmark, dataset CASE19, C9H11BrN2O
+; NMR data: nmrXiv study S1249 (https://nmrxiv.org/S1249); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_01); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 8 constitution(s); the published structure is among them.
+;
+;
+; CASE19  C9H11BrN2O  DBE 5   iteration 01
+; Atom map (LSD idx / 13C ppm / type):
+;   1  199.59 Cq  ketone C=O      6  119.17 CH  H 6.716
+;   2  153.79 Cq  arom (pi-donor) 7  116.41 Cq  arom
+;   3  133.61 CH  H 7.638         8   36.56 CH2 H 3.364
+;   4  130.54 Cq  arom            9   36.16 CH2 H 3.309
+;   5  120.47 CH  H 6.988        10  O (carbonyl)  11,12 N  13 Br
+
+; --- atoms -----------------------------------------------------------------
+MULT 1  C  2 0     ; 199.59 ketone carbonyl, sp2, quaternary
+MULT 2  C  2 0     ; 153.79 aromatic Cq, strong pi-donor substituent
+MULT 3  C  2 1     ; 133.61 aromatic CH (H 7.638, d 9.0)
+MULT 4  C  2 0     ; 130.54 aromatic Cq
+MULT 5  C  2 1     ; 120.47 aromatic CH (H 6.988, d 1.5)
+MULT 6  C  2 1     ; 119.17 aromatic CH (H 6.716, dd 8.5/2.0)
+MULT 7  C  2 0     ; 116.41 aromatic Cq
+MULT 8  C  3 2     ; 36.56 CH2 (sp3)
+MULT 9  C  3 2     ; 36.16 CH2 (sp3)
+MULT 10 O  2 0     ; carbonyl oxygen (sp2) -- the only O, consumed by the 199.59 C=O
+MULT 11 N  3 2     ; NH2 -- 2 of the 4 CD3OD-exchanged mobile H
+MULT 12 N  3 2     ; NH2 -- other 2 mobile H
+MULT 13 Br 3 0     ; bromine, position NOT constrained
+
+; --- 13C chemical shifts (informational) ------------------------------------
+SHIX 1 199.59
+SHIX 2 153.79
+SHIX 3 133.61
+SHIX 4 130.54
+SHIX 5 120.47
+SHIX 6 119.17
+SHIX 7 116.41
+SHIX 8 36.56
+SHIX 9 36.16
+
+; --- one-bond C-H (HSQC) : ALL HSQC BEFORE ANY HMBC -------------------------
+HSQC 3 3           ; C 133.61 - H 7.638
+HSQC 5 5           ; C 120.47 - H 6.988
+HSQC 6 6           ; C 119.17 - H 6.716
+HSQC 8 8           ; C 36.56  - H 3.364   (C8/C9 <-> H pairing is UNDETERMINED, see grouped HMBC)
+HSQC 9 9           ; C 36.16  - H 3.309
+; no HSQC on N: the 4 NH protons are CD3OD-exchanged and invisible, and no
+; NH-derived HMBC is used, so no heteroatom H is declared.
+
+; --- 1H proton shifts (informational) ---------------------------------------
+SHIH 3 7.638
+SHIH 5 6.988
+SHIH 6 6.716
+SHIH 8 3.364
+SHIH 9 3.309
+
+; --- HMBC batch 1 (all 13 accepted correlations) ----------------------------
+; LSD order is  HMBC <target C> <H-bearing atom>
+HMBC 2 3           ; 153.79 <- H 7.638   SNR 117
+HMBC 7 6           ; 116.41 <- H 6.716   SNR  86
+HMBC 7 5           ; 116.41 <- H 6.988   SNR  83
+HMBC 6 5           ; 119.17 <- H 6.988   SNR  79
+HMBC 4 3           ; 130.54 <- H 7.638   SNR  68
+HMBC 1 3           ; 199.59 <- H 7.638   SNR  56
+HMBC 5 6           ; 120.47 <- H 6.716   SNR  55
+HMBC 4 5           ; 130.54 <- H 6.988   SNR  60
+HMBC 4 6           ; 130.54 <- H 6.716   SNR  13  (weakest -- first to relax)
+HMBC 1 8           ; 199.59 <- H 3.364   SNR  41
+HMBC 1 9           ; 199.59 <- H 3.309   SNR  37
+HMBC (8 9) 8       ; 36 ppm envelope <- H 3.364  SNR 55  mutual CH2-CH2 (grouped: F1 unresolved)
+HMBC (8 9) 9       ; 36 ppm envelope <- H 3.309  SNR 38  mutual CH2-CH2 (grouped: F1 unresolved)
+
+; --- COSY (peak data, explicit bond ranges -> ELIM-immune) ------------------
+COSY 3 6 3 3       ; 7.638 <-> 6.716  J 8.5-9.0 Hz = ortho (3 bonds)
+COSY 5 6 4 4       ; 6.988 <-> 6.716  J 1.5-2.0 Hz = meta  (4 bonds)
+; 7.638 <-> 6.988 (SNR 39) is Low confidence para/tailing -- NOT constrained.
+
+; --- carbonyl bond (convergent evidence: Cq + 199.59 ppm + single O + DBE) --
+BOND 1 10
+
+; --- negative HMBC constraint (deep SNR-3 search: zero aliphatic-H/aromatic-C
+;     and zero aromatic-H/C8,C9 correlations => the CH2CH2 unit is NOT bonded
+;     to the ring). LSD has no NOBO; encoded natively with PROP <n> 0 <L> -.
+LIST L1 8 9
+LIST L2 2 3 4 5 6 7
+PROP L1 0 L2 -     ; each of C8, C9 has EXACTLY 0 neighbours among the aromatic carbons
+
+; --- ring exclusion (persist across ALL iterations) -------------------------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

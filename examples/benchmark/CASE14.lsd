@@ -1,0 +1,92 @@
+; Ailsa benchmark, dataset CASE14, C11H12O2
+; NMR data: nmrXiv study S75 (https://nmrxiv.org/S75); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------
+; ATOM DEFINITIONS -- 11 C + 2 O   (carried forward unchanged from iteration 1)
+; sp2 carbons: 1,2,3,4,5,6,7,8,9 (9 atoms)
+; sp2 oxygen : 12 (carbonyl)      (1 atom)
+; TOTAL sp2 = 10  -> EVEN  (OK)
+; H budget: CH x7 (2,4,5,6,7,8,9)=7 + CH2 (10)=2 + CH3 (11)=3 = 12 H  (OK)
+; ---------------------------------------------------------------
+MULT 1  C 2 0   ; 167.07 Cq  sp2  carbonyl / ester C=O
+MULT 2  C 2 1   ; 144.66 CH  sp2  vinyl (H 7.691, d J=15.9)
+MULT 3  C 2 0   ; 134.60 Cq  sp2  ipso of monosubstituted benzene
+MULT 4  C 2 1   ; 130.30 CH  sp2  para ring CH (H 7.374)
+MULT 5  C 2 1   ; 128.97 CH  sp2  ring CH, equivalent-pair member A (H 7.374)
+MULT 6  C 2 1   ; 128.97 CH  sp2  ring CH, equivalent-pair member B (H 7.374)
+MULT 7  C 2 1   ; 128.15 CH  sp2  ring CH, equivalent-pair member A (H 7.520)
+MULT 8  C 2 1   ; 128.15 CH  sp2  ring CH, equivalent-pair member B (H 7.520)
+MULT 9  C 2 1   ; 118.42 CH  sp2  vinyl (H 6.441, d J=15.9)
+MULT 10 C 3 2   ; 60.57  CH2 sp3  O-CH2 (H 4.268, q J=7.2)
+MULT 11 C 3 3   ; 14.43  CH3 sp3  (H 1.339, t J=7.2)
+MULT 12 O 2 0   ; carbonyl oxygen (sp2) -- pairs with C1 to close DBE 6/6
+MULT 13 O 3 0   ; second oxygen, sp3 divalent, PLACEMENT LEFT OPEN (no BOND/PROP)
+;
+; ---------------------------------------------------------------
+; HSQC -- carried forward unchanged; ALL HSQC BEFORE ANY HMBC
+; No OH / NH exists (H closure is exact at 12 H), so no heteroatom HSQC.
+; ---------------------------------------------------------------
+HSQC 2  2    ; 144.66 / 7.691
+HSQC 4  4    ; 130.30 / 7.374
+HSQC 5  5    ; 128.97 / 7.374
+HSQC 6  6    ; 128.97 / 7.374
+HSQC 7  7    ; 128.15 / 7.520
+HSQC 8  8    ; 128.15 / 7.520
+HSQC 9  9    ; 118.42 / 6.441
+HSQC 10 10   ; 60.57  / 4.268 (CH2)
+HSQC 11 11   ; 14.43  / 1.339 (CH3)
+;
+; ---------------------------------------------------------------
+; COSY -- carried forward unchanged (2 equiv-pair + 2 peak-data)
+; Explicit 3 3 bond range on every line => ELIM-immune (LSD manual line 521)
+; ---------------------------------------------------------------
+COSY 7 6 3 3    ; monosubstituted-ring CH pair equivalence  ; equiv-pair
+COSY 8 5 3 3    ; monosubstituted-ring CH pair equivalence  ; equiv-pair
+COSY 2 9 3 3    ; peak data: H7.691 <-> H6.441, J = 15.9 Hz, trans HC=CH
+COSY 10 11 3 3  ; peak data: H4.268 (q) <-> H1.339 (t), J = 7.2 Hz, ethyl
+;
+; ---------------------------------------------------------------
+; HMBC BATCH 1 (5 correlations) -- CARRIED FORWARD UNCHANGED
+; Syntax: HMBC <carbon> <atom bearing the correlating proton>
+; ---------------------------------------------------------------
+HMBC 1  10   ; H4.268 -> 167.07  28.3%  Cq isolated (next C 22.4 ppm away), H unique -> O-CH2 to C=O
+HMBC 1  2    ; H7.691 -> 167.07  23.3%  Cq isolated, H unique (d J=15.9) -> vinyl conjugated to C=O
+HMBC 3  9    ; H6.441 -> 134.60  24.8%  Cq isolated (next C 4.3 ppm away), H unique -> vinyl to ipso
+HMBC 10 11   ; H1.339 -> 60.57  100.0%  strongest peak in the map; C isolated, H unique
+HMBC 11 10   ; H4.268 -> 14.43   23.8%  C isolated (next C 46 ppm away), H unique; reciprocal of above
+;
+; ---------------------------------------------------------------
+; HMBC BATCH 2 (NEW) -- the aromatic cluster, 4 experimental cross-peaks
+; expanded to 8 LSD lines because two source signals are 2H-degenerate.
+; Reference ring implied by the equiv-pair COSY:
+;      C3(ipso) - C7 - C6 - C4(para) - C5 - C8 - back to C3
+; EVERY line below is a true 2J/3J under BOTH possible meta/ortho
+; labellings, so none of them smuggles in the arbitrary COSY orientation.
+; ---------------------------------------------------------------
+HMBC 4 7     ; H7.520 -> 130.30  60.3%  strongest in spectrum; ortho-H -> para-C, 3J (C7-C6-C4)
+HMBC 4 8     ; H7.520 -> 130.30  60.3%  same cross-peak, other equivalent ortho-H, 3J (C8-C5-C4)
+HMBC 3 5     ; H7.374 -> 134.60  24.4%  meta-H -> ipso Cq, 3J (C5-C8-C3); para-H would be 4J, so source MUST be meta
+HMBC 3 6     ; H7.374 -> 134.60  24.4%  same cross-peak, other equivalent meta-H, 3J (C6-C7-C3)
+HMBC 2 7     ; H7.520 -> 144.66   7.8%  ortho-H -> alkene beta-C across ipso, 3J (C7-C3-C2); welds ring to C=C
+HMBC 2 8     ; H7.520 -> 144.66   7.8%  same cross-peak, other equivalent ortho-H, 3J (C8-C3-C2)
+HMBC 7 2     ; H7.691 -> 128.15  37.3%  alkene alpha-H -> ring ortho-C, 3J (C2-C3-C7); reciprocal weld
+HMBC 8 2     ; H7.691 -> 128.15  37.3%  same cross-peak, other equivalent ortho-C, 3J (C2-C3-C8)
+;
+; ---------------------------------------------------------------
+; BOND -- carried forward unchanged; carbonyl exception only
+; ---------------------------------------------------------------
+BOND 1 12    ; C=O at 167.07: Cq (absent DEPT/HSQC) + 160-220 window + ester context + O in formula
+;
+; ---------------------------------------------------------------
+; RING EXCLUSION (native DEFF F / FEXP) -- carried forward, MUST persist
+; ring3 kept: no 13C in the 45-55 ppm epoxide window (60.57 is above it)
+; ---------------------------------------------------------------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

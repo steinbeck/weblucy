@@ -1,0 +1,96 @@
+; Ailsa benchmark, dataset CASE145, C6H8O2
+; NMR data: nmrXiv study S1298 (https://nmrxiv.org/S1298); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+;
+; LSD input file: CASE145 -- iteration 02
+; Molecular formula: C6H8O2  (DBE = 3)
+; LSD has no FORM command: the molecular formula IS the MULT atom list below.
+;   6 C + 2 O heavy atoms, sum of MULT hydrogen counts = 0+1+1+1+2+3 = 8  ->  C6H8O2 exactly.
+; sp2 atom count = 4 (C1, C2, C3, O7) -> EVEN. The carbonyl oxygen O7 is the
+;   sp2 partner that makes the 3 sp2 carbons an even total.
+; DBE 3 = 1 C=O (C1=O7) + 1 C=C (C2=C3, emergent) + 1 ring (emergent, not forced).
+; No aromatic ring expected (only 2 carbons in 110-160 ppm).
+; No ELIM in iteration 2 (per ELIM escalation protocol: ELIM only after all HMBC
+;   are added and 0 plausible solutions remain).
+;
+; Carried forward VERBATIM from analysis/iteration_01/compound.lsd (read from disk,
+; md5 b4158718d030e78c602c74022873690a): all 8 MULT, all 11 SHIX/SHIH, all 5 HSQC,
+; all 5 batch-1 HMBC, all 3 batch-1 COSY, BOND 1 7, and all three ring-exclusion lines.
+; NOTHING was removed.
+
+; --- Atom definitions (MULT) ---
+MULT 1 C 2 0    ; 164.64  Cq  sp2  -- APT neg + no HSQC => quaternary; ester/lactone C=O region
+MULT 2 C 2 1    ; 145.15  CH  sp2  -- H 6.895; olefinic, beta-carbon of polarised C=C
+MULT 3 C 2 1    ; 121.26  CH  sp2  -- H 6.027; olefinic, alpha-carbon of polarised C=C
+MULT 4 C 3 1    ; 74.42   CH  sp3  -- H 4.587; oxygenated methine (C-O)
+MULT 5 C 3 2    ; 31.00   CH2 sp3  -- H 2.404/2.341/2.318, diastereotopic
+MULT 6 C 3 3    ; 20.75   CH3 sp3  -- H 1.449 (d, J = 6.4 Hz)
+MULT 7 O 2 0    ; carbonyl oxygen, sp2, 0 H  -- 0 exchangeable H in the molecule
+MULT 8 O 3 0    ; divalent sp3 oxygen, 0 H   -- no hard PROP/BOND (FIX-10); positioned
+                ; only by correlation data (HMBC 1 4)
+
+; --- Chemical shifts (informational: solution labelling, not constraints) ---
+SHIX 1 164.64
+SHIX 2 145.15
+SHIX 3 121.26
+SHIX 4 74.42
+SHIX 5 31.00
+SHIX 6 20.75
+SHIH 2 6.895
+SHIH 3 6.027
+SHIH 4 4.587
+SHIH 5 2.358
+SHIH 6 1.449
+
+; --- Direct C-H correlations (HSQC) -- MUST precede all HMBC/COSY ---
+HSQC 2 2    ; 145.15 / 6.895
+HSQC 3 3    ; 121.26 / 6.027
+HSQC 4 4    ; 74.42  / 4.587
+HSQC 5 5    ; 31.00  / 2.404, 2.341, 2.318 (both diastereotopic H share index 5)
+HSQC 6 6    ; 20.75  / 1.449
+
+; --- Long-range C-H correlations (HMBC) -- batch 1: top 5 by Z (carried forward) ---
+HMBC 5 3    ; 31.00  <- H 6.027  Z=166.2  3J  rank 1
+HMBC 5 6    ; 31.00  <- H 1.449  Z=98.2   3J  rank 2
+HMBC 4 6    ; 74.42  <- H 1.449  Z=92.4   2J  rank 3
+HMBC 1 3    ; 164.64 <- H 6.027  Z=86.0   2J  rank 4  (quaternary carbonyl anchor)
+HMBC 4 2    ; 74.42  <- H 6.895  Z=78.0   3J  rank 5
+
+; --- Long-range C-H correlations (HMBC) -- batch 2 (NEW this iteration) ---
+HMBC 1 4    ; 164.64 <- H 4.587  Z=7.7   3J THROUGH THE RING OXYGEN  rank 19
+            ; KEY constraint: the only direct evidence for where the second (divalent)
+            ; oxygen O8 sits. Path H4-C4-O8-C1 is exactly 3 bonds, inside the default
+            ; HMBC 2-3 bond window. Weak but real (Pitfall 12) -- flagged by the
+            ; nmr-chemist as "do NOT discard".
+HMBC 1 2    ; 164.64 <- H 6.895  Z=61.9  3J  rank 6  (second carbonyl anchor)
+HMBC 2 5    ; 145.15 <- H 2.404/2.341/2.318  Z=49.5/57.8/55.4  2J  ranks 7, 8, 11
+            ; all three CH2 protons share LSD hydrogen index 5 -> one HMBC line
+HMBC 4 5    ; 74.42  <- H 2.341  Z=53.6  2J  rank 9
+
+; --- H-H correlations (COSY) -- only genuine 3J couplings ---
+COSY 2 3    ; H 6.895 <-> H 6.027, J = 9.71 Hz, SNR 34692 -- cis olefinic 3J  (batch 1)
+COSY 4 6    ; H 4.587 <-> H 1.449, J = 6.39 Hz, SNR 54714 -- CH-CH3 3J        (batch 1)
+COSY 4 5    ; H 4.587 <-> H 2.358, J ~ 11.5 Hz, SNR 11391 -- CH-CH2 3J ax-ax  (batch 1)
+COSY 2 5    ; H 6.895 <-> H 2.358, SNR 3993, High -- vicinal olefinic-CH2 3J  (batch 2, NEW)
+            ; closes the contiguous COSY chain CH3-CH(O)-CH2-CH=CH- that the
+            ; nmr-chemist's skeletal reasoning rests on.
+
+; --- Required bonds ---
+BOND 1 7    ; C1=O7 carbonyl. Carbonyl exception (convergent, 3 independent sources):
+            ; (a) Cq confirmed by APT-negative phase + zero HSQC correlation,
+            ; (b) 164.64 ppm lies in the 160-220 ppm C=O window,
+            ; (c) 2 O in formula with 0 exchangeable H => ester/lactone context.
+            ; Note: MULT 7 O 2 0 is divalent sp2, so this bond is necessarily the
+            ; C=O double bond; it also consumes both O7 valences, which structurally
+            ; enforces the HHB O-O prohibition without any extra PROP command.
+            ; MUST NOT be removed -- removing it would silently drop the O-O bar.
+
+; --- Ring exclusion filters (MUST persist in every iteration) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

@@ -1,0 +1,127 @@
+; Ailsa benchmark, dataset CASE224, C21H29FN2O3
+; NMR data: nmrXiv study S711 (https://nmrxiv.org/S711); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 13 constitution(s); the published structure is among them.
+;
+
+; ---------------------------------------------------------------
+; CASE224  C21H29FN2O3  DBE 8
+; Atom map (nmr-chemist authoritative assignment):
+;  1 =172.729 Cq ester C=O      2 =164.757 Cq amide C=O
+;  3 =136.602 Cq aromatic       4 =131.879 CH  aromatic singlet
+;  5 =125.279 Cq aromatic       6 =122.550 CH  aromatic
+;  7 =121.698 CH aromatic       8 =120.001 CH  aromatic
+;  9 =110.685 Cq aromatic      10 =110.317 CH  aromatic
+; 11 = 83.661 CH2 (C-F)        12 = 59.740 CH  methine
+; 13 = 51.848 CH3 (OCH3)       14 = 46.742 CH2 (N-CH2)
+; 15 = 35.073 Cq aliphatic     16 = 29.950 CH2
+; 17 = 29.650 CH2              18/19/20 = 26.776 CH3 x3 equivalent
+; 21 = 22.844 CH2              22 = N-H amide N   23 = N aromatic ring N
+; 24 = O (ester C=O)           25 = O (ester -O-) 26 = O (amide C=O)
+; 27 = F (terminal, on C11)
+; DMF impurity carbons 162.555 / 36.496 / 31.448 are EXCLUDED.
+; ---------------------------------------------------------------
+
+; --- Atom definitions (27 heavy atoms: 21 C, 2 N, 3 O, 1 F) ---
+MULT 1 C 2 0     ; 172.729 ester carbonyl
+MULT 2 C 2 0     ; 164.757 amide carbonyl
+MULT 3 C 2 0     ; 136.602 aromatic Cq
+MULT 4 C 2 1     ; 131.879 aromatic CH (1H singlet)
+MULT 5 C 2 0     ; 125.279 aromatic Cq
+MULT 6 C 2 1     ; 122.550 aromatic CH
+MULT 7 C 2 1     ; 121.698 aromatic CH
+MULT 8 C 2 1     ; 120.001 aromatic CH
+MULT 9 C 2 0     ; 110.685 aromatic Cq
+MULT 10 C 2 1    ; 110.317 aromatic CH
+MULT 11 C 3 2    ; 83.661 CH2-F
+MULT 12 C 3 1    ; 59.740 methine
+MULT 13 C 3 3    ; 51.848 OCH3
+MULT 14 C 3 2    ; 46.742 N-CH2
+MULT 15 C 3 0    ; 35.073 aliphatic Cq
+MULT 16 C 3 2    ; 29.950 CH2 (2J C,F 19.7)
+MULT 17 C 3 2    ; 29.650 CH2
+MULT 18 C 3 3    ; 26.776 CH3
+MULT 19 C 3 3    ; 26.776 CH3
+MULT 20 C 3 3    ; 26.776 CH3
+MULT 21 C 3 2    ; 22.844 CH2 (3J C,F 5.0)
+MULT 22 N 3 1    ; amide N-H (exchangeable 6.534, d J=9.3)
+MULT 23 N 3 0    ; tertiary aromatic ring N (no H)
+MULT 24 O 2 0    ; ester carbonyl O
+MULT 25 O 3 0    ; ester ether O
+MULT 26 O 2 0    ; amide carbonyl O
+MULT 27 F 3 0    ; fluorine, terminal monovalent
+
+; --- HSQC / HMQC : one-bond C-H (and the exchangeable N-H) ---
+; ALL HSQC lines precede ALL HMBC lines.
+HSQC 4 4
+HSQC 6 6
+HSQC 7 7
+HSQC 8 8
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+HSQC 21 21
+HSQC 22 22    ; declares H22 (exchangeable NH) - required before COSY 12 22
+
+; --- Directly evidenced bonds ---
+BOND 11 27       ; C-F : 1J(C,F) = 165.0 Hz measured doublet, dH 4.44 dt 2J(H,F) 47.3
+BOND 1 24        ; ester C=O
+BOND 1 25        ; ester C-O
+BOND 13 25       ; OCH3-O  (3J HMBC H13->C1, SNR 154, H-C-O-C=O)
+BOND 2 26        ; amide C=O
+BOND 15 18       ; tert-butyl (native equivalence encoding)
+BOND 15 19       ; tert-butyl
+BOND 15 20       ; tert-butyl
+
+; --- COSY (measured H-H), explicit bond range = ELIM-immune ---
+COSY 11 16 3 3   ; 4.444 <-> 1.720
+COSY 21 16 3 3   ; 1.484 <-> 1.720
+COSY 21 17 3 3   ; 1.484 <-> 1.949
+COSY 17 14 3 3   ; 1.949 <-> 4.168   -> linear chain 11-16-21-17-14
+COSY 12 22 3 3   ; NH 6.534 (d 9.3) <-> H 4.779 (d 9.4) : H-N-C-H
+; Aromatic ABCD ring: ortho/meta not separable at 7.276/7.313, so [3,4] range
+COSY 8 7 3 4     ; 8.000 <-> 7.276
+COSY 8 6 3 4     ; 7.965 <-> 7.302
+COSY 10 7 3 4    ; 7.416 <-> 7.276
+COSY 10 6 3 4    ; 7.381 <-> 7.311
+
+; --- HMBC batch 1 (10 correlations, 5 groups) ---
+HMBC 1 13        ; H 3.788 OCH3 -> C 172.729   SNR 154
+HMBC 3 4         ; H 7.771 -> C 136.602        SNR 83.5
+HMBC 5 4         ; H 7.771 -> C 125.279        SNR 82.4
+HMBC 9 4         ; H 7.771 -> C 110.685        SNR 78.7
+HMBC 3 14        ; H 4.168 -> C 136.602        SNR 51.0
+HMBC 4 14        ; H 4.168 -> C 131.879        SNR 68.2
+HMBC 15 18       ; H 1.092 -> C 35.073         SNR 528
+HMBC 12 18       ; H 1.092 -> C 59.740         SNR 581
+HMBC 1 12        ; H 4.788 -> C 172.729        SNR 32.7
+HMBC 2 12        ; H 4.788 -> C 164.757        SNR 9.1
+
+; --- HMBC batch 2a (6 correlations) : the benzo ring and its fusion ---
+; All six are clean/unflagged rows above the SNR-5 floor in peaks_hmbc.csv.
+HMBC 6 8         ; H 8.000 -> C 122.550        SNR 55.6   3J
+HMBC 3 8         ; H 8.000 -> C 136.602        SNR 13.2   3J   <- ring-fusion link
+HMBC 5 8         ; H 8.000 -> C 125.279        SNR  7.2   2J   <- ring-fusion link
+HMBC 5 10        ; H 7.412 -> C 125.279        SNR  9.7   3J
+HMBC 8 6         ; H 7.340 -> C 120.001        SNR  6.4   3J
+HMBC 14 4        ; H 7.771 -> C  46.742        SNR  9.7   3J   reciprocal of HMBC 4 14, across N
+
+; --- HMBC batch 2b (1 correlation) ---
+; *** BELOW SNR-5 FLOOR - DOCUMENTED ADMISSION - BACK OUT FIRST ON ZERO SOLUTIONS ***
+HMBC 2 4         ; H 7.771 -> C 164.757        SNR  4.7   3J
+                 ; only measurement attaching the 2nd carbonyl to the heteroaromatic ring
+
+; --- Ring exclusion (native filter files) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

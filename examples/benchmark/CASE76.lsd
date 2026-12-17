@@ -1,0 +1,193 @@
+; Ailsa benchmark, dataset CASE76, C12H16O4
+; NMR data: nmrXiv study S1755 (https://nmrxiv.org/S1755); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_07/checks/NEGCTRL_no_4J_HMBC); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 11 constitution(s); the published structure is among them.
+;
+;
+; Blind CASE76  C12H16O4  DBE 5  DMSO-d6
+; Molecular formula (provenance only -- FORM is NOT a command in LSD-3.5.3,
+; it raises error 102 "Unknown command name: FORM", so it is kept as a comment).
+; FORM C12H16O4
+;
+; ============================================================
+; FRAGMENT FILTERS -- must precede the MULT block.
+;   F1/F2 : ring-size BADLIST (reserved indices), carried forward
+;           unchanged from every previous iteration.
+;   F3    : benzene GOODLIST -- a POSITIVE requirement, not a 5-ring
+;           badlist.  Evidence: six sp2 carbons (164.00, 162.03,
+;           147.61, 110.47, 105.74, 101.03) closing an HMBC cycle;
+;           two isolated mutually-meta CH (J = 2.5 Hz, no aromatic
+;           COSY); DBE 5 = benzene 4 + C=O 1, fully accounted with
+;           no ring and no C=C left over.
+;           This is NOT ring-BOND forcing: no BOND command names a
+;           ring bond and no SKEL command is used.  The fragment is
+;           hand-authored in native SSTR/LINK syntax (same format as
+;           ring3/ring4) because `lucy fragment search` is unusable
+;           on this host -- the fragment DB does not exist.
+; ============================================================
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+DEFF F3 "benzene"
+FEXP "F3 AND NOT F1 AND NOT F2"
+;
+; ============================================================
+; MULT: atom definitions
+;   12 C (1 CH3, 4 CH2, 2 CH, 5 Cq)  +  4 O
+; ============================================================
+MULT 1  C 2 0    ; 173.15  Cq  carboxyl/ester C=O
+MULT 2  C 2 0    ; 164.00  Cq  aromatic, O-substituted
+MULT 3  C 2 0    ; 162.03  Cq  aromatic, O-substituted
+MULT 4  C 2 0    ; 147.61  Cq  aromatic, alkyl-substituted
+MULT 5  C 2 1    ; 110.47  CH  aromatic  (H 6.164)
+MULT 6  C 2 0    ; 105.74  Cq  aromatic
+MULT 7  C 2 1    ; 101.03  CH  aromatic  (H 6.130)
+MULT 8  C 3 2    ;  35.75  CH2 benzylic   (H 2.750)
+MULT 9  C 3 2    ;  31.45  CH2           (H 1.494)
+MULT 10 C 3 2    ;  31.82  CH2           (H 1.303)
+MULT 11 C 3 2    ;  22.38  CH2           (H 1.283)
+MULT 12 C 3 3    ;  14.38  CH3           (H 0.863)
+MULT 13 O 2 0    ; sp2 carbonyl oxygen (0 H)
+MULT 14 O 3 1    ; O-H, exchangeable (13.2 / 11.83 / 10.007 br)
+MULT 15 O 3 1    ; O-H, exchangeable
+MULT 16 O 3 1    ; O-H, exchangeable
+;
+; ------------------------------------------------------------
+; SELF-VALIDATION
+;   C count  : 12 (atoms 1-12)                              OK
+;   O count  : 4  (atoms 13-16)                             OK
+;   sp2 count: 1,2,3,4,5,6,7,13 = 8  -> EVEN                OK
+;   H budget : 1+1+2+2+2+2+3 = 13 C-bound
+;              + 3 O-bound (14,15,16) = 16 = H in formula   OK
+;   each 13C shift appears exactly once in MULT block        OK
+;   (9 10) parenthesised syntax used for the 31.45/31.82 pair OK
+; ------------------------------------------------------------
+;
+; ============================================================
+; HSQC  (ALL HSQC before ANY HMBC)
+;   Only C-bound protons; no exchangeable OH proton is used as
+;   the H-side of any HMBC line, so no HSQC on O is required.
+; ============================================================
+HSQC 5  5        ; 110.47 / 6.164
+HSQC 7  7        ; 101.03 / 6.130
+HSQC 8  8        ;  35.75 / 2.750
+HSQC 9  9        ;  31.45 / 1.494
+HSQC 10 10       ;  31.82 / 1.303
+HSQC 11 11       ;  22.38 / 1.283
+HSQC 12 12       ;  14.38 / 0.863
+;
+; ============================================================
+; BOND  -- carbonyl exception only (convergent evidence:
+;   Cq confirmed by DEPT/HSQC absence + 173.15 ppm in 160-220
+;   window + 4 O in formula + no sp3 C-O carbon anywhere in the
+;   13C spectrum). All other O placement left OPEN.
+; ============================================================
+BOND 1 13        ; C=O
+;
+; ============================================================
+; COSY  -- direct vicinal only (relays explicitly NOT encoded)
+; ============================================================
+COSY 12 11       ; 0.863 <-> 1.283
+COSY 9  8        ; 1.494 <-> 2.750
+COSY (10 11) 9   ; 1.283/1.303 <-> 1.490  (F2 partner ambiguous within 0.02 ppm)
+;
+; ============================================================
+; HMBC batch 1 -- 17 high-confidence 2J/3J correlations
+;   ordered by intensity (% of max).  No explicit bond range
+;   (keeps them ELIM-eligible if escalation becomes necessary).
+; ============================================================
+HMBC (9 10) 12   ; 0.863 -> 31.82  (100.0)  grouped 31.45/31.82
+HMBC 11 12       ; 0.863 -> 22.38  ( 94.7)
+HMBC (9 10) 8    ; 2.750 -> 31.45  ( 65.4)  grouped 31.45/31.82
+HMBC 4 8         ; 2.750 -> 147.61 ( 60.1)
+HMBC 6 7         ; 6.130 -> 105.74 ( 57.5)
+HMBC 6 5         ; 6.164 -> 105.74 ( 52.5)
+HMBC 5 8         ; 2.750 -> 110.47 ( 50.3)
+HMBC 6 8         ; 2.750 -> 105.74 ( 43.7)
+HMBC 7 5         ; 6.164 -> 101.03 ( 30.2)
+HMBC 8 5         ; 6.164 ->  35.75 ( 27.0)  KEY
+HMBC 3 7         ; 6.130 -> 162.03 ( 25.3)
+HMBC 5 7         ; 6.130 -> 110.47 ( 21.8)  KEY
+HMBC 3 5         ; 6.164 -> 162.03 ( 15.1)
+HMBC 2 7         ; 6.130 -> 164.00 ( 14.6)
+HMBC 11 9        ; 1.494 ->  22.38 ( 12.1)
+HMBC 8 9         ; 1.494 ->  35.75 (  6.9)
+HMBC 4 9         ; 1.494 -> 147.61 (  4.0)  KEY
+;
+; ------------------------------------------------------------
+; HMBC batch 2 -- one correlation, previously deferred.
+; 1.494 -> 31.82 (5.5%).  The PROTON is unambiguous (1.494 = H9,
+; well separated), only the CARBON lands inside the 31.45/31.82
+; grouping window, so it is written with the mandated (9 10)
+; parenthesised syntax.  The atom-9 branch of that list is
+; self-referential (H9 sits on C9, a 1-bond path, below the HMBC
+; minimum of 2) and is therefore unsatisfiable on an acyclic
+; chain, so the list resolves to atom 10 without me hard-coding
+; the 31.82 assignment that the grouping warning forbids.
+; ------------------------------------------------------------
+HMBC (9 10) 9    ; 1.494 ->  31.82 (  5.5)  grouped 31.45/31.82
+;
+; ------------------------------------------------------------
+; HMBC batch 3 -- WITHDRAWN, reverted to deferred in iteration 7.
+; Two independent reasons, either sufficient:
+;  (a) INERT.  iteration_05/solutions.smi and iteration_06/solutions.smi
+;      are byte-identical, so batch 3 bought exactly zero discrimination.
+;  (b) 1J-POSITION RISK.  `HMBC (9 10) 11` was justified by reading the
+;      F2 proton 1.290 as H11 (1.283).  But its atom-10 branch sits at
+;      C 31.82 / H 1.290 against HSQC 10 = 31.82 / 1.303: dC 0.00,
+;      dH 0.013.  That is the same diagonal neighbourhood I used to
+;      REJECT 1.283 -> 22.38 as 1J bleed-through, so keeping one while
+;      rejecting the other is not a defensible standard.  Applying the
+;      stricter standard uniformly, both 1.290 correlations go back to
+;      DEFERRED.  Cost: nil (see (a)).
+; ------------------------------------------------------------
+;   [withdrawn] HMBC (9 10) 11   ; 1.290 -> 31.82 ( 36.8)
+;   [withdrawn] HMBC 12 11       ; 1.290 -> 14.38 (  3.8)
+;
+; ------------------------------------------------------------
+; HMBC batch 4 -- the two flagged weak 4J correlations to the carbonyl,
+; now encoded CORRECTLY.  Iterations 3-4 used the RANGE form
+; `HMBC 1 5 2 4` with no ELIM; that was doubly mis-formed -- a range is
+; never eliminable, and without ELIM the upper limit stays at 3, so the
+; line silently degraded into a hard 2-3J constraint and wrongly killed
+; the 4J-consistent candidates.  The correct form is SINGLE-VALUE P3
+; ("when P3 is the only present optional argument, it defines the only
+; possible coupling path length") together with an ELIM command, which
+; is what licenses a path longer than 3.  C 173.15 has no 2J/3J anchor
+; at all, so these two lines are its ONLY connectivity evidence.
+; ------------------------------------------------------------
+; HMBC 1 5 4     ; 6.164 -> 173.15 (  2.6)  4J, exact path length 4
+; HMBC 1 7 4     ; 6.130 -> 173.15 (  3.7)  4J, exact path length 4
+;
+; ELIM budget: 2 correlations, path length up to 4 bonds.  Sized to the
+; two 4J lines above and no larger.  ELIM 1 4 is under-budget and gives
+; 0 solutions; ELIM 3 4 is checked as a robustness control.
+; ELIM 2 4
+;
+; STILL DEFERRED after iteration 7:
+;   1.290 -> 31.82 (36.8) and 1.290 -> 14.38 (3.8): F2 proton ambiguous
+;     between H10 (1.303) and H11 (1.283), and the 31.82 reading sits on
+;     the HSQC-10 diagonal -> withdrawn, see batch 3 note above.
+;   1.283 -> 22.38 (23.8): 1J HSQC bleed-through artifact (exact match to
+;     HSQC 11 = 22.38 / 1.283).
+; NOW ENCODED (no longer deferred):
+;   1.494 -> 31.82 (5.5)  -> batch 2, HMBC (9 10) 9
+;   6.164 -> 173.15 (2.6) -> batch 4, HMBC 1 5 4  (with ; ELIM 2 4)
+;   6.130 -> 173.15 (3.7) -> batch 4, HMBC 1 7 4  (with ; ELIM 2 4)
+;
+; ============================================================
+; LIST / ELEM / PROP -- sp3 C-O exclusion
+;   Direct spectral evidence (NOT statistical detection):
+;   all five sp3 carbons resonate at 14.38-35.75 ppm.  An sp3
+;   carbon bearing oxygen (C-OH or C-O-C) resonates at 50-90 ppm
+;   and NO 13C signal exists anywhere in that window.  Therefore
+;   no sp3 carbon may carry an oxygen neighbour.
+;   This is an EXCLUSION derived from an observed shift range,
+;   not a positive heteroatom placement -- O placement on the
+;   sp2 skeleton remains fully OPEN for the solver.
+; ============================================================
+LIST L1 8 9 10 11 12
+ELEM L2 O
+PROP L1 0 L2 -
+;
+EXIT

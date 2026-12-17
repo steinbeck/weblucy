@@ -1,0 +1,107 @@
+; Ailsa benchmark, dataset CASE260, C19H26O2
+; NMR data: nmrXiv study S871 (https://nmrxiv.org/S871); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 10 constitution(s); the published structure is among them.
+;
+;
+; Molecular formula C19H26O2, DBE = 7 = 1 C=O + 2 C=C + 4 rings.
+; Formula is encoded exactly by the MULT block below:
+;   C: atoms 1-19 (19 C)   O: atoms 20-21 (2 O)
+;   H: 6 (2xCH3) + 7 (7xCH) + 12 (6xCH2) = 25 C-bound + 1 hydroxyl on O21 = 26 H
+; Atom index == 13C peak index in analysis/peaks_13c.txt (1=186.42 ... 19=11.17).
+;
+; --- atom definitions (MULT) ---
+MULT  1 C 2 0    ; 186.42 Cq  sp2  ketone C=O (cross-conjugated dienone)
+MULT  2 C 2 0    ; 169.20 Cq  sp2  olefinic quaternary (beta-carbon of enone)
+MULT  3 C 2 1    ; 155.92 CH  sp2  olefinic CH  (H 7.090)
+MULT  4 C 2 1    ; 127.51 CH  sp2  olefinic CH  (H 6.246)
+MULT  5 C 2 1    ; 123.88 CH  sp2  olefinic CH  (H 6.089, no COSY partner)
+MULT  6 C 3 1    ; 81.48  CH  sp3  carbinol CH-OH (H 3.660)
+MULT  7 C 3 1    ; 52.52  CH  sp3  methine (H 1.067)
+MULT  8 C 3 1    ; 50.12  CH  sp3  methine (H 0.985)
+MULT  9 C 3 0    ; 43.63  Cq  sp3  quaternary bearing CH3 18.74
+MULT 10 C 3 0    ; 43.12  Cq  sp3  quaternary bearing CH3 11.17
+MULT 11 C 3 2    ; 36.33  CH2 (H 1.890 / 1.112)
+MULT 12 C 3 1    ; 35.60  CH  sp3  methine (H 1.676)
+MULT 13 C 3 2    ; 33.16  CH2 (H 1.973 / 1.030)
+MULT 14 C 3 2    ; 32.79  CH2 allylic, alpha to enone (H 2.470 / 2.392)
+MULT 15 C 3 2    ; 30.38  CH2 (H 2.088 / 1.482)
+MULT 16 C 3 2    ; 23.55  CH2 (H 1.628 / 1.352)
+MULT 17 C 3 2    ; 22.52  CH2 (H 1.771 / 1.705)
+MULT 18 C 3 3    ; 18.74  CH3 3H singlet on quaternary (H 1.258)
+MULT 19 C 3 3    ; 11.17  CH3 3H singlet on quaternary (H 0.839)
+MULT 20 O 2 0    ; ketone oxygen (sp2, doubly bonded to C1)
+MULT 21 O 3 1    ; hydroxyl oxygen, carries the single exchangeable H
+;
+; sp2 atom count = 6 (C1 C2 C3 C4 C5 O20) -- EVEN, LSD hybridisation rule satisfied
+;
+; --- one-bond C-H (HSQC) : 15 protonated carbons, ALL HSQC BEFORE ANY HMBC ---
+HSQC  3  3
+HSQC  4  4
+HSQC  5  5
+HSQC  6  6
+HSQC  7  7
+HSQC  8  8
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+;
+; --- HMBC batch 1 (8 correlations) : the two clean 3H methyl singlets [CARRIED FORWARD VERBATIM] ---
+; H 1.258 (CH3 on C18) -> ridge_ratio 84-106, the four strongest HMBC in the spectrum
+HMBC  2 18       ; 1.258 -> 169.20  (I 8.1e6, rr 105.7)
+HMBC  3 18       ; 1.258 -> 155.92  (I 7.8e6, rr 101.4) genuine 3J per nmr-chemist, NOT deferred
+HMBC  9 18       ; 1.258 ->  43.63  (I 7.3e6, rr  95.8) 2J, methyl attachment
+HMBC  7 18       ; 1.258 ->  52.52  (I 6.5e6, rr  84.4)
+; H 0.839 (CH3 on C19) -> ridge_ratio 32-57, clean singlet
+HMBC 10 19       ; 0.839 ->  43.12  (I 4.4e6, rr  57.3) 2J, methyl attachment
+HMBC  8 19       ; 0.839 ->  50.12  (I 4.2e6, rr  55.5)
+HMBC  6 19       ; 0.839 ->  81.48  (I 3.1e6, rr  40.9)
+HMBC 11 19       ; 0.839 ->  36.33  (I 2.4e6, rr  31.6)
+;
+; --- HMBC batch 2 (17 correlations) : anchor the three floating atoms C5, C12, C17 + close the enone ---
+; (a) C5 (123.88, isolated olefinic CH, H 6.089 has NO COSY partner -> its HMBC set is uniquely diagnostic)
+HMBC  9  5       ; 6.089 ->  43.63  (rr 190.1) strongest ridge_ratio in the whole HMBC list
+HMBC 14  5       ; 6.089 ->  32.79  (rr 182.0)
+HMBC  4  5       ; 6.089 -> 127.51  (rr 143.1) olefinic CH to olefinic CH across the dienone
+HMBC  5 14       ; 2.470 -> 123.88  (rr  87.0) reciprocal of 6.089->32.79
+HMBC  5  4       ; 6.246 -> 123.88  (rr 118.0 / 92.3, both doublet components) reciprocal of 6.089->127.51
+; (b) enone / C4 anchors
+HMBC  9  4       ; 6.246 ->  43.63  (rr 204.1 / 145.7, both doublet components)
+HMBC  2 14       ; 2.470 -> 169.20  (rr  94.5) allylic CH2 to the enone beta-carbon
+HMBC  2  3       ; 7.090 -> 169.20  (rr 122.3 / 93.3 for the 7.070 component)
+HMBC  1  3       ; 7.090 -> 186.42  (rr  55.4) olefinic CH to the ketone carbon
+HMBC  9  3       ; 7.090 ->  43.63  (rr  69.8 / 55.5) ties the enone to the methylated quaternary
+; (c) C12 (35.60 CH) -- floating in iteration 1
+HMBC 12 17       ; 1.705 ->  35.60  (rr  68.9)
+HMBC 12 16       ; 1.352 ->  35.60  (rr  66.1)
+HMBC 12  7       ; 1.067 ->  35.60  (rr  39.8)
+; (d) C17 (22.52 CH2) -- floating in iteration 1
+HMBC 17 11       ; 1.112 ->  22.52  (rr  64.7) and 1.890 -> 22.52 (rr 75.5), both H2(36.33) protons
+HMBC  7 17       ; 1.771 ->  52.52  (rr  67.8) ties C17 to the C7 methine
+; (e) carbinol environment
+HMBC 19  6       ; 3.660 ->  11.17  (rr 180.8) carbinol H to the CH3 on the second quaternary
+HMBC 11  6       ; 3.660 ->  36.33  (rr 139.5)
+;
+; --- COSY : HIGH-confidence, non-geminal only [CARRIED FORWARD VERBATIM] ---
+COSY  3  4       ; 7.090 <-> 6.246  H(155.92)/H(127.51) 6.56% high
+COSY  6 15       ; 3.660 <-> 2.088 and 3.660 <-> 1.482  H(81.48)/both H2(30.38) high
+COSY 13 14       ; 2.470 <-> 1.973  H2(32.79)/H2(33.16) 1.75% high
+COSY 15 16       ; 2.088 <-> 1.352  H2(30.38)/H2(23.55) 1.55% high
+;
+; --- direct-evidence heteroatom bonds [CARRIED FORWARD VERBATIM] ---
+BOND  1 20       ; C=O ketone: Cq + 186.42 ppm + dienone context + O in formula (convergent)
+BOND  6 21       ; C-OH: CH 81.48/3.660 + H-budget gives exactly 1 exchangeable H + no 2nd C-O carbon
+;
+; --- ring exclusion (native DEFF/FEXP; 5- and 6-membered rings NOT excluded) [CARRIED FORWARD VERBATIM] ---
+DEFF F1 "ring3"  ; exclude 3-membered rings
+DEFF F2 "ring4"  ; exclude 4-membered rings
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

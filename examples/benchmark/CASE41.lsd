@@ -1,0 +1,43 @@
+; Ailsa benchmark, dataset CASE41, C6H10O2
+; NMR data: nmrXiv study S82 (https://nmrxiv.org/S82); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_01); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 2 constitution(s); the published structure is among them.
+;
+;
+; --- Atom definitions (6 C from 13C + 2 O from formula) ---
+MULT 1 C 2 0    ; 166.62 Cq  sp2  ester C=O
+MULT 2 C 2 1    ; 144.43 CH   sp2  H 6.980
+MULT 3 C 2 1    ; 122.81 CH   sp2  H 5.859
+MULT 4 C 3 2    ; 60.10  CH2  sp3  H 4.198 (oxygenated)
+MULT 5 C 3 3    ; 17.94  CH3  sp3  H 1.890
+MULT 6 C 3 3    ; 14.27  CH3  sp3  H 1.300
+MULT 7 O 2 0    ; carbonyl oxygen, sp2, 0 H
+MULT 8 O 3 0    ; ether/ester oxygen, sp3, 0 H (no exchangeable H in H budget)
+;
+; --- HSQC (one-bond C-H); all HSQC precede all HMBC ---
+HSQC 2 2        ; 144.43 / 6.980
+HSQC 3 3        ; 122.81 / 5.859
+HSQC 4 4        ; 60.10  / 4.198
+HSQC 5 5        ; 17.94  / 1.890
+HSQC 6 6        ; 14.27  / 1.300
+;
+; --- HMBC batch 1 (5 high-confidence 2/3J), no explicit bond range ---
+HMBC 1 4        ; (166.62, 4.201) SNR 2457   OCH2 -> C=O
+HMBC 2 5        ; (144.43, 1.892) SNR 13122  CH3(17.9) -> C-144.4
+HMBC 3 5        ; (122.81, 1.892) SNR 12320  CH3(17.9) -> C-122.8
+HMBC 4 6        ; (60.10,  1.297) SNR 10964  CH3(14.3) -> OCH2
+HMBC 6 4        ; (14.27,  4.201) SNR 2151   OCH2 -> CH3(14.3)
+;
+; --- COSY (real 3J H,H cross-peaks; 4J allylic 1.892/5.850 deliberately omitted) ---
+COSY 4 6        ; (4.198, 1.297) 3J ethyl OCH2-CH3
+COSY 2 3        ; (6.995, 5.868) 3J olefinic, J = 15.5 Hz (E)
+COSY 5 2        ; (1.892, 6.980) 3J CH3(17.9)-CH, J = 6.9 Hz
+;
+; --- Bond constraints ---
+BOND 1 7        ; C=O carbonyl (convergent evidence; carbonyl exception)
+;
+; --- Ring exclusion (mandatory, persists across all iterations) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"

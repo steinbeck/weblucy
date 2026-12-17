@@ -1,0 +1,99 @@
+; Ailsa benchmark, dataset CASE60, C10H18O
+; NMR data: nmrXiv study S1536 (https://nmrxiv.org/S1536); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+;
+; Atom map: 1=C1(146.658 Cq sp2) 2=C2(112.774 =CH2 sp2) 3=C3(70.342 CH carbinol)
+;           4=C4(54.100 CH) 5=C5(42.702 CH2) 6=C6(34.320 CH2) 7=C7(31.442 CH)
+;           8=C8(29.676 CH2) 9=C9(22.230 CH3 d) 10=C10(19.195 CH3 vinylic s)
+;           11=O(hydroxyl sp3, 1H = the single exchangeable H)
+; DBE 2 = 1 C=C (C1=C2) + 1 saturated carbocyclic ring. No carbonyl (160-220 ppm empty).
+; sp2 atoms = {1, 2} = 2 (EVEN, ok). H budget = 17 C-bound + 1 exchangeable = 18 (matches C10H18O).
+MULT 1 C 2 0     ; C1 146.658 olefinic Cq (sp2)
+MULT 2 C 2 2     ; C2 112.774 =CH2 terminal olefin (sp2), H 4.883/4.843
+MULT 3 C 3 1     ; C3 70.342 CH carbinol methine, H 3.446
+MULT 4 C 3 1     ; C4 54.100 CH allylic methine, H 1.873
+MULT 5 C 3 2     ; C5 42.702 CH2, H 2.020/0.965
+MULT 6 C 3 2     ; C6 34.320 CH2, H 1.660/0.910
+MULT 7 C 3 1     ; C7 31.442 CH methine, H 1.479
+MULT 8 C 3 2     ; C8 29.676 CH2, H 1.660/1.310
+MULT 9 C 3 3     ; C9 22.230 CH3 doublet J 6.6, H 0.934
+MULT 10 C 3 3    ; C10 19.195 CH3 vinylic singlet, H 1.701
+MULT 11 O 3 1    ; hydroxyl O (sp3, 1H) -- 18th H = exchangeable OH
+HSQC 2 2     ; H2 4.883/4.843
+HSQC 3 3     ; H3 3.446
+HSQC 4 4     ; H4 1.873
+HSQC 5 5     ; H5 2.020/0.965
+HSQC 6 6     ; H6 1.660/0.910
+HSQC 7 7     ; H7 1.479
+HSQC 8 8     ; H8 1.660/1.310
+HSQC 9 9     ; H9 0.934
+HSQC 10 10   ; H10 1.701
+; ---------- BATCH 1 (iteration 1, carried forward verbatim) ----------
+HMBC 5 9     ; C42.702 <- H@C9 (0.934)  snr 73599  3J  strongest correlation in dataset
+HMBC 6 9     ; C34.320 <- H@C9 (0.934)  snr 62782  3J  -- CAVEAT (DA WARNING-2): this SNR is
+             ; inflated by 1J leakage of C6-Hb (H 0.934 and H 0.910 are only ~12 Hz apart), so
+             ; do NOT cite its intensity as evidence of strength. The constraint itself is sound:
+             ; C6-C7 adjacency is independently supported by HMBC 6 7 / 5 7 / 9 7 and COSY 7 6.
+HMBC 1 10    ; C146.658 <- H@C10 (1.701) snr 55967 2J  pins vinylic CH3 on olefinic Cq
+HMBC 2 10    ; C112.774 <- H@C10 (1.701) snr 52962 3J  completes isopropenyl unit
+HMBC 7 9     ; C31.442 <- H@C9 (0.934)  snr 35412  2J  CH3 doublet sits on C7 methine
+; ---------- BATCH 2 (iteration 2) ----------
+; -- DA-mandated fixes (WARNING-1, WARNING-3) --
+HMBC 4 10    ; C54.100 <- H@C10 (1.701)  snr 28327  3J  attaches C4 to the isopropenyl C1
+HMBC 4 2     ; C54.100 <- H@C2 (4.843/4.883) snr 10784/5914 3J  reciprocal of the above
+HMBC 8 6     ; C29.676 <- H@C6 (0.910)   snr 28550  3J  C8..C6 (2 or 3 bonds)
+; -- ring-defining, from H 3.446 (on C3) --
+HMBC 1 3     ; C146.658 <- H3  snr 3483  3J
+HMBC 5 3     ; C42.702  <- H3  snr 1708  2J
+HMBC 8 3     ; C29.676  <- H3  snr 1644  3J
+HMBC 7 3     ; C31.442  <- H3  snr 1506  3J
+HMBC 4 3     ; C54.100  <- H3  snr  473  2J
+;              (C34.320 <- H3 is NEAR-ABSENT, snr 69 -- deliberately NOT written; diagnostic)
+; -- ring-defining, from H 1.310 (on C8) --
+HMBC 6 8     ; C34.320  <- H8  snr 2886  2J
+HMBC 3 8     ; C70.342  <- H8  snr 1902  3J
+HMBC 4 8     ; C54.100  <- H8  snr 1450  2J
+HMBC 7 8     ; C31.442  <- H8  snr 1123  3J
+HMBC 1 8     ; C146.658 <- H8  snr  749  3J
+;              (C42.702 <- H8 is ABSENT, snr 54 -- deliberately NOT written; diagnostic)
+; -- from H 1.873 (on C4) --
+HMBC 3 4     ; C70.342  <- H4  snr 1432  2J
+HMBC 8 4     ; C29.676  <- H4  snr 1003  2J
+HMBC 2 4     ; C112.774 <- H4  snr  896  3J
+HMBC 5 4     ; C42.702  <- H4  snr  766  3J
+HMBC 6 4     ; C34.320  <- H4  snr  454  3J
+HMBC 1 4     ; C146.658 <- H4  snr  402  2J
+HMBC 10 4    ; C19.195  <- H4  snr  215  3J
+; -- from H 2.020 / H 0.965 (both on C5) --
+HMBC 3 5     ; C70.342  <- H5  snr 8568/1323  2J
+HMBC 7 5     ; C31.442  <- H5  snr 7476/1440  2J
+HMBC 4 5     ; C54.100  <- H5  snr 4476/1049  3J
+HMBC 9 5     ; C22.230  <- H5  snr 3616/501   3J
+HMBC 6 5     ; C34.320  <- H5  snr 2582/973   3J
+; -- from H 1.479 (on C7) --
+HMBC 6 7     ; C34.320  <- H7  snr  800  2J
+HMBC 5 7     ; C42.702  <- H7  snr  558  2J
+HMBC 3 7     ; C70.342  <- H7  snr  395  3J
+HMBC 9 7     ; C22.230  <- H7  snr  353  2J
+HMBC 8 7     ; C29.676  <- H7  snr  312  3J
+; -- isopropenyl reciprocal, from H 4.883/4.843 (on C2) --
+HMBC 10 2    ; C19.195  <- H2  snr 7806/7330  3J
+; ---------- COSY (peak-data H-H network; NOT equivalence pairs) ----------
+COSY 3 4     ; H3.446 <-> H1.873   C3-C4 adjacency
+COSY 3 5     ; H3.446 <-> H2.020/0.965  C3-C5 adjacency
+COSY 4 8     ; H1.873 <-> H1.310   C4-C8 adjacency
+COSY 7 9     ; H1.479 <-> H0.934   C7-CH3 adjacency
+COSY 7 5     ; H1.479 <-> H2.020/0.965  C7-C5 adjacency
+COSY 7 6     ; H1.479 <-> H0.910   C7-C6 adjacency
+; ---------- heteroatom placement (direct evidence, criterion (i)) ----------
+BOND 3 11    ; C3-OH: carbinol HSQC pair (dC 70.342 / dH 3.446, only C in 60-90 ppm;
+             ; all other C <= 54.1 ppm) + H-budget 17 C-bound + 1 exchangeable = 18
+             ; + formula has exactly 1 O which therefore must be a hydroxyl (not ether/epoxide).
+             ; Direct-evidence criterion (i), NOT a detection-derived constraint (detection empty).
+DEFF F1 "ring3"    ; exclude 3-membered rings
+DEFF F2 "ring4"    ; exclude 4-membered rings
+FEXP "NOT F1 AND NOT F2"
+EXIT

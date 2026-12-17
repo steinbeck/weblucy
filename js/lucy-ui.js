@@ -10,6 +10,17 @@
 
     I18N.add({
         'lucy.example': ['Beispiel', 'Example'],
+        'lucy.chooseBenchmark': ['Ailsa-Benchmark (nmrXiv) …', 'Ailsa benchmark (nmrXiv) …'],
+        'bench.option': ['{id} · {formula} · {heavy} Atome · {n} Lösungen', '{id} · {formula} · {heavy} atoms · {n} solutions'],
+        'bench.hint': ['Ein echter Datensatz aus nmrXiv; die Randbedingungen haben die Ailsa-Agenten aufgestellt. Welche Struktur veröffentlicht ist, zeigt WebLucy erst auf Wunsch.',
+            'A real dataset from nmrXiv; the constraints were set up by the Ailsa agents. WebLucy shows the published structure only on request.'],
+        'bench.reveal': ['Veröffentlichte Struktur zeigen', 'Show the published structure'],
+        'bench.hide': ['Ausblenden', 'Hide'],
+        'bench.title': ['Veröffentlichte Struktur', 'Published structure'],
+        'bench.found': ['Unter den Lösungen: Kandidat {k} von {n} (WebLucy ordnet nicht nach Wahrscheinlichkeit).', 'Among the solutions: candidate {k} of {n} (WebLucy does not rank by likelihood).'],
+        'bench.notYet': ['Noch nicht unter den gefundenen Lösungen; „Alle Lösungen“ rechnet alle aus.', 'Not among the solutions found so far; "All solutions" computes all of them.'],
+        'bench.source': ['Daten: nmrXiv {study} · LSD-Datei aus dem Ailsa-Benchmark (CC BY 4.0)', 'Data: nmrXiv {study} · LSD file from the Ailsa benchmark (CC BY 4.0)'],
+        'bench.badge': ['veröffentlicht', 'published'],
         'lucy.notices': ['{n} Hinweise', '{n} notes'],
         'lucy.noticesTitle': ['Hinweise beim Einlesen der LSD-Datei anzeigen', 'Show the notes from reading the LSD file'],
         'core.unreadableLine': ['{cmd}: Zeile nicht lesbar: „{body}“', ''],
@@ -330,6 +341,9 @@
         skipSatisfied: true,
         precheck: true,
         stepOrder: 'file',       // order of the signals in the step mode: 'file' (LUCY) | 'dynamic'
+        benchIndex: [],          // examples/benchmark/index.json
+        bench: null,             // entry of the loaded benchmark dataset
+        revealed: false,         // published structure shown
         memoLeaves: true,
         allPi: false,
         preprocessLog: '',
@@ -880,6 +894,10 @@
                     <optgroup label="${esc(T('lucy.groupLecture'))}">${opts('lecture')}</optgroup>
                     <optgroup label="${esc(T('lucy.groupThesis'))}">${opts('thesis')}</optgroup>
                 </select>
+                ${S.benchIndex.length ? `<select id="lucy-bench" aria-label="${esc(T('lucy.chooseBenchmark'))}">
+                    <option value="">${esc(T('lucy.chooseBenchmark'))}</option>
+                    ${S.benchIndex.map(b => `<option value="${esc(b.id)}" ${S.bench && S.bench.id === b.id ? 'selected' : ''}>${esc(T('bench.option', { id: b.id, formula: subscript(b.formula || ''), heavy: b.heavy, n: b.solutions }))}</option>`).join('')}
+                </select>` : ''}
                 <span class="row">
                     <input type="text" id="lucy-formula" size="10" placeholder="${esc(T('lucy.formulaPlaceholder'))}" aria-label="${esc(T('lucy.formula'))}">
                     <button class="btn small" id="lucy-new">${esc(T('lucy.newFromFormula'))}</button>
@@ -1278,6 +1296,7 @@
         const LIMIT = 120;
         const shown = list.slice(0, LIMIT);
         const P = S.problem;
+        const truthKey = S.bench && S.revealed && S.bench.smiles ? publishedKey() : null;
         const cards = shown.map(({ sol, count }) => {
             let svg = null;
             if (root.Depict && root.Depict.isReady()) {
@@ -1285,8 +1304,10 @@
                 svg = root.Depict.structureSvg(atoms, sol.bonds, { numbers: S.numbers, width: 240, height: 180 });
             }
             const idx = S.solutions.indexOf(sol);
-            return `<div class="card ${S.selected === idx ? 'selected' : ''}" data-sol="${idx}" tabindex="0">
+            const isPublished = truthKey && (sol.canonical || sol.smiles) === truthKey;
+            return `<div class="card ${S.selected === idx ? 'selected' : ''} ${isPublished ? 'published' : ''}" data-sol="${idx}" tabindex="0">
                 <span class="tag">${esc(T('sol.no', { n: sol.index }))}</span>
+                ${isPublished ? `<span class="pub-badge">✓ ${esc(T('bench.badge'))}</span>` : ''}
                 <div class="pic">${svg || `<span class="hint small">${esc(T('sol.rdkitMissing'))}</span>`}</div>
                 <div class="meta">${esc(sol.canonical || sol.smiles)}</div>
                 ${S.onlyDistinct && count > 1 ? `<div class="dup">${esc(T('sol.times', { k: count }))}</div>` : ''}
@@ -1300,7 +1321,35 @@
                 <label class="small"><input type="checkbox" id="sol-numbers" ${S.numbers ? 'checked' : ''}> ${esc(T('sol.numbers'))}</label>
                 <button class="btn small" data-act="download" ${S.solutions.length ? '' : 'disabled'}>${esc(T('sol.download'))}</button>
             </div>
+            ${S.bench ? benchHtml(list) : ''}
             ${S.solutions.length ? `<div class="gallery">${cards}</div>${list.length > LIMIT ? `<p class="hint small">${esc(T('sol.more', { n: LIMIT }))}</p>` : ''}` : `<div class="empty">${esc(T('sol.none'))}</div>`}`;
+    }
+
+    /** Canonical SMILES of the published structure without stereo marks (WebLucy finds constitutions). */
+    function publishedKey() {
+        if (!S.bench || !S.bench.smiles || !root.Depict.isReady()) return null;
+        const flat = S.bench.smiles.replace(/@+/g, '').replace(/[\\/]/g, '');
+        return root.Depict.canonical(flat);
+    }
+
+    function benchHtml(list) {
+        const b = S.bench;
+        const src = b.study ? `<a href="https://nmrxiv.org/${esc(b.study)}" target="_blank" rel="noopener">${esc(T('bench.source', { study: b.study }))}</a>` : '';
+        if (!S.revealed) {
+            return `<div class="bench-box"><p class="hint small" style="margin:0 0 6px">${esc(T('bench.hint'))}</p>
+                <div class="row"><button class="btn small" data-act="reveal">${esc(T('bench.reveal'))}</button><span class="hint small">${src}</span></div></div>`;
+        }
+        const key = publishedKey();
+        const k = key ? list.findIndex(x => (x.sol.canonical || x.sol.smiles) === key) : -1;
+        const where = k >= 0 ? T('bench.found', { k: k + 1, n: list.length }) : T('bench.notYet');
+        const svg = b.smiles && root.Depict.isReady() ? root.Depict.svgFromSmiles(b.smiles.replace(/@+/g, '').replace(/[\\/]/g, ''), { width: 260, height: 190 }) : '';
+        return `<div class="bench-box revealed">
+            <div class="card published bench-truth"><span class="tag">${esc(T('bench.title'))}</span><div class="pic">${svg || ''}</div>
+                <div class="meta">${esc(b.name || '')}</div></div>
+            <div><p style="margin:0 0 6px"><b>${esc(T('bench.title'))}:</b> ${esc(where)}</p>
+                <p class="hint small" style="margin:0 0 8px">${src}</p>
+                <button class="btn small" data-act="hide-published">${esc(T('bench.hide'))}</button></div>
+        </div>`;
     }
 
     // ------------------------------------------------------------------ events
@@ -1310,6 +1359,8 @@
     function bindDatasetBar() {
         const ex = $('#lucy-example');
         if (ex) ex.addEventListener('change', () => { if (ex.value) loadExample(ex.value); });
+        const bx = $('#lucy-bench');
+        if (bx) bx.addEventListener('change', () => { if (bx.value) loadExample('benchmark/' + bx.value + '.lsd'); });
         const nb = $('#lucy-new');
         if (nb) nb.addEventListener('click', () => newFromFormula($('#lucy-formula').value));
         const fi = $('#lucy-formula');
@@ -1318,6 +1369,7 @@
         if (file) file.addEventListener('change', () => {
             const f = file.files && file.files[0];
             if (!f) return;
+            S.bench = null;
             f.text().then(text => loadText(text, f.name));
         });
         const nb2 = $('#lucy-notices');
@@ -1470,6 +1522,8 @@
                 case 'reset': onReset(); break;
                 case 'matrix-back': S.selected = null; updateRun(); break;
                 case 'download': downloadSolutions(); break;
+                case 'reveal': S.revealed = true; renderSolutions(); break;
+                case 'hide-published': S.revealed = false; renderSolutions(); break;
             }
         });
         view.addEventListener('keydown', (e) => {
@@ -1540,7 +1594,10 @@
             return r.text();
         }).then(text => {
             const entry = EXAMPLES.find(e => e.file === file);
-            S.stepOrder = (entry && entry.order) || 'file';
+            const benchId = (/^benchmark\/(CASE\d+)\.lsd$/.exec(file) || [])[1];
+            S.bench = benchId ? (S.benchIndex.find(b => b.id === benchId) || { id: benchId }) : null;
+            S.revealed = false;
+            S.stepOrder = (entry && entry.order) || (benchId ? 'dynamic' : 'file');
             loadText(text, file);
             if (root.history && root.history.replaceState) root.history.replaceState(null, '', '#lucy/' + file.replace(/\.lsd$/, ''));
         }).catch(() => {
@@ -1571,6 +1628,11 @@
     function mount(el, initial) {
         S.el = el;
         render();
+        fetch('examples/benchmark/index.json').then(r => (r.ok ? r.json() : [])).then(list => {
+            S.benchIndex = Array.isArray(list) ? list : [];
+            if (S.bench && !S.bench.smiles) S.bench = S.benchIndex.find(b => b.id === S.bench.id) || S.bench;
+            if (S.benchIndex.length) render();
+        }).catch(() => { /* no benchmark data */ });
         root.Depict.load().then(() => { regroup(); S.shownSolutions = -1; updateRun(); }).catch(() => { /* drawings stay empty */ });
         I18N.onChange(() => render());
         // presenter remotes send ArrowRight / PageDown: one step of the search

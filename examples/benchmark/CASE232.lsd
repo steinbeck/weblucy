@@ -1,0 +1,147 @@
+; Ailsa benchmark, dataset CASE232, C22H24FN3O3
+; NMR data: nmrXiv study S719 (https://nmrxiv.org/S719); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 95 constitution(s); the published structure is among them.
+;
+;
+; ---------- ITERATION-2 DELTA LOG vs iteration_01 ----------
+; D1 de-group (2 3), 4 lines, 1:1 replacement:
+;   HMBC (2 3) 7  -> HMBC 2 7    | HMBC (2 3) 13 -> HMBC 2 13
+;   HMBC (2 3) 17 -> HMBC 3 17   | HMBC (2 3) 24 -> HMBC 3 24
+; D2 split (10 11 12), 2 lines -> 4 lines:
+;   HMBC (10 11 12) 9  -> HMBC (11 12) 9    | HMBC (10 11 12) 15 -> HMBC (11 12) 15
+;   + NEW HMBC 10 15   | + NEW HMBC 10 12
+; D3 two restored correlations: + NEW HMBC 15 12 | + NEW HMBC (10 12) 11
+; D4 + BOND 3 28   D5 + BOND 16 29 + BOND 1 29
+; net: HMBC 34 -> 38, BOND 2 -> 5, grouped_hmbc 9 -> 6; no removals, no ELIM
+;
+;
+; CASE232  C22H24FN3O3  DBE 12  -- iteration 02
+; 20 unique 13C signals = 22 C (128.975 and 115.815 are 2C each, one para-F-phenyl ring)
+;
+; ---------- atom definitions (29 heavy atoms) ----------
+MULT 1 C 2 0     ; 172.110 Cq   ester C=O
+MULT 2 C 2 0     ; 162.481 Cq   C-F, 1J(CF) 246.3 Hz  (F1 doublet, 246 Hz)
+MULT 3 C 2 0     ; 162.369 Cq   2nd C=O (amide)       (F1 singlet, no 19F coupling)
+MULT 4 C 2 0     ; 140.792 Cq
+MULT 5 C 2 0     ; 137.413 Cq
+MULT 6 C 2 0     ; 131.751 Cq   ipso of F-aryl, 4J(CF) 2.9 Hz
+MULT 7 C 2 1     ; 128.975 CH (a of 2C)  dH 7.196
+MULT 8 C 2 1     ; 128.975 CH (b of 2C)  dH 7.196
+MULT 9 C 2 1     ; 127.065 CH  dH 7.345
+MULT 10 C 2 0    ; 123.331 Cq
+MULT 11 C 2 1    ; 122.970 CH  dH 8.367
+MULT 12 C 2 1    ; 122.862 CH  dH 7.257
+MULT 13 C 2 1    ; 115.815 CH (a of 2C)  dH 7.003
+MULT 14 C 2 1    ; 115.815 CH (b of 2C)  dH 7.003
+MULT 15 C 2 1    ; 109.431 CH  dH 7.296
+MULT 16 C 3 2    ; 61.259 CH2  dH 4.248  (O-CH2)
+MULT 17 C 3 1    ; 56.767 CH   dH 4.796  (alpha-CH)
+MULT 18 C 3 2    ; 52.926 CH2  dH 5.594  (N-benzylic, 2H singlet)
+MULT 19 C 3 1    ; 31.703 CH   dH 2.313
+MULT 20 C 3 3    ; 19.145 CH3  dH 1.049 (d 6.8)
+MULT 21 C 3 3    ; 18.048 CH3  dH 1.031 (d 6.8)
+MULT 22 C 3 3    ; 14.278 CH3  dH 1.313 (t 7.1)
+MULT 23 F 3 0    ; fluorine
+MULT 24 N 3 1    ; N-H, exchangeable dH 7.509 (d, J 8.7)
+MULT 25 N 3 0    ; N sp3
+MULT 26 N 2 0    ; N sp2 (parity partner for the 9th double bond)
+MULT 27 O 2 0    ; carbonyl O (ester C=O on C1)
+MULT 28 O 2 0    ; carbonyl O (amide C=O on C3)
+MULT 29 O 3 0    ; sp3 O (ester ether O, C1-O-C16)
+; sp2 atoms: 1-15 (15 C) + 26 (N) + 27,28 (O) = 18  -> EVEN
+; H budget: 3xCH3 (9) + 2xCH2 (4) + 10xCH (10) + 1 NH = 24  -> matches C22H24FN3O3
+;
+; ---------- one-bond correlations (ALL HSQC BEFORE ANY HMBC) ----------
+HSQC 7 7         ; 128.975 / 7.196
+HSQC 8 8         ; 128.975 / 7.196  (equivalent partner)
+HSQC 9 9         ; 127.065 / 7.345
+HSQC 11 11       ; 122.970 / 8.367
+HSQC 12 12       ; 122.862 / 7.257
+HSQC 13 13       ; 115.815 / 7.003
+HSQC 14 14       ; 115.815 / 7.003  (equivalent partner)
+HSQC 15 15       ; 109.431 / 7.296
+HSQC 16 16       ; 61.259 / 4.248
+HSQC 17 17       ; 56.767 / 4.796
+HSQC 18 18       ; 52.926 / 5.594
+HSQC 19 19       ; 31.703 / 2.313
+HSQC 20 20       ; 19.145 / 1.049
+HSQC 21 21       ; 18.048 / 1.031
+HSQC 22 22       ; 14.278 / 1.313
+HSQC 24 24       ; declares H24 = exchangeable NH at 7.509 (mandatory before HMBC/COSY on H24; omitting aborts LSD with error 250). Information-free: asserts only that N24 carries 1 H.
+;
+; ---------- COSY ----------
+; aromatic CH pair equivalence (para-F-phenyl), derived with:
+;   lucy detect aromatic-cosy "128.975,128.975,115.815,115.815" -m "CH,CH,CH,CH"  ->  [[3,2],[4,1]]
+; explicit 3 3 range makes these ELIM-immune (LSD manual: "will never be eliminated")
+; these two lines ALSO encode the observed 7.196/7.003 ortho cross-peak, which is therefore not duplicated below
+COSY 13 8 3 3    ; aromatic CH pair equivalence  ; equiv-pair
+COSY 14 7 3 3    ; aromatic CH pair equivalence  ; equiv-pair
+COSY 24 17       ; NH 7.509 - 4.796
+COSY 17 19       ; 4.796 - 2.313
+COSY 19 20       ; 2.313 - 1.049
+COSY 19 21       ; 2.313 - 1.031
+COSY 16 22       ; 4.248 - 1.313
+COSY 11 12       ; 8.367 - 7.257
+COSY 9 12        ; 7.345 - 7.257
+COSY 9 15        ; raw cross-peak picked at 7.385/7.334 (antiphase displacement ~16 Hz at 400.17 MHz);
+                 ; maps to the assigned proton pair 7.345 (127.065) - 7.296 (109.431)
+;
+; ---------- HMBC (38 correlations = batch 1 [34, six lines de-grouped] + batch 2 [4 new]) ----------
+HMBC 1 16        ; 172.110 <- 4.248   3J across ester O
+HMBC 1 17        ; 172.110 <- 4.796   2J alpha-CH
+HMBC 1 19        ; 172.110 <- 2.313   3J iPr CH
+HMBC 2 7         ; D1: 162.481 <- 7.196  F1 doublet 163.652(127)/161.354(134), delta 231 Hz = 1J(CF)-split C-F
+HMBC 2 13        ; D1: 162.481 <- 7.003  F1 doublet 163.631(83)/161.341(86), delta 230 Hz
+HMBC 3 17        ; D1: 162.369 <- 4.796  F1 SINGLET 162.403 (SNR 61) -> non-fluorinated carbon
+HMBC 3 24        ; D1: 162.369 <- NH 7.509  F1 SINGLET 162.345 (SNR 14)
+HMBC 4 18        ; 140.792 <- 5.594   3J: N-CH2 to heteroaryl C (key inter-fragment bridge)
+HMBC 4 9         ; 140.792 <- 7.345
+HMBC 4 11        ; 140.792 <- 8.367
+HMBC 4 15        ; 140.792 <- 7.296
+HMBC 5 11        ; 137.413 <- 8.367
+HMBC 6 18        ; 131.751 <- 5.594   2J: CH2 on F-aryl ipso
+HMBC 6 13        ; 131.751 <- 7.003
+HMBC (7 8) 18    ; 128.975 <- 5.594   3J (2C signal)
+HMBC (7 8) 13    ; 128.975 <- 7.003   (2C signal)
+HMBC 9 11        ; 127.065 <- 8.367
+HMBC 9 12        ; 127.065 <- 7.257
+HMBC (11 12) 9   ; D2: 122.9x <- 7.345  F1 cen 123.002 FWHM 0.903 (=ref) SNR 196; C10 excluded at 11 sigma
+HMBC (11 12) 15  ; D2: 122.9x <- 7.296  own-multiplet component, F2-deconvolved centre 7.306 (FWHM 0.045)
+HMBC 10 15       ; D2 NEW: 123.331 <- 7.296  co-resident 2nd component, 26-43 % of the block, >3x F2 tail-leakage
+HMBC 10 12       ; D2 NEW: 123.331 <- 7.257  F1 cen 123.287 FWHM 0.924 (=ref) SNR 312 (col-rel 117) -- largest feature in the 122-124 block, hidden by the old group
+HMBC (13 14) 7   ; 115.815 <- 7.196   (2C signal)
+HMBC 15 12       ; D3 NEW: 109.431 <- 7.257  F1 cen 109.444 FWHM 0.893 (=ref) SNR 283 (col-rel 106)
+HMBC (10 12) 11  ; D3 NEW: ~123.3 <- 8.367  SNR 16.0 (col-rel 7.9); cen 123.348 but FWHM 1.285 vs 0.909 ref => superposition of H8.367->C10 (2J) and H8.367->C12; C11 excluded (own 1J). Grouped form is mandatory - do NOT write HMBC 10 11 alone.
+HMBC 16 22       ; 61.259 <- 1.313
+HMBC 17 20       ; 56.767 <- 1.049
+HMBC 17 21       ; 56.767 <- 1.031
+HMBC 17 19       ; 56.767 <- 2.313
+HMBC 18 7        ; 52.926 <- 7.196    3J: reciprocal of the benzylic linkage
+HMBC 19 20       ; 31.703 <- 1.049
+HMBC 19 21       ; 31.703 <- 1.031
+HMBC 19 17       ; 31.703 <- 4.796
+HMBC 20 19       ; 19.145 <- 2.313
+HMBC 20 17       ; 19.145 <- 4.796
+HMBC 21 19       ; 18.048 <- 2.313
+HMBC 21 17       ; 18.048 <- 4.796
+HMBC 22 16       ; 14.278 <- 4.248
+; DEFERRED (both CONFIRMED 4J by the nmr-chemist's independent topology check):
+;   HMBC 4 12   (140.792 <- 7.257, SNR 5.3)
+;   HMBC 15 11  (109.431 <- 8.367, SNR 5.7)
+;
+; ---------- deduced bonds ----------
+BOND 2 23        ; C-F: measured 1J(CF) = 246.3 Hz on 162.481; F is monovalent
+BOND 1 27        ; ester C=O (carbonyl exception: Cq + 172.110 + ethyl-ester context + O in formula)
+BOND 3 28        ; D4: amide C=O on 162.369 (Cq + 160-220 + no 19F coupling + 2J/3J from NH and its COSY-partner alpha-CH)
+BOND 16 29       ; D5: ester ether O on the O-CH2 (61.259 / dH 4.248)
+BOND 1 29        ; D5: ester ether O on the carbonyl C1; HMBC 1 16 is the 3J across this oxygen
+;
+; ---------- exclusions ----------
+LIST L1 27 28 29
+PROP L1 0 L1 -   ; no O-O bond (peroxide/peracid excluded); negative constraint only, asserts no connectivity
+DEFF F1 "ring3"  ; exclude 3-membered rings
+DEFF F2 "ring4"  ; exclude 4-membered rings
+FEXP "NOT F1 AND NOT F2"
+EXIT

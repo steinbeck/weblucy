@@ -1,0 +1,200 @@
+; Ailsa benchmark, dataset CASE177, C23H28O4
+; NMR data: nmrXiv study S425 (https://nmrxiv.org/S425); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; Atom map (index : 13C ppm : multiplicity : role)   [UNCHANGED from iteration 1]
+;   1 158.427 Cq sp2  (ArC-OMe)        |  2 157.355 Cq sp2 (ArC-OMe)
+;   3 153.823 Cq sp2  (ArC-O)          |  4 142.023 Cq sp2 (phenyl ipso)
+;   5 130.442 Cq sp2  (alkene, gem-diMe)
+;   6 128.317 CH sp2 (2C pair a, meta) |  7 128.317 CH sp2 (2C pair b, meta)
+;   8 127.559 CH sp2 (phenyl para)
+;   9 126.113 CH sp2 (2C pair a, ortho)| 10 126.113 CH sp2 (2C pair b, ortho)
+;  11 123.516 CH sp2 (alkene CH, H 5.245)
+;  12 110.106 Cq sp2                   | 13 103.872 Cq sp2
+;  14  88.002 CH sp2 AROMATIC (H 6.185) - sp2 forced by HSQC + DBE parity, NOT sp3
+;  15  72.944 CH sp3 (H 5.305)         | 16  67.596 CH sp3 (H 4.612)
+;  17  56.158 CH3 (H 3.520) aliphatic OMe
+;  18  55.877 CH3 (H 3.876) ArOMe      | 19  55.684 CH3 (H 3.905) ArOMe
+;  20  34.888 CH2 (H 2.343/1.840)      | 21  25.825 CH3 (H 1.677)
+;  22  21.832 CH2 (H 3.297)            | 23  17.719 CH3 (H 1.654)
+;  24 O (ArOMe #1, PINNED)             | 25 O (ArOMe #2, PINNED)
+;  26 O (aliphatic OMe, PINNED)        | 27 O (OPEN - the only unassigned oxygen)
+;
+; sp2 atoms = carbons 1..14 = 14 (EVEN, ok). All O are sp3 -> contribute 0.
+; H budget = 7 aromatic/olefinic CH + 2 aliphatic CH + 5x3 CH3 + 2x2 CH2 = 28 = formula H.
+; DBE 10 = 4 (phenyl) + 4 (penta-sub oxygenated arene) + 1 (trisub alkene) + 1 (one saturated ring).
+; ---------------------------------------------------------------------------
+
+; --- MULT: sp2 carbons ---
+MULT 1 C 2 0     ; 158.427 Cq, ArC-OMe
+MULT 2 C 2 0     ; 157.355 Cq, ArC-OMe
+MULT 3 C 2 0     ; 153.823 Cq, oxygenated aromatic
+MULT 4 C 2 0     ; 142.023 Cq, mono-substituted phenyl ipso
+MULT 5 C 2 0     ; 130.442 Cq, trisubstituted alkene
+MULT 6 C 2 1     ; 128.317 CH (2C symmetry pair member a)
+MULT 7 C 2 1     ; 128.317 CH (2C symmetry pair member b)
+MULT 8 C 2 1     ; 127.559 CH, phenyl para
+MULT 9 C 2 1     ; 126.113 CH (2C symmetry pair member a)
+MULT 10 C 2 1    ; 126.113 CH (2C symmetry pair member b)
+MULT 11 C 2 1    ; 123.516 CH, alkene
+MULT 12 C 2 0    ; 110.106 Cq
+MULT 13 C 2 0    ; 103.872 Cq
+MULT 14 C 2 1    ; 88.002 CH, aromatic (sp2 forced by HSQC + DBE parity)
+
+; --- MULT: sp3 carbons ---
+MULT 15 C 3 1    ; 72.944 CH
+MULT 16 C 3 1    ; 67.596 CH
+MULT 17 C 3 3    ; 56.158 CH3 (aliphatic OMe)
+MULT 18 C 3 3    ; 55.877 CH3 (ArOMe)
+MULT 19 C 3 3    ; 55.684 CH3 (ArOMe)
+MULT 20 C 3 2    ; 34.888 CH2
+MULT 21 C 3 3    ; 25.825 CH3
+MULT 22 C 3 2    ; 21.832 CH2
+MULT 23 C 3 3    ; 17.719 CH3
+
+; --- MULT: heteroatoms (O4 from formula, all sp3, all 0H) ---
+MULT 24 O 3 0    ; ether O of ArOMe #1  (PINNED below)
+MULT 25 O 3 0    ; ether O of ArOMe #2  (PINNED below)
+MULT 26 O 3 0    ; ether O of aliphatic OMe (PINNED below)
+MULT 27 O 3 0    ; ether O, placement left OPEN (the only free oxygen)
+
+; --- HSQC (all one-bond C-H; MUST precede every HMBC and COSY) ---
+HSQC 6 6
+HSQC 7 7
+HSQC 8 8
+HSQC 9 9
+HSQC 10 10
+HSQC 11 11
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+HSQC 21 21
+HSQC 22 22
+HSQC 23 23
+
+; ===========================================================================
+; HMBC batch 1 (carried forward VERBATIM from iteration_01)
+; ===========================================================================
+HMBC 1 18        ; H3.876 (OMe C55.877) -> C158.427   ArOMe #1, 3J across O
+HMBC 2 19        ; H3.905 (OMe C55.684) -> C157.355   ArOMe #2, 3J across O
+HMBC 16 17       ; H3.520 (OMe C56.158) -> C67.596    aliphatic OMe, 3J across O
+HMBC 12 14       ; H6.185 (CH 88.002)   -> C110.106
+HMBC 13 14       ; H6.185 (CH 88.002)   -> C103.872
+
+; ===========================================================================
+; HMBC batch 2 (front-loaded: 41 further curated correlations)
+; ===========================================================================
+
+; --- H 6.185 (aromatic CH 88.002, atom 14) : remaining oxygenated-arene targets
+HMBC 1 14        ; -> C158.427
+HMBC 2 14        ; -> C157.355
+
+; --- H 5.305 (CH 72.944, atom 15) : benzylic CH linking phenyl to the CH2 chain
+HMBC 4 15        ; -> C142.023  phenyl ipso
+HMBC 9 15        ; -> C126.113  phenyl ortho (pair member a)
+HMBC 10 15       ; -> C126.113  phenyl ortho (pair member b, symmetry mirror)
+HMBC 16 15       ; -> C67.596
+HMBC 20 15       ; -> C34.888
+
+; --- H 4.612 (CH 67.596, atom 16) : the OMe-bearing sp3 CH
+HMBC 2 16        ; -> C157.355
+HMBC 3 16        ; -> C153.823
+HMBC 13 16       ; -> C103.872
+HMBC 15 16       ; -> C72.944
+HMBC (17 18 19) 16   ; -> C56.158/55.877 : target inside the F1-unresolvable OMe window
+
+; --- H 2.343 / H 1.840 (CH2 34.888, atom 20) : both geminal protons merged
+HMBC 13 20       ; H2.343 -> C103.872
+HMBC 16 20       ; H2.343/H1.840 -> C67.596
+HMBC 4 20        ; H1.840 -> C142.023
+HMBC 15 20       ; H1.840 -> C72.944
+
+; --- H 3.297 (allylic CH2 21.832, atom 22) : prenyl-to-arene linkage fan-out
+HMBC 1 22        ; -> C158.427
+HMBC 3 22        ; -> C153.823
+HMBC 5 22        ; -> C130.442
+HMBC 11 22       ; -> C123.516
+HMBC 12 22       ; -> C110.106
+
+; --- H 5.245 (alkene CH 123.516, atom 11) : prenyl fan-out
+HMBC 12 11       ; -> C110.106
+HMBC 21 11       ; -> C25.825
+HMBC 22 11       ; -> C21.832
+HMBC 23 11       ; -> C17.719
+
+; --- H 1.677 (CH3 25.825, atom 21)
+HMBC 5 21        ; -> C130.442
+HMBC 11 21       ; -> C123.516
+HMBC 23 21       ; -> C17.719
+
+; --- H 1.654 (CH3 17.719, atom 23)
+HMBC 5 23        ; -> C130.442
+HMBC 11 23       ; -> C123.516
+HMBC 21 23       ; -> C25.825
+
+; --- Mono-substituted phenyl ring closure (symmetry-mirrored across the 2C pairs)
+HMBC 8 9         ; H7.520 ortho-a -> C127.559 para   (3J)
+HMBC 15 9        ; H7.520 ortho-a -> C72.944 benzylic (3J)
+HMBC 8 10        ; H7.520 ortho-b -> C127.559 para   (3J, mirror)
+HMBC 15 10       ; H7.520 ortho-b -> C72.944 benzylic (3J, mirror)
+HMBC 4 6         ; H7.428 meta-a  -> C142.023 ipso   (3J)
+HMBC 4 7         ; H7.428 meta-b  -> C142.023 ipso   (3J, mirror)
+HMBC 6 8         ; H7.359 para    -> C128.317 meta-a (2J)
+HMBC 7 8         ; H7.359 para    -> C128.317 meta-b (2J, mirror)
+HMBC 9 8         ; H7.359 para    -> C126.113 ortho-a (3J)
+HMBC 10 8        ; H7.359 para    -> C126.113 ortho-b (3J, mirror)
+; NOTE: curated H7.359 -> C142.023 is EXCLUDED - para-H to ipso-C is 4J in a
+;       mono-substituted benzene and would make the ring unsatisfiable.
+
+; ===========================================================================
+; COSY
+; ===========================================================================
+; --- proven vicinal spin systems (peak data, carried forward VERBATIM) ---
+COSY 15 20       ; H5.305 <-> H1.840 : CH(72.944)-CH2(34.888)
+COSY 16 20       ; H4.612 <-> H1.850 : CH(67.596)-CH2(34.888)
+COSY 22 11       ; H3.297 <-> H5.245 : CH2(21.832)-CH(123.516) allylic prenyl CH2
+
+; --- intra-phenyl peak COSY, explicit 3-bond range (NEW this iteration) ---
+; ortho = 126.113 (9/10) is fixed by H7.520 -> C72.944; meta = 128.317 (6/7); para = 127.559 (8).
+; H7.520 <-> H7.428 (ortho-meta 3J HH) is ALREADY carried by the two carried-forward
+; equiv-pair lines COSY 9 7 3 3 / COSY 10 6 3 3 - an explicit "3 3" range forces a direct
+; C-C bond, so re-encoding the same ortho-meta contact as 9-6 / 10-7 built a forbidden
+; 4-membered ring 9-7-10-6 (LSD error 420, "binding 6 and 10 leads to non-connected
+; solutions"). Those two duplicate lines were therefore removed.
+COSY 6 8 3 3     ; H7.428 <-> H7.359 : meta-a - para     (3J HH, adjacent ring C)
+COSY 7 8 3 3     ; H7.428 <-> H7.359 : meta-b - para     (3J HH, symmetry mirror)
+
+; --- aromatic CH pair equivalence (carried forward VERBATIM, ELIM-immune) ---
+COSY 9 7 3 3     ; aromatic CH pair equivalence  ; equiv-pair
+COSY 10 6 3 3    ; aromatic CH pair equivalence  ; equiv-pair
+
+; ===========================================================================
+; BOND
+; ===========================================================================
+; --- gem-dimethyl on the alkene Cq (carried forward VERBATIM) ---
+BOND 5 21        ; 130.442 - 25.825 CH3
+BOND 5 23        ; 130.442 - 17.719 CH3
+
+; --- oxygen pinning: 3 of 4 O placed on DIRECT HMBC evidence (NEW) ---
+BOND 1 24        ; C158.427 - O24
+BOND 24 18       ; O24 - CH3 55.877   (ArOMe #1; H3.876 -> C158.427 is the 3J across O24)
+BOND 2 25        ; C157.355 - O25
+BOND 25 19       ; O25 - CH3 55.684   (ArOMe #2; H3.905 -> C157.355 is the 3J across O25)
+BOND 16 26       ; C67.596 - O26
+BOND 26 17       ; O26 - CH3 56.158   (aliphatic OMe; H3.520 -> C67.596 is its ONLY correlation)
+; O27 deliberately left OPEN - no direct evidence fixes it.
+
+; --- Ring exclusion baseline (MUST persist across every iteration) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

@@ -1,0 +1,117 @@
+; Ailsa benchmark, dataset CASE28, C16H26N2O3
+; NMR data: nmrXiv study S1265 (https://nmrxiv.org/S1265); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_03_ring4control); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 8 constitution(s); the published structure is among them.
+;
+
+; Atom definitions (16 C + 2 N + 3 O = 21 heavy atoms; C16H26N2O3, DBE 5)
+MULT 1 C 2 0     ; 172.70 Cq  tertiary amide C=O (sp2)
+MULT 2 C 2 0     ; 155.79 Cq  Boc carbamate C=O (sp2)
+MULT 3 C 3 0     ; 81.28  Cq  OC(CH3)3
+MULT 4 C 3 1     ; 60.82  CH   H 3.427
+MULT 5 C 3 2     ; 48.30  CH2  H 4.250 / 3.030
+MULT 6 C 3 2     ; 44.89  CH2  H 4.370 / 2.820
+MULT 7 C 3 2     ; 43.68  CH2  H 4.659 / 2.453
+MULT 8 C 3 1     ; 39.98  CH   H 2.512
+MULT 9 C 3 1     ; 33.76  CH   H 2.031
+MULT 10 C 3 2    ; 31.19  CH2  H 1.690 / 1.500
+MULT 11 C 3 2    ; 29.14  CH2  H 2.031 / 1.949
+MULT 12 C 3 3    ; 28.60  CH3  tBu methyl 1  H 1.421
+MULT 13 C 3 3    ; 28.60  CH3  tBu methyl 2  H 1.421
+MULT 14 C 3 3    ; 28.60  CH3  tBu methyl 3  H 1.421
+MULT 15 C 3 2    ; 26.50  CH2  H 1.737 / 1.250
+MULT 16 C 3 2    ; 25.48  CH2  H 1.902 / 1.520
+MULT 17 N 3 0    ; nitrogen, fully substituted (no NH: all 26 H are on carbon)
+MULT 18 N 3 0    ; nitrogen, fully substituted (no NH: all 26 H are on carbon)
+MULT 19 O 2 0    ; amide carbonyl oxygen (sp2)
+MULT 20 O 2 0    ; carbamate carbonyl oxygen (sp2)
+MULT 21 O 3 0    ; carbamate ester oxygen (sp3, non-protonated)
+; sp2 atom count = 4 (C1, C2, O19, O20) -> EVEN, OK
+
+; Chemical shifts (13C) -- 16 SHIX, required for 13C ranking downstream
+SHIX 1 172.70
+SHIX 2 155.79
+SHIX 3 81.28
+SHIX 4 60.82
+SHIX 5 48.30
+SHIX 6 44.89
+SHIX 7 43.68
+SHIX 8 39.98
+SHIX 9 33.76
+SHIX 10 31.19
+SHIX 11 29.14
+SHIX 12 28.60
+SHIX 13 28.60
+SHIX 14 28.60
+SHIX 15 26.50
+SHIX 16 25.48
+
+; Direct C-H correlations (HSQC) -- ALL HSQC BEFORE ANY HMBC
+HSQC 4 4         ; 60.82 / 3.427
+HSQC 5 5         ; 48.30 / 4.250, 3.030
+HSQC 6 6         ; 44.89 / 4.370, 2.820
+HSQC 7 7         ; 43.68 / 4.659, 2.453
+HSQC 8 8         ; 39.98 / 2.512
+HSQC 9 9         ; 33.76 / 2.031
+HSQC 10 10       ; 31.19 / 1.690, 1.500
+HSQC 11 11       ; 29.14 / 2.031, 1.949
+HSQC 12 12       ; 28.60 / 1.421
+HSQC 13 13       ; 28.60 / 1.421
+HSQC 14 14       ; 28.60 / 1.421
+HSQC 15 15       ; 26.50 / 1.737, 1.250
+HSQC 16 16       ; 25.48 / 1.902, 1.520
+
+; Long-range C-H correlations (HMBC) -- batch 1 (carried forward VERBATIM from iteration_02)
+HMBC 2 5         ; H 4.250 (C48.30) -> C 155.79  SNR 71  ONLY correlation into the carbamate C=O
+HMBC 1 7         ; H 2.453 (C43.68) -> C 172.70  SNR 299
+HMBC 4 7         ; H 4.659 (C43.68) -> C 60.82   SNR 123 (also from H 2.453, SNR 111)
+HMBC 11 5        ; H 4.250 (C48.30) -> C 29.14   SNR 218
+HMBC 9 4         ; H 3.427 (C60.82) -> C 33.76   SNR 113
+
+; Long-range C-H correlations (HMBC) -- batch 2 (carried forward from iteration_02
+; MINUS the withdrawn artifact HMBC 1 8; the other five survive the DA review)
+HMBC 6 5         ; H 4.250 (C48.30) -> C 44.89   SNR 68   C5 and C6 are 2-3 bonds apart (N-bridged is 1 of 3 options)
+HMBC 8 5         ; H 4.250 (C48.30) -> C 39.98   SNR 62   structurally supported by COSY 5-8
+HMBC 15 7        ; H 2.453 (C43.68) -> C 26.50   SNR 634  highest-SNR correlation in use
+HMBC 16 7        ; H 4.659 (C43.68) -> C 25.48   SNR 152  (also from H 2.453, SNR 292)
+HMBC 1 5         ; H 4.250 (C48.30) -> C 172.70  SNR 43   (geminal H 3.030 also, SNR 26)
+; REMOVED at iteration 3: HMBC 1 8 (H 2.512 -> C 172.70) -- tail leakage from the
+; C43.68 Hb column, NOT a correlation. See pending_from_detection for the full evidence.
+; C8 (39.98) consequently has NO usable HMBC; its only handle is COSY 5 8. Do not replace it.
+
+; Long-range C-H correlations (HMBC) -- batch 3 (NEW: the three DA-cleared un-deferrals)
+HMBC 6 4         ; H 3.427 (C60.82) -> C 44.89   SNR 90   F1 centroid 44.86-45.08 => C44.89, not a 43.68 blend
+HMBC 4 6         ; H 2.820 (C44.89) -> C 60.82   SNR 29   the ONLY HMBC C44.89 has; links the two N-bearing halves
+HMBC 1 4         ; H 3.427 (C60.82) -> C 172.70  SNR 24   F1 172.62 unambiguous; F2 3.39-3.47 clear of 2.98-3.08
+
+; H-H correlations (COSY) -- high-confidence vicinal only, F2-unique protons
+COSY 7 15        ; H 4.659/2.453 <-> H 1.250/1.737   SNR 1117 (three independent cross-peaks)
+COSY 4 10        ; H 3.427 <-> H 1.690               SNR 987
+COSY 4 9         ; H 3.427 <-> H 2.031               SNR 593 (corroborates HMBC 9 4)
+COSY 5 8         ; H 4.250/3.030 <-> H 2.512         SNR 732 + 183
+COSY 15 16       ; NEW: three reciprocal C26.50<->C25.48 cross-peaks (SNR 57.5 / 88.7 / 156.3)
+
+; Required bonds (derived from spectroscopic data)
+BOND 1 19        ; amide C=O (carbonyl exception: Cq + 172.70 + tertiary-amide context + O in formula)
+BOND 2 20        ; carbamate C=O (carbonyl exception: Cq + 155.79 + carbamate context + O in formula)
+BOND 2 21        ; carbamate C(=O)-O
+BOND 2 17        ; carbamate C(=O)-N (FIRST item to relax on a zero-solution event)
+BOND 3 21        ; (CH3)3C-O
+BOND 3 12        ; tBu methyl 1 on C81.28 (gem-trimethyl equivalence, native encoding)
+BOND 3 13        ; tBu methyl 2 on C81.28 (gem-trimethyl equivalence, native encoding)
+BOND 3 14        ; tBu methyl 3 on C81.28 (gem-trimethyl equivalence, native encoding)
+
+; Atom-environment constraint: C1 (172.70) must bear at least one nitrogen.
+; All three O are valence-saturated by the BONDs above, so C1's two free valences can
+; only come from {C, N}; a di-carbon sp2 C=O is a ketone at 205-215 ppm, 33 ppm away
+; from the observed 172.70. No specific C1-N bond is asserted (no partition smuggled in).
+ELEM L1 N        ; L1 = all nitrogen atoms = {17, 18}
+PROP 1 1 L1 +    ; atom 1 has ONE OR MORE neighbours in L1
+
+; Ring exclusion filters -- BADLISTS. DO NOT DELETE IN ANY FUTURE "STALE DEFF CLEANUP".
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1"
+
+EXIT

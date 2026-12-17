@@ -1,0 +1,81 @@
+; Ailsa benchmark, dataset CASE132, C17H21NO3
+; NMR data: nmrXiv study S1311 (https://nmrxiv.org/S1311); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1005 constitution(s); the published structure is among them.
+;
+; CASE132  C17H21NO3   DBE 8
+; Solvent CDCl3, 600 MHz.  Data: APT 13C (expno 2), 1H (1), COSY (3), HSQC (5), HMBC (6)
+; ---- CONSTRAINT INVENTORY (iteration 02: BOND constraints removed - robustness test) ----
+; MULT: 21 (17 C, 1 N, 3 O)      HSQC: 12      HMBC: 22      COSY: 6      BOND: 2
+; sp2 atoms: 8 (atoms 1-8)  EVEN ok      H budget: 20 CH + 1 OH = 21 ok
+; --------------------------------------------
+
+MULT  1 C 2 0   ; 145.99  Cq sp2 (O-bearing arom.)
+MULT  2 C 2 0   ; 144.27  Cq sp2 (OMe-bearing arom.)
+MULT  3 C 2 0   ; 133.22  Cq sp2
+MULT  4 C 2 0   ; 129.61  Cq sp2
+MULT  5 C 2 1   ; 127.76  CH  dH 6.001 (dd 10.2, 5.0)
+MULT  6 C 2 1   ; 127.05  CH  dH 6.066 (d 10.3)
+MULT  7 C 2 1   ; 122.21  CH  dH 6.629 (d 8.2)
+MULT  8 C 2 1   ; 111.35  CH  dH 6.652 (d 8.2)
+MULT  9 C 3 1   ; 88.92   CH  dH 4.610
+MULT 10 C 3 1   ; 62.27   CH  dH 4.137
+MULT 11 C 3 2   ; 60.85   CH2 dH 4.070/3.666 (AB J=15.2)
+MULT 12 C 3 3   ; 56.08   OCH3 dH 3.832
+MULT 13 C 3 2   ; 54.04   CH2 dH 3.265/3.063
+MULT 14 C 3 0   ; 48.41   Cq sp3
+MULT 15 C 3 3   ; 42.35   NCH3 dH 2.400
+MULT 16 C 3 2   ; 34.04   CH2 dH 2.085/1.561
+MULT 17 C 3 2   ; 30.12   CH2 dH 2.672/2.010
+MULT 18 N 3 0   ; tertiary amine (NMe HMBC to two distinct N-CH2)
+MULT 19 O 3 0   ; ether O
+MULT 20 O 3 0   ; ether O
+MULT 21 O 3 1   ; OH (21 H total - 20 CH = 1 exchangeable)
+
+HSQC  5  5
+HSQC  6  6
+HSQC  7  7
+HSQC  8  8
+HSQC  9  9
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+
+
+HMBC  2 12      ; OMe -> 144.27
+HMBC  1  8      ; H 6.652 -> 145.99
+HMBC  4  8      ; H 6.652 -> 129.61
+HMBC  2  7      ; H 6.629 -> 144.27
+HMBC  3  7      ; H 6.629 -> 133.22
+HMBC  3 11      ; H 4.07/3.67 -> 133.22
+HMBC  4 11      ; H 4.07/3.67 -> 129.61
+HMBC  7 11      ; H 4.07/3.67 -> 122.21
+HMBC 13 11      ; H 4.07/3.67 -> 54.04
+HMBC 15 11      ; H 4.07/3.67 -> 42.35
+HMBC 11 15      ; NMe -> 60.85
+HMBC 13 15      ; NMe -> 54.04
+HMBC 15 13      ; H 3.265 -> 42.35
+HMBC  9  6      ; H 6.066 -> 88.92
+HMBC 10  6      ; H 6.066 -> 62.27
+HMBC 14  6      ; H 6.066 -> 48.41
+HMBC 10  5      ; H 6.001 -> 62.27
+HMBC 14  5      ; H 6.001 -> 48.41
+HMBC 17  5      ; H 6.001 -> 30.12
+HMBC 10  9      ; H 4.610 -> 62.27
+HMBC  5 17      ; H 2.672 -> 127.76
+HMBC  9 17      ; H 2.672 -> 88.92
+HMBC 10 17      ; H 2.672 -> 62.27
+HMBC 14 17      ; H 2.672 -> 48.41
+HMBC  3 16      ; H 1.561 -> 133.22
+
+COSY  5  6      ; olefinic pair J=10.3
+COSY  7  8      ; aromatic pair J=8.2
+COSY  9 17
+COSY 10 17
+COSY 10  5
+COSY 13 16

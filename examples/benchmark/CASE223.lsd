@@ -1,0 +1,278 @@
+; Ailsa benchmark, dataset CASE223, C22H24N4O
+; NMR data: nmrXiv study S710 (https://nmrxiv.org/S710); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_05); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 23 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; CASE223  C22H24N4O   MW 360.46   DBE 13
+; Iteration 5 -- iteration_04b copied forward IN FULL (READ from
+; analysis/iteration_04b/compound.lsd, NOT reconstructed), then TWO constraints
+; REMOVED and FOUR added.
+;
+; Iteration history: 69,866 (it.1) -> 3,348 (it.2) -> 389 (it.3) -> 142 (it.4b).
+;
+; CARRY-FORWARD VERIFICATION vs iteration_04b inventory (grep-checked against
+; analysis/iteration_04b/compound.lsd before writing this file):
+;   MULT 27 -> 27 kept (untouched)      HSQC 16 -> 16 kept (untouched)
+;   HMBC  39 -> 40  (-1 "3 7" removed, +2 batch 8: "3 15" and "12 11")
+;   COSY   9 -> 10  (-1 "13 15" removed, +2 "13 7" and "7 15";
+;                    2 equiv-pairs with explicit 3 3 range kept untouched)
+;   BOND   2 -> 2 kept                  DEFF F1/F2 + FEXP -> kept (3 lines)
+;   ring3 / ring4 filter files copied into iteration_05/ before the run.
+;   NOTHING DROPPED EXCEPT THE TWO DOCUMENTED REMOVALS BELOW.
+;
+; ATOM MAP (index = peak_table.json atom id) -- UNCHANGED
+;   1  161.64 Cq  sp2      2  147.15 Cq  sp2      3  140.89 Cq  sp2
+;   4  138.28 Cq  sp2      5  128.47 CH  sp2      6  128.47 CH  sp2  (equiv of 5)
+;   7  127.04 CH  sp2      8  126.65 CH  sp2      9  124.86 CH  sp2
+;  10  124.86 CH  sp2 (equiv of 9)              11  123.43 CH  sp2
+;  12  122.88 Cq  sp2     13  122.65 CH  sp2     14  119.10 Cq  sp  (nitrile)
+;  15  108.76 CH  sp2     16   55.86 Cq  sp3     17   48.18 CH2 sp3
+;  18   29.59 CH3 sp3     19   29.59 CH3 sp3 (equiv of 18)
+;  20   28.58 CH2 sp3     21   22.74 CH2 sp3     22   16.91 CH2 sp3
+;  23  N sp  (0H)         24  N sp2 (0H)         25  N sp3 (0H)
+;  26  N sp3 (1H, the single exchangeable NH, dH ~7.39)
+;  27  O sp2 (0H)
+;
+; PROTON RE-ASSIGNMENT IN THE 7.42-7.47 WINDOW (the substance of iteration 5):
+;   dH 7.4378/7.4395  ->  atom 15 (C108.76)   [HSQC crosspeak 108.84 / 7.4378]
+;   dH 7.4651         ->  atom  7 (C127.04)   [NO HSQC crosspeak; inferred from
+;                                              the raw COSY ortho ladder]
+;   These two protons ARE resolved in the raw data (0.026 ppm apart, and the
+;   raw COSY lists 7.4651 and 7.4395 as separate f1/f2 coordinates that even
+;   couple to EACH OTHER).  Curation collapsed them into one "~7.44" proton.
+;
+; FORMULA AUDIT (unchanged -- no MULT line was touched this iteration)
+;   C: 22 MULT C lines                                                  -> C22  OK
+;   H: 2x CH3 (6) + 4x CH2 (8) + 9x CH (9) = 23 C-bound + 1 NH on 26    -> H24  OK
+;   N: atoms 23,24,25,26                                                -> N4   OK
+;   O: atom 27                                                          -> O1   OK
+;
+; HYBRIDISATION / PARITY AUDIT (unchanged -- no MULT line was touched)
+;   sp  atoms: 14 (C) + 23 (N)                     = 2  (EVEN) -> exactly one triple bond.
+;              C14#N23 is forced without an explicit BOND (only two sp atoms exist).
+;   sp2 atoms: 14 C (1-13,15) + 24 (N) + 27 (O)    = 16 (EVEN) -> 8 double bonds.
+;   DBE ledger: 8 double + 1 triple (2) + 3 rings  = 13        -> matches DBE 13.
+;
+; LINE-BUDGET CHECK vs LSD's 100-line HMBC+COSY limit:
+;   HMBC 40 + COSY 10 = 50 correlation lines.  Comfortably under 100.
+;
+; ===========================================================================
+; B1 -- THE ITERATION-4 CONFLICT AND ITS RESOLUTION
+; ===========================================================================
+; Iteration 4 proved: with COSY 11 13 + COSY 13 15 both asserted, atom 13's two
+; heavy-atom neighbours are pinned to {11, 15}.  H11 can then reach at most
+; three carbons by 2-3J (C13 itself, C15, and C11's one remaining neighbour),
+; but FOUR HMBC correlations were demanded from H11 (-> C3, C4, C7, C12).
+; 4 into 3 does not fit; HMBC 12 11 was withdrawn and 142 solutions resulted.
+;
+; The LOGIC was sound.  The PREMISE "COSY 13 15" was not.  Three independent
+; observations kill it:
+;
+;   (i)  cosy_curated.json's own note on that row reads "ArH5 <-> ArH6" -- an
+;        ORTHO pair.  It was encoded as 13 <-> 15 where atom 15 is C108.76.
+;        Note and index contradict each other.
+;
+;   (ii) cosy_raw.json shows dH 7.2853 has TWO aromatic partners, and curation
+;        kept the wrong one:
+;          f1 7.2853 / f2 7.4651  int 6.26e9   ortho, TRUE, weaker
+;          f1 7.2853 / f2 7.4395  int 1.10e10  meta 4J, stronger, curated
+;        A stronger crosspeak is not a nearer one; picking on intensity alone
+;        is exactly how a 4J meta coupling gets encoded as an ortho bond.
+;
+;  (iii) A THIRD raw peak, f1 7.4651 / f2 7.4395  int 1.07e10, was never
+;        curated at all.  It is the ortho coupling between the two protons that
+;        curation had collapsed into a single "~7.44" entry -- which is also
+;        the proof that they are two distinct, resolved protons.
+;
+; The benzo CH ladder is therefore  11 - 13 - 7 - 15,  not 11 - 13 - 15.
+; With N(13) = {11, 7}, H11's 2-3J reach is C13 (2J), C7 (3J), plus C11's other
+; neighbour and that neighbour's neighbours -- four targets are comfortably
+; accommodated.  The 4-into-3 conflict dissolves and HMBC 12 11 is RESTORED.
+;
+; ===========================================================================
+; B2 -- CARRIER SUBSTITUTION  HMBC 3 7  ->  HMBC 3 15
+; ===========================================================================
+; The curated row "H 7.439 -> C 140.89, SNR 21" is a genuine raw peak.  Only
+; its proton assignment was wrong.  HSQC crosspeak 108.84 / 7.4378 places
+; dH 7.4378 firmly on C108.76 = atom 15; there is NO HSQC crosspeak anywhere
+; near C127.04, so atom 7's "dH ~7.44" was never measured -- it was inferred
+; from the same collapsed 7.44 window that produced the COSY error.  Encoding
+; the datum on atom 15 is a correction, not a deletion: the measurement is
+; retained in full, at 2J (C140.89 is now the ipso neighbour of C108.76's ring
+; position rather than three bonds from it).  Coordinator-authorised.
+;
+; ===========================================================================
+; B3 -- BOTH H11 QUATERNARY CORRELATIONS RETAINED
+; ===========================================================================
+; HMBC 4 11 (raw f1 138.251 / f2 8.3641 / snr 8.32) and HMBC 12 11
+; (raw f1 122.994 / f2 8.3899 / snr 6.67) are BOTH kept, per coordinator
+; instruction.  Both are real measurements standing at 1.6x and 1.3x the H11
+; column's own internal noise floor (snr 5.02-5.21, defined by that column's
+; two chemically impossible rows).  Neither is dropped.  If they still conflict
+; after the COSY correction, that is a MAJOR FINDING and is reported, not
+; silently patched.
+;
+; ===========================================================================
+; B4 -- STILL NOT ENCODED (deliberate, iteration 5)
+; ===========================================================================
+;   * NO ELIM.  elim_budget stays 0.
+;   * NO heteroatom PROP / LIST / ELEM: every lucy detect call returns
+;     has_data=false.  FIX-10 compliant.
+;   * NO BOND 1 27 (C=O).  Convergent-evidence carbonyl exception NOT satisfied.
+;   * NO ring BOND forcing for either aromatic ring (emergent-ring rule).
+;   * NO dH 1.909 t1-ridge rows.
+;   * NO curated rows #25 or #28 -- both confirmed fabrications.
+;   * dH 7.401 -> C122.88 (SNR 43) still NOT encoded: proton carrier genuinely
+;     unresolved (NH ~7.39 vs ring-H ~7.40) and HMBC admits no OR-form on P2.
+; ---------------------------------------------------------------------------
+;
+; --- Atom status ---------------------------------------------------------
+MULT 1  C 2 0    ; 161.64 Cq  sp2  (C=O / C=N candidate -- partner left open)
+MULT 2  C 2 0    ; 147.15 Cq  sp2  phenyl ipso
+MULT 3  C 2 0    ; 140.89 Cq  sp2  fused aromatic Cq
+MULT 4  C 2 0    ; 138.28 Cq  sp2  (NO LONGER AN ORPHAN -- see HMBC 4 11)
+MULT 5  C 2 1    ; 128.47 CH  sp2  (2C equivalent, partner 6)
+MULT 6  C 2 1    ; 128.47 CH  sp2  (2C equivalent, partner 5)
+MULT 7  C 2 1    ; 127.04 CH  sp2  dH 7.465 (re-assigned in iteration 5)
+MULT 8  C 2 1    ; 126.65 CH  sp2  dH 7.293
+MULT 9  C 2 1    ; 124.86 CH  sp2  (2C equivalent, partner 10)
+MULT 10 C 2 1    ; 124.86 CH  sp2  (2C equivalent, partner 9)
+MULT 11 C 2 1    ; 123.43 CH  sp2  dH 8.395
+MULT 12 C 2 0    ; 122.88 Cq  sp2  (chemist's highest-risk Cq call)
+MULT 13 C 2 1    ; 122.65 CH  sp2  dH 7.285
+MULT 14 C 1 0    ; 119.10 Cq  sp   nitrile carbon
+MULT 15 C 2 1    ; 108.76 CH  sp2  dH 7.4378 (HSQC-anchored)
+MULT 16 C 3 0    ; 55.86  Cq  sp3
+MULT 17 C 3 2    ; 48.18  CH2 sp3  dH 4.486 (N-CH2)
+MULT 18 C 3 3    ; 29.59  CH3 sp3  (2C equivalent, partner 19)
+MULT 19 C 3 3    ; 29.59  CH3 sp3  (2C equivalent, partner 18)
+MULT 20 C 3 2    ; 28.58  CH2 sp3  dH 2.191
+MULT 21 C 3 2    ; 22.74  CH2 sp3  dH 1.726
+MULT 22 C 3 2    ; 16.91  CH2 sp3  dH 2.420
+MULT 23 N 1 0    ; nitrile N (sp) -- pairs with C14
+MULT 24 N 2 0    ; sp2 N (parity partner of the sp2 O)
+MULT 25 N 3 0    ; sp3 N
+MULT 26 N 3 1    ; sp3 N carrying the single exchangeable NH (dH ~7.39)
+MULT 27 O 2 0    ; sp2 O (terminal =O)
+;
+; --- HSQC (ALL HSQC lines precede ALL HMBC lines) ------------------------
+HSQC 5  5        ; dH 7.400
+HSQC 6  6        ; dH 7.400
+HSQC 7  7        ; dH 7.465  (no HSQC crosspeak; dH from the raw COSY ladder)
+HSQC 8  8        ; dH 7.293
+HSQC 9  9        ; dH 7.567
+HSQC 10 10       ; dH 7.567
+HSQC 11 11       ; dH 8.395
+HSQC 13 13       ; dH 7.285
+HSQC 15 15       ; dH 7.438
+HSQC 17 17       ; dH 4.486
+HSQC 18 18       ; dH 1.909
+HSQC 19 19       ; dH 1.909
+HSQC 20 20       ; dH 2.191
+HSQC 21 21       ; dH 1.726
+HSQC 22 22       ; dH 2.420
+HSQC 26 26       ; dH ~7.39  NH (exchangeable, on N26).  MANDATORY: batch 6
+                 ; uses H26 as the P2 of four HMBC lines and LSD aborts with
+                 ; exit 255 / error 250 if the H is not declared by an HSQC.
+;
+; --- HMBC batch 1: aliphatic chain + nitrile (all "very high" confidence) --
+HMBC 14 22       ; H2.420 -> C119.10  SNR 196  2J   CH2-C#N
+HMBC 21 17       ; H4.486 -> C22.74   SNR 178  3J
+HMBC 21 22       ; H2.420 -> C22.74   SNR 174  2J
+HMBC 20 22       ; H2.420 -> C28.58   SNR 145  3J
+HMBC 20 17       ; H4.486 -> C28.58   SNR 103  2J
+;
+; --- HMBC batch 2: gem-dimethyl / phenyl block ---------------------------
+HMBC 16 18       ; H1.909 -> C55.86   SNR 907  2J
+HMBC 16 19       ; H1.909 -> C55.86            (equivalent methyl)
+HMBC 2  18       ; H1.909 -> C147.15  SNR 716  3J  (methyl -> phenyl ipso)
+HMBC 2  19       ; H1.909 -> C147.15           (equivalent methyl)
+HMBC 19 18       ; H1.909 -> C29.59   SNR 790  3J  CH3-C-CH3
+HMBC 18 19       ; H1.909 -> C29.59            (equivalent methyl)
+HMBC (8 7) 9     ; H7.567 -> C(126.65 / 127.04)  SNR 128  (F1-degenerate pair)
+HMBC (8 7) 10    ; H7.567 -> C(126.65 / 127.04)  (equivalent CH)
+HMBC 2  5        ; H7.382 -> C147.15  SNR 110  3J meta -> ipso
+HMBC 2  6        ; H7.382 -> C147.15           (equivalent CH)
+;
+; --- HMBC batch 3: phenyl closure + the two cross-block links -------------
+HMBC 9  8        ; H7.272 -> C124.86  SNR 93   3J para -> ortho
+HMBC 10 8        ; H7.272 -> C124.86           (equivalent ortho CH)
+HMBC 3  17       ; H4.486 -> C140.89  SNR 74   3J across the ring N
+HMBC 16 9        ; H7.555 -> C55.86   SNR 52   3J ortho -> Cq(sp3)
+HMBC 16 10       ; H7.555 -> C55.86            (equivalent ortho CH)
+HMBC 14 21       ; H1.726 -> C119.10  SNR 64   3J
+;
+; --- HMBC batch 4: the fused benzo ring -----------------------------------
+; NOTE 1: "HMBC (12 13) 15" stood here in iterations 1-3; REMOVED in
+;   iteration 4 (fabricated curated row #25).
+; NOTE 2: "HMBC 3 7" stood here in iterations 1-4; REMOVED in iteration 5 and
+;   re-encoded on its correct proton carrier as "HMBC 3 15" in batch 8.
+HMBC 3  11       ; H8.377 -> C140.89  SNR 56   3J
+HMBC 7  11       ; H8.377 -> C127.04  SNR 49   3J
+HMBC 15 13       ; H7.272 -> C108.76  SNR 77   3J   (curated carrier C122.65)
+;
+; --- HMBC batch 5: aliphatic chain redundancy -----------------------------
+HMBC 17 20       ; H2.191 -> C48.18   SNR 50   2J
+HMBC 21 20       ; H2.191 -> C22.74   SNR 48   2J
+HMBC 22 20       ; H2.191 -> C16.91   SNR 29   3J
+HMBC 22 21       ; H1.726 -> C16.91   SNR 35   2J
+HMBC 17 21       ; H1.726 -> C48.18   SNR 23   3J
+;
+; --- HMBC batch 6: the NH relays -- C(CH3)2-NH-C(=O) ----------------------
+HMBC 16 26       ; H7.388 (NH) -> C55.86   SNR 12  2J
+HMBC 18 26       ; H7.388 (NH) -> C29.59   SNR 10  3J  via N26-C16-CH3
+HMBC 19 26       ; H7.388 (NH) -> C29.59           (equivalent methyl)
+HMBC 1  26       ; H7.394 (NH) -> C161.64  SNR 5   2J
+;
+; --- HMBC batch 7 (iteration 4) -------------------------------------------
+HMBC 4  11       ; raw f1 138.251 / f2 8.3641 / snr 8.32  -> C138.28 from H11.
+                 ; ORPHAN-CARBON RECOVERY.  Absent from hmbc_curated.json;
+                 ; recovered from hmbc_raw.json.  Only datum tethering atom 4.
+HMBC 11 13       ; H7.272 -> C123.43  SNR 27  2J  (raw f1 123.209 / f2 7.2725)
+HMBC 6  9        ; H7.536 -> C128.47  SNR 16  2J  ortho -> meta
+HMBC 5  10       ; H7.536 -> C128.47          (equivalent ortho CH)
+HMBC 20 21       ; H1.726 -> C28.58   SNR 30  2J  (raw f1 28.655 / f2 1.7046)
+;
+; --- HMBC batch 8 (NEW in iteration 5) ------------------------------------
+HMBC 3  15       ; H7.4395 -> C140.89  SNR 21.  SAME measurement that stood as
+                 ; "HMBC 3 7" in iterations 1-4; only the proton carrier is
+                 ; corrected.  HSQC 108.84/7.4378 puts dH 7.4395 on atom 15;
+                 ; atom 7 has no HSQC crosspeak.  2J.  See B2.
+HMBC 12 11       ; raw f1 122.994 / f2 8.3899 / snr 6.67 -> C122.88 from H11.
+                 ; RESTORED.  Withdrawn in iteration_04b only because of the
+                 ; 4-into-3 valence proof, whose premise (COSY 13 15) is now
+                 ; shown to be a mis-curated 4J.  f1 122.994 is 0.110 ppm from
+                 ; C122.88 (atom 12) and 0.342 ppm from C122.65 (atom 13), so
+                 ; the carbon side is unambiguous -- no grouped form needed.
+;
+; --- COSY (curated, peak-derived) ----------------------------------------
+COSY 17 20       ; H4.486 <-> H2.191   N-CH2 <-> CH2
+COSY 20 21       ; H2.191 <-> H1.726
+COSY 21 22       ; H1.726 <-> H2.420   CH2 <-> CH2-CN
+COSY 8  5        ; H7.293 <-> H7.400   phenyl para <-> meta
+COSY 8  6        ; H7.293 <-> H7.400   (equivalent meta CH)
+COSY 11 13       ; H8.395 <-> H7.285   fused-ring ArH <-> ArH  (ortho)
+COSY 13 7        ; H7.2853 <-> H7.4651  raw int 6.26e9.  TRUE ortho pair --
+                 ; this is the coupling the chemist's note "ArH5 <-> ArH6"
+                 ; describes.  Replaces the mis-curated COSY 13 15.  See B1.
+COSY 7  15       ; H7.4651 <-> H7.4395  raw int 1.07e10.  NEVER CURATED.
+                 ; Closes the benzo CH ladder 11 - 13 - 7 - 15.  See B1.
+;
+; --- COSY equivalence pairs (lucy detect aromatic-cosy, explicit 3-bond
+;     range -> ELIM-immune per LSD manual line 521) -----------------------
+COSY 9  6 3 3    ; aromatic CH pair equivalence  ; equiv-pair
+COSY 10 5 3 3    ; aromatic CH pair equivalence  ; equiv-pair
+;
+; --- BOND: gem-dimethyl equivalence (native encoding per equivalence table) -
+BOND 16 18       ; (CH3)2C< on 55.86
+BOND 16 19       ; (CH3)2C< on 55.86
+;
+; --- Ring exclusion (native badlist filters) ------------------------------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

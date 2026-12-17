@@ -1,0 +1,140 @@
+; Ailsa benchmark, dataset CASE226, C22H31FN2O3
+; NMR data: nmrXiv study S713 (https://nmrxiv.org/S713); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 8 constitution(s); the published structure is among them.
+;
+; FORM C22H31FN2O3   (LSD 3.5.3 has no FORM command - formula carried as comment)
+; DBE 8 = 6 double bonds (4 aromatic C=C + 2 C=O) + 2 rings (benzo-fused bicyclic)
+;
+; --- atom definitions: 22 C + F + 2 N + 3 O = 28 heavy atoms, 31 H ---
+MULT 1 C 2 0     ; 172.19 Cq  ester-type C=O
+MULT 2 C 2 0     ; 164.73 Cq  amide-type C=O
+MULT 3 C 2 0     ; 136.60 Cq  aromatic (N-bearing ring-fusion)
+MULT 4 C 2 1     ; 131.91 CH  aromatic, isolated 1H singlet dH 7.755
+MULT 5 C 2 0     ; 125.26 Cq  aromatic ring-fusion
+MULT 6 C 2 1     ; 122.53 CH  aromatic dH 7.290
+MULT 7 C 2 1     ; 121.68 CH  aromatic dH 7.290
+MULT 8 C 2 1     ; 119.99 CH  aromatic dH 7.986
+MULT 9 C 2 0     ; 110.74 Cq  aromatic
+MULT 10 C 2 1    ; 110.31 CH  aromatic dH 7.390
+MULT 11 C 3 2    ; 83.65  CH2 C-F  (1J_CF 164.9 Hz)
+MULT 12 C 3 2    ; 61.06  CH2 O-CH2 of ethyl ester
+MULT 13 C 3 1    ; 59.73  CH  N-CH (d J=9.2 to NH)
+MULT 14 C 3 2    ; 46.74  CH2 N-CH2
+MULT 15 C 3 0    ; 35.20  Cq  C(CH3)3 centre
+MULT 16 C 3 2    ; 29.95  CH2 beta to F (2J_CF 19.6 Hz)
+MULT 17 C 3 2    ; 29.65  CH2
+MULT 18 C 3 3    ; 26.81  CH3 tBu (equivalent set 18/19/20)
+MULT 19 C 3 3    ; 26.81  CH3 tBu
+MULT 20 C 3 3    ; 26.81  CH3 tBu
+MULT 21 C 3 2    ; 22.84  CH2 gamma to F (3J_CF 5.1 Hz)
+MULT 22 C 3 3    ; 14.26  CH3 of ethyl ester (t J=7.0)
+MULT 23 F 3 0    ; fluorine, monovalent (valence table: F valence 1, sp3 required)
+MULT 24 N 3 1    ; amide N-H, exchangeable dH 6.560 (d J=9.2)
+MULT 25 N 3 0    ; tertiary non-protonated N (pyrrole-type: 3 sigma bonds -> sp3 in LSD)
+MULT 26 O 2 0    ; carbonyl O of the 172.19 ester
+MULT 27 O 3 0    ; ester -O- (sp3, 2 neighbours)
+MULT 28 O 2 0    ; carbonyl O of the 164.73 amide
+;
+; --- one-bond H assignments (ALL HSQC before ANY HMBC) ---
+HSQC 4 4
+HSQC 6 6
+HSQC 7 7
+HSQC 8 8
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+HSQC 21 21
+HSQC 22 22
+HSQC 24 24      ; declares the exchangeable N-H proton (information-free, required before COSY/HMBC on H24)
+;
+; --- hard bonds from one-bond / equivalence evidence ---
+BOND 11 23      ; C-F: 1J_CF = 164.9 Hz, 2J_HF = 47.2 Hz (direct one-bond coupling)
+BOND 15 18      ; tert-butyl: 3 equivalent CH3 on sp3 Cq 35.20
+BOND 15 19      ; tert-butyl
+BOND 15 20      ; tert-butyl
+;
+; --- COSY (3-bond, from cosy_assigned.csv) ---
+COSY 8 6        ; 7.986 - 7.290 ortho benzo pair
+COSY 10 7       ; 7.390 - 7.290 ortho benzo pair
+COSY 24 13      ; NH 6.560 - CH 4.758 (J = 9.2 Hz)
+COSY 12 22      ; OCH2 4.216 - CH3 1.317 (ethyl ester)
+COSY 14 17      ; 4.163 - 1.912
+COSY 17 21      ; 1.912 - 1.454
+COSY 21 16      ; 1.454 - 1.744
+COSY 16 11      ; 1.744 - 4.476 (CH2-CH2F)
+;
+; --- HMBC batch 1 (carried forward verbatim from iteration_01) ---
+HMBC 2 24       ; NH 6.560 -> 164.73  2J amide C=O            [csv row 22]
+HMBC 1 12       ; H 4.216 -> 172.19   3J ester C=O            [csv row 31]
+HMBC 2 4        ; H 7.755 -> 164.73   3J                      [csv row 7]
+HMBC 3 14       ; H 4.163 -> 136.60   3J through ring N       [csv row 33]
+HMBC 4 14       ; H 4.163 -> 131.91   3J through ring N       [csv row 34]
+;
+; --- HMBC batch 2: full curated block ---
+; aromatic, H 7.986 (on C8)
+HMBC 3 8        ; -> 136.60                                   [csv row 2]
+HMBC 5 8        ; -> 125.26                                   [csv row 3]
+HMBC 6 8        ; -> 122.53                                   [csv row 4]
+HMBC 7 8        ; -> 121.68                                   [csv row 5]
+HMBC (9 10) 8   ; -> 110.74 (snr 12, weak; grouped with 110.31, 0.43 ppm apart) [csv row 6]
+; aromatic, H 7.755 (on C4, isolated singlet)
+HMBC 3 4        ; -> 136.60                                   [csv row 8]
+HMBC 5 4        ; -> 125.26                                   [csv row 9]
+HMBC (9 10) 4   ; -> 110.74 (grouped with 110.31, 0.43 ppm apart) [csv row 10]
+HMBC 14 4       ; -> 46.74  3J through ring N                 [csv row 11]
+; aromatic, H 7.390 (on C10)
+HMBC 3 10       ; -> 136.60                                   [csv row 13]
+HMBC 5 10       ; -> 125.26                                   [csv row 14]
+HMBC 6 10       ; -> 122.53                                   [csv row 15]
+HMBC 7 10       ; -> 121.68                                   [csv row 16]
+; NH 6.560 (on N24)
+HMBC 1 24       ; -> 172.19  3J (snr 4, weak but chemist-curated, not artifact-flagged) [csv row 21]
+; H 4.758 (on C13)
+HMBC 1 13       ; -> 172.19  2J                               [csv row 23]
+HMBC 2 13       ; -> 164.73  3J                               [csv row 24]
+HMBC 15 13      ; -> 35.20   2J                               [csv row 25]
+HMBC (18 19 20) 13 ; -> 26.81 3J to the equivalent methyl set [csv row 26]
+; H 4.476 / 4.361 (diastereotopic pair on C11, same constraints)
+HMBC 16 11      ; -> 29.95   2J                               [csv rows 27, 29]
+HMBC 21 11      ; -> 22.84   3J                               [csv rows 28, 30]
+; H 4.216 (on C12)
+HMBC 22 12      ; -> 14.26   2J                               [csv row 32]
+; H 4.163 (on C14)
+HMBC (16 17) 14 ; -> 29.95/29.65 single F1-unresolved peak    [csv rows 35, 36]
+HMBC 21 14      ; -> 22.84   3J                               [csv row 37]
+; H 1.912 (on C17)
+HMBC 14 17      ; -> 46.74   2J                               [csv row 38]
+HMBC 16 17      ; -> 29.95   3J                               [csv row 39]
+HMBC 21 17      ; -> 22.84   2J                               [csv row 40]
+; H 1.744 (on C16)
+HMBC 11 16      ; -> 83.65   2J                               [csv row 41]
+HMBC 17 16      ; -> 29.65   3J                               [csv row 42]
+HMBC 21 16      ; -> 22.84   2J                               [csv row 43]
+; H 1.454 (on C21)
+HMBC 11 21      ; -> 83.65   3J                               [csv row 44]
+HMBC 14 21      ; -> 46.74   3J                               [csv row 45]
+HMBC (16 17) 21 ; -> 29.95/29.65 single F1-unresolved peak    [csv rows 46, 47]
+; H 1.317 (on C22)
+HMBC 12 22      ; -> 61.06   2J                               [csv row 48]
+; H 1.096 (equivalent tBu methyl set 18/19/20)
+HMBC 13 18      ; -> 59.73   3J                               [csv row 49]
+HMBC 15 18      ; -> 35.20   2J                               [csv row 50]
+HMBC 13 19      ; -> 59.73   3J                               [csv row 49]
+HMBC 15 19      ; -> 35.20   2J                               [csv row 50]
+HMBC 13 20      ; -> 59.73   3J                               [csv row 49]
+HMBC 15 20      ; -> 35.20   2J                               [csv row 50]
+;
+; --- ring exclusion (3- and 4-membered rings forbidden) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+EXIT

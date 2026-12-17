@@ -1,0 +1,138 @@
+; Ailsa benchmark, dataset CASE220, C20H27FN2O3
+; NMR data: nmrXiv study S707 (https://nmrxiv.org/S707); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_03_A); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 4 constitution(s); the published structure is among them.
+;
+;
+; ---------------- ATOM DEFINITIONS (26 heavy atoms) ----------------
+; sp2 inventory: C1,C2,C3,C4,C5,C6,C7,C8,C9,C20 + O23,O25 = 12 (EVEN)
+; H budget: CH 6 (5,7,8,9,11,20) + CH2 8 (10,13,15,19) + CH3 12 (12,16,17,18) + NH 1 (21) = 27 (matches C20H27FN2O3)
+MULT 1  C 2 0    ; 172.182 Cq  ester C=O
+MULT 2  C 2 0    ; 162.268 Cq  amide C=O
+MULT 3  C 2 0    ; 140.872 Cq  aromatic, N-bearing ring fusion
+MULT 4  C 2 0    ; 136.907 Cq  heteroaromatic Cq bearing the C=O
+MULT 5  C 2 1    ; 126.848 CH  aromatic, H 7.452
+MULT 6  C 2 0    ; 122.941 Cq  aromatic ring fusion
+MULT 7  C 2 1    ; 122.891 CH  aromatic, H 8.374
+MULT 8  C 2 1    ; 122.710 CH  aromatic, H 7.300
+MULT 9  C 2 1    ; 109.120 CH  aromatic, H 7.450
+MULT 10 C 3 2    ;  83.471 CH2 CH2-F  (1J_CF 165.6 Hz), H 4.515
+MULT 11 C 3 1    ;  59.511 CH  H 4.756 (d, J = 9.8 to NH)
+MULT 12 C 3 3    ;  51.821 CH3 OCH3, H 3.788
+MULT 13 C 3 2    ;  48.882 CH2 N-CH2, H 4.494 (t, J = 7.1)
+MULT 14 C 3 0    ;  35.061 Cq  C(CH3)3 quaternary
+MULT 15 C 3 2    ;  27.670 CH2 beta to F (2J_CF 19.6 Hz), H 1.780
+MULT 16 C 3 3    ;  26.698 CH3 tBu methyl 1, H 1.119
+MULT 17 C 3 3    ;  26.698 CH3 tBu methyl 2, H 1.119
+MULT 18 C 3 3    ;  26.698 CH3 tBu methyl 3, H 1.119
+MULT 19 C 3 2    ;  25.883 CH2 gamma to F (3J_CF 4.4 Hz), H 2.148
+MULT 20 C 2 1    ; UNOBSERVED aromatic CH required by supplied formula (no HSQC / no HMBC)
+MULT 21 N 3 1    ; amide N-H, H 7.578 (d, J = 9.6)
+MULT 22 N 3 0    ; second nitrogen (ring / alkylated)
+MULT 23 O 2 0    ; ester carbonyl O
+MULT 24 O 3 0    ; ester -O-
+MULT 25 O 2 0    ; amide carbonyl O
+MULT 26 F 3 0    ; fluorine, monovalent terminal (aliphatic, primary)
+;
+; ---------------- HSQC (all H positions defined BEFORE any HMBC/COSY) ----------------
+HSQC 5  5
+HSQC 7  7
+HSQC 8  8
+HSQC 9  9
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 21 21    ; exchangeable NH 7.578 - declaration only, no connectivity injected
+;
+; ---------------- HMBC batch 1 (5 highest-confidence, structurally decisive) ----------------
+HMBC 1  12    ; 172.18 <- H 3.788 OCH3   SNR 427 (3J, strongest peak in the map)
+HMBC 3  13    ; 140.87 <- H 4.494 NCH2   SNR 90  (genuine 3J, H-CH2-N-C)
+HMBC 1  11    ; 172.18 <- H 4.756 CH     SNR 102 (2J)
+HMBC 9  8     ; 109.12 <- H 7.298 ArH    SNR 135 (3J, benzo ring)
+HMBC 14 11    ;  35.06 <- H 4.756 CH     SNR 59  (2J, tBu Cq)
+;
+; ---------------- HMBC batch 2 ----------------
+; (2a) chain-closing: locks the 4-fluorobutyl chain and its attachment to N
+HMBC 15 13    ;  27.67 <- H 4.494 NCH2   SNR 208 (3J)
+HMBC 19 13    ;  25.88 <- H 4.494 NCH2   SNR 158 (2J)
+HMBC 13 19    ;  48.88 <- H 2.148        SNR 113 (2J)
+HMBC 19 10    ;  25.88 <- H 4.515 CH2F   SNR  96 (3J)
+HMBC 15 19    ;  27.67 <- H 2.148        SNR  93 (2J)
+HMBC 10 19    ;  83.47 <- H 2.148        SNR  43 (3J)
+; (2b) ring-closing: topology discriminators on the ortho-disubstituted benzo ring
+HMBC 3  7     ; 140.87 <- H 8.374 ArH    SNR 112 (3J)
+HMBC 5  7     ; 126.85 <- H 8.374 ArH    SNR 107 (3J)
+HMBC 4  7     ; 136.91 <- H 8.383 ArH    SNR  10 - ONLY correlation to this quaternary;
+;               DA re-measured it at 6 sigma in an independent scan -> quaternary-sparsity rule, INCLUDED
+; dH 7.452 is a TWO-PROTON multiplet (integral 1.967 H, DA-verified) containing the H of C5 (126.85)
+; and the H of C9 (109.12); LSD HMBC P2 must be a single hydrogen index (manual line 471: "P2: hydrogen
+; atom number"), so proton-side ambiguity CANNOT be expressed. The peak (140.872, 7.452, SNR 74) sits at
+; the centroid of the two F2 positions that ARE resolved on the 122.85 row (7.470 / 7.425). The COSY
+; 4-spin contiguous benzo chain plus the 3J HMBC 140.87 <- H 8.374 force 140.87 to be the ring-substituted
+; carbon at the far end of the chain from H 8.374, so BOTH remaining ring protons are 2J/3J to it.
+; Encoded as two lines; first candidates for bisection if the run returns 0 solutions.
+HMBC 3  5     ; 140.87 <- H 7.452 (proton on C 126.85)  SNR 74 (unresolved pair, see note)
+HMBC 3  9     ; 140.87 <- H 7.452 (proton on C 109.12)  SNR 74 (unresolved pair, see note)
+; 122.85 row: TWO resolved F2 positions (7.470 SNR 55 and 7.425 SNR 43) inside the 2-proton 7.45
+; multiplet -> each of the two protons has a correlation into the F1-unresolved carbon triad.
+; F1 cannot resolve 122.710 / 122.891 / 122.941 -> parenthesised carbon group.
+HMBC (6 7 8) 5    ; 122.85 <- H 7.425/7.470  SNR 43-55
+HMBC (6 7 8) 9    ; 122.85 <- H 7.470/7.425  SNR 55-43
+; (2c) fragment-locking: tert-leucine methyl ester + amide
+HMBC (16 17 18) 11 ; 26.70 (x3, equivalent tBu methyls) <- H 4.756 CH  SNR 102 (3J)
+HMBC 2  11    ; 162.27 <- H 4.756 CH     SNR  30 (3J, alpha-CH -> amide C=O)
+HMBC 2  21    ; 162.27 <- NH 7.578       SNR   7 - LOW but chemically decisive;
+;               DA confirmed this correlation is analyte, NOT the 12 mol% DMF C=O at 162.22
+;
+; ---------------- HMBC batch 3 ----------------
+; (3a) remaining fluorobutyl chain locks from the dH 1.780 row (all standard 2J/3J, none blacklisted)
+HMBC 10 15    ;  83.47 <- H 1.780        SNR  22 (2J)
+HMBC 13 15    ;  48.88 <- H 1.780        SNR  31 (3J)
+HMBC 19 15    ;  25.88 <- H 1.780        SNR  29 (2J)
+; (3b) tert-butyl -> alpha-CH, the single strongest analyte HMBC in the map after the tBu self-peaks
+HMBC 11 16    ;  59.51 <- H 1.119 tBu    SNR 1525 (3J; 16/17/18 equivalent, one representative is
+;               sufficient - LSD P2 must be a single hydrogen index)
+; (3c) last unblacklisted benzo correlation
+HMBC 5  8     ; 126.85 <- H 7.300 ArH    SNR   8 (2J or 3J depending on which end of the COSY chain
+;               126.85 occupies; valid either way, so no assignment is being assumed)
+;
+; ---------------- COSY (peak data, explicit 3-bond range = ELIM-immune) ----------------
+COSY 10 15 3 3   ; 4.515 <-> 1.780  fluorobutyl chain
+COSY 15 19 3 3   ; 1.780 <-> 2.148  fluorobutyl chain
+COSY 19 13 3 3   ; 2.148 <-> 4.494  fluorobutyl chain
+COSY 7  8  3 3   ; 8.374 <-> 7.295  contiguous benzo CH pair
+COSY (5 9) 8 3 3 ; dH 7.285 <-> 7.414 : one of the two protons of the dH 7.45 multiplet is
+;                  3J-coupled to H 7.300. Which one is NOT determined, so the ambiguity is carried
+;                  natively in the P1 list (manual: "COSY (4 6) 9"). Explicit 3 3 range = ELIM-immune.
+;
+; ---------------- HARD BONDS (direct connectivity evidence only) ----------------
+BOND 26 10    ; F-CH2 : 1J(CF) = 165.6 Hz on 83.471 + 2J(HF) 47.1 Hz at dH 4.51 (through-bond)
+BOND 14 16    ; tert-butyl: 9H singlet 1.1186 (integral 9.29) = 3 equivalent CH3 on one Cq
+BOND 14 17    ; tert-butyl
+BOND 14 18    ; tert-butyl
+BOND 14 11    ; forced by the HMBC pair 35.06<-4.756 AND 26.70<-4.756 : only consistent with CH-C(CH3)3
+BOND 1  23    ; methyl ester C=O (Cq, 172.18, O in formula, unambiguous ester context)
+BOND 1  24    ; methyl ester C-O-
+BOND 12 24    ; OCH3-O : dC 51.82 / dH 3.788 + 3J HMBC 172.18<-3.788 (SNR 427)
+BOND 2  25    ; amide C=O (Cq, 162.27)
+BOND 2  21    ; amide C-N : 2J HMBC 162.27 <- NH 7.578
+BOND 21 11    ; N-CH : 3J(HH) 9.6/9.8 Hz doublet pair + COSY NH 7.578 <-> CH 4.756 (69%)
+;
+; ---------------- ELEM / PROP ----------------
+ELEM L1 N
+PROP 13 1 L1 +   ; C13 dC 48.88 / dH 4.494 is an N-CH2 : C (~30 ppm) and O (~67-70 ppm) both excluded
+;                  by shift, and all 3 formula oxygens are already consumed by the BOND-established
+;                  ester (O23,O24) and amide (O25). Convergent, not a single detection value.
+;
+; ---------------- RING EXCLUSION ----------------
+DEFF F1 "ring3"    ; exclude 3-membered rings
+DEFF F2 "ring4"    ; exclude 4-membered rings
+FEXP "NOT F1 AND NOT F2"
+EXIT

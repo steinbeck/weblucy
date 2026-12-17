@@ -1,0 +1,98 @@
+; Ailsa benchmark, dataset CASE190, C15H12O4
+; NMR data: nmrXiv study S439 (https://nmrxiv.org/S439); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+; FORM C15H12O4
+; DBE 10 = 2 benzene rings (8) + 1 C=O + 1 C=C. NO third ring available.
+
+; --- Atom definitions: 15 C (all sp2), 1 ketone O, 3 hydroxyl O ---
+MULT 1 C 2 0    ; 192.55 Cq  ketone C=O
+MULT 2 C 2 0    ; 166.80 Cq  O-substituted aromatic
+MULT 3 C 2 0    ; 164.67 Cq  O-substituted aromatic
+MULT 4 C 2 0    ; 160.06 Cq  O-substituted aromatic
+MULT 5 C 2 1    ; 144.52 CH  olefinic (d, 15.3 Hz)
+MULT 6 C 2 1    ; 132.87 CH  aromatic (d, 8.8 Hz)
+MULT 7 C 2 1    ; 131.25 CH  aromatic, equivalent pair a
+MULT 8 C 2 1    ; 131.25 CH  aromatic, equivalent pair a'
+MULT 9 C 2 0    ; 127.22 Cq  aromatic
+MULT 10 C 2 1   ; 118.11 CH  olefinic (d, 14.9 Hz)
+MULT 11 C 2 1   ; 116.27 CH  aromatic, equivalent pair b
+MULT 12 C 2 1   ; 116.27 CH  aromatic, equivalent pair b'
+MULT 13 C 2 0   ; 114.15 Cq  aromatic
+MULT 14 C 2 1   ; 108.13 CH  aromatic (dd, 8.8, 2.3)
+MULT 15 C 2 1   ; 103.28 CH  aromatic (d, 2.3)
+MULT 16 O 2 0   ; ketone oxygen (sp2, no H)
+MULT 17 O 3 1   ; hydroxyl oxygen (sp3, 1 H) - the chelated OH at 13.490
+MULT 18 O 3 1   ; hydroxyl oxygen (sp3, 1 H)
+MULT 19 O 3 1   ; hydroxyl oxygen (sp3, 1 H)
+; sp2 total = 15 C + O16 = 16 (EVEN, OK)
+; H budget = 9 CH + 3 OH = 12 = formula H (OK)
+
+; --- HSQC (proton declarations); MUST precede all HMBC ---
+HSQC 5 5        ; 144.52 / 7.809
+HSQC 6 6        ; 132.87 / 7.976
+HSQC 7 7        ; 131.25 / 7.648
+HSQC 8 8        ; 131.25 / 7.648 (equivalent partner)
+HSQC 10 10      ; 118.11 / 7.575
+HSQC 11 11      ; 116.27 / 6.882
+HSQC 12 12      ; 116.27 / 6.882 (equivalent partner)
+HSQC 14 14      ; 108.13 / 6.430
+HSQC 15 15      ; 103.28 / 6.337
+HSQC 17 17      ; exchangeable OH proton 13.490 on O17 - REQUIRED before any HMBC X 17 (else LSD error 250)
+
+; --- HMBC batch 1 (carried forward verbatim from iteration_01) ---
+HMBC 4 7        ; 160.06 / H 7.670  SNR 145.6
+HMBC 4 8        ; 160.06 / H 7.670  same peak via the equivalent 131.25 partner
+HMBC 2 6        ; 166.80 / H 7.990  SNR 114.4
+HMBC 9 11       ; 127.22 / H 6.910  SNR 105.0
+HMBC 9 12       ; 127.22 / H 6.910  same peak via the equivalent 116.27 partner
+HMBC 3 6        ; 164.67 / H 7.990  SNR 104.1
+HMBC 9 10       ; 127.22 / H 7.610  SNR 90.3
+
+; --- HMBC batch 2 ---
+; (a) cross-labelled degenerate 3J across the two equivalent pairs (was wrongly excluded in it. 01).
+;     Default 2-3 bond range on purpose: pinning "3 3" would assume the meta relation.
+HMBC 8 7        ; 131.25 / H 7.670  SNR 80.6  H on C7 -> the equivalent carbon C8
+HMBC 7 8        ; 131.25 / H 7.670  SNR 80.6  reciprocal
+HMBC 12 11      ; 116.27 / H 6.910  SNR 42.1  H on C11 -> the equivalent carbon C12
+HMBC 11 12      ; 116.27 / H 6.910  SNR 42.1  reciprocal
+; (b) chelated-OH correlations - the strongest constraint block in the dataset
+HMBC 2 17       ; 166.80 / H 13.510 SNR 67.4  2J, OH sits on C2
+HMBC 13 17      ; 114.15 / H 13.510 SNR 58.2  3J
+HMBC 15 17      ; 103.28 / H 13.510 SNR 72.6  3J
+; (c) enone block - pins the C=O/C=C connectivity that BOND 5 10 cannot express
+HMBC 1 10       ; 192.55 / H 7.610  SNR 87.5
+HMBC 1 6        ; 192.55 / H 7.990  SNR 52.5
+HMBC 1 5        ; 192.55 / H 7.830  SNR 47.5
+; (d) vinyl <-> symmetric-ring junction
+HMBC 7 5        ; 131.25 / H 7.830  SNR 75.3
+HMBC 8 5        ; 131.25 / H 7.830  SNR 75.3  equivalent partner
+HMBC 5 7        ; 144.52 / H 7.670  SNR 67.3
+HMBC 5 8        ; 144.52 / H 7.670  SNR 67.3  equivalent partner
+; (e) trisubstituted ring closure
+HMBC 14 15      ; 108.13 / H 6.370  SNR 40.6
+HMBC 13 14      ; 114.15 / H 6.450  SNR 36.0
+HMBC 15 14      ; 103.28 / H 6.450  SNR 32.4
+HMBC 13 15      ; 114.15 / H 6.370  SNR 28.4
+
+; --- COSY ---
+COSY 11 8 3 3   ; aromatic CH pair equivalence  ; equiv-pair
+COSY 12 7 3 3   ; aromatic CH pair equivalence  ; equiv-pair
+COSY 6 14 3 3   ; 7.976<->6.430 ortho, J = 8.8 Hz (COSY+TOCSY corroborated)
+
+; --- Required bonds (carried forward; kept as a safety net) ---
+BOND 1 16       ; ketone C=O: Cq (HSQC-absent) + 192.55 ppm + O in formula + aryl-ketone context
+BOND 5 10       ; CH=CH: 3J-HH 15.3/14.9 Hz vicinal. NOTE: BOND cannot express bond order - the
+                ; double bond is pinned by HMBC 1 5 / 1 10 / 1 6, not by this line.
+BOND 2 17       ; OH on 166.80: OH 13.490 shows 2J HMBC to 166.80 (chelated o-hydroxy aryl ketone)
+BOND 3 18       ; OH on 164.67: Cq (HSQC-absent) + 164.7 ppm + H-budget closure forces 3 OH on C2/C3/C4
+BOND 4 19       ; OH on 160.06: Cq (HSQC-absent) + 160.1 ppm + H-budget closure forces 3 OH on C2/C3/C4
+
+; --- Ring exclusion filters (carried forward; verified loaded, 1001 -> 869 in it. 01) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

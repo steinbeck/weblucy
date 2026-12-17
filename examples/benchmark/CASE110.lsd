@@ -1,0 +1,70 @@
+; Ailsa benchmark, dataset CASE110, C10H16O
+; NMR data: nmrXiv study S577 (https://nmrxiv.org/S577); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 2 constitution(s); the published structure is among them.
+;
+; CASE110  C10H16O  (DBE 3)   iteration 01
+; APT-derived multiplicities, HSQC-confirmed, 1H integrals = 16H
+; sp2 atoms: 1 (C=O) + 11 (O) = 2  (EVEN)
+
+MULT 1  C 2 0   ; 218.45  ketone C=O (quaternary, no HSQC)
+MULT 2  C 3 1   ;  45.39  CH   H 2.70
+MULT 3  C 3 2   ;  41.71  CH2  H 2.12 / 2.55
+MULT 4  C 3 1   ;  32.63  CH   H 1.44
+MULT 5  C 3 0   ;  27.41  Cq   (no HSQC cross-peak at t=0.01)
+MULT 6  C 3 1   ;  24.62  CH   H 1.45
+MULT 7  C 3 3   ;  19.79  CH3  H 1.005 (d)
+MULT 8  C 3 3   ;  19.71  CH3  H 0.925 (d)
+MULT 9  C 3 2   ;  14.70  CH2  H -0.04 / 0.59
+MULT 10 C 3 3   ;  12.49  CH3  H 1.025 (d)
+MULT 11 O 2 0   ; ketone oxygen
+
+HSQC 2  2
+HSQC 3  3
+HSQC 4  4
+HSQC 6  6
+HSQC 7  7
+HSQC 8  8
+HSQC 9  9
+HSQC 10 10
+
+; ---- carbonyl (convergent: Cq + 218 ppm + only O in formula) ----
+BOND 1 11
+
+; ---- HMBC from H3 (F2 2.10/2.12 and 2.53/2.56 - clean, isolated) ----
+HMBC 1 3
+HMBC 2 3
+HMBC 4 3
+HMBC 5 3
+HMBC 6 3
+HMBC 9 3
+
+; ---- HMBC from H9 (F2 -0.04 / 0.59 - clean, isolated, no overlap) ----
+HMBC 3 9
+HMBC 4 9
+HMBC 5 9
+HMBC 6 9
+
+; ---- HMBC from H10 (F2 1.02/1.03 doublet, 7-8e8 intensity) ----
+HMBC 1 10
+HMBC 2 10
+HMBC 6 10
+
+; ---- HMBC from H8 (F2 0.92 doublet, 9.2e8 - strongest in spectrum) ----
+HMBC 5 8
+
+; ---- HMBC from H2 (F2 2.70; only 4 peaks in that column, no t1 ridge) ----
+HMBC 1  2
+HMBC 6  2
+HMBC 10 2
+
+; ---- isopropyl: H4 at 1.4413 is a clean SEPTET, J=6.7 Hz (1:6:15:20:15:6:1)
+; ---- => CH coupled to 6H => both CH3 (J 6.96 / 6.85) sit on C4 ----
+BOND 4 7
+BOND 4 8
+
+; ---- COSY ----
+COSY 2 10
+COSY 4 7
+COSY 4 8

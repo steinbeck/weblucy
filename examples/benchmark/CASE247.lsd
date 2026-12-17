@@ -1,0 +1,173 @@
+; Ailsa benchmark, dataset CASE247, C31H30O6
+; NMR data: nmrXiv study S743 (https://nmrxiv.org/S743); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_06); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 14 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------
+; CASE247  C31H30O6  DBE 17
+; 13C axis referencing-corrected by +0.890 ppm (nmr-chemist)
+; Atom map (index : corrected 13C ppm : role)
+;   1 160.84 ArC-OMe   2 160.57 ArC-OMe   3 159.39 ArC-OMe
+;   4 157.02 ArC-OH    5 155.99 ArC-OH    6 154.01 ArC-OH
+;   7 145.00 ipso-CH2  8 144.28 ipso-CH2  9 141.41 ipso-CH2  10 139.36 ipso-CH2
+;  11 132.91 CH(8.242) 12 129.81 CH(7.022) 13 126.15 Cq(ArAr) 14 121.34 CH(6.560)
+;  15 121.06 Cq(ArAr)  16 118.41 Cq(ArAr) 17 115.76 Cq(ArAr) 18 115.59 CH(6.855)
+;  19 114.42 CH(6.491) 20 112.23 CH(6.610) 21 107.30 CH(6.447) 22 106.06 CH(6.401)
+;  23 101.55 CH(6.413) 24  99.99 CH(6.393)
+;  25 55.33 OMe-a(3.759) 26 55.33 OMe-b(3.736) 27 55.12 OMe-c(3.579)
+;  28 38.17 CH2(2.72/2.68) 29 37.91 CH2(2.76/2.64) 30 31.54 CH2(2.76) 31 30.50 CH2(2.75)
+;  32/33/34 ether O   35 OH(8.579) 36 OH(7.587) 37 OH(7.313)
+; ---------------------------------------------------------------
+;
+; --- atom definitions (24 sp2 aromatic C = EVEN) ---
+MULT 1  C 2 0    ; 160.84 ArC-OMe
+MULT 2  C 2 0    ; 160.57 ArC-OMe
+MULT 3  C 2 0    ; 159.39 ArC-OMe
+MULT 4  C 2 0    ; 157.02 ArC-OH
+MULT 5  C 2 0    ; 155.99 ArC-OH
+MULT 6  C 2 0    ; 154.01 ArC-OH
+MULT 7  C 2 0    ; 145.00 ipso
+MULT 8  C 2 0    ; 144.28 ipso
+MULT 9  C 2 0    ; 141.41 ipso
+MULT 10 C 2 0    ; 139.36 ipso
+MULT 11 C 2 1    ; 132.91 CH
+MULT 12 C 2 1    ; 129.81 CH
+MULT 13 C 2 0    ; 126.15 Cq
+MULT 14 C 2 1    ; 121.34 CH
+MULT 15 C 2 0    ; 121.06 Cq
+MULT 16 C 2 0    ; 118.41 Cq
+MULT 17 C 2 0    ; 115.76 Cq
+MULT 18 C 2 1    ; 115.59 CH
+MULT 19 C 2 1    ; 114.42 CH
+MULT 20 C 2 1    ; 112.23 CH
+MULT 21 C 2 1    ; 107.30 CH
+MULT 22 C 2 1    ; 106.06 CH
+MULT 23 C 2 1    ; 101.55 CH
+MULT 24 C 2 1    ;  99.99 CH
+MULT 25 C 3 3    ; 55.33 OCH3-a
+MULT 26 C 3 3    ; 55.33 OCH3-b
+MULT 27 C 3 3    ; 55.12 OCH3-c
+MULT 28 C 3 2    ; 38.17 CH2
+MULT 29 C 3 2    ; 37.91 CH2
+MULT 30 C 3 2    ; 31.54 CH2
+MULT 31 C 3 2    ; 30.50 CH2
+MULT 32 O 3 0    ; ether O (OMe-a)
+MULT 33 O 3 0    ; ether O (OMe-b)
+MULT 34 O 3 0    ; ether O (OMe-c)
+MULT 35 O 3 1    ; hydroxyl O (OH-1, H 8.579)
+MULT 36 O 3 1    ; hydroxyl O (OH-2, H 7.587)
+MULT 37 O 3 1    ; hydroxyl O (OH-3, H 7.313)
+;
+; --- HSQC / one-bond H attachment (ALL HSQC BEFORE ANY HMBC) ---
+HSQC 11 11
+HSQC 12 12
+HSQC 14 14
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+HSQC 21 21
+HSQC 22 22
+HSQC 23 23
+HSQC 24 24
+HSQC 25 25
+HSQC 26 26
+HSQC 27 27
+HSQC 28 28
+HSQC 29 29
+HSQC 30 30
+HSQC 31 31
+HSQC 35 35    ; declares exchangeable OH-1 proton (no connectivity injected)
+HSQC 36 36    ; declares exchangeable OH-2 proton
+HSQC 37 37    ; declares exchangeable OH-3 proton
+;
+; --- heteroatom placement (direct connectivity evidence) ---
+BOND 1  32   ; ArC-O, OMe-a H3.759 -> 160.84 SNR 2913
+BOND 25 32   ; O-CH3 a
+BOND 3  33   ; ArC-O, OMe-b H3.736 -> 159.39 SNR 2994
+BOND 26 33   ; O-CH3 b
+BOND 2  34   ; ArC-O, OMe-c H3.579 -> 160.57 SNR 2625
+BOND 27 34   ; O-CH3 c
+BOND 5  35   ; ArC-OH, OH-1 2J -> 155.99 SNR 575
+BOND 6  36   ; ArC-OH, OH-2 2J -> 154.01 SNR 270
+BOND 4  37   ; ArC-OH, OH-3 2J -> 157.02 SNR 272
+;
+; --- ethano bridges (COSY-established Ar-CH2CH2-Ar) ---
+BOND 28 29   ; 38.17-37.91 bridge
+BOND 30 31   ; 31.54-30.50 bridge (ring-current shielded pair)
+;
+; --- HMBC batch 1 (5 highest-confidence, isolated C / unique H) ---
+HMBC 17 35   ; OH-1 8.579 -> 115.76  SNR 701  3J, ortho Cq
+HMBC 23 35   ; OH-1 8.579 -> 101.55  SNR 244  3J, ortho CH
+HMBC 15 36   ; OH-2 7.587 -> 121.06  SNR 439  3J, ortho Cq
+HMBC 18 36   ; OH-2 7.587 -> 115.59  SNR 357  3J, ortho CH
+HMBC 16 37   ; OH-3 7.313 -> 118.41  SNR 347  3J, ortho Cq
+;
+; --- HMBC batch 2 (12; ring A skeleton, ring B skeleton, benzylic anchors) ---
+HMBC 7  12   ; H 7.022 -> 145.00  SNR 427  ring A 3J
+HMBC 2  12   ; H 7.022 -> 160.57  SNR 412  ring A 3J
+HMBC 20 14   ; H 6.560 -> 112.23  SNR 324  ring A 3J
+HMBC 19 14   ; H 6.560 -> 114.42  SNR 296  ring A 3J
+HMBC 28 14   ; H 6.560 ->  38.17  SNR 143  benzylic anchor on ring A
+HMBC 15 18   ; H 6.855 -> 121.06  SNR 783  ring B 3J
+HMBC 13 18   ; H 6.855 -> 126.15  SNR 731  ring B 3J
+HMBC 31 18   ; H 6.855 ->  30.50  SNR 547  benzylic anchor on ring B
+HMBC 6  18   ; H 6.855 -> 154.01  SNR 387  ring B 2J
+HMBC 10 11   ; H 8.242 -> 139.36  SNR 622  ring B 3J
+HMBC 17 11   ; H 8.242 -> 115.76  SNR 615  biaryl link 3J
+HMBC 16 11   ; H 8.242 -> 118.41  SNR 565  biaryl link 3J
+;
+; --- HMBC batch 3 (15; ring C + ring D skeletons, both bridge ends)
+;     NOTE: "HMBC 5 22" was part of batch 3 and is REMOVED in iteration 5 (see inventory) ---
+HMBC 6  11   ; H 8.242 -> 154.01  SNR 529  ring B 3J
+HMBC 14 19   ; H 6.491 -> 121.34  SNR 153  ring A 3J
+HMBC 16 21   ; H 6.447 -> 118.41  SNR 275  ring D 3J
+HMBC 29 21   ; H 6.447 ->  37.91  SNR 157  benzylic anchor on ring D
+HMBC 24 21   ; H 6.447 ->  99.99  SNR 157  ring D 3J
+HMBC 1  21   ; H 6.447 -> 160.84  SNR 145  ring D 2J
+HMBC 24 37   ; OH-3 7.313 -> 99.99 SNR 345  ring D 3J
+HMBC 3  22   ; H 6.401 -> 159.39  SNR 469  ring C (strongest peak of that 1H row)
+HMBC 17 23   ; H 6.413 -> 115.76  SNR 929  ring C 3J
+HMBC 10 31   ; H 2.762 -> 139.36  SNR 574  bridge-2 ipso
+HMBC 9  31   ; H 2.762 -> 141.41  SNR 529  bridge-2 distal ipso
+HMBC 13 31   ; H 2.762 -> 126.15  SNR  55  ring B ortho of 139.36
+HMBC 7  28   ; H 2.702 -> 145.00  SNR 101  bridge-1 ipso (ring A)
+HMBC 8  29   ; H 2.614 -> 144.28  SNR  97  bridge-1 distal ipso (ring D)
+HMBC 21 29   ; H 2.614 -> 107.30  SNR  82  ring D ortho of 144.28
+;
+; --- HMBC batch 4 (16; complete ring A / ring D substitution patterns) ---
+HMBC 14 20   ; H 6.610 -> 121.34  SNR 134  ring A 3J
+HMBC 19 20   ; H 6.610 -> 114.42  SNR  99  ring A 3J
+HMBC 2  20   ; H 6.610 -> 160.57  SNR  57  ring A 2J
+HMBC 20 19   ; H 6.491 -> 112.23  SNR  80  ring A 3J
+HMBC 28 19   ; H 6.491 ->  38.17  SNR  60  benzylic anchor on ring A
+HMBC 2  19   ; H 6.491 -> 160.57  SNR  45  ring A 2J
+HMBC 12 14   ; H 6.560 -> 129.81  SNR  36  ring A 2J
+HMBC 7  14   ; H 6.560 -> 145.00  SNR  15  ring A 2J
+HMBC 16 24   ; H 6.393 -> 118.41  SNR 137  ring D 3J
+HMBC 21 24   ; H 6.393 -> 107.30  SNR 132  ring D 3J
+HMBC 4  24   ; H 6.393 -> 157.02  SNR 127  ring D 2J
+HMBC 1  24   ; H 6.393 -> 160.84  SNR 125  ring D 2J
+HMBC 16 29   ; H 2.614 -> 118.41  SNR  86  ring D ortho of 144.28
+HMBC 18 31   ; H 2.762 -> 115.59  SNR  55  ring B ortho of 139.36
+HMBC 19 28   ; H 2.702 -> 114.42  SNR  82  ring A ortho of 145.00
+HMBC 14 28   ; H 2.702 -> 121.34  SNR  78  ring A ortho of 145.00
+;
+; --- HMBC batch 5 (5; ring C repair + bridge-1 direction + ring A 2J closure) ---
+HMBC 5  23   ; 155.99 response of the 6.39-6.45 cluster re-assigned to H 6.413 (C23), 2J
+HMBC 7  29   ; H 2.643 -> 145.00  SNR  38  3J across bridge-1 (fixes bridge direction)
+HMBC 8  28   ; H 2.733 -> 144.28  SNR  27  3J across bridge-1 (fixes bridge direction)
+HMBC 20 12   ; H 7.022 -> 112.23  SNR  29  ring A 2J
+HMBC 14 12   ; H 7.022 -> 121.34  SNR  19  ring A 2J
+;
+; --- HMBC batch 6 (2; benzylic anchor of the 31.54 CH2 onto ring C) ---
+HMBC 30 22   ; 31.54 response of the 6.39-6.45 cluster assigned to H 6.401 (C22), SNR 273, 3J
+HMBC 22 30   ; H 2.762 -> 106.06  SNR 136  reverse view: C22 is ortho to the 141.41 ipso
+;
+; --- ring-size exclusion (MUST persist in every iteration) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

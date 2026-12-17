@@ -1,0 +1,114 @@
+; Ailsa benchmark, dataset CASE112, C8H9IO2
+; NMR data: nmrXiv study S1341 (https://nmrxiv.org/S1341); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_03); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 3 constitution(s); the published structure is among them.
+;
+;
+; ============================================================
+; C8H9IO2  DBE 4  (one benzene ring = 1 ring + 3 C=C)
+; No symmetry: 8 carbons, 8 signals.
+; Formula closure by MULT lines (LSD has no FORM command;
+; the atom set below IS the formula declaration):
+;   C x 8   (atoms 1-8)
+;   O x 2   (atoms 9,10)
+;   I x 1   (atom 11, builtin monovalent symbol, valence 1)
+;   H = 1+1+1+2+3 (on C) + 1 (on O10) = 9
+; sp2 atoms: 1,2,3,4,5,6 -> 6 = EVEN
+; ============================================================
+;
+; --- MULT: 8 carbons ---
+MULT 1 C 2 0    ; 160.27 Cq aromatic C-O (bears OCH3 per HMBC rank 1)
+MULT 2 C 2 0    ; 143.65 Cq aromatic (ipso of CH2 per HMBC rank 3)
+MULT 3 C 2 1    ; 139.61 CH aromatic, H 7.681 (d, J=8.6)
+MULT 4 C 2 1    ; 115.34 CH aromatic, H 6.615 (dd, J=8.6, 3.1)
+MULT 5 C 2 1    ; 114.25 CH aromatic, H 7.079 (d, J=3.1)
+MULT 6 C 2 0    ; 85.34  Cq aromatic C-I (heavy-atom shielding; sixth ring carbon, NOT sp3 C-O)
+MULT 7 C 3 2    ; 69.20  CH2, H 4.643 (s, 2H)
+MULT 8 C 3 3    ; 55.43  CH3, H 3.821 (s, 3H)
+;
+; --- MULT: heteroatoms from formula C8H9IO2 ---
+; No carbonyl anywhere (nothing >= 165 ppm; 160.27 is a ring C-O),
+; so BOTH oxygens are singly bonded -> sp3 (hyb 3), no C=O, no sp2 O.
+MULT 9  O 3 0   ; oxygen, divalent, 0H - position OPEN (no hard BOND asserted)
+MULT 10 O 3 1   ; oxygen, divalent, 1H (hydroxyl) - carries the 2.034 ppm exchangeable H
+                ; H placement FORCED by budget: 8 C-bound H vs 9 in formula, and I is
+                ; monovalent (H-I impossible), so the mobile H must sit on an O.
+MULT 11 I 3 0   ; iodine, monovalent (LSD builtin valence 1) - ring position OPEN
+;
+; --- Heteroatom-topology filter (introduced iteration 2, batch 2a; CARRIED FORWARD) ---
+; List/property commands are interpreted in written order and must follow MULT.
+; Empirical driver: 242/684 iteration-1 solutions (35.4%) contained an O-O or O-I bond.
+; Peroxide and hypoiodite are not viable for a stable C8H9IO2 compound.
+; This is a pure topology constraint: it forbids heteroatom-heteroatom bonding but
+; asserts NO oxygen or iodine position on any specific carbon (FIX-10 compliant).
+; Verified effective: iteration 2 produced 123 solutions, 0 with O-O or O-I.
+HETE L1         ; L1 = all non-carbon atoms: O9, O10, I11
+CARB L2         ; L2 = all carbon atoms: 1-8
+PROP L1 0 L2    ; every heteroatom has ALL its heavy-atom neighbours in L2 (P2=0 => "all")
+                ; => no O-O (peroxide), no O-I / I-O (hypoiodite)
+;
+; --- HSQC (one-bond) - MUST precede all HMBC ---
+HSQC 3 3        ; C 139.61 <-> H 7.672/7.681
+HSQC 4 4        ; C 115.34 <-> H 6.611/6.615
+HSQC 5 5        ; C 114.25 <-> H 7.079
+HSQC 7 7        ; C 69.20  <-> H 4.643 (CH2)
+HSQC 8 8        ; C 55.43  <-> H 3.821 (CH3)
+;
+; --- HMBC batch 1 (5 correlations; standard 2-3J syntax, no explicit range) ---
+; Selection: isolated carbon (nearest 13C neighbour > 3.0 ppm), isolated proton
+; (nearest 1H > 0.2 ppm), top-6 intensity, every target a QUATERNARY carbon.
+HMBC 1 8        ; rank 1: H 3.821 (OCH3) -> C 160.27. Strongest peak in the map (SNR 1030).
+                ;   C isolated (nearest 143.65, 16.6 ppm); H isolated. Anchors methoxy to ring C-O.
+HMBC 6 7        ; rank 2: H 4.643 (CH2) -> C 85.34 (C-I), SNR 475. C isolated (nearest 114.25, 28.9 ppm).
+HMBC 2 7        ; rank 3: H 4.643 (CH2) -> C 143.65, SNR 441. C isolated (nearest 139.61, 4.04 ppm).
+HMBC 1 3        ; rank 5: H 7.681 -> C 160.27, SNR 175. C isolated; H isolated (nearest 7.079, 0.60 ppm).
+HMBC 2 3        ; rank 6: H 7.681 -> C 143.65, SNR 93. C isolated (4.04 ppm); Cq target.
+;
+; --- HMBC batch 2 (3 correlations; added iteration 2, batch 2b; CARRIED FORWARD) ---
+; All three target C 85.34 (atom 6): the most isolated carbon in the spectrum
+; (28.9 ppm from its nearest neighbour) and quaternary -> zero assignment ambiguity
+; and zero 1J-artefact risk. Standard 2-3J syntax, no explicit bond range.
+HMBC 6 5        ; rank 7: H 7.079 -> C 85.34 (SNR 88, 8.56% of map, High).
+                ;   [CORRECTED: iteration_02 wrote "SNR 53" here - that is rank 9's value.
+                ;    peaks_hmbc.json gives rank 7 SNR = 88. Comment-only fix, constraint unchanged.]
+                ;   First HMBC involvement of atom 5.
+HMBC 6 4        ; rank 8: H 6.615 -> C 85.34 (SNR 69, 6.67% of map, High).
+HMBC 6 3        ; rank 9: H 7.681 -> C 85.34 (SNR 53, 5.11% of map, High).
+;
+; --- HMBC batch 3 (5 correlations; NEW in iteration 3) ---
+; All five are curated confidence=High resolved F1-trace maxima in peaks_hmbc.json,
+; none appears in the rejected-sideband list, and the two intense-singlet t1 ridges
+; (F2 3.824 and F2 4.643) do not overlap any of these proton shifts.
+; Standard 2-3J syntax, NO explicit bond range -> all remain ELIM-eligible if escalated.
+HMBC 5 4        ; rank 10: H 6.615 -> C 114.25. SNR 42, 4.09% of map. High.
+HMBC 7 5        ; rank 11: H 7.079 -> C 69.20  (CH2). SNR 41, 3.98% of map. High.
+                ;   *** THE LOAD-BEARING CORRELATION - r11 EXCLUSIVELY *** (see inventory
+                ;   ITER3 LOAD-BEARING FLAG CORRECTION). Places the benzylic CH2 relative to
+                ;   the H 7.079 ring position; it alone carries regiochemical discrimination.
+                ;   [post-run correction, comment-only] ADJUDICATED GENUINE 2-3J, SAFE.
+                ;   Machine-proven: baseline 3 solutions (2 benzenoid); +rank16 -> 1 non-aromatic
+                ;   (benzenoids destroyed); +rank15 -> 0. Ranks 15/16 are CONFIRMED 4J and must
+                ;   NEVER be promoted. r11's reciprocal partner is the held rank 4 (SNR 409);
+                ;   rank 16's would-be partner was rejected as a t1 sideband. The earlier
+                ;   'a 4J reading is not excluded' caveat is hereby retired for r11.
+HMBC 4 5        ; rank 12: H 7.079 -> C 115.34. SNR 41, 3.30% of map. High.
+                ;   *** NOT LOAD-BEARING *** [post-run correction, comment-only, DA-adjudicated]
+                ;   The 3.1 Hz meta H-H coupling (H 7.079 d 3.1 / H 6.615 dd 8.6, 3.1) makes this
+                ;   correlation NECESSARILY 3J; and removing r12 leaves the count unchanged at 3.
+                ;   Corroborating only. r11 alone carries the regiochemical discrimination.
+HMBC 1 4        ; rank 13: H 6.615 -> C 160.27. SNR 34, 3.30% of map. High.
+HMBC 1 5        ; rank 14: H 7.079 -> C 160.27. SNR 34, 3.28% of map. High.
+;
+; --- COSY (J-derived, explicit 3-bond range => ELIM-immune per manual line 464) ---
+COSY 3 4 3 3    ; 8.6 Hz ortho coupling 7.681/6.615 -> H-C-C-H, 3 bonds.
+                ; From 1D first-order J-analysis (no COSY experiment acquired).
+                ; NOT an equivalence pair (compound has no symmetry).
+;
+; --- Ring exclusion (standard, must persist in ALL iterations) ---
+DEFF F1 "ring3"                 ; exclude 3-membered rings
+DEFF F2 "ring4"                 ; exclude 4-membered rings
+FEXP "NOT F1 AND NOT F2"
+;
+; No ELIM (elim_budget = 0, unchanged from iterations 1 and 2).
+EXIT

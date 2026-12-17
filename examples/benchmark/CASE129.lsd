@@ -1,0 +1,145 @@
+; Ailsa benchmark, dataset CASE129, C21H22N2O2
+; NMR data: nmrXiv study S1304 (https://nmrxiv.org/S1304); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_06); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 2 constitution(s); the published structure is among them.
+;
+;
+; ---- ATOM DEFINITIONS (21 C + 2 N + 2 O) ----
+MULT 1 C 2 0    ; 169.30 Cq  amide/lactam C=O
+MULT 2 C 2 0    ; 142.22 Cq  aromatic, N-side
+MULT 3 C 2 0    ; 140.60 Cq  olefinic
+MULT 4 C 2 0    ; 132.79 Cq  aromatic, C-side
+MULT 5 C 2 1    ; 128.54 CH  aromatic
+MULT 6 C 2 1    ; 127.19 CH  olefinic
+MULT 7 C 2 1    ; 124.19 CH  aromatic
+MULT 8 C 2 1    ; 122.26 CH  aromatic
+MULT 9 C 2 1    ; 116.23 CH  aromatic (dH 8.09)
+MULT 10 C 3 1   ; 77.61  CH  O-CH
+MULT 11 C 3 2   ; 64.61  CH2 O-CH2
+MULT 12 C 3 1   ; 60.21  CH
+MULT 13 C 3 1   ; 60.12  CH
+MULT 14 C 3 2   ; 52.68  CH2
+MULT 15 C 3 0   ; 51.95  Cq  sp3 quaternary
+MULT 16 C 3 2   ; 50.35  CH2
+MULT 17 C 3 1   ; 48.24  CH
+MULT 18 C 3 2   ; 42.88  CH2
+MULT 19 C 3 2   ; 42.49  CH2
+MULT 20 C 3 1   ; 31.61  CH
+MULT 21 C 3 2   ; 26.86  CH2
+MULT 22 N 3 0   ; tertiary N, no NH
+MULT 23 N 3 0   ; tertiary N, no NH
+MULT 24 O 2 0   ; carbonyl O (sp2)
+MULT 25 O 3 0   ; ether O (sp3, no OH)
+;
+; ---- HSQC (one line per protonated carbon; MUST precede all HMBC) ----
+HSQC 5 5
+HSQC 6 6
+HSQC 7 7
+HSQC 8 8
+HSQC 9 9
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+HSQC 21 21
+;
+; ---- COSY (High-confidence vicinal / aromatic-ortho only; 4J allylic excluded) ----
+COSY 13 17      ; H3.86 / H1.27 vicinal High
+COSY 16 18      ; H2.87+H3.20 / H1.89 vicinal High (two independent cross peaks)
+COSY 7 8        ; aromatic ortho High
+COSY 5 7        ; aromatic ortho High
+COSY 5 9        ; aromatic ortho High
+COSY 10 19      ; H4.28 / H2.67 vicinal, corroborated by HMBC 10 19 (SNR 111, 2J)
+COSY 12 21      ; H3.95 / H2.35 vicinal Medium (both protons unambiguous)
+;
+; ---- HMBC BATCH 1 (5 correlations, SNR 149-315) ----
+HMBC 3 11       ; SNR 284 H4.13(OCH2) -> C140.60
+HMBC 6 11       ; SNR 149 H4.13(OCH2) -> C127.19
+HMBC 4 13       ; SNR 241 H3.86 -> C132.79
+HMBC 15 18      ; SNR 264 H1.89 -> C51.95
+HMBC 10 13      ; SNR 315 H3.86 -> C77.61
+;
+; ---- HMBC BATCH 2 : benzo ring closure (11, SNR 48-351, all High) ----
+HMBC 2 8        ; 351 H7.15 -> C142.22
+HMBC 5 8        ; 290 H7.15 -> C128.54
+HMBC 4 7        ; 264 H7.10 -> C132.79
+HMBC 9 7        ; 257 H7.10 -> C116.23
+HMBC 8 5        ; 219 H7.25 -> C122.26
+HMBC 2 5        ; 216 H7.25 -> C142.22
+HMBC 7 9        ; 184 H8.09 -> C124.19
+HMBC 4 9        ; 120 H8.09 -> C132.79
+HMBC 5 7        ;  88 H7.10 -> C128.54
+HMBC 2 9        ;  48 H8.09 -> C142.22 (2J)
+;
+; ---- HMBC BATCH 2 : aryl <-> aliphatic anchors ----
+HMBC 15 8       ;  74 H7.15 -> C51.95  places sp3 Cq on the benzo ring
+HMBC 4 18       ;  91 H1.89 -> C132.79
+HMBC 2 13       ; 212 H3.86 -> C142.22
+;
+; ---- HMBC BATCH 2 : aliphatic skeleton (SNR >= 88 unless noted) ----
+HMBC 15 13      ; 151 H3.86 -> C51.95
+HMBC 17 13      ;  61 H3.86 -> C48.24
+HMBC 16 18      ; 179 H1.89 -> C50.35
+HMBC 20 14      ; 254 H2.73 -> C31.61
+HMBC 16 14      ; 143/128 H2.73+H3.71 -> C50.35
+HMBC 6 14       ; 165 H2.73 -> C127.19
+HMBC 3 14       ;  98 H2.73 -> C140.60
+HMBC 14 16      ; 106 H2.87 -> C52.68 (reciprocal of 16 14)
+HMBC 15 21      ;  99 H2.35 -> C51.95
+HMBC 20 21      ;  83 H2.35 -> C31.61
+HMBC 1 19       ; 137 H2.67 -> C169.30 (unambiguous geminal partner of the overlapped H3.11)
+HMBC 10 19      ; 111 H2.67 -> C77.61
+HMBC 11 6       ;  50 H5.90 -> C64.61 (3J across C3=C6)
+;
+; ---- HMBC BATCH 2 : F1-unresolved carbon pairs (parenthesised group syntax) ----
+HMBC (12 13) 14 ; 274 H2.73 -> C60.21/C60.12
+HMBC (18 19) 13 ; 297 H3.86 -> C42.88/C42.49
+HMBC (12 13) 21 ; 143 H2.35 -> C60.21/C60.12
+HMBC (12 13) 18 ; 144 H1.89 -> C60.21/C60.12
+HMBC (18 19) 16 ; 128 H2.87 -> C42.88/C42.49
+;
+; ---- HMBC BATCH 4 : medium-SNR aliphatic tie-ins ----
+HMBC 17 21      ;  69 H2.35 -> C48.24
+HMBC (12 13) 16 ;  47 H3.20 -> C60.21/C60.12
+HMBC 15 16      ;  36 H3.20 -> C51.95
+HMBC 20 17      ;  41 H1.27 -> C31.61
+HMBC (12 13) 17 ;  30 H1.27 -> C60.21/C60.12
+HMBC 21 17      ;  24 H1.27 -> C26.86
+HMBC (12 13) 10 ;  38 H4.28 -> C60.21/C60.12
+HMBC 11 10      ;  34 H4.28 -> C64.61 (3J through the ether O, already implied by BOND 10 25 / 11 25)
+HMBC 1 10       ;  26 H4.28 -> C169.30
+HMBC (18 19) 10 ;  18 H4.28 -> C42.88/C42.49
+HMBC 14 6       ;  38 H5.90 -> C52.68 (reciprocal of HMBC 6 14, SNR 165)
+;
+; ---- HMBC BATCH 5 ----
+HMBC 20 6       ;  47 H5.90 -> C31.61
+HMBC 17 19      ; 120 H3.11 -> C48.24
+HMBC 3 21       ;  90 H1.46 -> C140.60
+;
+; ---- HARD BONDS (direct connectivity evidence) ----
+BOND 1 24       ; amide/lactam C=O
+BOND 10 25      ; ether bridge C77.61-O
+BOND 11 25      ; ether bridge O-C64.61
+;
+; ---- HETERO-HETERO EXCLUSION (lucy detect hhb: no N-N / N-O / O-O) ----
+LIST L1 22 23 24 25
+PROP L1 0 L1 -
+;
+; ---- NITROGEN PLACEMENT (direct evidence) ----
+ELEM L2 N
+PROP 1 1 L2 +   ; C169.30 is an amide: O2 fully consumed by C=O + ether
+PROP 2 1 L2 +   ; C142.22 aryl-N
+;
+; ---- RING SIZE EXCLUSION ----
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

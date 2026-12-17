@@ -1,0 +1,178 @@
+; Ailsa benchmark, dataset CASE125, C18H16O8
+; NMR data: nmrXiv study S1285 (https://nmrxiv.org/S1285); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_04); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; CASE125  C18H16O8  MW 360.32  DBE 11   -- iteration 04 (FINAL constraint level)
+; Iteration 01 outcome: solver TIMED OUT at 1500 s with a partial count of 371616.
+;   -> solution explosion. Response (coordinator advisory, intervention 1):
+;      (a) large HMBC batch instead of 3-5, (b) grouped HMBC for F1-ambiguous rows,
+;      (c) oxygen placement constrained, (d) timeout raised to 5400 s.
+;
+; Atom map (LSD index = nmr-chemist atom label):
+;   1=171.536 Cq(C=O)   2=166.581 Cq(C=O)   3=149.242 Cq   4=146.581 CH(olefin)
+;   5=146.225 Cq        6=145.547 Cq        7=144.633 Cq   8=127.969 Cq
+;   9=126.024 Cq       10=122.265 CH       11=120.761 CH  12=117.353 CH
+;  13=116.419 CH       14=116.038 CH       15=115.507 CH  16=113.915 CH(olefin)
+;  17=73.468 CH(sp3)   18=36.735 CH2(sp3)
+;  19,20 = sp2 O (terminal =O)      21-25 = O-H (5 exchangeable H, forced by H budget)
+;  26 = sp3 O, 0 H (the one remaining oxygen; placement left OPEN for LSD)
+; sp2 atoms: 1-16 (16 C) + 19,20 (2 O) = 18  -> EVEN
+; H budget: 9 CH + 2 (CH2) + 5 (OH) = 16 = H of C18H16O8
+; DBE bookkeeping: 18 sp2 atoms -> 9 double bonds forced; 11 - 9 = exactly 2 rings.
+; ---------------------------------------------------------------------------
+;
+; ---- MULT: carbons ----
+MULT 1 C 2 0     ; 171.536 Cq  carboxyl/ester C=O
+MULT 2 C 2 0     ; 166.581 Cq  conjugated ester C=O
+MULT 3 C 2 0     ; 149.242 Cq  oxygenated aromatic
+MULT 4 C 2 1     ; 146.581 CH  olefinic (d, 15.9)
+MULT 5 C 2 0     ; 146.225 Cq  oxygenated aromatic
+MULT 6 C 2 0     ; 145.547 Cq  oxygenated aromatic
+MULT 7 C 2 0     ; 144.633 Cq  oxygenated aromatic
+MULT 8 C 2 0     ; 127.969 Cq  aromatic ipso
+MULT 9 C 2 0     ; 126.024 Cq  aromatic ipso
+MULT 10 C 2 1    ; 122.265 CH  aromatic
+MULT 11 C 2 1    ; 120.761 CH  aromatic
+MULT 12 C 2 1    ; 117.353 CH  aromatic
+MULT 13 C 2 1    ; 116.419 CH  aromatic
+MULT 14 C 2 1    ; 116.038 CH  aromatic
+MULT 15 C 2 1    ; 115.507 CH  aromatic
+MULT 16 C 2 1    ; 113.915 CH  olefinic (d, 15.9)
+MULT 17 C 3 1    ; 73.468  CH  sp3, oxygenated methine
+MULT 18 C 3 2    ; 36.735  CH2 sp3
+;
+; ---- MULT: oxygens (8) ----
+MULT 19 O 2 0    ; sp2 terminal =O
+MULT 20 O 2 0    ; sp2 terminal =O
+MULT 21 O 3 1    ; O-H
+MULT 22 O 3 1    ; O-H
+MULT 23 O 3 1    ; O-H
+MULT 24 O 3 1    ; O-H
+MULT 25 O 3 1    ; O-H
+MULT 26 O 3 0    ; sp3 O, no H (ether/ester bridge) -- placement left OPEN
+;
+; ---- HSQC (one-bond C-H) : ALL HSQC before ANY HMBC ----
+HSQC 4 4         ; 7.474 / 146.581
+HSQC 10 10       ; 7.002 / 122.265
+HSQC 11 11       ; 6.533 / 120.761
+HSQC 12 12       ; 6.689 / 117.353
+HSQC 13 13       ; 6.774 / 116.419
+HSQC 14 14       ; 6.645 / 116.038
+HSQC 15 15       ; 7.064 / 115.507
+HSQC 16 16       ; 6.248 / 113.915
+HSQC 17 17       ; 5.042 / 73.468
+HSQC 18 18       ; 2.993 + 2.915 / 36.735 (diastereotopic pair, same atom index)
+;
+; ---- COSY (from measured cross peaks) -- carried forward verbatim from it01 ----
+COSY 4 16        ; 7.474 <-> 6.248, J 15.9 Hz TRANS olefin, SNR 4936
+COSY 10 13       ; 7.002 <-> 6.774, ortho J 8.1 Hz, SNR 3185
+COSY 14 11       ; 6.645 <-> 6.533, ortho J 8.0 Hz, SNR 3288
+COSY 17 18       ; 5.042 <-> 2.993/2.915, vicinal J 8.5/4.1 Hz
+COSY 11 12 4 4   ; 6.533 <-> 6.689, meta 4J ~2 Hz (explicit 4-bond range)
+COSY 15 10 4 4   ; 7.064 <-> 7.002, meta 4J ~2 Hz from 1D multiplets (explicit 4-bond range)
+;
+; ---- HMBC batch 1 (carried forward verbatim from iteration_01) ----
+HMBC 2 4         ; H-7.474 -> C 166.581  SNR 1207
+HMBC 9 16        ; H-6.248 -> C 126.024  SNR 1100
+HMBC 3 15        ; H-7.064 -> C 149.242  SNR 1324
+HMBC 10 15       ; H-7.064 -> C 122.265  SNR 1176
+HMBC 6 14        ; H-6.645 -> C 145.547  SNR 1779
+HMBC 8 14        ; H-6.645 -> C 127.969  SNR 1555
+HMBC 11 12       ; H-6.689 -> C 120.761  SNR 1695
+HMBC 18 12       ; H-6.689 -> C  36.735  SNR  833
+;
+; ---- HMBC batch 2a: remaining UNAMBIGUOUS rows of analysis/peaks/hmbc.txt (22) ----
+HMBC 10 4        ; H-7.474 -> C 122.265  SNR  977
+HMBC 9 4         ; H-7.474 -> C 126.024  SNR  179  (weak; 2J beta-H -> ipso)
+HMBC 3 10        ; H-7.002 -> C 149.242  SNR  657
+HMBC 9 13        ; H-6.774 -> C 126.024  SNR 1400
+HMBC 3 13        ; H-6.774 -> C 149.242  SNR  512
+HMBC 7 12        ; H-6.689 -> C 144.633  SNR 1433
+HMBC 8 12        ; H-6.689 -> C 127.969  SNR  254
+HMBC 11 14       ; H-6.645 -> C 120.761  SNR  459
+HMBC 7 14        ; H-6.645 -> C 144.633  SNR  259
+HMBC 12 11       ; H-6.533 -> C 117.353  SNR 1039
+HMBC 7 11        ; H-6.533 -> C 144.633  SNR  710
+HMBC 18 11       ; H-6.533 -> C  36.735  SNR  543
+HMBC 2 16        ; H-6.248 -> C 166.581  SNR  440
+HMBC 1 17        ; H-5.042 -> C 171.536  SNR  425
+HMBC 8 17        ; H-5.042 -> C 127.969  SNR  413
+HMBC 18 17       ; H-5.042 -> C  36.735  SNR  395
+HMBC 2 17        ; H-5.042 -> C 166.581  SNR  228  (3J across the ester O -- NOT hard-bonded)
+HMBC 8 18        ; H-2.993/2.915 -> C 127.969  SNR 563/1055
+HMBC 11 18       ; H-2.993/2.915 -> C 120.761  SNR 409/873
+HMBC 12 18       ; H-2.993/2.915 -> C 117.353  SNR 393/862
+HMBC 1 18        ; H-2.993/2.915 -> C 171.536  SNR 289/370
+HMBC 17 18       ; H-2.993/2.915 -> C  73.468  SNR 262/975
+;
+; ---- HMBC batch 2b: F1-AMBIGUOUS rows encoded as grouped alternatives (7) ----
+HMBC (15 14) 4      ; H-7.474 -> F1 115.45  SNR 1076  AMBIG(115.507|116.038)
+HMBC (5 4) 15       ; H-7.064 -> F1 146.30  SNR  976  AMBIG(146.225|146.581)
+HMBC (15 14) 10     ; H-7.002 -> F1 115.45  SNR  862  AMBIG(115.507|116.038)
+HMBC (4 5) 10       ; H-7.002 -> F1 146.52  SNR  611  AMBIG(146.581|146.225)
+HMBC (5 4 6) 13     ; H-6.774 -> F1 146.20  SNR 1722  AMBIG(146.225|146.581|145.547)
+HMBC (6 5) 12       ; H-6.689 -> F1 146.20  SNR  394  AMBIG(146.225|145.547)
+HMBC (14 13 15) 11  ; H-6.533 -> F1 115.88  SNR  742  AMBIG(116.038|116.419|115.507)
+;
+; EXCLUDED per nmr-chemist + coordinator advisory item 7:
+;   6 x 1J-breakthrough rows (6.774->116.419, 6.645->116.038, 2.993->36.735,
+;   7.064->115.507, 7.002->122.265, 7.474->146.581) and the 2 acetic-acid impurity rows.
+;
+; ---- BOND (carbonyl exception only; carried forward verbatim) ----
+BOND 1 19        ; C1 171.536 = O  (Cq + 160-220 ppm + DBE needs exactly 2 C=O + O8)
+BOND 2 20        ; C2 166.581 = O  (idem)
+;
+; ---- Heteroatom environment ----
+; (i) carried forward from it01: forbid O-O bonds (lucy detect hhb, 149 refs, <1%)
+ELEM L1 O
+CARB L2
+PROP L1 0 L2     ; every oxygen has ALL its neighbours in the carbon list
+;
+; (ii) NEW in it02 -- OXYGEN PLACEMENT BLOCK (peel this first if 0 solutions)
+; Evidence chain:
+;   * 1H integrals: ~4 H exchangeable at 8.6-9.0 (phenolic) + ~1 H at 11.5-12.0 (acid).
+;   * The only carbons in the aromatic C-O shift window are C3/C5/C6/C7 (144.6-149.2).
+;     C8 (127.97) and C9 (126.02) are far too upfield to bear O; every other aromatic
+;     carbon is a CH (HSQC-confirmed) and therefore cannot carry the phenolic O.
+;     => the 4 phenolic oxygens are forced onto C3, C5, C6 and C7, one each
+;        (an aromatic carbon has 2 ring neighbours + 1 substituent).
+;   * C17: CH at dC 73.47 / dH 5.04 -- an sp3 CH in that window must bear exactly one O
+;     (two oxygens would be an acetal at 95-105 ppm).
+;   * C1 (171.54) and C2 (166.58): Cq in the ester/carboxyl window. A ketone would be
+;     190-210 ppm; there is no N in the formula. Both therefore carry 2 oxygens.
+;   * C-O bond budget then closes exactly: available C-O bonds from the oxygen side =
+;     2 (sp2 =O) + 5 (O-H) + 2 (the one 0-H sp3 O bridges two carbons) = 9.
+;     Allocated = C1(2) + C2(2) + C3/C5/C6/C7(4) + C17(1) = 9.
+;     => every remaining carbon necessarily bears ZERO oxygen. Stated explicitly to prune.
+;  *** ITERATION 04: the two DIRECTLY evidenced oxygen rules are reinstated. ***
+;  Kept (direct evidence, not a lone shift heuristic):
+;    - 4 exchangeable phenolic H (1H integral 8.6-9.0, ~4H) must sit on aromatic carbons;
+;      the only aromatic carbons that can carry them are C3/C5/C6/C7 (144.6-149.2 ppm),
+;      because C8/C9 (128.0/126.0) are ~18 ppm too upfield for an aryl-O and every other
+;      aromatic carbon is an HSQC-confirmed CH. One O each (2 ring neighbours + 1 substituent).
+;    - C17 is an sp3 CH at dC 73.47 / dH 5.04: exactly one O (two would be an acetal, 95-105).
+LIST L3 3 5 6 7
+PROP L3 1 L1
+PROP 17 1 L1
+;  Still withheld (derived from the carbonyl shift window alone, and from a bond-budget
+;  closure that is only valid if those hold) -- left OPEN for 13C-prediction ranking:
+; PROP 1 2 L1
+; PROP 2 2 L1
+; LIST L4 4 8 9 10 11 12 13 14 15 16 18
+; PROP L4 0 L1 -
+;
+; NOT asserted (deliberately left open for the solver + 13C ranking):
+;   - which of C1/C2 is the free acid and which is the ester
+;   - the C17-O-C2 ester linkage itself (HMBC 2 17 is supplied as a 2-3J correlation only)
+;   - which aromatic ring carries the olefin and which carries the CH2
+;   - the 5th O-H (acid OH vs C17-OH)
+;
+; ---- Ring exclusion (MUST persist in every iteration) ----
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+EXIT

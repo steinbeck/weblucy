@@ -1,0 +1,190 @@
+; Ailsa benchmark, dataset CASE188, C22H24O3
+; NMR data: nmrXiv study S437 (https://nmrxiv.org/S437); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_01); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+; ============================================================================
+; CASE188  compoundA   C22H24O3   MW 336.43   DBE 11
+; Iteration 01  --  LSD engineer
+; ============================================================================
+;
+; --- PRE-RUN DEVILS-ADVOCATE SELF-CHECK (written before solver launch) -------
+;  [1] sp2 count ......... 16 sp2 atoms (C1-C16). EVEN -> PASS
+;                          (all 3 oxygens declared sp3 ether, 0 H)
+;  [2] H budget .......... 4xCH3(12) + 1xCH2(2) + 10xCH(10) = 24 H = formula H24
+;                          0 exchangeable H (no OH, no NH). PASS
+;  [3] atom count ........ 22 C declared explicitly (C6/C7 = 128.377 2C pair,
+;                          C9/C10 = 126.894 2C pair). NO atom omitted. PASS
+;  [4] 1J artifacts ...... 3 leakage peaks EXCLUDED and NOT written:
+;                          126.894<-7.429, 128.377<-7.328, 128.377<-7.282.
+;                          2 t1-ridge peaks EXCLUDED: 119.021<-6.042,
+;                          110.408<-1.573. PASS
+;  [5] equivalence ....... 2 equiv-pair COSY lines with explicit 3 3 range
+;                          (ELIM-immune), derived with
+;                          `lucy detect aromatic-cosy "128.377,128.377,
+;                           126.894,126.894" --multiplicities "CH,CH,CH,CH"`
+;                          -> tool output "COSY 3 2" / "COSY 4 1" mapped onto
+;                          local indices (6,7)=128.377 and (9,10)=126.894
+;                          -> COSY 9 7 / COSY 10 6.  Cross-group only, no
+;                          within-group pair -> no LSD error 283. PASS
+;  [6] HSQC-before-HMBC .. all 15 HSQC lines precede every HMBC line. PASS
+;  [7] HMBC H-side ....... every H used as HMBC P2 has its own HSQC X X.
+;                          No heteroatom protons exist (0 OH/NH) so no
+;                          `HSQC O O` declarations are needed. PASS
+;  [8] heteroatoms ....... 3 O, all ether/methoxyl (G-PROP-EVIDENCE):
+;                          no PROP/ELEM emitted; no statistical
+;                          detect-neighbours value used anywhere (both
+;                          `lucy detect hybridisation` and `... neighbours`
+;                          returned NO DATA for this compound).
+;                          BOND 18 23 / BOND 19 24 rest on direct evidence
+;                          (dC 55.7 + dH 3.81 + 3J HMBC into an oxygenated
+;                          aromatic Cq + O in formula + no C=O/OH possible).
+;                          BOND 17 25 / BOND 25 3 rest on direct evidence
+;                          (CH at dC 76.6/dH 5.83 = C-O methine; Cq 151.966
+;                          oxygenated aromatic; H-6.821 and H-5.833 both HMBC
+;                          into 151.966). PASS
+;  [9] O-O guard ......... HHB reported no hetero-hetero bond. All three O are
+;                          either fully bonded (O25) or have their free valence
+;                          forced onto a carbon by an HMBC 3-bond constraint
+;                          (O23 by HMBC 1 18, O24 by HMBC 2 19, because C18/C19
+;                          are CH3 with a single heavy neighbour). O-O is
+;                          therefore structurally impossible; no PROP needed.
+;  [10] ring exclusion ... DEFF F1 "ring3" + DEFF F2 "ring4" +
+;                          FEXP "NOT F1 AND NOT F2" present. No 45-55 ppm C-O
+;                          signal -> no epoxide exception. PASS
+;  [11] ELIM ............. NOT used on the first run (per ELIM escalation
+;                          protocol). elim_budget = 0.
+;  [12] fragment goodlist  fragment DB not built on this host
+;                          (data/reference/lucy-ng-fragments.db missing) ->
+;                          deff_fexp status "none". No F3 filter emitted.
+; ----------------------------------------------------------------------------
+;
+;
+; ---------------------------------------------------------------------------
+; ATOM MAP (LSD index -> 13C ppm / mult / 1H ppm)
+;   1  158.541 Cq   -        11 123.192 CH  5.055     21  21.688 CH2 3.204
+;   2  153.994 Cq   -        12 120.013 CH  5.657     22  17.668 CH3 1.626
+;   3  151.966 Cq   -        13 119.021 CH  6.821     23  O (ether, OMe-b)
+;   4  141.090 Cq   -        14 110.408 Cq  -         24  O (ether, OMe-a)
+;   5  130.682 Cq   -        15 104.649 Cq  -         25  O (ether, bridge)
+;   6  128.377 CH  7.328     16  88.371 CH  6.042  (AROMATIC CH, hyb 2)
+;   7  128.377 CH  7.328     17  76.558 CH  5.833  (sp3 C-O methine)
+;   8  127.927 CH  7.282     18  55.722 CH3 3.805  (OCH3)
+;   9  126.894 CH  7.429     19  55.650 CH3 3.819  (OCH3)
+;  10  126.894 CH  7.429     20  25.760 CH3 1.573
+; ---------------------------------------------------------------------------
+
+; --- MULT : 22 carbons (2C pairs written out explicitly) + 3 ether oxygens ---
+MULT 1  C 2 0     ; 158.541 Cq   aromatic, O-substituted
+MULT 2  C 2 0     ; 153.994 Cq   aromatic, O-substituted
+MULT 3  C 2 0     ; 151.966 Cq   aromatic, O-substituted
+MULT 4  C 2 0     ; 141.090 Cq   phenyl ipso
+MULT 5  C 2 0     ; 130.682 Cq   prenyl =C(CH3)2
+MULT 6  C 2 1     ; 128.377 CH   phenyl meta   (2C signal, copy 1)
+MULT 7  C 2 1     ; 128.377 CH   phenyl meta   (2C signal, copy 2)
+MULT 8  C 2 1     ; 127.927 CH   phenyl para
+MULT 9  C 2 1     ; 126.894 CH   phenyl ortho  (2C signal, copy 1)
+MULT 10 C 2 1     ; 126.894 CH   phenyl ortho  (2C signal, copy 2)
+MULT 11 C 2 1     ; 123.192 CH   prenyl =CH
+MULT 12 C 2 1     ; 120.013 CH   olefinic
+MULT 13 C 2 1     ; 119.021 CH   olefinic
+MULT 14 C 2 0     ; 110.408 Cq   aromatic
+MULT 15 C 2 0     ; 104.649 Cq   aromatic
+MULT 16 C 2 1     ; 88.371  CH   AROMATIC CH (hyb 2, not sp3)
+MULT 17 C 3 1     ; 76.558  CH   sp3 methine bearing O
+MULT 18 C 3 3     ; 55.722  CH3  OCH3
+MULT 19 C 3 3     ; 55.650  CH3  OCH3
+MULT 20 C 3 3     ; 25.760  CH3
+MULT 21 C 3 2     ; 21.688  CH2
+MULT 22 C 3 3     ; 17.668  CH3
+MULT 23 O 3 0     ; ether O (methoxyl, carries C18)
+MULT 24 O 3 0     ; ether O (methoxyl, carries C19)
+MULT 25 O 3 0     ; ether O (bridges C17 and C3)
+; sp2 atoms = 1..16 = 16 -> EVEN
+
+; --- HSQC : ALL HSQC lines precede ALL HMBC lines --------------------------
+HSQC 6  6         ; H 7.328
+HSQC 7  7         ; H 7.328
+HSQC 8  8         ; H 7.282
+HSQC 9  9         ; H 7.429
+HSQC 10 10        ; H 7.429
+HSQC 11 11        ; H 5.055
+HSQC 12 12        ; H 5.657
+HSQC 13 13        ; H 6.821
+HSQC 16 16        ; H 6.042
+HSQC 17 17        ; H 5.833
+HSQC 18 18        ; H 3.805
+HSQC 19 19        ; H 3.819
+HSQC 20 20        ; H 1.573
+HSQC 21 21        ; H 3.204
+HSQC 22 22        ; H 1.626
+
+; --- HMBC batch 1 : Tier A (SNR > 250) -------------------------------------
+HMBC 2  19        ; 153.994 <- 3.819  OMe -> aryl (3J through O24)
+HMBC 1  18        ; 158.541 <- 3.805  OMe -> aryl (3J through O23)
+HMBC 15 16        ; 104.649 <- 6.042
+HMBC 14 16        ; 110.408 <- 6.042
+HMBC 2  16        ; 153.994 <- 6.042
+HMBC 1  16        ; 158.541 <- 6.042
+HMBC 5  20        ; 130.682 <- 1.573
+HMBC 11 20        ; 123.192 <- 1.573
+HMBC 22 20        ; 17.668  <- 1.573   Me<->Me : gem-dimethyl proof
+HMBC 5  22        ; 130.682 <- 1.626
+HMBC 11 22        ; 123.192 <- 1.626
+HMBC 20 22        ; 25.760  <- 1.626   Me<->Me : gem-dimethyl proof
+HMBC 8  9         ; 127.927 <- 7.429   para C <- ortho H (copy 1)
+HMBC 8  10        ; 127.927 <- 7.429   para C <- ortho H (copy 2)
+HMBC 4  6         ; 141.090 <- 7.328   ipso C <- meta H (copy 1)
+HMBC 4  7         ; 141.090 <- 7.328   ipso C <- meta H (copy 2)
+HMBC 10 6         ; 126.894 <- 7.328   ortho C <- meta H, pairing = equiv-pair 10/6
+HMBC 9  7         ; 126.894 <- 7.328   ortho C <- meta H, pairing = equiv-pair 9/7
+
+; --- HMBC batch 1 : Tier B (SNR 40-150) ------------------------------------
+HMBC 17 13        ; 76.558  <- 6.821
+HMBC 3  13        ; 151.966 <- 6.821
+HMBC 2  13        ; 153.994 <- 6.821
+HMBC 17 12        ; 76.558  <- 5.657
+HMBC 15 12        ; 104.649 <- 5.657
+HMBC 9  17        ; 126.894 <- 5.833  (ortho copy 1)
+HMBC 10 17        ; 126.894 <- 5.833  (ortho copy 2)
+HMBC 12 17        ; 120.013 <- 5.833
+HMBC 4  17        ; 141.090 <- 5.833
+HMBC 13 17        ; 119.021 <- 5.833
+HMBC 3  17        ; 151.966 <- 5.833
+HMBC 11 21        ; 123.192 <- 3.204
+HMBC 14 21        ; 110.408 <- 3.204
+HMBC 5  21        ; 130.682 <- 3.204
+HMBC 3  21        ; 151.966 <- 3.204
+HMBC 1  21        ; 158.541 <- 3.204
+HMBC 17 9         ; 76.558  <- 7.429  (ortho copy 1)
+HMBC 17 10        ; 76.558  <- 7.429  (ortho copy 2)
+HMBC 9  8         ; 126.894 <- 7.282  (ortho copy 1) para H -> ortho C
+HMBC 10 8         ; 126.894 <- 7.282  (ortho copy 2) para H -> ortho C
+HMBC 22 11        ; 17.668  <- 5.055  SNR 66, prenyl 3J
+HMBC 20 11        ; 25.760  <- 5.055  SNR 64, prenyl 3J
+
+; --- COSY : equivalence pairs (explicit 3 3 range -> ELIM-immune) ----------
+COSY 9  7  3 3    ; aromatic CH pair equivalence  ; equiv-pair
+COSY 10 6  3 3    ; aromatic CH pair equivalence  ; equiv-pair
+
+; --- COSY : genuine vicinal 3J from the COSY spectrum ----------------------
+COSY 13 12        ; 6.821 <-> 5.657  J 9.9  (cis olefin)
+COSY 17 12        ; 5.833 <-> 5.657  J 3.4
+COSY 11 21        ; 5.055 <-> 3.204  prenyl CH2-CH=
+; NOT encoded (4J/5J, would force wrong adjacency):
+;   6.830<->5.830 (4J W), 3.210<->1.570 (5J allylic),
+;   5.050<->1.630 and 5.050<->1.570 (4J allylic methyls)
+
+; --- BOND : oxygen placement (direct evidence only, see self-check [8]) -----
+BOND 18 23        ; H3C-O   methoxyl (dC 55.7 / dH 3.805)
+BOND 19 24        ; H3C-O   methoxyl (dC 55.6 / dH 3.819)
+BOND 17 25        ; HC-O    oxygenated methine dC 76.558
+BOND 25 3         ; O-Ar    oxygenated aromatic Cq dC 151.966
+
+; --- ring exclusion (MUST persist in every later iteration) ----------------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

@@ -1,0 +1,85 @@
+; Ailsa benchmark, dataset CASE130, C10H16
+; NMR data: nmrXiv study S1307 (https://nmrxiv.org/S1307); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_01); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 3 constitution(s); the published structure is among them.
+;
+;
+; ----------------------------------------------------------------------
+; CASE130  --  C10H16, DBE 3, PURE HYDROCARBON (no heteroatoms)
+; Iteration 1 : MULT + HSQC + HMBC batch 1 (High-confidence rows 1-9)
+;
+; FORMULA DECLARATION: LSD has no FORM command -- the molecular formula is
+; declared implicitly and exactly by the MULT block below:
+;   10 x MULT ... C ...  -> C10
+;   sum of MULT P4 (nH)  -> 0+0+1+2+1+2+2+2+3+3 = H16
+; => C10H16 exactly.  No ELEM command is written: ELEM only builds atom
+; lists for PROP constraints, and there are no heteroatoms to constrain.
+;
+; DBE 3 = 2 x C=C + exactly 1 carbocyclic ring.  No carbonyl possible.
+; sp2 atoms: 1, 2, 3, 4  -> count = 4 (EVEN, ok)
+; ----------------------------------------------------------------------
+;
+; --- atom definitions (index = decreasing 13C shift) ---
+MULT 1 C 2 0     ; 150.264  Cq  sp2  (olefinic quaternary)
+MULT 2 C 2 0     ; 133.739  Cq  sp2  (olefinic quaternary)
+MULT 3 C 2 1     ; 120.653  CH  sp2  (H 5.405)
+MULT 4 C 2 2     ; 108.359  CH2 sp2  (H 4.703, terminal =CH2)
+MULT 5 C 3 1     ;  41.095  CH  sp3  (H 2.093)
+MULT 6 C 3 2     ;  30.815  CH2 sp3  (H 2.057/1.922)  [unresolvable group member]
+MULT 7 C 3 2     ;  30.601  CH2 sp3  (H 2.057/1.922)  [unresolvable group member]
+MULT 8 C 3 2     ;  27.926  CH2 sp3  (H 1.802/1.470)
+MULT 9 C 3 3     ;  23.461  CH3 sp3  (H 1.657)
+MULT 10 C 3 3    ;  20.806  CH3 sp3  (H 1.732)
+;
+; --- HSQC : one-bond C-H (defines the proton indices used by HMBC) ---
+HSQC 3 3         ; 120.653 / 5.405
+HSQC 4 4         ; 108.359 / 4.703
+HSQC 5 5         ;  41.095 / 2.093
+HSQC 6 6         ;  30.815 / 2.057, 1.922
+HSQC 7 7         ;  30.601 / 2.057, 1.922
+HSQC 8 8         ;  27.926 / 1.802, 1.470
+HSQC 9 9         ;  23.461 / 1.657
+HSQC 10 10       ;  20.806 / 1.732
+;
+; --- HMBC batch 1 : High-confidence rows 1-9 only, no explicit bond range ---
+HMBC 1 10        ; C150.264 <- H1.729 (on C10)  100.00% ridge-SNR 32.5
+HMBC 4 10        ; C108.359 <- H1.729 (on C10)   89.29% ridge-SNR 29.1
+HMBC 5 10        ; C 41.095 <- H1.734 (on C10)   71.02% ridge-SNR 33.4
+HMBC 2 9         ; C133.739 <- H1.653 (on C9)    48.02% ridge-SNR 88.9
+HMBC 5 4         ; C 41.095 <- H4.700 (on C4)    44.46% ridge-SNR 64.2
+HMBC 3 9         ; C120.653 <- H1.653 (on C9)    42.27% ridge-SNR 78.3
+HMBC 10 4        ; C 20.806 <- H4.715 (on C4)    39.10% ridge-SNR 84.6
+HMBC (6 7) 9     ; C30.815|30.601 <- H1.651 (on C9)  27.09% ridge-SNR 46.3  [GROUPED]
+HMBC (6 7) 8     ; C30.815|30.601 <- H1.457 (on C8)   7.70% ridge-SNR 25.1  [GROUPED]
+;
+; --- ring exclusion (MUST persist in every iteration) ---
+DEFF F1 "ring3"  ; exclude 3-membered rings
+DEFF F2 "ring4"  ; exclude 4-membered rings
+FEXP "NOT F1 AND NOT F2"
+;
+; --- no ELIM on first run (elim_budget = 0) ---
+;
+; ======================================================================
+; DEFERRED -- NOT written in iteration 1, candidates for batch 2+
+;   Medium: 150.264<-4.708(C4) 6.51% | (6 7)<-1.802(C8) 6.15%
+;           133.739<-1.800(C8) 4.92% | 41.095<-1.487(C8) 4.70%
+;           133.739<-1.944((6 7)) 2.61% | (6 7)<-5.407(C3) 2.60%
+;           41.095<-1.988((6 7)) 2.32% | 120.653<-1.932((6 7)) 2.17%
+;           150.264<-2.130(C5) 2.00% | 27.926<-2.093(C5) 2.00%
+;           108.359<-2.093(C5) 1.79% | 41.095<-5.392(C3) 1.73%
+;           20.806<-2.093(C5) 1.67%
+;   Low:    133.739<-1.452(C8) 1.64% | 120.653<-2.049((6 7)) 1.50%
+;   NOTE: correlations whose SOURCE proton is 2.057/1.922 also belong to
+;   the unresolvable 6/7 group -- when added they constrain only the F1
+;   carbon; their proton index must be chosen with care (LSD has no
+;   grouped-proton HMBC syntax, only grouped-carbon).
+;
+; REJECTED as artifacts by nmr-chemist -- NEVER add in any iteration:
+;   1J residuals: 20.806<-1.577/1.888 | 108.359<-4.510/4.896
+;                 23.461<-1.501/1.814 | 27.926<-1.653 | 41.095<-1.934
+;                 (30.8|30.6)<-1.739/2.115/1.902
+;   F1 methyl bleed: 23.461<-4.715/1.890/1.575 | 20.806<-1.653
+;   t1 ridge: 27.926<-4.708 | (30.8|30.6)<-4.700
+; ======================================================================
+EXIT

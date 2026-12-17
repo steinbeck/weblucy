@@ -1,0 +1,81 @@
+; Ailsa benchmark, dataset CASE13, C12H12N2O3
+; NMR data: nmrXiv study S74 (https://nmrxiv.org/S74); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_09); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 38 constitution(s); the published structure is among them.
+;
+;
+; --- atom definitions (C1..C12 in decreasing 13C shift order, then N, O) ---
+MULT 1 C 2 0     ; 178.80 Cq  conjugated ring C=O
+MULT 2 C 2 0     ; 166.78 Cq  carboxyl-type C=O
+MULT 3 C 2 0     ; 164.96 Cq  sp2 C bearing CH3
+MULT 4 C 2 0     ; 148.83 Cq  ring-fusion quaternary
+MULT 5 C 2 1     ; 148.38 CH  8.893 s, 1J 177 Hz -> =CH-N
+MULT 6 C 2 1     ; 136.21 CH  8.654 d 8.2
+MULT 7 C 2 1     ; 122.46 CH  7.393 d 8.2
+MULT 8 C 2 0     ; 119.28 Cq
+MULT 9 C 2 0     ; 109.81 Cq
+MULT 10 C 3 2    ; 47.65 CH2  4.610 q 7.3, 1J 143 Hz -> N-CH2
+MULT 11 C 3 3    ; 25.52 CH3  2.734 s, 1J 128 Hz -> C-CH3
+MULT 12 C 3 3    ; 15.43 CH3  1.534 t 7.3
+MULT 13 N 2 0    ; sp2 nitrogen (C=N partner; makes sp2 count even)
+MULT 14 N 3 0    ; trisubstituted nitrogen (3 single bonds), bears C5 and C10
+MULT 15 O 2 0    ; carbonyl oxygen on C1
+MULT 16 O 2 0    ; carbonyl oxygen on C2
+MULT 17 O 3 1    ; hydroxyl-type O carrying the 14.59 ppm exchangeable H (placement OPEN)
+;
+; --- one-bond C-H (all HSQC before any HMBC) ---
+HSQC 5 5
+HSQC 6 6
+HSQC 7 7
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+;
+; --- COSY (2 experimental pairs, both 3-bond H-C-C-H) ---
+COSY 6 7         ; 8.654 <-> 7.393, ortho aromatic pair, J = 8.2 Hz
+COSY 10 12       ; 4.610 <-> 1.534, ethyl CH2-CH3, J = 7.3 Hz
+;
+; --- HMBC batch 1 (5 high-confidence correlations) ---
+HMBC 1 5         ; 8.893 -> 178.80  strongest correlation in the spectrum
+HMBC 4 5         ; 8.893 -> 148.83
+HMBC 2 5         ; 8.893 -> 166.78
+HMBC 10 5        ; 8.893 -> 47.65   3J through N14
+HMBC 5 10        ; 4.610 -> 148.38  reciprocal 3J through N14
+;
+; --- HMBC batch 2 (5 high-confidence correlations) ---
+HMBC 3 6         ; 8.654 -> 164.96
+HMBC 4 6         ; 8.654 -> 148.83
+HMBC 1 6         ; 8.654 -> 178.80
+HMBC 8 7         ; 7.393 -> 119.28
+HMBC 3 7         ; 7.393 -> 164.96
+;
+; --- HMBC batch 3 (5 high-confidence correlations) ---
+HMBC 3 11        ; 2.734 -> 164.96   2J CH3-C
+HMBC 7 11        ; 2.734 -> 122.46   3J
+HMBC 11 7        ; 7.393 -> 25.52    reciprocal 3J
+HMBC 12 10       ; 4.610 -> 15.43    2J ethyl
+HMBC 10 12       ; 1.534 -> 47.65    2J ethyl
+;
+; --- HMBC batch 4 (medium confidence, corroborated) ---
+HMBC 6 7         ; 7.393 -> 136.21   2J to ortho CH (also implied by COSY 6 7)
+;
+; --- heteroatom environment from measured 1J(CH) (direct evidence, no DB priors) ---
+LIST L1 13 14                ; the two nitrogens
+LIST L2 13 14 15 16 17       ; all heteroatoms
+PROP 5 1 L1 +    ; C 148.38 / H 8.893 : 1J = 177 Hz -> =CH-N, at least one N neighbour
+PROP 10 1 L1 +   ; C 47.65 / H 4.610 : 1J = 143 Hz and dC 47.65 -> N-CH2 (O-CH2 excluded)
+PROP 11 0 L2 -   ; C 25.52 / H 2.734 : 1J = 128 Hz -> C-CH3 (N-CH3 ~138, O-CH3 ~145 excluded)
+PROP 6 0 L1 -    ; C 136.21 / H 8.654 : 1J = 168 Hz -> NOT bonded to N (N-CH= is 170-185, cf. 177 Hz for C5)
+PROP 7 0 L1 -    ; C 122.46 / H 7.393 : 1J = 166 Hz -> NOT bonded to N (same 1J argument)
+;
+; --- easily deduced bonds (carbonyl exception only) ---
+BOND 1 15        ; C 178.80 = O
+BOND 2 16        ; C 166.78 = O
+;
+; --- ring exclusion (native filters) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

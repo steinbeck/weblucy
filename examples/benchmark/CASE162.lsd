@@ -1,0 +1,130 @@
+; Ailsa benchmark, dataset CASE162, C20H32O4
+; NMR data: nmrXiv study S297 (https://nmrxiv.org/S297); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; CASE162  C20H32O4  DBE 5 = 1 C=O + 1 C=C + 3 RINGS
+; Atom indices 1-20 follow analysis/peaks/13C_peaks.tsv (descending CDCl3 shift)
+; Atoms 21-24 = the four oxygens
+; H budget: 29 C-H + 3 O-H = 32   (exact)
+; sp2 atoms: 1, 2, 3, 21 = 4 (EVEN)
+; ---------------------------------------------------------------------------
+;
+; --- carbons ---
+MULT 1 C 2 0     ; 182.42 Cq  COOH carbonyl (sp2)
+MULT 2 C 2 1     ; 151.45 CH  vinyl -CH=      (sp2)
+MULT 3 C 2 2     ; 109.05 CH2 vinyl =CH2      (sp2)
+MULT 4 C 3 0     ; 74.48  Cq  tertiary C-OH
+MULT 5 C 3 1     ; 71.74  CH  secondary CH-OH
+MULT 6 C 3 1     ; 57.47  CH  methine (H 1.032 d, J=10.8)
+MULT 7 C 3 1     ; 52.02  CH  methine
+MULT 8 C 3 2     ; 51.08  CH2
+MULT 9 C 3 0     ; 48.34  Cq
+MULT 10 C 3 2    ; 48.24  CH2
+MULT 11 C 3 2    ; 41.71  CH2
+MULT 12 C 3 2    ; 38.91  CH2
+MULT 13 C 3 2    ; 38.12  CH2
+MULT 14 C 3 0    ; 37.00  Cq
+MULT 15 C 3 0    ; 36.64  Cq
+MULT 16 C 3 3    ; 24.16  CH3 (s)
+MULT 17 C 3 3    ; 18.42  CH3 (s)
+MULT 18 C 3 2    ; 17.98  CH2
+MULT 19 C 3 3    ; 17.73  CH3 (s)
+MULT 20 C 3 2    ; 17.38  CH2
+;
+; --- oxygens ---
+MULT 21 O 2 0    ; carbonyl O of the carboxylic acid (sp2)
+MULT 22 O 3 1    ; hydroxyl O of the carboxylic acid
+MULT 23 O 3 1    ; tertiary OH  (on C4, 74.48)
+MULT 24 O 3 1    ; secondary OH (on C5, 71.74)
+;
+; --- HSQC: one line per protonated carbon (ALL before any HMBC) ---
+HSQC 2 2
+HSQC 3 3
+HSQC 5 5
+HSQC 6 6
+HSQC 7 7
+HSQC 8 8
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+;
+; --- HMBC batch 1: the three methyl-singlet fans (tier A, reproduced in CDCl3 AND MeOD) ---
+; CH3 17 (18.42 s)
+HMBC (9 10) 17   ; ->48.34/48.24 F1-unresolvable group (rel 0.957)
+HMBC 1 17        ; ->182.42 COOH (rel 0.867)
+HMBC 7 17        ; ->52.02  CH   (rel 0.595)
+HMBC 12 17       ; ->38.91  CH2  (rel 0.728)
+; CH3 19 (17.73 s)
+HMBC 14 19       ; ->37.00  Cq   (rel 0.868)
+HMBC 6 19        ; ->57.47  CH   (rel 0.723)
+HMBC 7 19        ; ->52.02  CH   (rel 0.588)
+HMBC 11 19       ; ->41.71  CH2  (rel 0.697)
+; CH3 16 (24.16 s)
+HMBC 15 16       ; ->36.64  Cq   (rel 1.000)
+HMBC 2 16        ; ->151.45 vinyl CH (rel 0.947)
+HMBC 8 16        ; ->51.08  CH2  (rel 0.735)
+HMBC 13 16       ; ->38.12  CH2  (rel 0.748)
+;
+; --- HMBC added in run_g ---
+HMBC 15 8        ; H1.245(C8)->36.64 C15  rel 0.163 A x2
+HMBC 2 8         ; H1.245(C8)->151.45 C2  rel 0.133 A x2
+HMBC 16 8        ; H1.245(C8)->24.16 C16  rel 0.124 A x2
+HMBC (9 10) 8    ; H1.245(C8)->48.24 C10  rel 0.061 A x2 (F1 group 48.24/48.34)
+HMBC 15 3        ; H4.86/4.805(C3)->36.64 C15  rel 0.116/0.111 A x2
+HMBC (9 10) 12   ; H1.774(C12)->48.34 C9   rel 0.194 A x2 (F1 group) 2J
+HMBC 17 12       ; H1.774(C12)->18.42 C17  rel 0.136 A OVL - 3J via C9
+HMBC 1 12        ; H1.774(C12)->182.42 C1  rel 0.058 A x2 - 3J via C9
+HMBC 15 2        ; H5.695(C2)->36.64 C15   rel 0.053 A x2 - 2J
+HMBC 14 6        ; H1.032(C6)->37.00 C14   rel 0.051 A x2 - 2J
+HMBC (19 18) 6   ; H1.032(C6)->17.73 C19   rel 0.055 A x2 (F1 group 17.73/17.98)
+HMBC 13 8        ; H1.443(C8)->38.12 C13   rel 0.057 A
+HMBC 4 8         ; H1.245+1.443(C8)->74.48 C4  rel 0.047/0.049 B x2 (both C8 protons)
+HMBC 16 2        ; H5.695(C2)->24.16 C16   rel 0.046 B x2
+HMBC 8 2         ; H5.695(C2)->51.08 C8    rel 0.046 B x2
+HMBC 13 2        ; H5.695(C2)->38.12 C13   rel 0.043 B x2
+HMBC 7 10        ; H1.937(C10)->52.02 C7   rel 0.049 B x2
+HMBC 4 10        ; H1.937(C10)->74.48 C4   rel 0.039 B x2
+HMBC 6 10        ; H1.937(C10)->57.47 C6   rel 0.035 B x2
+HMBC (9 10) 5    ; H4.074(C5)->48.34 C9    rel 0.027 B x2 (F1 group)
+HMBC 14 5        ; H4.074(C5)->37.00 C14   rel 0.018 B x2
+HMBC 4 5         ; H4.074(C5)->74.48 C4    rel 0.018 B x2
+HMBC 14 11       ; H0.984(C11)->37.00 C14  rel 0.028 B x2 - 2J
+HMBC 11 6        ; H1.032(C6)->41.71 C11   rel 0.025 B x2 - 3J via C14
+HMBC 13 6        ; H1.032(C6)->38.12 C13   rel 0.018 B x2
+HMBC 4 20        ; H1.512+1.797(C20)->74.48 C4  rel 0.045/0.018 B x2 (BOTH C20 protons)
+HMBC 12 18       ; H1.750(C18)->38.91 C12  rel 0.018 B OVL x2
+;
+; --- heteroatom placement ---
+; Rigorous formula argument (NOT a statistical detection value):
+;   4 O total; H budget needs EXACTLY 3 exchangeable H (32 - 29 C-H).
+;   => 3 O-H + 1 C=O. No ether / ester / lactone is arithmetically possible.
+BOND 1 21        ; C=O of the carboxylic acid
+BOND 1 22        ; C-OH of the carboxylic acid
+BOND 4 23        ; tertiary hydroxyl on C4
+BOND 5 24        ; secondary hydroxyl on C5
+;
+; --- carbon skeleton bonds from unambiguous 2D evidence ---
+BOND 2 3         ; vinyl C=C: COSY 3J 17.4/10.8 Hz + mutual 2J HMBC; only remaining sp2 pair
+BOND 5 10        ; COSY vic: H5 4.075 <-> C10-Ha 1.947, SNR 11566 (sole unambiguous peak)
+; BOND 6 11      ; REMOVED it 02 - unique source of unsatisfiability; gem-lobe artefact / 4J W (see inventory)
+; methyl-singlet attachment: a CH3 singlet must sit on a quaternary carbon; the Cq is unique
+BOND 17 9        ; CH3 18.42 on Cq 48.34 (C10 is a CH2 -> excluded by valence; C1 excluded by its own 3J fan)
+BOND 19 14       ; CH3 17.73 on Cq 37.00 (only Cq in the fan)
+BOND 16 15       ; CH3 24.16 on Cq 36.64 (only Cq in the fan)
+;
+; --- ring exclusion (MUST persist in every iteration) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

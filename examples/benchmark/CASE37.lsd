@@ -1,0 +1,39 @@
+; Ailsa benchmark, dataset CASE37, C10H20O
+; NMR data: nmrXiv study S80 (https://nmrxiv.org/S80); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_01_relaxed/out_runG_deffBEFORE); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 5 constitution(s); the published structure is among them.
+;
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+MULT 1  C 3 1
+MULT 2  C 3 1
+MULT 3  C 3 2
+MULT 4  C 3 2
+MULT 5  C 3 1
+MULT 6  C 3 1
+MULT 7  C 3 2
+MULT 8  C 3 3
+MULT 9  C 3 3
+MULT 10 C 3 3
+MULT 11 O 3 1
+HSQC 1  1
+HSQC 2  2
+HSQC 3  3
+HSQC 4  4
+HSQC 5  5
+HSQC 6  6
+HSQC 7  7
+HSQC 8  8
+HSQC 9  9
+HSQC 10 10
+HSQC 11 11
+HMBC 1  11
+HMBC 2  11
+HMBC 3  11
+HMBC 6  10
+HMBC 2  10
+HMBC 9  10
+BOND 1 11
+EXIT

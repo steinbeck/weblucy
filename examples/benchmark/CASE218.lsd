@@ -1,0 +1,57 @@
+; Ailsa benchmark, dataset CASE218, C8H10N4O2
+; NMR data: nmrXiv study S662 (https://nmrxiv.org/S662); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_01); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 29 constitution(s); the published structure is among them.
+;
+;
+; CASE218  C8H10N4O2  MW 194.19  DBE 6
+; Atom map (index -> 13C shift / multiplicity):
+;   1 = 155.183 Cq sp2      2 = 151.506 Cq sp2     3 = 148.509 Cq sp2
+;   4 = 141.402 CH  sp2 (H 7.434)                  5 = 107.371 Cq sp2
+;   6 =  33.443 CH3 (H 3.874)   7 = 29.572 CH3 (H 3.426)   8 = 27.745 CH3 (H 3.244)
+;   9,10,11 = N (trivalent, 0H)   12 = N (sp2, 0H)   13,14 = O (sp2, carbonyl-type, 0H)
+;
+; sp2 parity: C1,C2,C3,C4,C5 (5) + N12 (1) + O13,O14 (2) = 8  -> EVEN
+; H budget: 3xCH3 (9H) + 1xCH (1H) = 10 H on carbon = formula H10 -> no NH/OH
+; DBE 6 = 2 C=O + 1 C=C + 1 C=N + 2 rings
+
+; --- Atom definitions (MULT) ---
+MULT 1 C 2 0    ; 155.183 quaternary sp2
+MULT 2 C 2 0    ; 151.506 quaternary sp2
+MULT 3 C 2 0    ; 148.509 quaternary sp2
+MULT 4 C 2 1    ; 141.402 CH sp2, H 7.434
+MULT 5 C 2 0    ; 107.371 quaternary sp2 (shielded, enamine/ring-fusion type)
+MULT 6 C 3 3    ;  33.443 CH3, H 3.874
+MULT 7 C 3 3    ;  29.572 CH3, H 3.426
+MULT 8 C 3 3    ;  27.745 CH3, H 3.244
+MULT 9 N 3 0    ; nitrogen, trivalent, no H (1H integral 8-16 ppm = -0.03 H -> no NH)
+MULT 10 N 3 0   ; nitrogen, trivalent, no H
+MULT 11 N 3 0   ; nitrogen, trivalent, no H
+MULT 12 N 2 0   ; nitrogen, sp2 (=N-), no H  ; forced by sp2 parity (5 sp2 C + 2 sp2 O = 7, odd)
+MULT 13 O 2 0   ; oxygen, sp2 (carbonyl-type; no sp3 C-O in 50-90 ppm, no OH)
+MULT 14 O 2 0   ; oxygen, sp2 (carbonyl-type)
+
+; --- One-bond correlations (HSQC) — MUST precede all HMBC ---
+HSQC 4 4        ; C 141.402 / H 7.434
+HSQC 6 6        ; C  33.443 / H 3.874
+HSQC 7 7        ; C  29.572 / H 3.426
+HSQC 8 8        ; C  27.745 / H 3.244
+
+; --- Long-range correlations (HMBC), batch 1 = all 9 curated peaks ---
+HMBC 4 6        ; C 141.402 <- H 3.874   rel 1.000 High
+HMBC 2 8        ; C 151.506 <- H 3.244   rel 0.583 High
+HMBC 2 7        ; C 151.506 <- H 3.426   rel 0.574 High
+HMBC 1 8        ; C 155.183 <- H 3.244   rel 0.486 High
+HMBC 5 6        ; C 107.371 <- H 3.874   rel 0.461 High
+HMBC 3 7        ; C 148.509 <- H 3.426   rel 0.422 High
+HMBC 5 4        ; C 107.371 <- H 7.434   rel 0.193 High
+HMBC 3 4        ; C 148.509 <- H 7.434   rel 0.071 Medium
+HMBC 6 4        ; C  33.443 <- H 7.434   rel 0.029 Med-Low (reciprocal of HMBC 4 6)
+
+; --- Ring exclusion filters ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

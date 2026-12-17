@@ -1,0 +1,126 @@
+; Ailsa benchmark, dataset CASE251, C12H16O3
+; NMR data: nmrXiv study S53 (https://nmrxiv.org/S53); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_03); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 8 constitution(s); the published structure is among them.
+;
+; CASE251  --  C12H16O3  (DBE 5)  --  iteration 03, HMBC batch 3 (symmetrisation lever)
+; BLIND run: constraints derived exclusively from the NMR data + molecular formula.
+; Carried forward VERBATIM from iteration_02/compound.lsd (read, not reconstructed).
+; Iteration 01 result: 404 solutions.  Iteration 02 result: 17 solutions (-95.8%).
+;
+;
+; ---------------------------------------------------------------------------
+; ATOM DEFINITIONS  (12 C + 3 O; 3 carbons are 2-fold-equivalence duplicates)
+; ---------------------------------------------------------------------------
+MULT 1 C 2 0     ; 166.08  Cq  sp2  ester C=O      (absent DEPT+HSQC, 160-220 ppm)
+MULT 2 C 2 0     ; 150.80  Cq  sp2  aromatic ipso  (CARBON-substituted, NOT O -- Pitfall 6 resolved)
+MULT 3 C 2 0     ; 130.16  Cq  sp2  aromatic ipso  (bears the ester)
+MULT 4 C 2 1     ; 129.94  CH  sp2  aromatic       (equivalence copy 1/2)
+MULT 5 C 2 1     ; 129.94  CH  sp2  aromatic       (equivalence copy 2/2)
+MULT 6 C 2 1     ; 125.31  CH  sp2  aromatic       (equivalence copy 1/2)
+MULT 7 C 2 1     ; 125.31  CH  sp2  aromatic       (equivalence copy 2/2)
+MULT 8 C 3 1     ; 70.18   CH  sp3  O-bearing methine (H 4.955 qd 6.4/3.5)
+MULT 9 C 3 1     ; 68.46   CH  sp3  O-bearing methine (H 5.246 SEPTET 6.3)
+MULT 10 C 3 3    ; 25.50   CH3 sp3  (H 1.500 3H d 6.5)
+MULT 11 C 3 3    ; 22.10   CH3 sp3  (H 1.364 6H d 6.2, equivalence copy 1/2)
+MULT 12 C 3 3    ; 22.10   CH3 sp3  (H 1.364 6H d 6.2, equivalence copy 2/2)
+MULT 13 O 2 0    ; carbonyl O, sp2 -- makes the sp2 total EVEN (8)
+MULT 14 O 3 0    ; sp3 O, 0H -- forced by H-budget closure; placement left OPEN for LSD
+MULT 15 O 3 1    ; sp3 O, 1H -- the hydroxyl (exchangeable H 1.893, absent from HSQC)
+;
+; H budget: 1+1+1+1 (C4-C7) + 1+1 (C8,C9) + 3+3+3 (C10-C12) + 1 (O15-H) = 16 = H16  EXACT
+; sp2 atoms: 1 2 3 4 5 6 7 (C) + 13 (O) = 8  -> EVEN  OK
+; DBE: 4 x C=C/C=O double bonds + 1 ring = 5 = DBE(C12H16O3)  -> exactly ONE ring allowed
+;
+; ---------------------------------------------------------------------------
+; DIRECT C-H CORRELATIONS (HSQC)  -- MUST precede every HMBC line
+; ---------------------------------------------------------------------------
+HSQC 4 4         ; 129.94 / 8.015
+HSQC 5 5         ; 129.94 / 8.015  (equivalence copy)
+HSQC 6 6         ; 125.31 / 7.434
+HSQC 7 7         ; 125.31 / 7.434  (equivalence copy)
+HSQC 8 8         ; 70.18  / 4.955
+HSQC 9 9         ; 68.46  / 5.246
+HSQC 10 10       ; 25.50  / 1.500
+HSQC 11 11       ; 22.10  / 1.364
+HSQC 12 12       ; 22.10  / 1.364  (equivalence copy)
+HSQC 15 15       ; OH / 1.893 -- information-free heteroatom-H declaration, REQUIRED before
+                 ; 'HMBC 8 15' and 'HMBC 2 15' below; omitting it aborts (exit 255, error 250)
+;
+; ---------------------------------------------------------------------------
+; LONG-RANGE C-H CORRELATIONS (HMBC)
+; BATCH 1 (iteration 01, carried forward verbatim) -- 5 correlations, all HIGH conf
+; No explicit bond ranges (ELIM-eligible by design; ELIM budget currently 0)
+; ---------------------------------------------------------------------------
+HMBC 8 10        ; 70.18  <- H 1.500  2J  SNR 188   CH3(C8/25.50) -> carbinol C
+HMBC 2 10        ; 150.80 <- H 1.500  3J  SNR 153   puts the CH(OH)CH3 arm ON the ring
+HMBC (3 4 5) 6   ; 130.16 <- H 7.434  3J  SNR 73.5  GROUPED: {129.94,130.16} unresolvable
+                 ; at HMBC f1 (step 0.244 ppm) -> parenthesised list is mandatory
+HMBC 2 4         ; 150.80 <- H 8.015  3J  SNR 60.7  ring topology (para relationship)
+HMBC 1 4         ; 166.08 <- H 8.015  3J  SNR 20.5  attaches the ester C=O to the ring
+; ---------------------------------------------------------------------------
+; BATCH 2 (iteration 02, carried forward verbatim) -- 5 correlations
+; ---------------------------------------------------------------------------
+HMBC 8 6         ; 70.18  <- H 7.434  3J  SNR 17.7  fixes the carbinol ON the ring
+HMBC 8 15        ; 70.18  <- H 1.893  2J  SNR 9.1   PLACES THE OH on C8
+HMBC 2 6         ; 150.80 <- H 7.434  2J  SNR 8.3   (f1 obs 152.10) ring topology
+HMBC 2 15        ; 150.80 <- H 1.893  3J  SNR 6.9   OH -> C2 via C8, reinforces the arm
+HMBC (6 7) 4     ; 125.31 <- H 8.015      SNR 5.6   weak but REAL cross-ring; GROUPED
+                 ; because atoms 6,7 are exactly isochronous (one 2C signal, never
+                 ; separable at any f1 resolution). Satisfied at 2J by the ortho partner.
+; ---------------------------------------------------------------------------
+; BATCH 3 (iteration 03, NEW) -- symmetrisation lever, DA pre-approved.
+; These are NOT new experimental peaks: each is the symmetry image of a batch-1 line
+; projected onto the SECOND member of an isochronous CH pair. The equivalence itself
+; is measured (13C intensity 2.4x/2.3x/2.0x + AA'BB' 4H pattern), so the twin
+; correlation is as real as its partner. All are genuine 2J/3J under the para topology.
+; ---------------------------------------------------------------------------
+HMBC 2 5         ; twin of 'HMBC 2 4' : 150.80 <- H 8.015 on the other 129.94 CH  (3J)
+HMBC 1 5         ; twin of 'HMBC 1 4' : 166.08 <- H 8.015 on the other 129.94 CH  (3J)
+HMBC (3 4 5) 7   ; twin of 'HMBC (3 4 5) 6' : H 7.434 on the other 125.31 CH (2J to a
+                 ; 129.94 partner). GROUPED for the same f1-unresolvability reason.
+;
+; ---------------------------------------------------------------------------
+; H-H CORRELATIONS (COSY)
+; ---------------------------------------------------------------------------
+COSY 4 7 3 3     ; aromatic CH pair equivalence  ; equiv-pair
+COSY 5 6 3 3     ; aromatic CH pair equivalence  ; equiv-pair
+COSY 8 10        ; 4.955 <-> 1.500  high  carbinol methine <-> its 3H CH3 (real 3J)
+COSY 9 11        ; 5.246 <-> 1.364  high  iPr methine <-> the 6H (CH3)2 (real 3J)
+COSY 8 15        ; 4.955 <-> 1.893  med   carbinol methine <-> OH. J=3.5 appears on BOTH
+                 ; partners (H8 qd 6.4/3.5, OH d 3.5) -> mutually confirming; forces the
+                 ; C8-O15 bond at exactly 3 bonds. Plain (no range) = ELIM-eligible.
+;
+; NOT encoded: 1.510 <-> 1.366 (low conf, >=5 bonds, methyl-diagonal tail) = ARTIFACT.
+; The observed 8.015 <-> 7.434 ortho ring coupling IS the two equiv-pair lines above
+; (its two symmetry-related instances); no extra COSY 4 6 is written.
+;
+; ---------------------------------------------------------------------------
+; REQUIRED BONDS (direct, convergent evidence only)
+; ---------------------------------------------------------------------------
+BOND 1 13        ; C=O. Convergent: Cq (absent DEPT AND HSQC) + 166.08 in 160-220 + O in
+                 ; formula + unambiguous aryl-ester context. Also fixes sp2 parity.
+BOND 9 11        ; gem-dimethyl on C9: native equivalence encoding (no SYME)
+BOND 9 12        ; evidence: H 5.246 is a SEPTET (6 equivalent vicinal H) + 6H doublet at
+                 ; 1.364 with 2.0-2.1x intensity (2C) + HMBC 68.46<-1.364 2J SNR 419
+                 ; + COSY 5.246<->1.364. Carbon-carbon only -- no heteroatom BOND asserted.
+;
+; NO PROP / LIST / ELEM heteroatom constraint is emitted:
+;   - lucy detect hybridisation AND lucy detect neighbours both returned has_data:false,
+;     so NO statistical prior exists (FIX-10 / G-PROP-EVIDENCE compliant).
+;   - C2 (150.80) is explicitly NOT oxygen-substituted (HMBC 2<-H1.500 3J, HMBC 8<-H7.434 3J).
+;   - The C9-O-C1 ester linkage is NOT HMBC-proven (H 5.246 has zero long-range peaks),
+;     so O14 placement is left entirely OPEN for LSD to explore (DA ruling 4).
+;
+; ---------------------------------------------------------------------------
+; RING EXCLUSION -- DBE closes at 5 (1 aromatic ring + 1 C=O), so exactly ONE ring
+; exists; forbid it from being a 3- or 4-membered ring. No 45-55 ppm carbon present,
+; so the epoxide exception does NOT apply -> keep ring3 excluded.
+; MUST persist verbatim in every later iteration.
+; ---------------------------------------------------------------------------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

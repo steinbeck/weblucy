@@ -1,0 +1,157 @@
+; Ailsa benchmark, dataset CASE140, C21H20O6
+; NMR data: nmrXiv study S1324 (https://nmrxiv.org/S1324); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_01); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 8 constitution(s); the published structure is among them.
+;
+;
+; ------------------------------------------------------------------
+; CASE140  C21H20O6  DBE 12   (DMSO-d6)
+; EXACT two-fold symmetry: 21 C observed as 11 signals = 10 x 2C + 1 x 1C.
+; Atom map:
+;   1-10  = symmetry copy A   11-20 = symmetry copy B (identical shift set)
+;   21    = the unique 1C centre (100.79 / H 6.05 s)
+;   22-27 = the six oxygens
+; ------------------------------------------------------------------
+
+; ---- execution control ----
+MAXT 1800        ; graceful stop after 1800 s: LSD still writes compound.sol.
+                 ; Invoke with --timeout 2400 so the subprocess is NEVER killed first.
+
+; ---- MULT : atom definitions (27 heavy atoms = 21 C + 6 O) ----
+; copy A
+MULT 1  C 2 0    ; 183.18  Cq  sp2  (C=O / enolic C-OH)
+MULT 2  C 2 0    ; 149.33  Cq  sp2  (aromatic C-O)
+MULT 3  C 2 0    ; 147.96  Cq  sp2  (aromatic C-OCH3)
+MULT 4  C 2 1    ; 140.68  CH  sp2  (H 7.525 d 15.8, olefinic)
+MULT 5  C 2 0    ; 126.31  Cq  sp2  (aromatic ipso)
+MULT 6  C 2 1    ; 123.09  CH  sp2  (H 7.134 dd 7.9/2)
+MULT 7  C 2 1    ; 121.07  CH  sp2  (H 6.740 d 15.8, olefinic)
+MULT 8  C 2 1    ; 115.68  CH  sp2  (H 6.810 d 7.9)
+MULT 9  C 2 1    ; 111.33  CH  sp2  (H 7.305 d ~2)
+MULT 10 C 3 3    ;  55.67  CH3 sp3  (H 3.829 s, OCH3)
+; copy B  (identical shift set, atom index = copy A index + 10)
+MULT 11 C 2 0    ; 183.18  Cq  sp2
+MULT 12 C 2 0    ; 149.33  Cq  sp2
+MULT 13 C 2 0    ; 147.96  Cq  sp2
+MULT 14 C 2 1    ; 140.68  CH  sp2
+MULT 15 C 2 0    ; 126.31  Cq  sp2
+MULT 16 C 2 1    ; 123.09  CH  sp2
+MULT 17 C 2 1    ; 121.07  CH  sp2
+MULT 18 C 2 1    ; 115.68  CH  sp2
+MULT 19 C 2 1    ; 111.33  CH  sp2
+MULT 20 C 3 3    ;  55.67  CH3 sp3
+; unique 1C centre
+MULT 21 C 2 1    ; 100.79  CH  sp2  (H 6.052 s; half-intensity 13C line, 1C)
+; oxygens (6)
+MULT 22 O 3 0    ; methoxy ether O, copy A
+MULT 23 O 3 0    ; methoxy ether O, copy B
+MULT 24 O 3 1    ; hydroxyl O (exchangeable H) - attachment left OPEN
+MULT 25 O 3 1    ; hydroxyl O (exchangeable H) - attachment left OPEN
+MULT 26 O 2 0    ; sp2 O  (the carbonyl half of the 183.18 pair)
+MULT 27 O 3 1    ; sp3 hydroxyl O (the enol half of the 183.18 pair)
+
+; ---- HSQC : one-bond C-H (13 protonated carbons; ALL HSQC before ANY HMBC) ----
+HSQC 4  4        ; C 140.68 / H 7.525   (copy A)
+HSQC 6  6        ; C 123.09 / H 7.134
+HSQC 7  7        ; C 121.07 / H 6.740
+HSQC 8  8        ; C 115.68 / H 6.810
+HSQC 9  9        ; C 111.33 / H 7.305
+HSQC 10 10       ; C  55.67 / H 3.829  (OCH3)
+HSQC 14 14       ; C 140.68 / H 7.525   (copy B)
+HSQC 16 16       ; C 123.09 / H 7.134
+HSQC 17 17       ; C 121.07 / H 6.740
+HSQC 18 18       ; C 115.68 / H 6.810
+HSQC 19 19       ; C 111.33 / H 7.305
+HSQC 20 20       ; C  55.67 / H 3.829  (OCH3)
+HSQC 21 21       ; C 100.79 / H 6.052  (unique centre)
+
+; ---- HMBC batch 1 (EXPANDED per coordinator advisory 1) ----
+; ranks 1-16 = the FULL HIGH-confidence set; ranks 17-19 = MEDIUM, included (see README S6).
+; rank 20 (H6.81->C111.33, para 4J) PERMANENTLY EXCLUDED. rank 21 DEFERRED.
+; Every correlation is written once per symmetry copy.
+
+; rank 1   H 3.83 -> C 147.96   SNR 4419   3J OCH3 across the ether O
+HMBC 3  10
+HMBC 13 20
+; rank 2   H 7.31 -> C 149.33   SNR 1307   3J ArH -> ring C-O
+HMBC 2  9
+HMBC 12 19
+; rank 3   H 6.81 -> C 147.96   SNR 1266   3J ArH -> ring C-OMe
+HMBC 3  8
+HMBC 13 18
+; rank 4   H 6.81 -> C 126.31   SNR 1238   3J ArH -> ring ipso Cq
+HMBC 5  8
+HMBC 15 18
+; rank 5   H 6.05 -> C 183.18   SNR 1202   2J centre CH -> BOTH 183.18 carbons
+HMBC 1  21
+HMBC 11 21
+; rank 6   H 7.31 -> C 123.09   SNR 1065   3J ArH -> ring CH
+HMBC 6  9
+HMBC 16 19
+; rank 7   H 7.14 -> C 149.33   SNR  903   3J ArH -> ring C-O
+HMBC 2  6
+HMBC 12 16
+; rank 8   H 7.14 -> C 111.33   SNR  766   3J ArH -> ring CH
+HMBC 9  6
+HMBC 19 16
+; rank 9   H 6.74 -> C 183.18   SNR  753   2J =CH-C(=O), own copy
+HMBC 1  7
+HMBC 11 17
+; rank 10  H 6.74 -> C 126.31   SNR  749   3J =CH -> ring ipso Cq
+HMBC 5  7
+HMBC 15 17
+; rank 11  H 7.31 -> C 140.68   SNR  746   3J ArH -> exocyclic =CH
+HMBC 4  9
+HMBC 14 19
+; rank 12  H 7.54 -> C 183.18   SNR  733   3J Ar-CH= -> C=O, own copy
+HMBC 1  4
+HMBC 11 14
+; rank 13  H 7.54 -> C 111.33   SNR  585   3J Ar-CH= -> ortho ring CH
+HMBC 9  4
+HMBC 19 14
+; rank 14  H 7.54 -> C 123.09   SNR  584   3J Ar-CH= -> other ortho ring CH
+HMBC 6  4
+HMBC 16 14
+; rank 15  H 7.14 -> C 140.68   SNR  524   3J ArH -> exocyclic =CH
+HMBC 4  6
+HMBC 14 16
+; rank 16  H 6.05 -> C 121.07   SNR  379   3J centre CH -> BOTH alpha alkene CH
+HMBC 7  21
+HMBC 17 21
+; rank 17  H 6.74 -> C 100.79   SNR  181   MEDIUM  3J alpha alkene CH -> centre (reciprocal of rank 16)
+HMBC 21 7
+HMBC 21 17
+; rank 18  H 7.31 -> C 126.31   SNR  165   MEDIUM  2J ArH -> ring ipso Cq
+HMBC 5  9
+HMBC 15 19
+; rank 19  H 7.54 -> C 126.31   SNR  153   MEDIUM  2J Ar-CH= -> ring ipso Cq
+HMBC 5  4
+HMBC 15 14
+
+; ---- COSY : 3 curated couplings, each applied to BOTH copies ----
+COSY 4  7        ; H 7.53 <-> 6.74, J = 15.8 Hz, trans CH=CH   (3 bonds, default)
+COSY 14 17
+COSY 6  8        ; H 7.14 <-> 6.82, J = 7.9 Hz, ortho aromatic (3 bonds, default)
+COSY 16 18
+COSY 9  6  4 4   ; H 7.31 <-> 7.14, J ~ 2 Hz, META aromatic -> 4-bond H-H path
+COSY 19 16 4 4
+
+; ---- BOND : directly evidenced connectivity only ----
+BOND 10 22       ; OCH3 C-55.67 to its ether O (CH3 at 55.7 in a C/H/O-only formula = O-CH3)
+BOND 22 3        ; that ether O to C-147.96  (rank-1 HMBC H3.83->C147.96, SNR 4419: H-C-O-C 3J)
+BOND 20 23       ; same, copy B
+BOND 23 13       ; same, copy B
+
+; ---- LIST / PROP ----
+ELEM L1 O        ; L1 = all six oxygens
+LIST L2 1 11     ; L2 = the two 183.18 ppm quaternaries
+PROP L2 1 L1 +   ; each 183.18 Cq bears >= 1 oxygen neighbour (WHICH O is left free)
+PROP L1 0 L1 -   ; no O-O bond (hhb: 389 refs, no hetero-hetero pair above 1%)
+
+; ---- ring exclusion (native filter files, copied into this dir by lucy lsd run) ----
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

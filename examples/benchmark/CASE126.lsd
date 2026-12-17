@@ -1,0 +1,71 @@
+; Ailsa benchmark, dataset CASE126, C10H18O
+; NMR data: nmrXiv study S1284 (https://nmrxiv.org/S1284); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_01); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 3 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; C10H18O, DBE 2, both DBE consumed by RINGS -> saturated bicyclic.
+; No carbon > 79 ppm, no 1H > 2.07 ppm: no C=O, no C=C, no aromatic.
+; Mirror-plane symmetry: 3 equivalent 2C sets encoded as duplicated atoms.
+;   atom 1  = C 73.639  Cq, O-bearing      (on mirror plane)
+;   atom 2  = C 69.796  Cq, O-bearing      (on mirror plane)
+;   atom 3  = C 32.908  CH   H 1.407       (on mirror plane)
+;   atoms 4,5   = C 28.888 CH3 x2  H 1.246 (6H s)   equivalent pair
+;   atom 6  = C 27.585  CH3  H 1.053 (3H s)         (on mirror plane)
+;   atoms 7,8   = C 31.487 CH2 x2  H 1.503/1.666    equivalent pair (diastereotopic)
+;   atoms 9,10  = C 22.814 CH2 x2  H 1.493/2.018    equivalent pair (diastereotopic)
+;   atom 11 = O  sp3, 0H, ether bridge              (on mirror plane)
+; H budget: 1(CH) + 3+3(CH3 x2) + 3(CH3) + 2+2(CH2 x2) + 2+2(CH2 x2) = 18  OK
+; sp2 count: 0  (EVEN)  OK
+; ---------------------------------------------------------------------------
+
+; Atom definitions
+MULT 1 C 3 0    ; 73.639 Cq sp3, oxygenated, fully substituted
+MULT 2 C 3 0    ; 69.796 Cq sp3, oxygenated, fully substituted
+MULT 3 C 3 1    ; 32.908 CH  sp3
+MULT 4 C 3 3    ; 28.888 CH3 sp3  (gem-dimethyl partner A)
+MULT 5 C 3 3    ; 28.888 CH3 sp3  (gem-dimethyl partner B, symmetry image of 4)
+MULT 6 C 3 3    ; 27.585 CH3 sp3  (lone methyl, on mirror plane)
+MULT 7 C 3 2    ; 31.487 CH2 sp3  (partner A)
+MULT 8 C 3 2    ; 31.487 CH2 sp3  (partner B, symmetry image of 7)
+MULT 9 C 3 2    ; 22.814 CH2 sp3  (partner A)
+MULT 10 C 3 2   ; 22.814 CH2 sp3  (partner B, symmetry image of 9)
+MULT 11 O 3 0   ; single oxygen, sp3, no attached H (no exchangeable H observed)
+
+; Direct C-H correlations (HSQC)
+HSQC 3 3
+HSQC 4 4
+HSQC 5 5
+HSQC 6 6
+HSQC 7 7
+HSQC 8 8
+HSQC 9 9
+HSQC 10 10
+
+; Long-range C-H correlations (HMBC) -- batch 1, Tier-1 only
+HMBC 1 4        ; H1.246 -> C73.639  2J   (rel 1.000, 43x column noise)
+HMBC 1 5        ; symmetry image of HMBC 1 4
+HMBC 3 4        ; H1.246 -> C32.908  3J   (rel 0.839, 36x column noise)
+HMBC 3 5        ; symmetry image of HMBC 3 4
+HMBC 2 6        ; H1.053 -> C69.796  2J   (rel 0.537, 39x column noise)
+HMBC 7 6        ; H1.053 -> C31.487  3J   (rel 0.844, 61x column noise)
+HMBC 8 6        ; symmetry image of HMBC 7 6
+; NOT entered: H1.246 -> C28.888 (mutual CH3/CH3) -- positionally degenerate
+;              with residual 1J leakage; supporting evidence only.
+
+; H-H correlations (COSY)
+COSY 9 7 3 3    ; VICINAL H2.018<->H1.666 -> CH2(22.814)-CH2(31.487) directly bonded
+COSY 10 8 3 3   ; symmetry image of COSY 9 7
+
+; Required bonds (derived from spectroscopic data)
+BOND 1 11       ; C73.639-O : Cq at O-bearing shift, no exchangeable H
+BOND 2 11       ; C69.796-O : Cq at O-bearing shift; only 1 O in formula -> O bridges both
+
+; Ring exclusion filters
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

@@ -1,0 +1,549 @@
+; Ailsa benchmark, dataset CASE261, C19H26O3
+; NMR data: nmrXiv study S869 (https://nmrxiv.org/S869); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_03_hside12); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 4 constitution(s); the published structure is among them.
+;
+; LSD input file: CASE261 -- ITERATION 3, BRANCH hside12
+;
+; ===========================================================================
+; ITERATION 3 -- ASSUMPTION RE-EXAMINATION (coordinator Pattern-5 intervention)
+; ===========================================================================
+; Everything below this block is CARRIED FORWARD from analysis/iteration_02/
+; compound.lsd, READ FROM DISK (never reconstructed). Exactly TWO classes of
+; change are made, both listed here and both justified from analysis/hmbc.csv:
+;
+; R-1  WIDENED (not deleted): `HMBC (17 18) 6`  ->  `HMBC (16 17 18 19) 6`.
+;      HOW IT WAS FOUND (mechanically, not by argument): the solution-analyst's
+;      flagged 6-6-6-5 tetracycle CC12CCC3C(CCC4=CC(=O)CC(O)C34C)C1CCC2=O was
+;      mapped onto atom indices 1-22 by EXHAUSTIVE enumeration of every
+;      MULT-class-consistent bijection (5 806 080 mappings; BOND 1 20 / 2 21 /
+;      5 22 enforced), and every one of the 40 HMBC + 5 COSY constraints was
+;      tested by graph distance (HMBC: d(target,carrier) in {1,2}; COSY: d = 1).
+;      RESULT: NO mapping satisfies all 45. EXACTLY ONE mapping violates exactly
+;      ONE constraint, and that constraint is `HMBC (17 18) 6`. The next-best
+;      mappings (2 violations, 1 each) also violate it. It is therefore the
+;      UNIQUE excluding constraint -- LSD's failure to enumerate the candidate
+;      is attributable to this single line and to nothing else.
+;      RAW EVIDENCE RE-EXAMINED (hmbc.csv rows 56-60, the dH 1.372 / C6 row):
+;        47.65 C7   369 k High
+;        34.95 C12  343 k High
+;        13.81 C19  259 k High
+;        19.77 C17  222 k MEDIUM   <- this datum, f1 19.77
+;        220.78 C1  198 k Medium (F1-FOLDED, withheld)
+;      The 19.77 entry is MEDIUM, 4th of 5 in its row, and sits 5.96 ppm =
+;      0.80 of ONE 7.48 ppm F1 digital increment from the row's stronger 13.81
+;      entry, with only a 17 % intensity spread (259 k vs 222 k). That is
+;      GEOMETRICALLY IDENTICAL to the case the DA declared in iteration 2 to be
+;      the flat top of a SINGLE sinc mainlobe rather than two resolved maxima
+;      (row dH 1.857: 5.91 ppm = 0.79 increment, 4 % spread), a principle this
+;      file formally adopted (C-3, "same-row resolution WITHDRAWN ENTIRELY as
+;      unsound in principle").
+;      DECISIVE INTERNAL CONTROL (same carbon pair, different row, so every
+;      instrumental factor cancels): row dH 1.328 also reports BOTH 19.77
+;      (526 k High) and 13.81 (214 k High) at the same 5.96 ppm separation, but
+;      with a 2.46x intensity ratio -- squarely inside the DA's own "genuinely
+;      resolved rows vary 2-6x" band. The dH 1.372 row's 1.17x ratio is NOT.
+;      The same pair is therefore RESOLVED at dH 1.328 and UNRESOLVED at
+;      dH 1.372. `HMBC (17 18) 14` and `HMBC 19 14` (both from dH 1.328) are
+;      consequently left UNTOUCHED; only the dH 1.372 member is widened.
+;      WIDENED TO the honest candidate set = every carbon within ONE full F1
+;      increment of the reported f1 19.77: C16 21.93 (d 2.16), C17 19.77 (d 0),
+;      C18 18.65 (d 1.12), C19 13.81 (d 5.96).
+;      NOT DELETED. The widened form is satisfiable through its C19 branch and
+;      is therefore subsumed by the retained `HMBC 19 6`; that is the honest
+;      consequence of the feature being unresolvable, and it is EXACTLY the
+;      remedy the DA itself validated for the iteration-2 C-1 culprit (it
+;      verified `(11 12 14 15) 13` -> 2 solutions as the acceptable widened
+;      form of the same failure mode). `HMBC 19 6` is PRESERVED: it is not
+;      violated by anything, and it carries independent positive chemical
+;      support (C19 is a methyl bonded only to C7, so the 3J pins C6-C7).
+;      EMPIRICAL CONFIRMATION: iteration_02 file + this ONE widening, nothing
+;      else -> 2 solutions become 4, and the analyst's candidate IS among them.
+;
+; R-2  BRANCH-AND-UNION over the withheld dH ~1.736 correlations (this file is
+;      ONE BRANCH; see the branch header below). LSD cannot express an
+;      ambiguous HMBC H-side (`HMBC 1 (2 3)` -> error 116, exit 255, probed),
+;      so the three-fold carrier overlap C17 (dH 1.736) / C8 (1.739) / C12
+;      (1.746) is handled by running one fully-constrained solve PER CARRIER
+;      and taking the UNION of the solution sets, deduplicated by canonical
+;      SMILES. The two 1J-flagged rows of that multiplet (-> 45.03 and
+;      -> 19.77) remain EXCLUDED in every branch.
+;      RE-OPENED JUDGEMENT (DA W-2, iteration 2): the DA struck this reserve on
+;      the belief that "1.736 -> 34.95 (High, 404 k)" is the C12 1J leak. THIS
+;      FILE'S VERDICT: the DA is RIGHT ABOUT THAT ONE DATUM AND WRONG ABOUT THE
+;      CONCLUSION. Because the multiplet is a superposition of THREE carriers,
+;      the observed row is the SUM of three HMBC rows; the 404 k / 34.95 peak
+;      being C12's own 1J leak (it is by far the strongest peak of the row and
+;      exactly matches HSQC 34.95/1.746) is entirely compatible with the two
+;      MEDIUM peaks -> 47.65 (219 k) and -> 18.65 (214 k) being genuine
+;      long-range correlations from one or more of the three carriers. A 1J
+;      leak on ONE row entry is not grounds to discard the OTHER entries of the
+;      row. Accordingly the 34.95 entry is DROPPED in the H-side = 12 branch
+;      (where it is the 1J leak) and RETAINED, grouped, in the H-side = 8 and
+;      H-side = 17 branches, where it is a legitimate 2-3J datum.
+; ===========================================================================
+
+; --- THIS BRANCH: dH ~1.736 H-side carrier = C12 (34.95 CH, HSQC dH 1.746) ---
+; The union of this branch's solutions with those of iteration_03_hside8 /
+; _hside12 / _hside17, deduplicated by canonical SMILES, is the iteration-3
+; solution set (analysis/iteration_03/solutions.smi).
+;
+
+
+; ---------------------------------------------------------------------------
+; Atom definitions (MULT)  -- 19 C + 3 O = 22 atoms
+; CARRIED FORWARD VERBATIM FROM iteration_01/compound.lsd (all 22 lines).
+; index = nmr-chemist atom label (C1..C19 -> 1..19; oxygens 20..22)
+; P3 = hybridisation (2 = sp2, 3 = sp3), P4 = number of attached H
+; sp2 atoms = 1, 2, 3, 4, 20, 21 -> 6, EVEN
+; ---------------------------------------------------------------------------
+MULT 1  C 2 0    ; 220.78 Cq  ketone C=O (cyclopentanone-type region)
+MULT 2  C 2 0    ; 197.14 Cq  conjugated (enone) C=O
+MULT 3  C 2 0    ; 166.85 Cq  C-beta of enone, fully substituted sp2
+MULT 4  C 2 1    ; 123.63 CH  C-alpha of enone, dH 5.816
+MULT 5  C 3 1    ; 71.91  CH  carbinol C-OH, dH 4.117
+MULT 6  C 3 1    ; 50.94  CH  dH 1.372
+MULT 7  C 3 0    ; 47.65  Cq  bears CH3 13.81
+MULT 8  C 3 1    ; 45.03  CH  dH 1.739
+MULT 9  C 3 0    ; 43.35  Cq  bears CH3 18.65
+MULT 10 C 3 2    ; 42.91  CH2 isolated AB, dH 2.767/2.587, 2Jgem 17 Hz
+MULT 11 C 3 2    ; 35.88  CH2 dH 2.449/2.094
+MULT 12 C 3 1    ; 34.95  CH  dH 1.746
+MULT 13 C 3 2    ; 32.86  CH2 dH 2.424/2.424 (isochronous)
+MULT 14 C 3 2    ; 31.24  CH2 dH 1.857/1.328
+MULT 15 C 3 2    ; 29.97  CH2 dH 1.939/1.150
+MULT 16 C 3 2    ; 21.93  CH2 dH 1.999/1.575
+MULT 17 C 3 2    ; 19.77  CH2 dH 1.736/1.460
+MULT 18 C 3 3    ; 18.65  CH3 dH 1.220 (1H SINGLET -> on a quaternary C)
+MULT 19 C 3 3    ; 13.81  CH3 dH 0.928 (1H SINGLET -> on a quaternary C)
+MULT 20 O 2 0    ; carbonyl O of C1 (220.78)
+MULT 21 O 2 0    ; carbonyl O of C2 (197.14)
+MULT 22 O 3 1    ; hydroxyl O, the single exchangeable H (H-budget derived)
+
+; ---------------------------------------------------------------------------
+; Direct C-H correlations (HSQC) -- 14 protonated carbons
+; CARRIED FORWARD VERBATIM FROM iteration_01/compound.lsd (all 14 lines).
+; MUST precede every HMBC and COSY command (LSD defines H positions here).
+; No HSQC on O22: no HMBC from the OH proton is used in this iteration either,
+; so the information-free `HSQC 22 22` declaration is still not required. It
+; becomes MANDATORY the moment any `HMBC X 22` is added (else exit 255/error 250).
+; ---------------------------------------------------------------------------
+HSQC 4  4
+HSQC 5  5
+HSQC 6  6
+HSQC 8  8
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+
+; ===========================================================================
+; Long-range C-H correlations (HMBC)
+; ===========================================================================
+; NOTE ON GEMINAL COLLAPSE: LSD gives BOTH protons of a methylene the same
+; hydrogen index (manual line 126). Rows in analysis/hmbc.csv that differ only
+; in which geminal proton was observed (e.g. 2.767 and 2.587 for C10; 2.449 and
+; 2.094 for C11; 1.999 and 1.575 for C16; 1.939 and 1.150 for C15; 1.857 and
+; 1.328 for C14) therefore collapse onto ONE command. Where both geminal rows
+; report the same target, that mutual corroboration is noted inline.
+;
+; GROUPING POLICY (coordinator directive, iteration 2):
+;   DEFAULT = GROUPED. Any target carbon lying inside one of the six
+;   F1-unresolvable pairs enumerated by the nmr-chemist is written with the
+;   native parenthesised ambiguity notation and is NEVER collapsed to a single
+;   carbon. A single-carbon target is written ONLY when an explicit, independent
+;   argument closes it; that argument is stated on the command line.
+;   The six pairs (HMBC F1 digital resolution = 7.48 ppm/increment):
+;     (43.35 C9, 42.91 C10) dD 0.44  -- completely unresolvable
+;     (35.88 C11, 34.95 C12) dD 0.93
+;     (31.24 C14, 29.97 C15) dD 1.27
+;     (19.77 C17, 18.65 C18) dD 1.12
+;     (47.65 C7, 45.03 C8)  dD 2.62  -- partial
+;     (50.94 C6, 47.65 C7)  dD 3.29  -- partial
+;   CORRECTION (2-r1, DA C-2): this six-pair list is UNDER-INCLUSIVE by ~4x --
+;   applying the same 7.48 ppm/increment criterion exhaustively, 25 carbon pairs
+;   lie within ONE increment. Grouping is still applied wherever the chemist
+;   named a competitor, but NON-MEMBERSHIP of this list is NO LONGER used as a
+;   closing argument anywhere in this file; every such use has been rewritten.
+; ---------------------------------------------------------------------------
+
+; ---- BATCH 1 (iteration 1) -- CARRIED FORWARD VERBATIM, 5 correlations ------
+; The two methyl-singlet hubs, F1-UNAMBIGUOUS members only.
+HMBC 9 18    ; H 1.220 (CH3 18.65) -> C 43.35 -- 2J to its OWN quaternary.
+             ; CLOSING PROOF (from DA, recorded in the inventory): both CH3 are
+             ; 1H singlets => each sits on a Cq; the only sp3 Cq are C7 47.65 and
+             ; C9 43.35; NO CH3<->CH3 HMBC exists anywhere (every correlation
+             ; from dH 1.220 and 0.928 below 20 ppm was checked - the set is
+             ; empty), which excludes gem-dimethyl on a single Cq; therefore the
+             ; two methyls occupy DISTINCT quaternaries; dH 0.928's row contains
+             ; 47.65 and dH 1.220's does not => CH3-19->C7, CH3-18->C9.
+             ; (The bare "singlet => partner bears no H" argument is NOT
+             ; sufficient: at 7.48 ppm/increment the block 42.91/43.35/45.03/
+             ; 47.65 spans 4.74 ppm = ONE F1 increment and C7 is also an H-free
+             ; Cq.)  Strongest peak in the row (13.18 M).
+HMBC 5 18    ; H 1.220 (CH3 18.65) -> C 71.91 (carbinol CH). F1-isolated:
+             ; nearest other carbon is 50.94, dD 21 ppm >> 7.48 ppm/increment.
+HMBC 3 18    ; H 1.220 (CH3 18.65) -> C 166.85 (enone C-beta). F1-isolated:
+             ; nearest other carbon is 123.63, dD 43 ppm. Ties the methyl-bearing
+             ; quaternary C9 into the enone system.
+HMBC 7 19    ; H 0.928 (CH3 13.81) -> C 47.65 -- 2J to its OWN quaternary. Same
+             ; closing proof as HMBC 9 18 above (distinct-Cq argument).
+HMBC 1 19    ; H 0.928 (CH3 13.81) -> C 220.78 (ketone C=O). F1-isolated
+             ; (nearest carbon 197.14, dD 23.6 ppm). NB this crosspeak is
+             ; F1-FOLDED to f1 = -18.71 ppm (F1 window 219.76 -> -19.64);
+             ; it is genuine (12.09 M vs control-row ~0.1 M).
+
+; ---- BATCH 2 (iteration 2) -- 36 new correlations ---------------------------
+
+; -- H 1.220, CH3-18 on C9 (remaining hub member) --
+HMBC (7 8) 18    ; H 1.220 -> f1 45.03, 9.20 M, MEDIUM ("F1-shoulder resolved
+                 ; from the 43.35 envelope"). GROUPED: 45.03 lies inside the
+                 ; partial pair (47.65 C7, 45.03 C8) dD 2.62. Non-degenerate --
+                 ; neither C7 nor C8 is otherwise claimed from this proton
+                 ; (C9 43.35 is, via HMBC 9 18, but the chemist resolved this
+                 ; shoulder OFF the 43.35 envelope). Places a 3J neighbour of
+                 ; the methyl-bearing quaternary C9.
+
+; -- H 0.928, CH3-19 on C7 (remaining hub members) --
+HMBC (14 15) 19  ; H 0.928 -> f1 31.24, 9.17 M, HIGH. GROUPED: 31.24 lies inside
+                 ; the unresolvable pair (31.24 C14, 29.97 C15) dD 1.27. 3J from
+                 ; the methyl => places C14-or-C15 adjacent to C7.
+HMBC 6 19        ; H 0.928 -> f1 50.94, 7.63 M, HIGH. SINGLE -- justification
+                 ; CORRECTED in 2-r1 (DA C-3). The former "SAME-ROW RESOLUTION"
+                 ; argument (two separate f1 maxima at 50.94 and 47.65 in this row
+                 ; => the pair is resolved here) is UNSOUND IN PRINCIPLE and is
+                 ; WITHDRAWN: two lines separated by much less than one digital
+                 ; increment (dD 3.29 = 0.44 of 7.48 ppm) CANNOT produce two
+                 ; maxima; centroid POSITION accuracy is not RESOLUTION. What
+                 ; SURVIVES: (i) the strong direct datum (7.63 M, HIGH);
+                 ; (ii) reciprocity in the reverse direction (HMBC 19 6,
+                 ; H 1.372 -> 13.81); (iii) mutual corroboration of the implied
+                 ; C6-C7 bond by HMBC (7 8) 6 and HMBC 6 14; (iv) the DA's
+                 ; empirical leave-one-out -- after the C-1 fix, deleting this
+                 ; line still leaves 2 solutions, so it is NOT over-restrictive.
+                 ; The F1 ambiguity against C7 47.65 is acknowledged as REAL.
+
+; -- H 5.816, olefinic CH (C4, alpha-CH of the enone) --
+HMBC (9 10) 4    ; H 5.816 -> f1 43.2, 2.28 M, HIGH. GROUPED and MANDATORY: the
+                 ; chemist's note is explicit -- "F1 line at 43.2 is unresolved
+                 ; C9(43.35)+C10(42.91); both assignments plausible". dD 0.44 is
+                 ; the completely unresolvable pair.
+HMBC 13 4        ; H 5.816 -> f1 32.86, 1.30 M, HIGH. SINGLE by PARTIAL
+                 ; RECIPROCITY -- justification CORRECTED in 2-r1 (DA C-2).
+                 ; (i) VALID: the mutually inverse crosspeak IS independently
+                 ; observed at High confidence (H 2.424, the C13 methylene, ->
+                 ; 123.63 = C4; see HMBC 4 13 below). (ii) VALID: the C14 (31.24)
+                 ; row is genuinely silent at 123.63, so that half of the
+                 ; reverse-experiment argument HOLDS. (iii) WITHDRAWN as VACUOUS:
+                 ; the C12 (34.95) half -- C12 has NO HMBC row at all (dH 1.746
+                 ; never appears in hmbc.csv), so its silence is uninformative.
+                 ; (iv) WITHDRAWN as INVALID: "32.86 is not a member of any of the
+                 ; six enumerated pairs" -- that list is under-inclusive ~4x (25
+                 ; pairs lie within one 7.48 ppm increment) and 34.95 is only
+                 ; 2.09 ppm = 0.28 increment away. Residual F1 risk is therefore
+                 ; REAL. Retained because the DA's leave-one-out shows the line is
+                 ; not over-restrictive: after the C-1 fix, deleting it still
+                 ; leaves 2 solutions.
+
+; -- H 4.117, carbinol CH (C5) --
+HMBC 2 5         ; H 4.117 -> f1 197.14, 0.82 M, HIGH. SINGLE, F1-ISOLATED:
+                 ; nearest competing carbon 220.78 is 23.6 ppm away (> 3 F1
+                 ; increments). Ties the carbinol into the enone carbonyl.
+HMBC (9 10) 5    ; H 4.117 -> f1 43.35, 0.63 M, HIGH. GROUPED: completely
+                 ; unresolvable pair (43.35 C9, 42.91 C10) dD 0.44.
+HMBC 3 5         ; H 4.117 -> f1 166.85, 0.62 M, HIGH. SINGLE, F1-ISOLATED:
+                 ; nearest competing carbon 123.63 is 43.2 ppm away.
+HMBC (17 18) 5   ; H 4.117 -> f1 max 18.95, 0.42 M, HIGH. GROUPED: the chemist's
+                 ; own note names the competitor -- "f1 max 18.95; C17 19.77
+                 ; alternative but weaker row" -- and (19.77 C17, 18.65 C18)
+                 ; dD 1.12 is an enumerated unresolvable pair. NOT collapsed to
+                 ; C18 even though the reciprocal HMBC 5 18 is strong (12.51 M):
+                 ; reciprocity makes C18 likely, it does not make C17 impossible.
+
+; -- H 2.767 / 2.587, the isolated AB methylene C10 (one H index) --
+HMBC 2 10        ; H 2.767/2.587 -> f1 197.14, 0.89 M / 0.38 M, HIGH in BOTH
+                 ; geminal rows. SINGLE, F1-ISOLATED (nearest 220.78, dD 23.6).
+HMBC 5 10        ; H 2.767/2.587 -> f1 71.91, 0.37 M / 0.42 M, HIGH in BOTH
+                 ; geminal rows. SINGLE, F1-ISOLATED (nearest 50.94, dD 21.0).
+                 ; 2J across the C5-C10 bond; the same bond is independently
+                 ; carried by COSY 5 10 3 3 below.
+HMBC (9 10) 10   ; H 2.767/2.587 -> f1 43.35, 0.09 M (Medium) / 0.55 M (High);
+                 ; the chemist flags "possible 1J leak to C10 42.91 (F1
+                 ; unresolved)" on BOTH rows. GROUPED with the honest candidate
+                 ; set: either the true partner C9 43.35, or C10 42.91 -- which
+                 ; is the carbon bearing this very proton and therefore a 1-bond
+                 ; path that LSD will simply reject. Syntax PROBED on the real
+                 ; binary before writing (see header note A): a P1 list that
+                 ; contains the proton's own carrier is accepted and resolves
+                 ; correctly. CORRECTED in 2-r1 (DA W-1): this form is EXACTLY
+                 ; EQUIVALENT to `HMBC 9 10` -- NOT "strictly weaker and safer".
+                 ; The self branch is FULLY PRUNED (DA's discriminating probe:
+                 ; `HMBC (1 6) 6`, impossible branch + self -> No solution;
+                 ; `HMBC (1 4) 6`, impossible + true -> 1 solution), so it does
+                 ; NOT smuggle in the 1J artifact -- but it gives NO hedge either.
+                 ; Kept because C9-C10 is independently supported (HMBC (9 10) 5,
+                 ; HMBC 2 10, COSY 5 10) and therefore redundant-but-harmless;
+                 ; the parentheses are documentation of the raw datum only.
+HMBC 4 10        ; H 2.587 -> f1 123.63, 0.26 M, HIGH. SINGLE, F1-ISOLATED
+                 ; (nearest competing carbon 166.85, dD 43.2).
+
+; -- H 2.424, the isochronous methylene C13 --
+HMBC 3 13        ; H 2.424 -> f1 166.85, 0.95 M, HIGH. SINGLE, F1-ISOLATED.
+HMBC 4 13        ; H 2.424 -> f1 123.63, 0.67 M, HIGH. SINGLE, F1-ISOLATED.
+                 ; This is the reverse crosspeak that closes HMBC 13 4 above.
+HMBC (14 15) 13  ; H 2.424 -> f1 29.97, 0.56 M, HIGH. GROUPED: (31.24 C14,
+                 ; 29.97 C15) dD 1.27. NB the C13-C15 bond itself is separately
+                 ; and independently asserted by COSY 13 15 3 3 (seen twice).
+; DELETED IN 2-r1 (DA C-1 -- the single zero-solution culprit): `HMBC (11 12) 13`
+; ex "H 2.424 -> f1 34.39, 0.34 M, MEDIUM". Exhaustive leave-one-out over all 49
+; constraints showed that removing THIS LINE ALONE restores 2 solutions from
+; `No solution found` (narrowing to 11 13 / 12 13 / 14 13 -> 0; 15 13 -> 2;
+; deleting it or widening to (11 12 14 15) 13 -> 2). ROOT CAUSE: the SAME dH
+; 2.424 row carries a HIGH 563 k maximum at 29.97 (C15) only 4.98 ppm = 0.67 of
+; one 7.48 ppm F1 increment away, so the 34.39 "maximum" is the upper flank of
+; the C15 cross-peak's sinc mainlobe -- a truncation artifact, not a datum. It is
+; REDUNDANT as well as wrong: C15 is already asserted from this proton by
+; HMBC (14 15) 13 above. Moved to pending_from_detection as a discarded artifact
+; ("F1 flank of the 29.97 cross-peak, subsumed by HMBC (14 15) 13").
+
+; -- H 2.449 / 2.094, methylene C11 (one H index) --
+HMBC 1 11        ; H 2.449/2.094 -> f1 220.78, 0.65 M / 0.56 M, HIGH in BOTH
+                 ; geminal rows. SINGLE, F1-ISOLATED (nearest 197.14, dD 23.6).
+                 ; F1-FOLDED crosspeak (appears at f1 = -18.71 ppm) - genuine,
+                 ; retained per the nmr-chemist's aliasing warning.
+HMBC (6 7) 11    ; H 2.449 -> f1 50.94, 0.52 M, HIGH. GROUPED: 50.94 lies inside
+                 ; the partial pair (50.94 C6, 47.65 C7) dD 3.29, and unlike the
+                 ; dH 0.928 row this row does NOT contain a separate 47.65
+                 ; maximum, so the same-row-resolution argument is unavailable
+                 ; here. Left grouped.
+HMBC 16 11       ; H 2.094 -> f1 21.93, 0.33 M, HIGH. SINGLE by RECIPROCITY plus
+                 ; independent COSY: the reverse HMBC (H 1.999 on C16 -> 35.88)
+                 ; is observed at High confidence, AND the C11-C16 vicinal COSY
+                 ; is observed TWICE (2.513/1.575 rel 0.258 and 2.158/1.588 rel
+                 ; 0.116) and is already encoded as COSY 11 16. Three independent
+                 ; observations of the same adjacency. CORRECTED in 2-r1
+                 ; (DA C-2): the former clause "21.93 is not a member of any
+                 ; enumerated F1-unresolvable pair" is WITHDRAWN as invalid --
+                 ; 21.93/19.77 is dD 2.16 = 0.29 of one 7.48 ppm increment, so
+                 ; C17 IS a genuine F1 competitor; the six-pair list was simply
+                 ; under-inclusive. The trailing "no 19.77 maximum appears in
+                 ; either C11 row" clause is likewise WITHDRAWN (DA C-3: separate
+                 ; or absent maxima within one increment prove nothing). The line
+                 ; SHIPS on the three POSITIVE observations above (reverse HMBC
+                 ; plus COSY seen twice) and on the DA's leave-one-out: after the
+                 ; C-1 fix, deleting it still leaves 2 solutions.
+
+; -- H 1.999 / 1.575, methylene C16 (one H index) --
+HMBC 1 16        ; H 1.999 -> f1 220.78, 0.40 M, HIGH. SINGLE, F1-ISOLATED.
+                 ; F1-FOLDED, genuine.
+HMBC (7 8) 16    ; H 1.999 -> f1 47.65, 0.40 M, HIGH. GROUPED: 47.65 lies inside
+                 ; the partial pair (47.65 C7, 45.03 C8) dD 2.62 and no 45.03
+                 ; maximum appears in either C16 row, so the pair is not broken
+                 ; by same-row resolution. Left grouped.
+HMBC (11 12) 16  ; H 1.999 -> f1 35.68, 0.32 M, HIGH; corroborated by the geminal
+                 ; partner H 1.575 -> f1 35.33, 0.35 M, MEDIUM ("C11 35.88
+                 ; alternative"). GROUPED: (35.88 C11, 34.95 C12) dD 0.93. The
+                 ; two geminal rows straddle the pair (35.68 vs 35.33), which is
+                 ; itself direct evidence that the pair is NOT resolved here.
+HMBC 6 16        ; H 1.999 -> f1 51.23, 0.20 M, HIGH; corroborated by the geminal
+                 ; partner H 1.575 -> f1 50.94, 0.27 M, HIGH. SINGLE, closed by
+                 ; an INDEPENDENT NON-HMBC argument: the C6-C16 bond is already
+                 ; established by the vicinal COSY 2.006 <-> 1.372 (High), encoded
+                 ; as COSY 16 6 3 3, so this correlation is the mandatory 2J
+                 ; partner of a bond that is proven by a different experiment.
+                 ; The pair competitor C7 47.65 is additionally excluded by
+                 ; same-row resolution (the dH 1.999 row carries a separate 47.65
+                 ; maximum, taken by HMBC (7 8) 16 above).
+
+; -- H 1.939 / 1.150, methylene C15 (one H index) --
+HMBC (11 12) 15  ; H 1.939 -> f1 35.09, 0.26 M, HIGH; corroborated by the geminal
+                 ; partner H 1.150 -> f1 34.95, 0.26 M, HIGH. GROUPED:
+                 ; (35.88 C11, 34.95 C12) dD 0.93.
+HMBC (7 8) 15    ; H 1.939 -> f1 44.92, 0.26 M, HIGH; corroborated by the geminal
+                 ; partner H 1.150 -> 45.03, 0.09 M, MEDIUM. GROUPED:
+                 ; (47.65 C7, 45.03 C8) dD 2.62.
+
+; -- H 1.857 / 1.328, methylene C14 (one H index) --
+HMBC (17 18) 14  ; H 1.328 -> f1 19.77, 0.53 M, HIGH; corroborated by the geminal
+                 ; partner H 1.857 -> f1 19.89, 0.23 M, MEDIUM. GROUPED:
+                 ; (19.77 C17, 18.65 C18) dD 1.12. NB the C14-C17 adjacency is
+                 ; strongly reciprocal (HMBC (14 15) 17 below) but reciprocity
+                 ; cannot break THIS pair, because the reverse correlation is
+                 ; itself grouped. Left grouped.
+HMBC 7 14        ; H 1.857 -> f1 47.65, 0.21 M, HIGH; corroborated by the geminal
+                 ; partner H 1.328 -> f1 47.65, 0.17 M, HIGH. SINGLE -- ground (i)
+                 ; WITHDRAWN in 2-r1 (DA C-3). The former "SAME-ROW RESOLUTION"
+                 ; claim (four separate f1 maxima at 50.94/47.65/45.03/19.77 in
+                 ; this row) is FALSE precisely HERE, in the worst row of the
+                 ; dataset: 50.94, 47.65 and 45.03 span 5.91 ppm = 0.79 of ONE
+                 ; 7.48 ppm increment with only a 4% intensity spread (205 k /
+                 ; 209 k / 200 k) -- that is the flat top of a SINGLE sinc
+                 ; mainlobe, not three resolved peaks (genuinely resolved rows
+                 ; vary 2-6x in intensity). SURVIVING grounds: (ii) BOTH geminal
+                 ; rows report 47.65 independently; (iii) RECIPROCITY - CH3-19
+                 ; sits on C7 and correlates to 31.24 (HMBC (14 15) 19), with
+                 ; HMBC 19 14 the third leg of the same triangle; (iv) EMPIRICAL -
+                 ; after the C-1 fix, deleting this line still leaves 2 solutions.
+                 ; => 2J across a C7-C14 bond, with the F1 ambiguity acknowledged.
+HMBC 6 14        ; H 1.857 -> f1 50.94, 0.21 M, HIGH. SINGLE -- the former
+                 ; SAME-ROW RESOLUTION justification is WITHDRAWN in 2-r1
+                 ; (DA C-3), and this is the very row in which that claim fails
+                 ; worst: 50.94/47.65/45.03 span 0.79 of one increment with a 4%
+                 ; intensity spread (ONE mainlobe), and 45.03 at dD 5.91 is itself
+                 ; inside one increment, so 50.94 is NOT uniquely determined by
+                 ; any resolution argument. SHIPS on: chemical consistency (3J
+                 ; C6 <- H14 via the C7-C14 bond of HMBC 7 14, with the C6-C7 bond
+                 ; independently carried by HMBC 6 19 / HMBC 19 6 / HMBC (7 8) 6),
+                 ; and the DA's leave-one-out -- deleting it still leaves 2
+                 ; solutions, so it is not over-restrictive.
+HMBC 19 14       ; H 1.328 -> f1 13.81, 0.21 M, HIGH. SINGLE -- justification
+                 ; CORRECTED in 2-r1 (DA C-2). The former argument ("13.81's
+                 ; nearest competitor 18.65 is dD 4.84, outside every enumerated
+                 ; pair") is WITHDRAWN as INVALID: dD 4.84 is only 0.65 of one
+                 ; 7.48 ppm increment, and C17 at dD 5.96 is 0.80 of an increment,
+                 ; so BOTH are genuine F1 competitors; the six-pair list was
+                 ; under-inclusive ~4x. What SURVIVES is the chemical argument:
+                 ; C19 is a methyl whose only heavy-atom bond is to C7 (HMBC
+                 ; 7 19), so a 3J from H14 pins C14 adjacent to C7 -- mutually
+                 ; corroborated by HMBC 7 14 and HMBC (14 15) 19. Retained on that
+                 ; corroboration plus the DA's empirical test: after the C-1 fix,
+                 ; deleting it still leaves 2 solutions.
+
+; -- H 1.460, methylene C17 (H 1.736 partner is overlapped -- see header note B) --
+HMBC (7 8) 17    ; H 1.460 -> f1 45.03, 0.35 M, HIGH. GROUPED: (47.65 C7,
+                 ; 45.03 C8) dD 2.62. Only the dH 1.460 geminal partner is usable
+                 ; here; dH 1.736 is the overlapped C8/C17 proton and every
+                 ; correlation from it is withheld (LSD rejects an H-side list,
+                 ; error 116 -- probed).
+HMBC (14 15) 17  ; H 1.460 -> f1 31.24, 0.30 M, HIGH. GROUPED: (31.24 C14,
+                 ; 29.97 C15) dD 1.27. Reciprocal to HMBC (17 18) 14.
+
+; -- H 1.372, methine C6 --
+HMBC (7 8) 6     ; H 1.372 -> f1 47.65, 0.37 M, HIGH. GROUPED: 47.65 lies inside
+                 ; the partial pair (47.65 C7, 45.03 C8) dD 2.62. (The other
+                 ; enumerated partner of 47.65, namely 50.94, is this proton's
+                 ; OWN carbon and so is a 1-bond path -- excluded automatically --
+                 ; but that only removes C6 from the candidate set, it does not
+                 ; remove C8.) Left grouped.
+HMBC (11 12) 6   ; H 1.372 -> f1 34.95, 0.34 M, HIGH. GROUPED: (35.88 C11,
+                 ; 34.95 C12) dD 0.93.
+HMBC 19 6        ; H 1.372 -> f1 13.81, 0.26 M, HIGH. SINGLE -- justification
+                 ; CORRECTED in 2-r1 (DA C-2), exactly as for HMBC 19 14: the
+                 ; "outside every enumerated pair" clause is WITHDRAWN as invalid
+                 ; (C18 at dD 4.84 = 0.65 increment and C17 at dD 5.96 = 0.80
+                 ; increment ARE both competitors). SHIPS on the chemical
+                 ; argument -- C19 is a methyl bonded only to C7, so this 3J pins
+                 ; C6 adjacent to C7, the reciprocal partner of HMBC 6 19 and of
+                 ; HMBC (7 8) 6 -- and on the DA's empirical leave-one-out
+                 ; (deleting it still leaves 2 solutions).
+HMBC (16 17 18 19) 6  ; R-1 WIDENED in iteration 3 from `HMBC (17 18) 6`.
+                 ; H 1.372 -> f1 19.77, 0.22 M, MEDIUM (4th of 5 in its row).
+                 ; SOLE constraint excluding the flagged 6-6-6-5 candidate
+                 ; (exhaustive mapping enumeration). Widened to every carbon
+                 ; within ONE 7.48 ppm F1 increment of f1 19.77: C16 21.93,
+                 ; C17 19.77, C18 18.65, C19 13.81. Rationale: 13.81 is only
+                 ; 0.80 of an increment away and 17 % stronger (259 k vs
+                 ; 222 k) -- the flat top of ONE sinc mainlobe by the DA's own
+                 ; C-3 criterion, not two resolved maxima. Internal control:
+                 ; the SAME pair in row dH 1.328 has a 2.46x ratio (526 k /
+                 ; 214 k) = genuinely resolved, so `HMBC (17 18) 14` and
+                 ; `HMBC 19 14` are correctly left ALONE. NOT deleted: the
+                 ; widened form is the DA-validated remedy for this exact
+                 ; failure mode (cf. `(11 12 14 15) 13`, iteration 2 C-1).
+
+; -- R-2 BRANCH BLOCK: dH ~1.736 multiplet, H-side carrier = atom 12 --
+; C12 (34.95 CH, HSQC dH 1.746). LSD rejects an ambiguous HMBC H-side (error 116), so the
+; three-fold carrier overlap is resolved by running one solve per carrier and
+; unioning the solution sets. 1J-flagged entries (-> 45.03, -> 19.77) EXCLUDED.
+; NOTE: the 404 k -> 34.95 entry is DROPPED in this branch and ONLY in
+; this branch: with H-side = C12 it is a 1-bond path, i.e. precisely the
+; C12 1J leak the DA identified (it is the row's strongest peak and
+; matches HSQC 34.95/1.746 exactly). Per the coordinator's rule, a
+; correlation whose H-side carrier equals its own target is dropped in
+; that branch.
+HMBC (7 8) 12
+                 ; H 1.736 -> f1 47.65, 0.22 M, MEDIUM. GROUPED (47.65 C7,
+                 ; 45.03 C8) dD 2.62.
+HMBC (17 18) 12
+                 ; H 1.736 -> f1 18.95, 0.21 M, MEDIUM. GROUPED (19.77 C17,
+                 ; 18.65 C18) dD 1.12.
+
+
+; ---------------------------------------------------------------------------
+; Proton-proton correlations (COSY) -- VICINAL ONLY, 3-bond H-C-C-H
+; CARRIED FORWARD VERBATIM FROM iteration_01/compound.lsd (all 5 lines).
+; NO COSY IS ADDED IN ITERATION 2. Re-reading analysis/cosy.csv confirms the
+; file is already complete: of the 16 real crosspeaks, 6 are GEMINAL (10/10,
+; 14/14, 11/11, 15/15, 17/17, 16/16 - constitutionally uninformative, both
+; protons on one carbon), 1 is the 4J ALLYLIC 5.822<->2.462 (excluded by
+; coordinator directive), 3 are t1 STREAK artifacts, 5 vicinal ones are the
+; commands below (two of them seen twice: 5<->10 at 4.117/2.587 and 4.117/2.767;
+; 13<->15 at 2.424/1.150 and 2.437/1.955; 11<->16 at 2.513/1.575 and 2.158/1.588),
+; and the ONE remaining vicinal row (1.613/1.410, rel 0.121, Low) has an
+; UNASSIGNED partner carbon and therefore has no encodable atom index.
+; High-confidence pairs carry an explicit 3 3 range (locked, ELIM-immune per
+; manual line 638); Medium-confidence pairs are left at the default so that a
+; future ELIM escalation can relax them if they turn out to be over-restrictive.
+; ---------------------------------------------------------------------------
+COSY 5 10 3 3    ; dH 4.117 (C5 71.91) <-> 2.587 / 2.767 (C10 42.91), J ~ 3 Hz.
+                 ; The diagnostic carbinol coupling: the narrow t at 4.12 is
+                 ; coupled ONLY to the isolated AB CH2 (2Jgem 17 Hz). High.
+COSY 13 15 3 3   ; dH 2.424 (C13 32.86) <-> 1.150 and 1.955 (C15 29.97). Seen
+                 ; twice (2.424/1.150 rel 0.456; 2.437/1.955 rel 0.084). High.
+COSY 16 6 3 3    ; dH 2.006 (C16 21.93) <-> 1.372 (C6 50.94). High.
+COSY 11 16       ; dH 2.513 (C11 35.88) <-> 1.575 (C16 21.93); corroborated by
+                 ; 2.158 <-> 1.588. Medium confidence -> no explicit range.
+COSY (8 12 17) 15 ; dH 1.727 <-> 1.169 (C15 29.97). WIDENED in 2-r1 from
+                 ; `COSY (8 17) 15` (DA W-2): dH ~1.736 is a THREE-fold overlap,
+                 ; not two-fold -- HSQC places C17 (19.77, CH2 dH 1.736/1.460),
+                 ; C8 (45.03, CH dH 1.739) AND C12 (34.95, CH dH 1.746) all
+                 ; within 0.010 ppm, and hmbc.csv's carrier list simply OMITS
+                 ; C12. Expressed with the native parenthesised ambiguity
+                 ; notation (manual line 636: `COSY (4 6) 9`) rather than guessing
+                 ; a single carbon. Medium confidence -> no explicit range.
+                 ; NB COSY's P1 IS list-capable and is a genuine LEAK-FREE
+                 ; disjunction (DA-probed: `COSY (1 3) 2` -> 1 solution;
+                 ; `COSY (3 4) 1`, both branches false -> No solution); HMBC's P2
+                 ; is NOT (error 116), which is why the analogous HMBC
+                 ; correlations from dH 1.736 are withheld rather than encoded.
+
+; ---------------------------------------------------------------------------
+; Required bonds (derived from spectroscopic data)
+; CARRIED FORWARD VERBATIM FROM iteration_01/compound.lsd (all 3 lines).
+; ---------------------------------------------------------------------------
+BOND 1 20    ; C=O 220.78 -- carbonyl exception (Cq by DEPT-135/DEPT-90/HSQC + 160-220 ppm + ketone context + O in formula)
+BOND 2 21    ; C=O 197.14 -- carbonyl exception (same convergence; enone C=O, Cbeta 166.85 / Calpha-H 123.63)
+BOND 5 22    ; C-OH 71.91 -- H-budget mass balance: exactly 1 exchangeable H, no N, O20/O21 are the two C=O, and C5 is the only sp3 carbon in the C-O shift region
+
+; ---------------------------------------------------------------------------
+; Ring exclusion filters (badlist)
+; CARRIED FORWARD VERBATIM FROM iteration_01/compound.lsd; ring3 and ring4 have
+; been copied into analysis/iteration_02/.
+; NB LSD resolves these filenames against the CURRENT WORKING DIRECTORY, not
+; against the location of this .lsd file. The solver MUST be invoked with
+; cwd = analysis/iteration_02/ or LSD emits `error 401 - Cannot open file ring3`
+; and SILENTLY drops ring exclusion altogether. (DA-demonstrated in iteration 1.)
+; Justification (both branches):
+;  (a) carbocyclic: cyclopropane CH2 is dC 0-10 / dH 0.2-0.8; here the most
+;      upfield carbon of any kind is 13.81 (a CH3), the most upfield CH2 is
+;      19.77, and no proton lies below 0.928. Nothing is cyclopropane-like.
+;  (b) oxygenated: all three oxygens are assigned (two sp2 C=O + one OH bearing
+;      an H), so no epoxide oxygen is available and the 45-55 ppm epoxide
+;      exception does not apply.
+; ---------------------------------------------------------------------------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+; No ELIM command: elim_budget = 0. ELIM escalation (1 0 -> 2 0 -> 3 0) is
+; opened only if this iteration returns 0 solutions AFTER the bisection
+; fallback has confirmed no single constraint is at fault.
+
+EXIT

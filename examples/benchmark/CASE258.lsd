@@ -1,0 +1,152 @@
+; Ailsa benchmark, dataset CASE258, C19H30O3
+; NMR data: nmrXiv study S868 (https://nmrxiv.org/S868); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_05_branchE); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 5242 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------
+; CASE258  C19H30O3   DBE 5 = 1 trisubstituted C=C + 4 rings
+; Atom map (index = row order of analysis/peaks/carbon_table.tsv):
+;   1  143.813 Cq  sp2   (=C, olefinic quaternary)
+;   2  122.653 CH  sp2   H 5.391
+;   3   81.974 CH  sp3   H 3.667   C-OH
+;   4   72.687 CH  sp3   H 3.876   C-OH
+;   5   64.584 CH  sp3   H 4.472   C-OH (allylic)
+;   6   50.871 CH  sp3   H 1.01
+;   7   45.753 CH  sp3   H 1.372
+;   8   43.034 Cq  sp3   (bears CH3 19)
+;   9   41.606 Cq  sp3   (bears CH3 18)
+;  10   36.571 CH2 sp3   H 1.84 / 1.12
+;  11   36.061 CH2 sp3   H 2.27 / 1.70
+;  12   35.886 CH  sp3   H 1.524
+;  13   32.432 CH2 sp3   H 2.24 / 2.135
+;  14   31.756 CH2 sp3   H 1.72 / 0.90
+;  15   30.590 CH2 sp3   H 2.088 / 1.454
+;  16   23.594 CH2 sp3   H 1.638 / 1.296
+;  17   20.533 CH2 sp3   H 1.575 / 1.391
+;  18   20.158 CH3 sp3   H 1.105 (singlet, angular)
+;  19   11.218 CH3 sp3   H 0.795 (singlet, angular)
+;  20   O  hydroxyl on C3
+;  21   O  hydroxyl on C4
+;  22   O  hydroxyl on C5
+; sp2 atoms: 1, 2  -> count 2 (EVEN, one C=C)
+; H budget: 2*CH3(6) + 7*CH2(14) + 7*CH(7) = 27 C-H ; + 3 O-H = 30 = H30 OK
+; ---------------------------------------------------------------
+;
+; --- atom definitions (19 C + 3 hydroxyl O) ---  [22/22 carried forward from iteration_01]
+MULT 1 C 2 0    ; 143.813 olefinic Cq
+MULT 2 C 2 1    ; 122.653 olefinic CH, H 5.391
+MULT 3 C 3 1    ; 81.974 carbinol CH, H 3.667
+MULT 4 C 3 1    ; 72.687 carbinol CH, H 3.876
+MULT 5 C 3 1    ; 64.584 carbinol CH, H 4.472 (allylic)
+MULT 6 C 3 1    ; 50.871 CH, H 1.01
+MULT 7 C 3 1    ; 45.753 CH, H 1.372
+MULT 8 C 3 0    ; 43.034 sp3 Cq (CH3-bearing)
+MULT 9 C 3 0    ; 41.606 sp3 Cq (CH3-bearing)
+MULT 10 C 3 2   ; 36.571 CH2
+MULT 11 C 3 2   ; 36.061 CH2
+MULT 12 C 3 1   ; 35.886 CH
+MULT 13 C 3 2   ; 32.432 CH2
+MULT 14 C 3 2   ; 31.756 CH2
+MULT 15 C 3 2   ; 30.590 CH2
+MULT 16 C 3 2   ; 23.594 CH2
+MULT 17 C 3 2   ; 20.533 CH2
+MULT 18 C 3 3   ; 20.158 CH3 singlet
+MULT 19 C 3 3   ; 11.218 CH3 singlet
+MULT 20 O 3 1   ; hydroxyl O
+MULT 21 O 3 1   ; hydroxyl O
+MULT 22 O 3 1   ; hydroxyl O
+;
+; --- HSQC (one-bond C-H); ALL HSQC precede ALL HMBC ---  [16/16 carried forward]
+HSQC 2 2        ; H 5.391
+HSQC 3 3        ; H 3.667
+HSQC 4 4        ; H 3.876
+HSQC 5 5        ; H 4.472
+HSQC 6 6        ; H 1.01
+HSQC 7 7        ; H 1.372
+HSQC 10 10      ; H 1.84 / 1.12
+HSQC 11 11      ; H 2.27 / 1.70
+HSQC 12 12      ; H 1.524
+HSQC 13 13      ; H 2.24 / 2.135
+HSQC 14 14      ; H 1.72 / 0.90
+HSQC 15 15      ; H 2.088 / 1.454
+HSQC 16 16      ; H 1.638 / 1.296
+HSQC 17 17      ; H 1.575 / 1.391
+HSQC 18 18      ; H 1.105
+HSQC 19 19      ; H 0.795
+;
+; --- HMBC batch 1: the two VS-tier angular-methyl fans (8 correlations) ---
+; [8/8 CARRIED FORWARD VERBATIM from iteration_01 - nothing dropped]
+; These are the 8 most intense correlations in the entire curated set
+; (368798 ... 124295); the next correlation is 38506 -> clean 3.2x tier gap.
+; Fan A: H3C-18 (H 1.105) -> defines the complete substitution of Cq 9 (41.606)
+HMBC 9 18       ; 41.606 <- H 1.105   (2J, 285729, VS)
+HMBC 4 18       ; 72.687 <- H 1.105   (3J, 368798, VS)
+HMBC 1 18       ; 143.813 <- H 1.105  (3J, 333198, VS)
+HMBC 7 18       ; 45.753 <- H 1.105   (3J, 276373, VS)
+; Fan B: H3C-19 (H 0.795) -> defines the complete substitution of Cq 8 (43.034)
+HMBC 8 19       ; 43.034 <- H 0.795   (2J, 244067, VS)
+HMBC 3 19       ; 81.974 <- H 0.795   (3J, 231798, VS)
+HMBC 6 19       ; 50.871 <- H 0.795   (3J, 225532, VS)
+HMBC 10 19      ; 36.571 <- H 0.795   (3J, 124295, VS; uniquely assigned by nmr-chemist,
+                ;   i.e. NOT duplicated across the F1-conflated {36.571,36.061,35.886} set)
+;
+; --- HMBC batch 2 (NEW, 5 correlations): COVERAGE of the unconstrained atoms ---
+; Target: atoms 2, 12, 17 had ZERO connectivity constraint after iteration 1.
+; All 5 independently verified against hmbc_curated.tsv by the devils-advocate
+; and APPROVED AS-IS at iteration 2 (no rework).
+HMBC 13 2       ; 32.432 <- H 5.391   (18550, S). The sole olefinic proton; H 5.391 is
+                ;   0.6 ppm from its nearest neighbour so the H side is unambiguous, and
+                ;   {32.432, 31.756} is F1-RESOLVABLE per nmr-chemist (no duplicated row:
+                ;   there is no 31.756 <- 5.391 sibling). FIRST-EVER constraint on atom 2.
+; --- BRANCH E DELETION 1 of 2 ---------------------------------------
+; REMOVED (was: HMBC 3 13   ; 81.974 <- H 2.15, 15560 S, doubly corroborated
+;   by 81.974 <- 2.22 = 7789).  Withheld JOINTLY with the line below, NOT
+;   refuted.  In branch E this becomes a SIX-BOND path - see the inventory
+;   note 'H 2.15 / H 2.088 CONTESTABILITY TEST': the mis-attributed-H-side
+;   escape route was tested against hmbc_curated.tsv and DOES NOT HOLD.
+;   This is branch E's known, UNDISCHARGED evidential debt.
+HMBC 10 3       ; 36.571 <- H 3.667   (20662, S). Appears ALONE at its own intensity - the
+                ;   36.061/35.886 partners occur separately at 14274 (see next line), so the
+                ;   picker genuinely resolved 36.571 here. Same resolution argument the DA
+                ;   accepted for HMBC 10 19.
+; --- BRANCH E DELETION 2 of 2 ---------------------------------------
+; REMOVED (was: HMBC (11 12) 3  ; 36.061/35.886 <- H 3.667, both 14274,
+;   the duplicated-row F1-conflation signature).  In branch E this demotes
+;   to an ORDINARY 4J - the cheaper half of branch E's cost.  Atom 12 loses
+;   its only connectivity constraint again, as at iteration 1.
+HMBC (17 18) 10 ; 20.533 / 20.158 <- H 1.14 (both rows 19143, duplicated -> F1-marginal pair
+                ;   conflated). H 1.14 is the C10 proton (36.571). FIRST-EVER constraint on
+                ;   atom 17. Grouped because {20.533, 20.158} is only marginally resolved.
+;
+; --- COSY (vicinal H-H, 3 bonds -> carbons adjacent) ---
+; [4/4 CARRIED FORWARD VERBATIM from iteration_01; NOTHING ADDED at iteration 2]
+; Only pairs where BOTH protons map to a unique carbon and the pair is not geminal.
+; Methyl-singlet cross peaks (H 1.105 / 0.795) are t1-ridge artifacts -> EXCLUDED.
+; Allylic 4J H 5.391 <-> H 4.472 -> EXCLUDED.
+COSY 4 11       ; H 3.876 <-> H 2.27  (74365); reciprocal HMBC 72.687<-H2.27 (S) and 36.06<-H3.876 (M)
+COSY 6 16       ; H 1.01 <-> H 1.638 (68036) AND H 1.01 <-> H 1.296 (29076) - both C16 protons
+COSY 3 15       ; H 3.667 <-> H 1.454 (61995) AND H 3.667 <-> H 2.088 (48219) - both C15 protons
+COSY 13 14      ; H 0.90 <-> H 2.135 (39351) AND H 0.90 <-> H 2.24 (33117) - both C13 protons
+; WITHDRAWN at iteration 2 after DA CRITICAL-2: the proposed 'COSY 5 11' is NOT written.
+; The C5-C14 vs C5-C11 tie is returned to pending_from_detection as OPEN/UNRESOLVED - it
+; cannot be broken by TOCSY absence on this peak set (discriminator retired), and its
+; decisive defect was using H 1.72 as unresolved and resolved at the same time.
+;
+; --- BOND constraints ---  [5/5 CARRIED FORWARD VERBATIM from iteration_01]
+; C-OH: 3 O, 3 exchangeable H (H30 - 27 C-H), O is the only heteroatom => 3 x OH.
+; The three carbinol CH are forced by shift (only carbons > 51 ppm in the sp3 region).
+BOND 3 20       ; 81.974 CH-OH
+BOND 4 21       ; 72.687 CH-OH
+BOND 5 22       ; 64.584 CH-OH
+; Angular methyls: 1H singlet + exactly one sp3 Cq in each VS-tier HMBC fan.
+BOND 9 18       ; Cq 41.606 - CH3 20.158
+BOND 8 19       ; Cq 43.034 - CH3 11.218
+;
+; --- ring-size exclusion (mandatory, persists across ALL iterations) ---
+; [2/2 DEFF + 1/1 FEXP CARRIED FORWARD VERBATIM from iteration_01]
+; The referenced FILES ring3 and ring4 are present in THIS directory (DA CRITICAL-1 fix).
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"

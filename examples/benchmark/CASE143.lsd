@@ -1,0 +1,58 @@
+; Ailsa benchmark, dataset CASE143, C6H8O2
+; NMR data: nmrXiv study S1296 (https://nmrxiv.org/S1296); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_01); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+;
+; --- Atom definitions (C6H8O2, DBE 3) ---
+; idx  13C ppm   class  1H ppm
+;  1   171.92    Cq     --      carbonyl-region quaternary, no HSQC
+;  2   147.36    CH     7.3405  dd 15.33 / 9.73
+;  3   140.84    CH     6.220   overlapped with H4
+;  4   129.67    CH     6.224   overlapped with H3
+;  5   117.89    CH     5.7778  d 15.35
+;  6    18.76    CH3    1.8779  3H, 1J(C,H) = 124 Hz
+;  7   O sp2 0H  -- forced by sp2 parity (5 sp2 C is odd)
+;  8   O sp3 1H  -- forced by H budget (8 formula H - 7 CH-H) and by O valence
+MULT 1 C 2 0
+MULT 2 C 2 1
+MULT 3 C 2 1
+MULT 4 C 2 1
+MULT 5 C 2 1
+MULT 6 C 3 3
+MULT 7 O 2 0
+MULT 8 O 3 1
+;
+; --- One-bond correlations (HSQC before HMBC, mandatory ordering) ---
+HSQC 2 2
+HSQC 3 3
+HSQC 4 4
+HSQC 5 5
+HSQC 6 6
+;
+; --- COSY: 3 real vicinal (3J) correlations, all with measured J ---
+; H2 <-> H5, J = 15.3 Hz (same double bond)
+COSY 2 5
+; H(6.22) <-> H2, J = 9.7 Hz -- source proton is H3 or H4 (6.220/6.224 overlap)
+COSY (3 4) 2
+; H(6.22) <-> H6(CH3), J = 5.6 Hz -- source proton is H3 or H4
+COSY (3 4) 6
+;
+; --- HMBC batch 1: 5 correlations, unambiguous source protons only ---
+; H2 (7.34) -> C1 (171.92)   56.6 sigma, rel 1.00, quaternary
+HMBC 1 2
+; H5 (5.78) -> C1 (171.92)   64.3 sigma, quaternary
+HMBC 1 5
+; H5 (5.78) -> C4 (129.67)  117.4 sigma, rel 1.00, strongest accepted correlation
+HMBC 4 5
+; H6 (1.88) -> C3 (140.84)  152.9 sigma, rel 1.00, CH3 anchor
+HMBC 3 6
+; H6 (1.88) -> C4 (129.67)  141.4 sigma, rel 0.93, CH3 anchor
+HMBC 4 6
+;
+; --- Ring exclusion (small-ring filters; ring3 kept: no 45-55 ppm carbon, epoxide impossible) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+EXIT

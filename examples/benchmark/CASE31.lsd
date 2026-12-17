@@ -1,0 +1,136 @@
+; Ailsa benchmark, dataset CASE31, C17H25NO4
+; NMR data: nmrXiv study S1270 (https://nmrxiv.org/S1270); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_05); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 17 constitution(s); the published structure is among them.
+;
+;
+; ---------------- ATOM DEFINITIONS ----------------
+; 17 carbons (nmr-chemist assignment table), 1 N, 4 O.
+; sp2 carbons: 1,2,3,4,5 (five, odd) -> exactly ONE sp2 heteroatom (O20) restores parity.
+MULT 1  C 2 0    ; 165.885 Cq sp2
+MULT 2  C 2 0    ; 160.099 Cq sp2
+MULT 3  C 2 1    ; 135.042 CH sp2   H 7.645
+MULT 4  C 2 0    ; 110.958 Cq sp2
+MULT 5  C 2 1    ; 101.054 CH sp2   H 5.911
+MULT 6  C 3 1    ; 87.871  CH sp3 (O-bearing) H 4.163
+MULT 7  C 3 2    ; 68.766  CH2 sp3 (O-bearing) H 3.402/3.335
+MULT 8  C 3 3    ; 65.351  CH3 sp3 on heteroatom-O  H 3.934 s
+MULT 9  C 3 1    ; 51.370  CH sp3  H 2.072
+MULT 10 C 3 2    ; 41.259  CH2 sp3 H 1.755/0.715
+MULT 11 C 3 2    ; 40.477  CH2 sp3 H 1.908/0.655
+MULT 12 C 3 0    ; 37.364  Cq sp3
+MULT 13 C 3 1    ; 35.481  CH sp3  H 1.714
+MULT 14 C 3 1    ; 29.017  CH sp3  H 2.606
+MULT 15 C 3 3    ; 25.761  CH3 sp3 H 1.166
+MULT 16 C 3 3    ; 16.193  CH3 sp3 H 1.222
+MULT 17 C 3 3    ; 15.036  CH3 sp3 H 0.688 (singlet)
+MULT 18 N 3 0    ; nitrogen, 3 single bonds, no H
+MULT 19 O 3 0    ; sp3 O  (the O of the CH3-O-N methoxyamine unit)
+MULT 20 O 2 0    ; sp2 O  (carbonyl) - parity partner for the 5 sp2 carbons
+MULT 21 O 3 0    ; sp3 O  (placement left OPEN)
+MULT 22 O 3 1    ; sp3 O-H - the single exchangeable H (25 - 24 C-bound H = 1)
+;
+; ---------------- HSQC (all before HMBC) ----------------
+HSQC 3  3
+HSQC 5  5
+HSQC 6  6
+HSQC 7  7
+HSQC 8  8
+HSQC 9  9
+HSQC 10 10
+HSQC 11 11
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+;
+; ---------------- HMBC BATCH 1 (10 strongest, skeleton-defining) ----------------
+; CH3-17 (H 0.688) : 2J to its quaternary parent + 3J to that parent's 3 other substituents
+HMBC 12 17       ; rel 0.961  2J CH3-17 -> C12 (Cq)
+HMBC 9  17       ; rel 1.000  3J C12 also bears C9
+HMBC 6  17       ; rel 0.890  3J C12 also bears C6
+HMBC 10 17       ; rel 0.885  3J C12 also bears C10
+; CH3-15 (H 1.166)
+HMBC 14 15       ; rel 0.612  2J CH3-15 -> C14
+HMBC 9  15       ; rel 0.756  3J C14 also bears C9
+HMBC 11 15       ; rel 0.703  3J C14 also bears C11
+; CH3-16 (H 1.222)
+HMBC 6  16       ; rel 0.534  2J CH3-16 -> C6
+HMBC 12 16       ; rel 0.440  3J C6 also bears C12
+; alkyl CH9 (H 2.072) onto the sp2 ring
+HMBC 4  9        ; rel 0.147  2J C9 attached to sp2 C4
+;
+; ---------------- HMBC BATCH 2 (sp2 heteroring + ether ring closure) ----------------
+; sp2 CH3 (H 7.645)
+HMBC 2  3        ; rel 0.1290
+HMBC 5  3        ; rel 0.0613
+HMBC 1  3        ; rel 0.0379
+; sp2 CH5 (H 5.911)
+HMBC 4  5        ; rel 0.1297
+HMBC 1  5        ; rel 0.1141
+HMBC 3  5        ; rel 0.1063
+; alkyl CH9 (H 2.072) - the hub linking the sp2 ring to the terpenoid core
+HMBC 2  9        ; rel 0.1192
+HMBC 1  9        ; rel 0.1040
+HMBC 12 9        ; rel 0.1309
+HMBC 14 9        ; rel 0.1292
+HMBC 15 9        ; rel 0.1454
+HMBC 17 9        ; rel 0.1314
+HMBC 6  9        ; rel 0.1099
+; KEY weak correlation - the only proton reaching C1; 3J through the ether O (C6-O-C1)
+HMBC 1  6        ; rel 0.0126, SNR 62  DO NOT DISCARD
+;
+; ---------------- HMBC BATCH 3 (aliphatic ring-closure network) ----------------
+; H6 (4.163) - the O-CH
+HMBC 12 6        ; rel 0.0571
+HMBC 17 6        ; rel 0.1039
+HMBC 16 6        ; rel 0.0210
+HMBC 10 6        ; rel 0.0597
+HMBC 9  6        ; rel 0.0428
+; H14 (2.606)
+HMBC 9  14       ; rel 0.0466
+HMBC 15 14       ; rel 0.0452
+HMBC 11 14       ; rel 0.0232
+; H7 (3.402 / 3.335) - the O-CH2
+HMBC 10 7        ; rel 0.0977 / 0.0575
+HMBC 11 7        ; rel 0.0501 / 0.0540
+HMBC 13 7        ; rel 0.0507 / 0.0525
+; H10 (0.715) - shielded CH2 proton
+HMBC 6  10       ; rel 0.1147
+HMBC 12 10       ; rel 0.1000
+HMBC 13 10       ; rel 0.0959
+HMBC 17 10       ; rel 0.0862
+HMBC 11 10       ; rel 0.0566
+HMBC 9  10       ; rel 0.0365
+HMBC 7  10       ; rel 0.0480
+; H11 (0.655) - shielded CH2 proton
+HMBC 13 11       ; rel 0.0931
+HMBC 14 11       ; rel 0.0858
+HMBC 15 11       ; rel 0.0684
+HMBC 10 11       ; rel 0.0567
+HMBC 7  11       ; rel 0.0403
+;
+; ---------------- HMBC BATCH 4 (undocumented drop recovered, DA objection C5) --------
+HMBC 4  14       ; 110.958 <- H 2.606, SNR 68.1, normalised 0.297 - highest-normalised discard of the run
+;
+; ---------------- COSY (experimental, 3J H-C-C-H) ----------------
+COSY 3  5        ; H 7.645 <-> 5.911  vicinal sp2 CH-CH
+COSY 6  16       ; H 4.163 <-> 1.222  CH(O)-CH3
+COSY 14 15       ; H 2.606 <-> 1.166  CH-CH3
+; NOTE: 0.688 <-> 2.077 is a 4J W-coupling (C17 is a clean singlet) - deliberately NOT encoded.
+;
+; ---------------- HARD BONDS ----------------
+; C8 methyl: most intense CH3 in the spectrum yet ZERO HMBC (>SNR 14) and ZERO COSY
+; => no carbon within 3 bonds => CH3-O-heteroatom. HHB gives no N-O exclusion.
+BOND 8  19       ; H3C-O   (endorsed: 65.351/3.934 is an O-methyl, no real alternative)
+; BOND 18 19 DELETED for this control - the O-N bond is NOT forced; C-OCH3 is reachable
+;
+; ---------------- RING EXCLUSION ----------------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+DEFF F3 "peroxide"
+FEXP "NOT F1 AND NOT F2 AND NOT F3"
+;
+EXIT

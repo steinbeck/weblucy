@@ -1,0 +1,148 @@
+; Ailsa benchmark, dataset CASE250, C12H9IO
+; NMR data: nmrXiv study S52 (https://nmrxiv.org/S52); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_03); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 20 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; Molecular formula C12H9IO, DBE 8 (halogen counted as H).
+;
+; ATOM DEFINITIONS (MULT) -- from mult-edited HSQC + 13C + formula
+; idx  shift    mult  nC  dH       assignment
+;  1   154.37   Cq     1   -       oxygenated aromatic Cq (phenol C-O) -- O NOT hard-bonded
+;  2   139.36   Cq     1   -       aromatic Cq (mono-subst. phenyl ipso)
+;  3   136.79   CH     1  7.901
+;  4   136.02   Cq     1   -       aromatic Cq (biaryl junction candidate)
+;  5   129.13   CH     1  7.486
+;  6   128.96   CH     2  7.429    equivalent pair member A
+;  7   128.96   CH     2  7.429    equivalent pair member B
+;  8   127.35   CH     1  7.341
+;  9   126.85   CH     2  7.512    equivalent pair member A
+; 10   126.85   CH     2  7.512    equivalent pair member B
+; 11   115.33   CH     1  7.067
+; 12    86.31   Cq     1   -       aromatic C-I (heavy-atom shielding; sp2 NOT sp3) -- I NOT hard-bonded
+; 13   (O)                         sp3 O-H, carries the single exchangeable H (dH 5.335 br) -- placement OPEN
+; 14   (I)                         iodine, monovalent -- placement OPEN
+; ---------------------------------------------------------------------------
+MULT 1 C 2 0     ; 154.37 Cq
+MULT 2 C 2 0     ; 139.36 Cq
+MULT 3 C 2 1     ; 136.79 CH  (H 7.901)
+MULT 4 C 2 0     ; 136.02 Cq
+MULT 5 C 2 1     ; 129.13 CH  (H 7.486)
+MULT 6 C 2 1     ; 128.96 CH  (H 7.429)  [2C pair, member A]
+MULT 7 C 2 1     ; 128.96 CH  (H 7.429)  [2C pair, member B]
+MULT 8 C 2 1     ; 127.35 CH  (H 7.341)
+MULT 9 C 2 1     ; 126.85 CH  (H 7.512)  [2C pair, member A]
+MULT 10 C 2 1    ; 126.85 CH  (H 7.512)  [2C pair, member B]
+MULT 11 C 2 1    ; 115.33 CH  (H 7.067)
+MULT 12 C 2 0    ; 86.31 Cq (aromatic C-I)
+MULT 13 O 3 1    ; hydroxyl O, bears the exchangeable H -- placement OPEN
+MULT 14 I 3 0    ; iodine, monovalent -- placement OPEN
+;
+; ---------------------------------------------------------------------------
+; ONE-BOND CORRELATIONS (HSQC) -- ALL HSQC BEFORE ANY HMBC/COSY
+; The OH proton is NOT used as the H-side of any HMBC, so no HSQC 13 13 needed.
+; ---------------------------------------------------------------------------
+HSQC 3 3         ; 136.79 / 7.901
+HSQC 5 5         ; 129.13 / 7.486
+HSQC 6 6         ; 128.96 / 7.429
+HSQC 7 7         ; 128.96 / 7.429
+HSQC 8 8         ; 127.35 / 7.341
+HSQC 9 9         ; 126.85 / 7.512
+HSQC 10 10       ; 126.85 / 7.512
+HSQC 11 11       ; 115.33 / 7.067
+;
+; ---------------------------------------------------------------------------
+; COSY -- experimental H-H peak data. Explicit bond ranges given on every line
+; so that none of them can be dropped by a later ELIM escalation.
+; CARRIED FORWARD VERBATIM from iterations 01/02.
+; The two `; equiv-pair` lines below are the ONLY place the 2C+2C two-fold
+; symmetry of the monosubstituted phenyl is expressed to LSD (coordinator
+; note 1). They are re-verified present and unmodified in this iteration.
+; ---------------------------------------------------------------------------
+COSY 5 11 3 3    ; H7.486 <-> H7.067, J = 8.4 Hz ortho -> C5-C11 bonded (trisubst. ring)
+COSY 3 5 4 4     ; H7.901 <-> H7.486, J = 2.2 Hz meta -> C3 and C5 are 1,3 on the ring.
+;                  NOTE 7.901 <-> 7.067 is ABSENT, which is what fixes the 1,2,4 pattern.
+COSY 9 7 3 3     ; aromatic CH pair equivalence  ; equiv-pair  (lucy detect aromatic-cosy, cross-ring)
+COSY 10 6 3 3    ; aromatic CH pair equivalence  ; equiv-pair  (lucy detect aromatic-cosy, cross-ring)
+COSY 6 8 3 3     ; H7.429 <-> H7.341 ortho (phenyl) -> C6-C8 bonded
+COSY 7 8 3 3     ; H7.429 <-> H7.341 ortho (phenyl), symmetry mirror -> C7-C8 bonded
+;
+; ---------------------------------------------------------------------------
+; HMBC BATCH 1 (5 correlations) -- CARRIED FORWARD VERBATIM from iteration 01.
+; ---------------------------------------------------------------------------
+HMBC 4 11        ; 136.02 <- H 7.067 (int 58972, strongest in the set). Cq target,
+;                  C isolated (nearest 136.79, 0.77 ppm -- but 136.79 is a CH whose own H
+;                  is 7.901, and F1 columns are resolved), H 7.067 fully unique.
+HMBC 2 6         ; 139.36 <- H 7.429 (int 40132). Cq ipso of the monosubstituted phenyl;
+;                  C isolated (nearest 136.79, 2.6 ppm, resolved F1 columns).
+HMBC 8 9         ; 127.35 <- H 7.512 (int 39312). Intra-phenyl 3J ortho-H -> para-C.
+HMBC 12 11       ; 86.31 <- H 7.067 (int 38235). Cq C-I, completely isolated carbon
+;                  (nearest 115.33, 29 ppm) and unique proton.
+HMBC 1 3         ; 154.37 <- H 7.901 (int 32842). Cq C-O, completely isolated carbon
+;                  (nearest 139.36, 15 ppm) and unique proton.
+;
+; ---------------------------------------------------------------------------
+; HMBC BATCH 2 (5 correlations) -- CARRIED FORWARD VERBATIM from iteration 02.
+; The two reciprocal INTER-RING biaryl correlations plus the three that
+; ring-fence C1 (154.37) and C12 (86.31). Took 95 -> 26 solutions.
+; ---------------------------------------------------------------------------
+HMBC 4 9         ; 136.02 <- H 7.512 (int 22256). INTER-RING biaryl, direction A:
+;                  phenyl ortho-H across the ring-ring bond. Target Cq, F1-resolved.
+HMBC 2 3         ; 139.36 <- H 7.901 (int 13944). INTER-RING biaryl, direction B --
+;                  the reciprocal of the above, from the trisubstituted ring back to
+;                  the phenyl ipso. Two independent directions on the same bond.
+HMBC 1 11        ; 154.37 <- H 7.067 (int 27269, 2J). Second correlation into the
+;                  oxygenated Cq; C isolated (nearest 139.36, 15 ppm), H unique.
+HMBC 1 5         ; 154.37 <- H 7.486 (int 18352). Third correlation into the same Cq,
+;                  from the other side of the trisubstituted ring.
+HMBC 12 3        ; 86.31 <- H 7.901 (int 14091, 2J). Second correlation into the C-I
+;                  Cq; C completely isolated (nearest 115.33, 29 ppm), H unique.
+;
+; ---------------------------------------------------------------------------
+; HMBC BATCH 3 (5 correlations) -- NEW in iteration 03.
+; Purpose: (a) complete the substitution map of the trisubstituted ring around
+; H7.486, and (b) witness every remaining position of the monosubstituted
+; phenyl, reinforcing its 2C+2C two-fold symmetry FROM DATA (coordinator
+; note 1). NO BOND is asserted to force biaryl-over-fused; residual skeletal
+; discrimination is deliberately left to 13C ranking.
+; GROUPING: three of the five REQUIRE parenthesised notation --
+;   (5 6 7)  = the F1-unresolved 129.13/128.96 trio (span 0.17 ppm)
+;   (9 10)   = the 126.85 2C EQUIVALENT PAIR (see batch_3_deviation note in the
+;              inventory: the bare 'HMBC 9 6' would have asserted a 4J)
+; No explicit bond range -> these stay ELIM-eligible if escalation is needed.
+; ---------------------------------------------------------------------------
+HMBC 4 5         ; 136.02 <- H 7.486 (int 2267, 2J). Target Cq, F1-resolved.
+HMBC 3 5         ; 136.79 <- H 7.486 (int 14697). Target is F1-RESOLVED: 136.79 and
+;                  136.02 are 0.77 ppm apart, i.e. inside the 3.0 ppm uniqueness rule,
+;                  BUT the nmr-chemist's grouping detection reported exactly ONE
+;                  unresolved group, {128.96, 129.13}; 136.79/136.02 occupy separate
+;                  resolved F1 columns in hmbc.tsv. Committed as a single carbon.
+HMBC (5 6 7) 3   ; 129.13 <- H 7.901 (int 31010). GROUPED: F1-unresolved 129.13/128.96.
+HMBC (5 6 7) 9   ; 128.96 <- H 7.512 (int 5314, 2J). GROUPED for the same F1 reason.
+;                  Intra-phenyl ortho-H -> meta-C: reinforces the phenyl ring symmetry.
+HMBC (9 10) 6    ; 126.85 <- H 7.429 (int 7652, 2J). GROUPED over the 2C EQUIVALENT
+;                  PAIR, not committed to atom 9 (see inventory deviation note).
+;                  Intra-phenyl meta-H -> ortho-C: the reciprocal of the line above,
+;                  completing the ortho/meta witness set for the phenyl.
+;
+; ---------------------------------------------------------------------------
+; HETEROATOM CONSTRAINTS -- STILL NONE APPLIED (FIX-10 / G-PROP-EVIDENCE).
+; detect-neighbours returned has_data=false for every query, so the only support
+; for "O on 154.37" / "I on 86.31" is a lone shift heuristic -- not sufficient
+; for a hard BOND, and not the carbonyl exception (no C=O here). Coordinator
+; instruction reaffirmed this turn. O13 and I14 remain UNPLACED.
+; ---------------------------------------------------------------------------
+;
+; ---------------------------------------------------------------------------
+; RING EXCLUSION (native DEFF/FEXP badlist) -- MUST persist in EVERY iteration.
+; CARRIED FORWARD VERBATIM from iterations 01/02.
+; ---------------------------------------------------------------------------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+; No ELIM (elim_budget = 0) -- 7 confident correlations plus the 4 deferred 4J
+; candidates are still unapplied, so ELIM would be premature.
+EXIT

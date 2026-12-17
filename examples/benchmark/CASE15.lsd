@@ -1,0 +1,136 @@
+; Ailsa benchmark, dataset CASE15, C6H8O7
+; NMR data: nmrXiv study S76 (https://nmrxiv.org/S76); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_01); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 5 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; C6H8O7, DBE 3. Acyclic, non-aromatic.
+; 4 observed 13C signals / 6 formula carbons -> two 2C equivalence pairs.
+; Atom map (index : 13C ppm : mult : 1H ppm : n_equiv)
+;   1  174.534  Cq  sp2  -              1C   carboxyl C=O
+;   2  171.284  Cq  sp2  -              2C   carboxyl C=O   (pair member A)
+;   3  171.284  Cq  sp2  -              2C   carboxyl C=O   (pair member B)
+;   4   72.473  Cq  sp3  -              1C   oxygenated quaternary
+;   5   42.693  CH2 sp3  2.753/2.653    2C   methylene       (pair member A)
+;   6   42.693  CH2 sp3  2.753/2.653    2C   methylene       (pair member B)
+;   7,8,9    = the three carbonyl oxygens (O sp2, 0 H)
+;   10,11,12,13 = the four exchangeable OH oxygens (O sp3, 1 H)
+;
+; H budget: carbon-bound H = 2+2 = 4 (the single CH2 signal, 2C, integral 4H)
+;           exchangeable H = 4 (broad 4.4-5.9 hump)
+;           total 8 = formula H8. EXACT.
+; sp2 atoms: 1,2,3 (C) + 7,8,9 (O) = 6 -> EVEN.
+; ---------------------------------------------------------------------------
+;
+; --- MULT: atom definitions ---
+MULT 1 C 2 0     ; 174.534 sp2 quaternary carboxyl carbon (1C)
+MULT 2 C 2 0     ; 171.284 sp2 quaternary carboxyl carbon (2C, member A)
+MULT 3 C 2 0     ; 171.284 sp2 quaternary carboxyl carbon (2C, member B)
+MULT 4 C 3 0     ; 72.473 sp3 quaternary, oxygenated (1C)
+MULT 5 C 3 2     ; 42.693 sp3 CH2 (2C, member A) - DEPT-135 negative, SNR 176
+MULT 6 C 3 2     ; 42.693 sp3 CH2 (2C, member B)
+MULT 7 O 2 0     ; carbonyl oxygen
+MULT 8 O 2 0     ; carbonyl oxygen
+MULT 9 O 2 0     ; carbonyl oxygen
+MULT 10 O 3 1    ; exchangeable OH oxygen
+MULT 11 O 3 1    ; exchangeable OH oxygen
+MULT 12 O 3 1    ; exchangeable OH oxygen
+MULT 13 O 3 1    ; exchangeable OH oxygen
+;
+; --- HSQC: one-bond C-H (ALL HSQC before ANY HMBC) ---
+; Only one protonated carbon environment exists (HMQC 43.29/2.645, the single
+; genuine cross-peak). The two members of the 2C pair each carry the same
+; diastereotopic AB pair (2.753/2.653, 2J = 15.4 Hz); LSD gives both protons of
+; a methylene the same index, so the geminal COSY carries no encodable content.
+HSQC 5 5         ; H 2.753 / 2.653 (AB)
+HSQC 6 6         ; H 2.753 / 2.653 (AB)
+; NOTE: no HSQC line is emitted on oxygens 10-13. No OH/COOH proton is used as
+; the H-side of any HMBC below, so no heteroatom H declaration is required.
+;
+; --- HMBC batch 1: the complete usable long-range set (3 collapsed correlations) ---
+; The whole HMBC content of this spectrum is a single proton row (the CH2 AB at
+; dH 2.64-2.77) reaching all three of the remaining carbon environments.
+; f1 tolerance +/-1.5 ppm already applied by the nmr-chemist (TD(F1)=256 over
+; SW 229.74 ppm = 0.897 ppm per acquired point).
+;
+; SYMMETRY HANDLING - why each observed correlation is written twice:
+;   The 42.693 signal is 2C. Its two carbons are strictly equivalent (the
+;   partition 174.53=1C / 171.28=2C / 72.47=1C / 42.69=2C is uniquely forced by
+;   formula + DBE + O budget). Equivalent carbons carry equivalent protons, so a
+;   cross-peak on that row is emitted by BOTH atom 5 and atom 6 - writing it for
+;   only one of them would arbitrarily privilege one index and leave the other
+;   methylene completely unconstrained. LSD has NO grouped-proton-side syntax
+;   (manual line 529: P2 is a single hydrogen atom number; empirically
+;   `HMBC 1 (3 4)` aborts with exit 255), so the pair must be written out.
+;   On the CARBON side the 171.284 signal is likewise 2C, and which of atoms
+;   2/3 a given methylene proton reaches is NOT determined by the data -> the
+;   permitted P1 list form `(2 3)` is used there instead of a guess.
+;
+HMBC 1 5         ; C 174.534 <- H on C 42.693 (member A)   [f1 obs 173.852, I=1.10e6]
+HMBC 1 6         ; C 174.534 <- H on C 42.693 (member B)   same physical cross-peak
+HMBC (2 3) 5     ; C 171.284 <- H on C 42.693 (member A)   [f1 obs 171.833, I=1.46e6]
+HMBC (2 3) 6     ; C 171.284 <- H on C 42.693 (member B)   same physical cross-peak
+HMBC 4 5         ; C  72.473 <- H on C 42.693 (member A)   [f1 obs 72.881, 4 lines, I=1.22-1.58e6]
+HMBC 4 6         ; C  72.473 <- H on C 42.693 (member B)   same physical cross-peak
+;
+; SUPPRESSED (deliberately absent, per nmr-chemist):
+;   43.26/43.04/43.71/43.49 f1 vs H 2.61-2.90 - 1J leakage from the HMQC
+;   43.29/2.645 cross-peak, and simultaneously degenerate with a genuine 3J
+;   across the equivalent CH2 pair. Carries no discriminating information; as
+;   `HMBC 5 5` / `HMBC 6 6` it would be meaningless or actively wrong.
+;   f1 40.346 / H 2.502 - DMSO-d6 solvent 1J leakage, excluded.
+;
+; --- COSY: nothing encodable ---
+; The single genuine cross-peak (2.768/2.666, I=1.93e8) is the GEMINAL 2J of the
+; diastereotopic CH2. LSD assigns both methylene protons one index and the COSY
+; command has a minimum path length of 3 bonds, so a 2J geminal cannot be
+; written. No peak-data COSY and no equivalence COSY (no aromatic ring exists).
+;
+; --- Carbonyl double bonds (carbonyl exception, convergent multi-source) ---
+; Justification per source: (i) all three carbons are quaternary - no HMQC
+; cross-peak, and DEPT-135 shows exactly ONE non-solvent signal at any threshold
+; down to SNR 3.0; (ii) 174.534 and 171.284 sit inside the 160-220 ppm carbonyl
+; window; (iii) C6H8O7 with 7 oxygens and 4 exchangeable protons is unambiguous
+; carboxylic-acid chemistry; (iv) O is present in the formula. Four independent
+; sources converge -> hard BOND is licensed. The three sp2 oxygens are mutually
+; indistinguishable, so pinning a specific index loses no generality (it only
+; removes redundant permutations).
+BOND 1 7         ; 174.534 C=O
+BOND 2 8         ; 171.284 C=O (member A)
+BOND 3 9         ; 171.284 C=O (member B)
+;
+; --- ZERO-RING (acyclic) constraint ---
+; DBE = (2*6 + 2 - 8)/2 = 3. The three BOND lines above pin all 3 DBE into C=O
+; pi bonds, so LSD's valence accounting leaves rings = 0: the acyclic skeleton
+; is structurally enforced, not merely filtered. The generic small-ring badlist
+; below is retained as the mandatory redundant guard (and, being redundant here,
+; cannot over-constrain). ring3 is NOT dropped: every oxygen is already
+; accounted for as 3 carbonyl O + 4 hydroxyl O, so no epoxide is possible.
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+; --- COSY critical negative: the two methylenes are not bonded to each other ---
+; Evidence: the COSY spectrum (Excellent quality) shows exactly ONE cross-peak,
+; the geminal AB. There is NO vicinal 3J H-H correlation, so every methylene is
+; flanked exclusively by non-protonated carbons. Atoms 5 and 6 are the only
+; protonated carbons in the molecule, hence they cannot be neighbours.
+; This is corroborated independently by a symmetry argument that does not rely
+; on the negative at all: a C5-C6 bond plus the required 5<->6 equivalence means
+; a C2 operation centred on that bond, which fixes NO vertex of an acyclic graph
+; - yet 174.534 and 72.473 are 1C singletons that would have to be fixed.
+; Contradiction. The constraint is therefore doubly grounded.
+; NOTE for the G-PROP-EVIDENCE gate: this is a CARBON-carbon PROP taken from
+; direct Priority-1 experimental evidence. It is NOT a heteroatom PROP and NOT
+; derived from any detect-neighbours frequency (detection is unpopulated here).
+LIST L1 5 6      ; the two (and only) protonated carbons
+PROP 5 0 L1 -    ; atom 5 has exactly 0 neighbours among the protonated carbons
+PROP 6 0 L1 -    ; atom 6 has exactly 0 neighbours among the protonated carbons
+;
+; --- No ELIM on this first run ---
+; Zero carbons in 110-160 ppm -> no aromatic ring -> the 4J heuristic does not
+; apply and no HMBC correlation is a 4J suspect. elim_budget = 0.
+;
+EXIT

@@ -1,0 +1,164 @@
+; Ailsa benchmark, dataset CASE161, C20H28O3
+; NMR data: nmrXiv study S295 (https://nmrxiv.org/S295); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+
+; --- Ring exclusion (native DEFF/FEXP badlist) -------------------------
+; Hoisted above the MULT block at iteration 2 so that every filter
+; declaration precedes the atom definitions it constrains.
+DEFF F1 "ring3"  ; exclude 3-membered rings
+DEFF F2 "ring4"  ; exclude 4-membered rings
+FEXP "NOT F1 AND NOT F2"
+
+; ---------------------------------------------------------------------
+; C20H28O3, DBE 7 = benzene (4) + C=O (1) + 2 alicyclic rings (2)
+; 20 carbons (atoms 1-20), 3 oxygens (atoms 21-23), no symmetry.
+; sp2 heavy atoms: 1,2,3,4,5,6,7 (C) + 21 (O) = 8  -> EVEN  [OK]
+; H budget: 4*CH3(12) + 4*CH2(8) + 6*CH(6) = 26 C-bound + 2 O-H = 28  [OK]
+; ---------------------------------------------------------------------
+
+; --- MULT: atom definitions (20 C + 3 O) ---
+MULT 1  C 2 0    ; 181.82 Cq  sp2  carboxyl C
+MULT 2  C 2 0    ; 146.82 Cq  aromatic   (degenerate pair with 3)
+MULT 3  C 2 0    ; 146.78 Cq  aromatic   (degenerate pair with 2)
+MULT 4  C 2 0    ; 137.71 Cq  aromatic
+MULT 5  C 2 1    ; 126.13 CH  aromatic   dH 7.085 dd (8.2, 1.8)
+MULT 6  C 2 1    ; 125.43 CH  aromatic   dH 7.363 d (1.4)
+MULT 7  C 2 1    ; 124.41 CH  aromatic   dH 7.137 d (8.3)
+MULT 8  C 3 1    ; 70.90  CH  sp3 C-O    dH 4.883 dd (9.9, 7.3)
+MULT 9  C 3 0    ; 47.16  Cq  sp3
+MULT 10 C 3 1    ; 43.57  CH  sp3        dH 2.267 dd
+MULT 11 C 3 2    ; 38.13  CH2            dH 2.283 / 1.444
+MULT 12 C 3 0    ; 37.76  Cq  sp3
+MULT 13 C 3 2    ; 36.55  CH2            dH 1.789 / 1.712
+MULT 14 C 3 1    ; 33.90  CH  isopropyl methine  dH 2.861 septet (6.9)
+MULT 15 C 3 2    ; 33.06  CH2            dH 1.915 / 1.824
+MULT 16 C 3 3    ; 25.68  CH3 singlet    dH 1.271
+MULT 17 C 3 3    ; 24.29  CH3 d (6.9)    dH ~1.226  (degenerate pair with 18)
+MULT 18 C 3 3    ; 24.09  CH3 d (6.9)    dH ~1.220  (degenerate pair with 17)
+MULT 19 C 3 2    ; 18.60  CH2            dH 1.717 / 1.703
+MULT 20 C 3 3    ; 16.53  CH3 singlet    dH 1.287
+MULT 21 O 2 0    ; carbonyl oxygen (sp2) of the carboxyl group
+MULT 22 O 3 1    ; carboxyl hydroxyl oxygen
+MULT 23 O 3 1    ; secondary (benzylic) hydroxyl oxygen on C8
+
+; --- HSQC: proton indexation (ALL HSQC before ANY HMBC) ---
+HSQC 5  5
+HSQC 6  6
+HSQC 7  7
+HSQC 8  8
+HSQC 10 10
+HSQC 11 11
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+
+; =====================================================================
+; HMBC batch 1 (iteration 1, 29 lines) -- carried forward verbatim.
+; Selection rule as applied: clean 2J/3J class, note "strong" or
+; "very strong", snr 95-3791.  (The iteration-1 header said "SNR > 180",
+; which did not match the applied rule -- entries at snr 95/103/105/130
+; were included.  Corrected here.)
+; =====================================================================
+; CH3 20 (16.53, dH 1.287 s)
+HMBC 9  20       ; -> 47.16  2J   snr 3081
+HMBC 1  20       ; -> 181.82 3J   snr 2552
+HMBC 13 20       ; -> 36.55  3J   snr 2289
+HMBC 10 20       ; -> 43.57  3J   snr 2223
+; CH3 16 (25.68, dH 1.271 s)
+HMBC 12 16       ; -> 37.76  2J   snr 3222
+HMBC 11 16       ; -> 38.13  3J   snr 2943
+HMBC (2 3) 16    ; -> 146.8  3J   snr 2671  (degenerate 146.82/146.78)
+HMBC 10 16       ; -> 43.57  3J   snr 1998
+; CH3 17 / CH3 18 (24.29 / 24.09, dH ~1.223 d) -- isopropyl methyls
+HMBC 14 17       ; -> 33.90  2J   snr 3791
+HMBC (2 3) 17    ; -> 146.8  3J   snr 3444
+HMBC 14 18       ; -> 33.90  2J   snr 3791
+HMBC (2 3) 18    ; -> 146.8  3J   snr 3444
+; CH 14 (33.90, dH 2.861 septet)
+HMBC (17 18) 14  ; -> 24.2   2J   snr 319   (degenerate 24.29/24.09)
+HMBC (2 3) 14    ; -> 146.8  2J   snr 221
+HMBC 6  14       ; -> 125.43 3J   snr 143
+HMBC 5  14       ; -> 126.13 3J   snr 136
+; CH 7 (124.41, dH 7.137 d 8.3)
+HMBC (2 3) 7     ; -> 146.8  3J   snr 609
+HMBC 4  7        ; -> 137.71 3J   snr 518
+HMBC 12 7        ; -> 37.76  3J   snr 428
+; CH 6 (125.43, dH 7.363 d 1.4)
+HMBC (2 3) 6     ; -> 146.8  3J   snr 363
+HMBC 5  6        ; -> 126.13 3J   snr 321
+HMBC 8  6        ; -> 70.90  3J   snr 241
+HMBC 14 6        ; -> 33.90  3J   snr 238
+; CH 10 (43.57, dH 2.267 dd)
+HMBC 9  10       ; -> 47.16  2J   snr 241
+HMBC 8  10       ; -> 70.90  3J   snr 213
+HMBC 12 10       ; -> 37.76  2J   snr 208
+; CH2 15 (33.06, dH 1.915)
+HMBC 8  15       ; -> 70.90  2J   snr 221
+HMBC 12 15       ; -> 37.76  3J   snr 218
+HMBC 4  15       ; -> 137.71 3J   snr 204
+
+; =====================================================================
+; HMBC batch 2 (iteration 2, 27 new lines) -- the remaining clean
+; 2J/3J set.  Confirmatory: no entry here was used to derive the
+; iteration-1 skeleton.
+; =====================================================================
+; CH 7 (124.41, dH 7.137) -- completes the aromatic fan
+HMBC 5  7        ; -> 126.13 2J   snr 15   (weak but clean 2J class)
+; CH 5 (126.13, dH 7.085) -- atom 5 contributed ZERO HMBC in iteration 1
+HMBC (2 3) 5     ; -> 146.8  2J/3J snr 196
+HMBC 6  5        ; -> 125.43 3J   snr 163
+HMBC 14 5        ; -> 33.90  3J   snr 103
+HMBC 7  5        ; -> 124.41 2J   snr 16   (weak but clean 2J class)
+; CH 8 (70.90, dH 4.883) -- carbinol, contributed ZERO HMBC in iteration 1
+HMBC 4  8        ; -> 137.71 2J   snr 105  (benzylic attachment, direct)
+HMBC (2 3) 8     ; -> 146.8  3J   snr 62
+HMBC 15 8        ; -> 33.06  2J   snr 63
+HMBC 6  8        ; -> 125.43 3J   snr 54
+; CH 10 (43.57, dH 2.267) -- remaining six of the nine-line fan
+HMBC 20 10       ; -> 16.53  3J   snr 195
+HMBC 16 10       ; -> 25.68  3J   snr 188
+HMBC 15 10       ; -> 33.06  2J   snr 146
+HMBC 11 10       ; -> 38.13  3J   snr 137
+HMBC 1  10       ; -> 181.82 3J   snr 121
+HMBC (2 3) 10    ; -> 146.8  3J   snr 95
+; CH2 11 (38.13, dH 2.283 / 1.444)
+HMBC 19 11       ; -> 18.60  2J   snr 36/89   C11-C19 chain link
+HMBC 13 11       ; -> 36.55  3J   snr 43/47   C11..C13 three-bond
+HMBC 12 11       ; -> 37.76  2J   snr 23
+HMBC 16 11       ; -> 25.68  3J   snr 15
+; CH2 15 (33.06, dH 1.915 / 1.824)
+HMBC 10 15       ; -> 43.57  2J   snr 137
+HMBC 9  15       ; -> 47.16  3J   snr 103
+; CH2 13 (36.55, dH 1.789) -- contributed ZERO HMBC in iteration 1
+HMBC 19 13       ; -> 18.60  2J   snr 79    C13-C19 chain link
+HMBC 20 13       ; -> 16.53  3J   snr 74
+HMBC 10 13       ; -> 43.57  3J   snr 74
+HMBC 9  13       ; -> 47.16  2J   snr 37
+HMBC 1  13       ; -> 181.82 3J   snr 32
+HMBC 11 13       ; -> 38.13  3J   snr 41
+
+; --- COSY: vicinal 3J couplings (peak data, not equivalence) ---
+COSY 8  15       ; dH 4.883 <-> 1.824/1.915
+COSY 10 15       ; dH 2.267 <-> 1.824
+COSY (13 19) 11  ; dH 1.444 <-> 1.712 -- donor ambiguous (C36.55-Hb or C18.60-H2),
+                 ; entered in the native ambiguous form rather than the
+                 ; iteration-1 hard COSY 11 19, for consistency with the
+                 ; dH 1.712 deferral policy applied to HMBC entries 65-70.
+COSY 14 17       ; isopropyl methine <-> methyl, dH 2.861 <-> 1.223
+COSY 14 18       ; isopropyl methine <-> methyl, dH 2.861 <-> 1.223
+COSY 7  5        ; aromatic ortho, dH 7.137 (8.3) <-> 7.085 (8.2)
+
+; --- Hard oxygen placement (see evidence_notes in the inventory) ---
+BOND 1 21        ; C=O of the carboxyl group (carbonyl exception, convergent evidence)
+BOND 1 22        ; C-OH of the carboxyl group (forced by the 2-exchangeable-H budget)
+BOND 8 23        ; secondary benzylic hydroxyl on C 70.90
+
+EXIT

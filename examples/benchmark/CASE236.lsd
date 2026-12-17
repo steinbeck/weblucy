@@ -1,0 +1,172 @@
+; Ailsa benchmark, dataset CASE236, C20H27N3O3
+; NMR data: nmrXiv study S723 (https://nmrxiv.org/S723); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_03); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 32 constitution(s); the published structure is among them.
+;
+;
+; CASE236 -- blind elucidation.  Molecular formula C20H27N3O3, DBE 9.
+; ITERATION 3: aliphatic / vinyl / tert-butyl / ester + NH block.
+;
+; ---------------------------------------------------------------------------
+; Atom definitions (MULT atom element hybridisation nH)  -- UNCHANGED
+; ---------------------------------------------------------------------------
+MULT 1 C 2 0     ; 172.185  Cq   ester C=O
+MULT 2 C 2 0     ; 162.345  Cq   amide-type C=O
+MULT 3 C 2 0     ; 140.881  Cq   aromatic
+MULT 4 C 2 1     ; 137.054  CH   vinyl -CH=
+MULT 5 C 2 0     ; 136.751  Cq   aromatic
+MULT 6 C 2 1     ; 126.658  CH   aromatic
+MULT 7 C 2 0     ; 122.918  Cq   aromatic (ring fusion)
+MULT 8 C 2 1     ; 122.810  CH   aromatic (most deshielded ArH, 8.334)
+MULT 9 C 2 1     ; 122.608  CH   aromatic
+MULT 10 C 2 2    ; 115.922  CH2  terminal =CH2
+MULT 11 C 2 1    ; 109.222  CH   aromatic (N-adjacent ring CH)
+MULT 12 C 3 1    ; 59.486   CH   methine, 4.722 (d, J = 9.7 to NH)
+MULT 13 C 3 3    ; 51.805   CH3  O-CH3 (3.749)
+MULT 14 C 3 2    ; 48.621   CH2  4.398 (t, J = 7.1)
+MULT 15 C 3 0    ; 35.055   Cq   aliphatic quaternary, C(CH3)3
+MULT 16 C 3 2    ; 30.731   CH2  2.132 (allylic)
+MULT 17 C 3 2    ; 28.731   CH2  2.090
+MULT 18 C 3 3    ; 26.695   CH3  tert-butyl (equivalent to 19, 20)
+MULT 19 C 3 3    ; 26.695   CH3  tert-butyl
+MULT 20 C 3 3    ; 26.695   CH3  tert-butyl
+MULT 21 N 3 1    ; N-H 7.545 (the single exchangeable H; H budget 27 - 26 = 1)
+MULT 22 N 3 0    ; second N, placement OPEN
+MULT 23 N 2 0    ; third N, sp2 -- forced by sp2-parity + DBE (see inventory)
+MULT 24 O 2 0    ; ester carbonyl O
+MULT 25 O 3 0    ; ester sp3 (single-bonded) O
+MULT 26 O 2 0    ; second carbonyl O, attachment OPEN
+
+; ---------------------------------------------------------------------------
+; Chemical shifts (bookkeeping only)
+; ---------------------------------------------------------------------------
+SHIX 1 172.19
+SHIX 2 162.35
+SHIX 3 140.88
+SHIX 4 137.05
+SHIX 5 136.75
+SHIX 6 126.66
+SHIX 7 122.92
+SHIX 8 122.81
+SHIX 9 122.61
+SHIX 10 115.92
+SHIX 11 109.22
+SHIX 12 59.49
+SHIX 13 51.81
+SHIX 14 48.62
+SHIX 15 35.06
+SHIX 16 30.73
+SHIX 17 28.73
+SHIX 18 26.70
+SHIX 19 26.70
+SHIX 20 26.70
+SHIH 4 5.81
+SHIH 6 7.40
+SHIH 8 8.33
+SHIH 9 7.25
+SHIH 10 5.05
+SHIH 11 7.39
+SHIH 12 4.72
+SHIH 13 3.75
+SHIH 14 4.40
+SHIH 16 2.13
+SHIH 17 2.09
+SHIH 18 1.08
+SHIH 19 1.08
+SHIH 20 1.08
+SHIH 21 7.55
+
+; ---------------------------------------------------------------------------
+; Direct C-H correlations (HSQC) -- MUST precede every HMBC/COSY line
+; ---------------------------------------------------------------------------
+HSQC 4 4         ; 137.054 / 5.812  CH  (POS)
+HSQC 6 6         ; 126.658 / 7.397  CH  (POS)
+HSQC 8 8         ; 122.810 / 8.334  CH  (POS)
+HSQC 9 9         ; 122.608 / 7.253  CH  (POS)
+HSQC 10 10       ; 115.922 / 5.03,5.06  CH2 (NEG)
+HSQC 11 11       ; 109.222 / 7.389  CH  (POS)
+HSQC 12 12       ; 59.486  / 4.722  CH  (POS)
+HSQC 13 13       ; 51.805  / 3.749  CH3 (POS)
+HSQC 14 14       ; 48.621  / 4.398  CH2 (NEG)
+HSQC 16 16       ; 30.731  / 2.132  CH2 (NEG)
+HSQC 17 17       ; 28.731  / 2.093  CH2 (NEG)
+HSQC 18 18       ; 26.695  / 1.082  CH3 (POS)
+HSQC 19 19       ; 26.695  / 1.082  CH3 (POS)
+HSQC 20 20       ; 26.695  / 1.082  CH3 (POS)
+HSQC 21 21       ; N-H 7.545 -- declares H21 exists (mandatory before COSY/HMBC on the NH);
+;   information-free, asserts no connectivity
+
+; ---------------------------------------------------------------------------
+; HMBC -- BATCH 1 (carried forward VERBATIM from iteration_01)
+; ---------------------------------------------------------------------------
+HMBC 1 12        ; H 4.722 -> C 172.185, SNR 1106, 2J
+HMBC 2 12        ; H 4.722 -> C 162.345, SNR  286, 3J
+HMBC 12 18       ; H 1.082 -> C  59.486, SNR 10087, 3J
+HMBC 3 14        ; H 4.398 -> C 140.881, SNR  235, 3J
+HMBC 11 9        ; H 7.253 -> C 109.222, SNR  637, 3J
+
+; ---------------------------------------------------------------------------
+; HMBC -- BATCH 2 (carried forward VERBATIM from iteration_02): aromatic core
+; ---------------------------------------------------------------------------
+HMBC 3 8         ; 8.334 -> 140.881, SNR 762, 3J
+HMBC 6 8         ; 8.334 -> 126.658, SNR 712, 3J
+HMBC 5 8         ; 8.334 -> 136.751, SNR 104, 3J  (cluster B chemically separable)
+HMBC 6 9         ; 7.253 -> 126.658, SNR 254, 2J
+HMBC 16 10       ; 5.048 -> 30.731,  SNR 411, 3J  (locks the allylic terminus)
+HMBC 2 21        ; NH    -> 162.345, SNR  95, 2J
+HMBC (7 8 9) 6   ; 7.397 -> cluster A, SNR 224 (grouped P1: cluster A NOT F1-separable)
+HMBC (7 8 9) 11  ; 7.389 -> cluster A, SNR 224 (same row duplicated across the second
+;   F2-unresolved proton; HMBC P1 takes a list, P2 does not -- manual 528-529)
+HMBC 3 6         ; 7.397 -> 140.881, SNR 130, 3J
+HMBC 3 11        ; 7.389 -> 140.881, SNR 130, 2J
+
+; ---------------------------------------------------------------------------
+; HMBC -- BATCH 3 (NEW, iteration 3): pentenyl chain, tert-butyl, ester, NH
+; ---------------------------------------------------------------------------
+HMBC 4 16        ; 2.132 -> 137.054, SNR 263
+HMBC 10 16       ; 2.132 -> 115.922, SNR 214
+HMBC 14 16       ; 2.132 ->  48.621, SNR 142
+HMBC 17 16       ; 2.132 ->  28.731, SNR 404
+HMBC 4 17        ; 2.090 -> 137.054, SNR 356
+HMBC 16 17       ; 2.090 ->  30.731, SNR 498
+HMBC 14 17       ; 2.090 ->  48.621, SNR 259
+HMBC 16 4        ; 5.812 ->  30.731, SNR  71
+HMBC 17 4        ; 5.812 ->  28.731, SNR  30
+HMBC 4 10        ; 5.048 -> 137.054, SNR  72
+HMBC 15 12       ; 4.722 ->  35.055, SNR 542
+HMBC (18 19 20) 12 ; 4.722 -> 26.695, SNR 813 (three equivalent, F1-identical tBu methyls)
+HMBC 1 13        ; 3.749 -> 172.185, SNR 2189
+HMBC 1 21        ; NH -> 172.185, SNR 23, weak but chemically clean 3J
+HMBC 12 21       ; NH ->  59.486, SNR 41 (redundant with COSY 21 12, harmless)
+; NOTE: HMBC 14 2 deliberately NOT added -- it is not a real hmbc.txt row.
+
+; ---------------------------------------------------------------------------
+; H-H correlations (COSY, default = exactly 3 bonds) -- ALL 7 CARRIED FORWARD
+; ---------------------------------------------------------------------------
+COSY 8 9         ; 8.334 <-> 7.253, SNR 75591, ortho aromatic
+COSY 6 9         ; 7.397 <-> 7.253, SNR 19878, ortho aromatic
+COSY 21 12       ; 7.545 <-> 4.722, SNR 96662, N-H to methine (J = 9.7 Hz)
+COSY 4 10        ; 5.812 <-> 5.048, SNR 19909, vinyl CH=CH2
+COSY 4 16        ; 5.812 <-> 2.132, SNR  1078, allylic
+COSY 14 17       ; 4.398 <-> 2.090, SNR 31539
+COSY 16 17       ; 2.132 <-> 2.090, SNR 17426
+
+; ---------------------------------------------------------------------------
+; Required bonds -- ALL 6 CARRIED FORWARD VERBATIM
+; ---------------------------------------------------------------------------
+BOND 15 18       ; tert-butyl: 3 equivalent CH3 on the single aliphatic Cq 35.055
+BOND 15 19
+BOND 15 20
+BOND 1 25        ; methyl ester C(=O)-O-
+BOND 13 25
+BOND 1 24        ; ester C=O (carbonyl exception)
+
+; ---------------------------------------------------------------------------
+; Ring exclusion filters (MUST persist across ALL iterations)
+; ---------------------------------------------------------------------------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

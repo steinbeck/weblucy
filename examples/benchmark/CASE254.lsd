@@ -1,0 +1,87 @@
+; Ailsa benchmark, dataset CASE254, C12H22O2
+; NMR data: nmrXiv study S851 (https://nmrxiv.org/S851); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 2 constitution(s); the published structure is among them.
+;
+
+; ---------------- atom definitions (12 C + 2 O) ----------------
+; sp2 atoms: 1, 2, 3, 13  -> count = 4 (EVEN, parity OK)
+MULT 1  C 2 0    ; 171.20 Cq  sp2 quaternary carbon (shift-forced; C=X unspecified)
+MULT 2  C 2 0    ; 131.32 Cq  trisubstituted olefinic C
+MULT 3  C 2 1    ; 124.56 CH  olefinic CH        H 5.093
+MULT 4  C 3 2    ; 63.01  CH2 downfield CH2      H 4.098
+MULT 5  C 3 2    ; 36.96  CH2                    H 1.346/1.194
+MULT 6  C 3 2    ; 35.41  CH2                    H 1.670/1.441
+MULT 7  C 3 1    ; 29.45  CH  methine            H 1.549
+MULT 8  C 3 3    ; 25.70  CH3                    H 1.689
+MULT 9  C 3 2    ; 25.37  CH2                    H 1.993
+MULT 10 C 3 3    ; 21.02  CH3 isolated singlet   H 2.048
+MULT 11 C 3 3    ; 19.39  CH3 doublet J~6.6      H 0.921
+MULT 12 C 3 3    ; 17.63  CH3                    H 1.613
+MULT 13 O 2 0    ; sp2 oxygen (parity-forced, partner NOT specified)
+MULT 14 O 3 0    ; sp3 oxygen, 0H -- zero exchangeable H observed (22 H all on carbon)
+
+; ---------------- one-bond C-H (HSQC) : 10 protonated carbons ----------------
+HSQC 3  3
+HSQC 4  4
+HSQC 5  5
+HSQC 6  6
+HSQC 7  7
+HSQC 8  8
+HSQC 9  9
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+
+; ---------------- COSY (measured H-H, 3 bonds) ----------------
+COSY 11 7        ; H0.921 <-> H1.549
+COSY 4  6        ; H4.090 <-> H1.441/1.670
+COSY 9  5        ; H1.993 <-> H1.346
+COSY 3  9        ; H5.093 <-> H1.993
+
+; ---------------- HMBC batch 1 (carried forward from iteration 1) ----------------
+HMBC 1 10        ; rank 1   C171.20 <- H2.048  SNR 33581
+HMBC 5 11        ; rank 2   C36.96  <- H0.921  SNR 27664
+HMBC 6 11        ; rank 3   C35.41  <- H0.921  SNR 20023
+HMBC 2 8         ; rank 4   C131.32 <- H1.689  SNR 15292
+HMBC 3 8         ; rank 5   C124.56 <- H1.689  SNR 14724
+
+; ---------------- HMBC batch 2 (remaining unique tier-A pairs) ----------------
+HMBC 3 12        ; rank 6   C124.56 <- H1.613  SNR 12956
+HMBC 2 12        ; rank 7   C131.32 <- H1.613  SNR 12736
+HMBC 12 8        ; rank 8   C17.63  <- H1.689  SNR 12456  methyl-methyl across olefinic Cq
+HMBC 7 11        ; rank 9   C29.45  <- H0.921  SNR 12117
+HMBC 4 6         ; rank 11/14  C63.01 <- H1.668 & H1.441
+HMBC 11 6        ; rank 12/15  C19.39 <- H1.668 & H1.441
+HMBC 1 4         ; rank 13  C171.20 <- H4.090  SNR 1735  *** C(=O)-O-CH2 witness ***
+HMBC 7 6         ; rank 17/23  C29.45 <- H1.441 & H1.668
+HMBC 5 6         ; rank 18/19  C36.96 <- H1.441 & H1.668
+HMBC 3 5         ; rank 20/24  C124.56 <- H1.194 & H1.346
+HMBC 12 3        ; rank 21  C17.63  <- H5.093  SNR 1261
+HMBC 7 4         ; rank 22  C29.45  <- H4.090  SNR 1098
+HMBC 11 5        ; rank 25/31  C19.39 <- H1.346 & H1.194
+HMBC 5 7         ; rank 26  C36.96  <- H1.549  SNR 900
+HMBC 6 4         ; rank 29  C35.41  <- H4.090  SNR 799
+HMBC 3 9         ; rank 30  C124.56 <- H1.993  SNR 744
+HMBC 4 7         ; rank 32  C63.01  <- H1.549  SNR 636
+HMBC 2 9         ; rank 33  C131.32 <- H1.993  SNR 581
+HMBC 5 9         ; rank 34  C36.96  <- H1.993  SNR 556
+HMBC 11 7        ; rank 35  C19.39  <- H1.549  SNR 531
+
+; ---------------- HMBC batch 3 (grouped: F1-unresolved 25.70/25.37 pair) ----------
+HMBC (8 9) 12    ; rank 10  C25.70|25.37 <- H1.613
+HMBC (8 9) 3     ; rank 16  C25.70|25.37 <- H5.093
+HMBC (8 9) 5     ; rank 27/28  C25.70|25.37 <- H1.194 & H1.346
+HMBC (8 9) 7     ; rank 36  C25.70|25.37 <- H1.549
+
+; ---------------- heteroatom placement ----------------
+; NONE. All three iteration-1 BONDs (1 13, 1 14, 4 14) deliberately REMOVED.
+; Oxygen connectivity is left entirely to the solver.
+
+; ---------------- ring exclusion ----------------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

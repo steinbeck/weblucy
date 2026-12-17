@@ -1,0 +1,74 @@
+; Ailsa benchmark, dataset CASE133, C14H16
+; NMR data: nmrXiv study S1312 (https://nmrxiv.org/S1312); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+;
+; --------------------------------------------------------------------------
+; CASE133  C14H16  DBE 7  (5 C=C + 2 rings -> bicyclic sp2 core, 10 sp2 C)
+; No heteroatoms: every atom below is C. Formula elements C,H only.
+; H budget: 5 CH (1) + 1 CH2 (2) + 3 CH3 (9) = 16 H  -> matches C14H16
+; sp2 count: 10 (EVEN)
+; Atom indices follow analysis/peaks/c13.csv (C1..C14).
+; No symmetry / no equivalent carbons -> zero equivalence COSY pairs.
+; --------------------------------------------------------------------------
+;
+; --- Atom definitions (MULT idx elem hybridisation nH) ---
+MULT 1  C 2 0    ; 144.31 Cq  sp2
+MULT 2  C 2 0    ; 137.39 Cq  sp2
+MULT 3  C 2 1    ; 136.43 CH  sp2  dH 7.383 (d, J=12.0)
+MULT 4  C 2 0    ; 136.24 Cq  sp2
+MULT 5  C 2 1    ; 136.17 CH  sp2  dH 7.618
+MULT 6  C 2 0    ; 135.75 Cq  sp2  (ethyl ipso)
+MULT 7  C 2 1    ; 134.74 CH  sp2  dH 8.158
+MULT 8  C 2 0    ; 125.11 Cq  sp2
+MULT 9  C 2 1    ; 124.97 CH  sp2  dH 6.978 (d, J=12.0)
+MULT 10 C 2 1    ; 112.80 CH  sp2  dH 7.216
+MULT 11 C 3 2    ; 33.86  CH2 sp3  dH 2.838 (q, J=7.7)  ethyl CH2
+MULT 12 C 3 3    ; 24.12  CH3 sp3  dH 2.826 (s)
+MULT 13 C 3 3    ; 17.38  CH3 sp3  dH 1.339 (t, J=7.7)  ethyl CH3
+MULT 14 C 3 3    ; 12.89  CH3 sp3  dH 2.653 (s)
+;
+; --- One-bond C-H (HSQC) : 9 correlations, ALL before any HMBC ---
+HSQC 3  3        ; 136.43 / 7.383
+HSQC 5  5        ; 136.17 / 7.618
+HSQC 7  7        ; 134.74 / 8.158
+HSQC 9  9        ; 124.97 / 6.978
+HSQC 10 10       ; 112.80 / 7.216
+HSQC 11 11       ; 33.86  / 2.838
+HSQC 12 12       ; 24.12  / 2.826
+HSQC 13 13       ; 17.38  / 1.339
+HSQC 14 14       ; 12.89  / 2.653
+;
+; --- Genuine scalar H-H couplings (COSY, data-derived; NOT equivalence) ---
+COSY 11 13       ; 2.838 <-> 1.339  ethyl CH2-CH3, 3J HH J=7.7, SNR 2055
+COSY 9  3        ; 6.978 <-> 7.383  3J HH J=12.0 Hz, SNR 1270
+COSY 10 5        ; 7.216 <-> 7.618  3J HH, SNR 302
+;
+; --- HMBC batch 1 : 6 highest-confidence, cluster-free correlations ---
+HMBC 8  14       ; C125.11 <- H2.653 (CH3 12.89)      snr 345.3
+HMBC 2  9        ; C137.39 <- H6.978 (CH  124.97)     snr 154.6
+HMBC 11 13       ; C33.86  <- H1.339 (CH3 17.38) 2J   snr 144.2
+HMBC 12 9        ; C24.12  <- H6.978 (CH  124.97)     snr 127.7
+HMBC 1  12       ; C144.31 <- H2.826 (CH3 24.12)      snr 103.3
+HMBC (6 4) 13       ; C135.94 <- H1.339 3J ethyl CH3 -> ipso Cq; F1 cluster, Cq-pruned to 135.75/136.24
+;
+; --- HMBC batch 2 : 5 cluster-free High-confidence correlations (iteration 2) ---
+; Every f1_observed below lies OUTSIDE the unresolvable cluster
+; {135.75, 136.17, 136.24, 136.43}, so each is a safe HARD single target.
+HMBC 11 7        ; C33.86  <- H8.158 (CH 134.74)  snr 80.6  f1 34.06  ring-H -> ethyl CH2 3J
+HMBC 11 3        ; C33.86  <- H7.383 (CH 136.43)  snr 61.7  f1 33.89  ring-H -> ethyl CH2 3J
+HMBC 2  7        ; C137.39 <- H8.158 (CH 134.74)  snr 88.4  f1 137.43
+HMBC 8  7        ; C125.11 <- H8.158 (CH 134.74)  snr 87.7  f1 125.15
+HMBC 1  3        ; C144.31 <- H7.383 (CH 136.43)  snr 84.0  f1 144.40
+;
+; --- Ring-size exclusion (native DEFF/FEXP badlist) ---
+; All 4 sp3 carbons are acyclic side chains; both rings are carried by the
+; 10 sp2 carbons. 3- and 4-membered rings are chemically impossible here.
+; 5-, 6- and 7-membered rings are deliberately LEFT ALLOWED (non-benzenoid).
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

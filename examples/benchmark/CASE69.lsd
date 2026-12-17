@@ -1,0 +1,75 @@
+; Ailsa benchmark, dataset CASE69, C9H12O2
+; NMR data: nmrXiv study S1651 (https://nmrxiv.org/S1651); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02b); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+;
+; ---------- ATOM DEFINITIONS (9 C + 2 O) ----------
+MULT 1 C 2 0    ; C1  208.206  ketone C=O, sp2 quaternary
+MULT 2 C 1 0    ; C2   80.674  alkyne quaternary, sp
+MULT 3 C 3 1    ; C3   79.253  oxygenated CH (H 4.157)
+MULT 4 C 1 1    ; C4   75.388  terminal alkyne CH, sp (1J = 251.7 Hz)
+MULT 5 C 3 1    ; C5   63.081  oxygenated CH (H 4.774)
+MULT 6 C 3 2    ; C6   35.184  CH2 (H 2.626 / 2.428)
+MULT 7 C 3 2    ; C7   30.831  CH2 (H 2.310 / 2.089)
+MULT 8 C 3 2    ; C8   22.621  CH2 (H 1.796 / 1.587)
+MULT 9 C 3 3    ; C9    9.548  CH3 (H 0.887, t 7.4)
+MULT 10 O 2 0   ; carbonyl oxygen, sp2, 0 H
+MULT 11 O 3 0   ; second oxygen, sp3, 0 H (no exchangeable H observed)
+;
+; sp2 atoms: 1, 10  -> count 2 (EVEN, OK)
+; sp  atoms: 2, 4   -> count 2 (one triple bond, OK)
+; H budget: 1+1+1+2+2+2+3 = 12 = formula H (OK)
+;
+; ---------- HSQC (all one-bond C-H) ----------
+HSQC 3 3
+HSQC 4 4
+HSQC 5 5
+HSQC 6 6
+HSQC 7 7
+HSQC 8 8
+HSQC 9 9
+;
+; ---------- HMBC batch 1 (5 correlations, all High confidence) ----------
+HMBC 3 9        ; rank 1  C3 <- H-C9   SNR 428  3J
+HMBC 8 9        ; rank 2  C8 <- H-C9   SNR 427  2J
+HMBC 1 6        ; rank 3  C1 <- H-C6   SNR  72  2J
+HMBC 1 8        ; rank 22 C1 <- H-C8   SNR  16  3J
+HMBC 2 4        ; rank 8  C2 <- H-C4   SNR  52  2J (48.4 Hz antiphase doublet)
+;
+; ---------- HMBC batch 2 (9 unique from 10 High-confidence ranks) ----------
+HMBC 3 8        ; rank 4  C3 <- H-C8   SNR  67  3J
+HMBC 7 6        ; rank 5  C7 <- H-C6   SNR  67  2J
+HMBC 9 8        ; rank 6  C9 <- H-C8   SNR  53  2J
+HMBC 5 6        ; rank 9  C5 <- H-C6   SNR  48  3J
+HMBC 5 7        ; rank 10 C5 <- H-C7   SNR  44  2J
+HMBC 1 7        ; rank 15 C1 <- H-C7   SNR  26  3J
+HMBC 2 7        ; rank 16 C2 <- H-C7   SNR  23  3J
+HMBC 9 3        ; rank 17 C9 <- H-C3   SNR  22  3J
+HMBC 6 7        ; rank 18 + rank 20 (diastereotopic pair, same C6 <- H-C7) SNR 21/20  2J
+;
+; NOTE: rank 21 (C7 <- H-C4) deliberately EXCLUDED - >=4J through the alkyne
+;
+; ---------- HMBC batch 2b: Medium/Low robustness check (5 unique from 6 ranks) ----------
+HMBC 5 4        ; rank 13 C5 <- H-C4   SNR  31  3J  Medium (proton edge-overlaps C6-H multiplet)
+HMBC 5 3        ; rank 26 C5 <- H-C3   SNR  10  3J  Medium (C5 F1 row isolated)
+HMBC 3 6        ; rank 27 C3 <- H-C6   SNR   9  3J  Low (F1 overlap risk with C2 row)
+HMBC 3 5        ; rank 30 C3 <- H-C5   SNR   6  3J  Low (reciprocal of rank 26)
+HMBC 6 5        ; rank 31 C6 <- H-C5   SNR   5  3J  Low
+;
+; rank 29 (C2 <- H-C7, Medium) is a duplicate of rank 16 - already encoded in batch 2
+;
+; ---------- BOND constraints ----------
+BOND 9 8        ; COSY 0.887 / 1.796+1.587, 3J vicinal, High
+BOND 8 3        ; COSY 4.157 / 1.796+1.587, 3J vicinal, High
+BOND 5 7        ; COSY 4.774 / 2.310+2.089, 3J vicinal, High
+BOND 7 6        ; COSY 2.626+2.428 / 2.310+2.089, 3J vicinal, High
+BOND 1 10       ; C=O carbonyl exception: Cq + 208.2 ppm + ketone context + O in formula
+;
+; ---------- RING EXCLUSION ----------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

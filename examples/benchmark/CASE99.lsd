@@ -1,0 +1,153 @@
+; Ailsa benchmark, dataset CASE99, C15H10O5
+; NMR data: nmrXiv study S1877 (https://nmrxiv.org/S1877); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_03); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 5 constitution(s); the published structure is among them.
+;
+;
+; NOTE: this file must contain ZERO hash characters. LSD echoes the input file into
+; the .sol wrapped in hash delimiters; a stray hash inside a comment makes outlsd
+; start_reading() abort with "This is not a file for OUTLSD." (exit 1, 0 SMILES).
+; Use "no." and "pct" in prose instead.
+;
+; FORM C15H10O5      (LSD has no FORM command -- emitted as a comment on purpose)
+; DBE 11. Solvent CD3OD. Blind CASE99, iteration 03.
+; Atom map: 1-15 = carbons in descending 13C order (15-atom expanded list,
+;           129.49 and 128.81 each duplicated for the mono-substituted phenyl).
+;           16-20 = oxygens.
+; sp2 inventory: 15 sp2 C + 1 sp2 O (atom 16) = 16 -> EVEN.
+; H inventory: 7 H on C (atoms 8,9,10,11,12,14,15) + 3 H on O (17,18,19) = 10 -> matches C15H10O5.
+; O valence budget: O16 (sp2, 1 heavy nbr) + O17/18/19 (OH, 1 heavy nbr each)
+;           + O20 (ether, 2 heavy nbrs) = 6 C-O bonds available. Four of them are
+;           pinned to atoms 1-4 by PROP L2; the remaining two are placed by the
+;           solver anywhere among the carbons NOT excluded by PROP L5.
+;
+; --- Execution control (manual: group control commands at the beginning of the file) ---
+; MAXS aborts cleanly (exit 0, fully convertible .sol) whereas an external
+; SIGKILL timeout truncates the .sol and makes it unconvertible.
+MAXS 30000      ; stop after 30000 solutions
+;
+; --- Atom definitions (MULT) --- unchanged from iterations 01 and 02 ---
+MULT 1 C 2 0    ; 177.74 Cq, conjugated ketone C=O (DEPT-135 absent, HSQC absent)
+MULT 2 C 2 0    ; 166.08 Cq, oxygenated sp2
+MULT 3 C 2 0    ; 162.68 Cq, oxygenated sp2
+MULT 4 C 2 0    ; 158.53 Cq, oxygenated sp2
+MULT 5 C 2 0    ; 146.98 Cq, phenyl-bearing -- oxygen status now FREE (it03)
+MULT 6 C 2 0    ; 138.56 Cq -- hard HMBC null; oxygen status now FREE (it03)
+MULT 7 C 2 0    ; 132.71 Cq, phenyl ipso
+MULT 8 C 2 1    ; 130.94 CH, H 7.439 (1C, phenyl para)
+MULT 9 C 2 1    ; 129.49 CH, H 7.498 (phenyl meta, pair member)
+MULT 10 C 2 1   ; 129.49 CH, H 7.498 (phenyl meta, pair member)
+MULT 11 C 2 1   ; 128.81 CH, H 8.190 (phenyl ortho, pair member)
+MULT 12 C 2 1   ; 128.81 CH, H 8.190 (phenyl ortho, pair member)
+MULT 13 C 2 0   ; 104.71 Cq -- shielded BY two oxygens, bears NONE
+MULT 14 C 2 1   ; 99.48 CH, H 6.195 (d, J 2.15 Hz)
+MULT 15 C 2 1   ; 94.60 CH, H 6.406 (d, J 1.98 Hz)
+MULT 16 O 2 0   ; carbonyl oxygen, sp2, 0H (the single sp2 heteroatom; makes sp2 count even)
+MULT 17 O 3 1   ; hydroxyl O, 1H (exchangeable, not observed in CD3OD) -- attachment OPEN
+MULT 18 O 3 1   ; hydroxyl O, 1H (exchangeable, not observed in CD3OD) -- attachment OPEN
+MULT 19 O 3 1   ; hydroxyl O, 1H (exchangeable, not observed in CD3OD) -- attachment OPEN
+MULT 20 O 3 0   ; 5th oxygen, sp3, 0H -- ether O; which two carbons it bridges left OPEN
+;
+; --- One-bond correlations (HSQC) -- MUST precede all HMBC ---
+HSQC 8 8        ; H 7.439 on C 130.94
+HSQC 9 9        ; H 7.498 on C 129.49
+HSQC 10 10      ; H 7.498 on C 129.49 (equivalent partner)
+HSQC 11 11      ; H 8.190 on C 128.81
+HSQC 12 12      ; H 8.190 on C 128.81 (equivalent partner)
+HSQC 14 14      ; H 6.195 on C 99.48
+HSQC 15 15      ; H 6.406 on C 94.60
+;
+; --- COSY equivalence pairs (RESTORED at it03, M3) ---
+; These are the aromatic-CH equivalence pairs from lucy detect aromatic-cosy
+; (cosy_pairs [[11,10],[12,9]]). COSY P1/P2 are HYDROGEN indices and P3/P4 is the
+; H-H path length, so each line asserts that the two carbons are DIRECTLY bonded.
+; Under the relabelled phenyl wiring 7-11-10-8-9-12-7 encoded below, 11-10 is an
+; ortho pair and 12-9 is an ortho pair, so both lines are exactly consistent with
+; the ring BONDs. The explicit 3 3 range makes them ELIM-immune (manual line 521),
+; which matters now that ELIM 1 4 is present.
+COSY 11 10 3 3  ; aromatic CH pair equivalence  ; equiv-pair
+COSY 12 9 3 3   ; aromatic CH pair equivalence  ; equiv-pair
+;
+; --- HMBC batch 1 (carried forward in full; 1 15 RESTORED at it03) ---
+HMBC 5 11       ; 8.190 -> 146.98  phenyl-to-core link (3J via ipso 132.71)
+HMBC 5 12       ; 8.190 -> 146.98  (equivalent partner proton)
+HMBC 7 9        ; 7.498 -> 132.71  meta-H to ipso, 3J
+HMBC 7 10       ; 7.498 -> 132.71  (equivalent partner proton)
+HMBC 13 14      ; 6.195 -> 104.71  3J across the shielded ring
+HMBC 2 15       ; 6.406 -> 166.08  2J
+HMBC 1 15       ; 6.406 -> 177.74  (3.8 pct) RESTORED at it03; carried by the ELIM 1 4 allowance
+HMBC 8 11       ; 8.190 -> 130.94  ortho-H to para-C, 3J
+HMBC 8 12       ; 8.190 -> 130.94  (equivalent partner proton)
+HMBC 13 15      ; 6.406 -> 104.71  3J
+HMBC 4 15       ; 6.406 -> 158.53  2J
+HMBC 3 14       ; 6.195 -> 162.68  2J
+;
+; --- HMBC batch 2 (recovered by per-proton-column ridge ceilings, it02) ---
+HMBC 14 15      ; 6.406 -> 99.48   36x its own column ceiling; 3J across the shielded ring
+HMBC 15 14      ; 6.195 -> 94.60   28x its own column ceiling; 3J across the shielded ring
+;
+; --- ELIM: 4J tolerance budget (it03) ---
+; Exactly ONE correlation may be satisfied at up to 4 bonds. This replaces the
+; iteration-02 hand-deletion of HMBC 1 15, which justified removing a measurement
+; by appeal to a ring asserted in the same file (circular in form). DA ablation
+; Z1_hmbc1_15_elim confirmed HMBC 1 15 + ELIM 1 4 reproduces the it02 solution set
+; exactly, so one allowance is both necessary and sufficient and nothing is smuggled in.
+ELIM 1 4
+;
+; --- Bond constraints ---
+; Carbonyl (carried forward, carbonyl exception): Cq by DEPT-135-absent AND
+; HSQC-absent; 177.74 in 160-220; no N/S in formula; 177.74 far too downfield for
+; an aromatic C-O; O present in formula.
+BOND 1 16       ; C=O
+;
+; Shielded ring closure (MEASUREMENT: meta-only J + two para-absences + full 2J/3J set)
+; Ring order 94.60 - 166.08 - 99.48 - 162.68 - 104.71 - 158.53 - back to 94.60
+BOND 15 2       ; 94.60 - 166.08
+BOND 2 14       ; 166.08 - 99.48
+BOND 14 3       ; 99.48 - 162.68
+BOND 3 13       ; 162.68 - 104.71
+BOND 13 4       ; 104.71 - 158.53
+BOND 4 15       ; 158.53 - 94.60
+;
+; Phenyl ring and its point of attachment (MEASUREMENT: 73x 3J H8.190 -> 146.98,
+; ortho 756 / meta 28.5 / para 7.5 hierarchy, sub-noise H8.190 -> 138.56)
+; RELABELLED at it03 to the wiring 7-11-10-8-9-12-7 implied by lucy detect
+; aromatic-cosy, so that the two restored COSY equivalence lines are consistent.
+BOND 7 5        ; phenyl ipso 132.71 attached to 146.98
+BOND 7 11       ; ipso - ortho
+BOND 7 12       ; ipso - ortho
+BOND 11 10      ; ortho - meta
+BOND 12 9       ; ortho - meta
+BOND 10 8       ; meta - para
+BOND 9 8        ; meta - para
+;
+; --- Heteroatom environment (lists are read in file order, so they follow MULT) ---
+ELEM L1 O
+PROP L1 0 L1 -  ; every O has exactly 0 oxygen neighbours -> no O-O bond
+;
+; --- Oxygen partition (RELAXED at it03, M1) ---
+; PINNED (evidence-based): atoms 1-4 each bear exactly one oxygen.
+;   1 177.74 ketone C=O (independently fixed by BOND 1 16);
+;   2 166.08, 3 162.68, 4 158.53 all sit in the textbook 158-167 ppm window for an
+;   O-substituted aromatic carbon.
+; FREE (no connectivity evidence): atoms 5 (146.98) and 6 (138.56) are NO LONGER
+;   forced to bear an oxygen. Forcing O onto 138.56 contradicted the same shift rule
+;   that this file uses to keep O off atom 13 at 104.71, so it had to go.
+; EXCLUDED (evidence-based, unchanged): carbons 7-15 bear no oxygen at all. Atom 13
+;   (104.71) is the key member -- shielded BY two oxygens yet bearing none, since an
+;   O-bearing aromatic Cq cannot appear below about 145 ppm. All 7 CH are likewise O-free.
+; The trailing minus in PROP L5 0 L1 - is LOAD-BEARING: a bare 0 means ALL neighbours.
+LIST L2 1 2 3 4 ; L2 = atoms 1, 2, 3, 4 only (was LEEQ L2 6 at it02)
+PROP L2 1 L1    ; each of atoms 1-4 has EXACTLY ONE oxygen neighbour
+GREQ L3 7       ; L3 = atoms 7..20
+CARB L4         ; L4 = all carbon atoms
+INTE L3 L4 L5   ; L5 = carbons 7..15
+PROP L5 0 L1 -  ; carbons 7-15 have exactly ZERO oxygen neighbours
+;
+; --- Ring exclusion badlist (MUST persist across all iterations) ---
+DEFF F1 "ring3" ; exclude 3-membered rings (no 45-55 ppm carbon -> no epoxide possible)
+DEFF F2 "ring4" ; exclude 4-membered rings
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

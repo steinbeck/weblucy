@@ -1,0 +1,91 @@
+; Ailsa benchmark, dataset CASE20, C16H26N2O2
+; NMR data: nmrXiv study S1256 (https://nmrxiv.org/S1256); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_05_noacetal); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 5 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; CASE20  C16H26N2O2  DBE 5 = 1 C=O + 1 C=C + 3 RINGS
+; 16 carbons, no symmetry. 1 CH3 + 9 CH2 + 5 CH + 1 Cq = 26 H = formula H26
+; => ZERO exchangeable H: no OH, no NH. Both N and both O fully substituted.
+; sp2 atoms: C1, C2, C3, O19 = 4 (EVEN)
+; BRANCH: NO-ACETAL  (BOND 4 17 deliberately ABSENT -- superset of the acetal branch)
+; ---------------------------------------------------------------------------
+;
+; --- MULT: atom definitions (atom numbering follows analysis/peaks/carbons.json) ---
+MULT 1 C 2 0      ; 173.494 Cq  sp2  amide/lactam C=O
+MULT 2 C 2 1      ; 137.065 CH  sp2  vinyl -CH=
+MULT 3 C 2 2      ; 115.557 CH2 sp2  terminal =CH2
+MULT 4 C 3 1      ;  78.600 CH   O-CH (bears the OCH3)
+MULT 5 C 3 2      ;  57.627 CH2  N-CH2 (amine)
+MULT 6 C 3 2      ;  56.905 CH2  N-CH2 (amine), diastereotopic AB
+MULT 7 C 3 2      ;  54.695 CH2  N-CH2 (amine), diastereotopic AB
+MULT 8 C 3 3      ;  54.622 CH3  OCH3 singlet
+MULT 9 C 3 1      ;  53.373 CH
+MULT 10 C 3 1     ;  39.874 CH
+MULT 11 C 3 1     ;  32.125 CH
+MULT 12 C 3 2     ;  31.309 CH2  allylic
+MULT 13 C 3 2     ;  29.965 CH2
+MULT 14 C 3 2     ;  28.889 CH2
+MULT 15 C 3 2     ;  28.651 CH2
+MULT 16 C 3 2     ;  18.959 CH2
+MULT 17 N 3 0     ; nitrogen, fully substituted, no H
+MULT 18 N 3 0     ; nitrogen, fully substituted, no H
+MULT 19 O 2 0     ; sp2 oxygen = carbonyl O
+MULT 20 O 3 0     ; sp3 oxygen, no H = ether O
+;
+; --- HSQC: one line per protonated carbon (15 of 16; C1 is quaternary) ---
+HSQC 2 2
+HSQC 3 3
+HSQC 4 4
+HSQC 5 5
+HSQC 6 6
+HSQC 7 7
+HSQC 8 8
+HSQC 9 9
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+;
+; --- HMBC batch 1 (carried forward; HMBC 9 7 REMOVED by adjudication ADJ-1) ---
+HMBC 4 8          ; H3.212 (OCH3) -> C78.60   SNR 3368  strongest peak in map; sole OCH3 partner
+HMBC 2 12         ; H2.167 (C31.31) -> C137.06 SNR 344  2J allylic CH2
+HMBC 1 6          ; H2.132 (C56.91) -> C173.49 SNR 335  carbonyl anchor (F2-congested, see batch 2)
+HMBC 3 12         ; H2.167 (C31.31) -> C115.56 SNR 294  3J allylic CH2
+;
+; --- HMBC batch 2 (iteration 2) ---
+HMBC 1 10         ; H2.613 (C39.87) -> C173.49 SNR 30   clean carbonyl anchor, F2 2.613 isolated (nearest 2.355, 0.26 ppm)
+HMBC 1 9          ; H3.599 (C53.37) -> C173.49 SNR 24   second clean carbonyl anchor, F2 3.599 isolated; amide N-CH
+HMBC (14 15) 6    ; H3.141 + H2.132 (both C56.91 protons) -> C28.65/28.89 SNR 103 / 94; F1 pair unresolved -> grouped
+HMBC (14 15) 7    ; H3.048 + H2.014 (both C54.695 protons) -> C28.65/28.89 SNR 85 / 120; F1 pair unresolved -> grouped
+HMBC 7 5          ; batch3: H2.355 + H2.273 (C57.63) -> C54.695  SNR 232 / 210; dC 2.93 passes 1J screen; reciprocal H2.014 -> C57.63 SNR 18
+HMBC 6 7          ; batch3: H3.048 (C54.695) -> C56.91 SNR 85; dC 2.21 passes; reciprocals H2.132 -> C54.6 SNR 87 and H2.014 -> C56.91 SNR 47 (amine hub, 3J across N18 - NOT the forbidden COSY 6 7 bond)
+HMBC 9 16         ; batch3: H1.628 (C18.96) -> C53.37 SNR 145; reciprocals H1.815 -> C53.37 SNR 42 and H3.599 -> C18.96 SNR 15
+HMBC 16 4         ; batch3: H5.899 (C78.60) -> C18.96 SNR 76; reciprocals H1.815 -> C78.60 SNR 44 and H1.628 -> C78.60 SNR 33
+HMBC 1 4          ; batch5 DISCRIMINATOR: H5.899 (C78.60) -> C173.49 SNR 28, class 3J, never flagged. Auto-satisfied in the acetal branch; a live constraint in the no-acetal branch.
+;
+; --- COSY: only the 6 safe, unique, non-geminal, non-4J C-C bonds ---
+COSY 2 3          ; 5.780<->4.990 SNR 5502  vinyl CH <-> =CH2
+COSY 2 12         ; 5.730<->2.180 SNR 635   vinyl CH <-> allylic CH2
+COSY 4 13         ; 5.900<->1.520 SNR 3327  C78.60-CH <-> CH2(29.97)
+COSY 9 11         ; 3.580<->1.970 SNR 2258  CH(53.37) <-> CH(32.12)
+COSY 6 10         ; 3.140<->2.610 SNR 2461  CH2(56.91) <-> CH(39.87)
+COSY 5 12         ; 2.290<->2.160 SNR 5378  CH2(57.63) <-> CH2(31.31)
+;
+; --- BOND constraints ---
+BOND 1 19         ; C=O carbonyl (convergent evidence: Cq + 173.49 ppm + 0 exchangeable H + O in formula)
+BOND 8 20         ; OCH3 methyl ether O (direct: sole HMBC partner C78.60 SNR 3368, no ester correlation)
+BOND 1 17         ; amide/lactam C-N -- FORCED DEDUCTION (DA C-1); fixes 100%-impossible-ketone output
+LIST L1 5 6 7 9   ; the four sp3 carbons at 53.4-57.6 ppm
+ELEM L2 N         ; both nitrogens
+PROP L1 1 L2 +    ; each has >= 1 N neighbour. Oxygen inventory is closed by direct connectivity (O19 by BOND 1 19; O20 by BOND 8 20 + HMBC 4 8 which can only be C8-O20-C4 since CH3 C8 has one valence), and sp3 C at 53-58 ppm cannot be all-carbon. NOT derived from any statistical detect-neighbours value (detection returned has_data=false).
+;
+; --- Ring exclusion (MUST persist in every iteration) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"

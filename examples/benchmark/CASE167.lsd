@@ -1,0 +1,207 @@
+; Ailsa benchmark, dataset CASE167, C20H30O4
+; NMR data: nmrXiv study S315 (https://nmrxiv.org/S315); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_03_relaxed_min); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+;
+; --- Atom definitions ---
+; 20 C: 3 CH3 + 6 CH2(sp3) + 1 CH2(sp2) + 3 CH(sp3) + 1 CH(sp2) + 3 Cq(sp3) + 2 Cq(sp2) + 1 C=O
+; 4 O:  1 carbonyl O(sp2) + 3 hydroxyl O(sp3, 1H each)
+; H budget: 9 (3 CH3) + 12 (6 sp3 CH2) + 2 (sp2 CH2) + 3 (3 sp3 CH) + 1 (sp2 CH) = 27 on C
+;           + 3 exchangeable OH = 30  -> matches C20H30O4 exactly
+; sp2 count: C1,C2,C3,C4,C5 (5 C) + O21 (1 O) = 6  -> EVEN
+; DBE 6 = 1 C=O + 2 C=C + 3 rings (rings emerge from the formula/hybridisation budget)
+MULT 1  C 2 0    ; 183.21 Cq  C=O of COOH
+MULT 2  C 2 1    ; 147.48 CH  sp2, vinyl CH, H 5.808 dd J 17.4/10.7
+MULT 3  C 2 0    ; 142.38 Cq  sp2, tetrasubstituted C=C
+MULT 4  C 2 0    ; 125.51 Cq  sp2, tetrasubstituted C=C
+MULT 5  C 2 2    ; 111.83 CH2 sp2, terminal =CH2, H 5.045/4.932 (DEPT negative)
+MULT 6  C 3 1    ; 76.32  CH  O-bearing, H 3.487
+MULT 7  C 3 1    ; 75.12  CH  O-bearing, H 3.860
+MULT 8  C 3 0    ; 49.45  Cq  sp3 (recovered from beneath CD3OD septet)
+MULT 9  C 3 1    ; 45.82  CH  H 2.170
+MULT 10 C 3 2    ; 40.65  CH2 H 2.421/1.732
+MULT 11 C 3 2    ; 39.48  CH2 H 1.731/1.140
+MULT 12 C 3 2    ; 39.26  CH2 H 1.923/1.535
+MULT 13 C 3 0    ; 38.80  Cq  sp3
+MULT 14 C 3 0    ; 36.03  Cq  sp3
+MULT 15 C 3 2    ; 35.81  CH2 H 1.553/1.385
+MULT 16 C 3 3    ; 28.21  CH3 H 1.015 s
+MULT 17 C 3 2    ; 22.09  CH2 H 2.070/2.040
+MULT 18 C 3 3    ; 21.63  CH3 H 1.372 s
+MULT 19 C 3 2    ; 19.73  CH2 H 1.772/1.592
+MULT 20 C 3 3    ; 19.46  CH3 H 1.533 s
+MULT 21 O 2 0    ; carbonyl O of COOH
+MULT 22 O 3 1    ; acid OH  (exchangeable H 1/3)
+MULT 23 O 3 1    ; secondary OH on C6 (exchangeable H 2/3)
+MULT 24 O 3 1    ; secondary OH on C7 (exchangeable H 3/3)
+;
+; --- HSQC (ALL HSQC precede ALL HMBC) ---
+; 14 protonated carbons. No HSQC on O22/O23/O24: the OH protons are not used as the
+; H-side of any HMBC line (MeOD, exchangeable H not observed), so no declaration is needed.
+HSQC 2  2        ; 147.48 / 5.808
+HSQC 5  5        ; 111.83 / 5.045, 4.932
+HSQC 6  6        ; 76.32  / 3.487
+HSQC 7  7        ; 75.12  / 3.860
+HSQC 9  9        ; 45.82  / 2.170
+HSQC 10 10       ; 40.65  / 2.421, 1.732
+HSQC 11 11       ; 39.48  / 1.731, 1.140
+HSQC 12 12       ; 39.26  / 1.923, 1.535
+HSQC 15 15       ; 35.81  / 1.553, 1.385
+HSQC 16 16       ; 28.21  / 1.015
+HSQC 17 17       ; 22.09  / 2.070, 2.040
+HSQC 18 18       ; 21.63  / 1.372
+HSQC 19 19       ; 19.73  / 1.772, 1.592
+HSQC 20 20       ; 19.46  / 1.533
+;
+; --- HMBC batch 1 (iteration 1, carried forward VERBATIM): 5 highest-confidence -----
+; Selection: all three methyl singlets (unique, strong, information-dense protons) fanned
+; ONLY onto carbons that are well isolated in F1 (nearest neighbour >= 3.6 ppm), all Tier 1,
+; three of the five reach quaternary carbons. No flagged-4J correlation is included.
+HMBC 8  20       ; H 1.533 (C20H3) -> 49.45  2J. Strongest cross-peak in the dataset (snr 2498).
+                 ; C 49.45 isolated: nearest carbon 45.82 = 3.63 ppm away. => CH3 on Cq 49.45
+HMBC 1  20       ; H 1.533 (C20H3) -> 183.21 3J. C 183.21 isolated by >35 ppm, no ambiguity.
+                 ; => the COOH is on the same quaternary carbon that bears this methyl
+HMBC 3  18       ; H 1.372 (C18H3) -> 142.38 3J. C 142.38 isolated: nearest 147.48 = 5.10 ppm.
+                 ; H 1.372 is a sharp singlet; the C15Hb 1.385 overlap partner does NOT
+                 ; correlate to 142.38 (its own fan is 147.48/40.65/22.09/36.03/28.21), so
+                 ; this cross-peak is unambiguously assigned to C18H3
+HMBC 14 16       ; H 1.015 (C16H3) -> 36.03  2J. Group G1 (35.81/36.03) is F1-ambiguous, but
+                 ; BOTH members are observed as correlations of H 1.015, so the assertion
+                 ; "C16H3 correlates to 36.03" holds under either permutation => CH3 on Cq 36.03
+HMBC 2  16       ; H 1.015 (C16H3) -> 147.48 3J. C 147.48 isolated: nearest 142.38 = 5.10 ppm.
+                 ; => the monosubstituted vinyl sits on the same Cq that bears this methyl
+;
+; --- HMBC batch 2 (iteration 2): the COMPLETE Tier-1 remainder, 37 correlations -------
+; F1 grouping rule (see inventory "f1_grouping_rule"): any cross-peak whose F1 lies within
+; 0.50 ppm of another major carbon is written group-level (N M), UNLESS every member of that
+; cluster is independently observed as a target of the SAME proton (then the target SET is
+; permutation-invariant and each member may be written plainly).
+; Clusters:  {15=35.81, 14=36.03} 0.22 | {13=38.80, 12=39.26, 11=39.48} 0.46/0.22
+;            {18=21.63, 17=22.09} 0.46 | {20=19.46, 19=19.73} 0.27
+; PERMANENTLY EXCLUDED (coordinator-flagged 4J): H1.015->125.51, H1.015->111.83,
+; H1.372->147.48, H1.533->142.38.  Also excluded: all H1.732 (C10Hb/C11Ha superposition)
+; and all H1.553 (C15Ha, contaminated by C20H3 1.533 / C19Hb 1.592).
+;
+; -- H 1.015 (C16H3) remainder --
+HMBC 15 16       ; H 1.015 -> 35.81. Plain, NOT grouped: 35.81 AND 36.03 are BOTH observed
+                 ; targets of H 1.015, so the target set {C14,C15} is permutation-invariant
+HMBC 10 16       ; H 1.015 -> 40.65 (C10) 3J. Isolated F1 (nearest 39.48 = 1.17 ppm)
+;
+; -- H 1.372 (C18H3) remainder (147.48 excluded as flagged 4J) --
+HMBC (12 13) 18  ; H 1.372 -> 38.80 (C13, 2J). Grouped: 39.26 is 0.46 ppm away
+HMBC (11 12) 18  ; H 1.372 -> 39.48 (C11, 3J). Grouped: 39.26 is 0.22 ppm away
+HMBC 9  18       ; H 1.372 -> 45.82 (C9) 3J. Isolated F1 (nearest 49.45 = 3.63 ppm)
+;
+; -- H 1.533 (C20H3) remainder (142.38 excluded as flagged 4J) --
+; [RELAXATION PROBE iteration_03_relaxed] LINE REMOVED: HMBC (11 12 13) 20 ; H 1.533 -> 39.26 (C12, 3J). F1 39.26 is the CENTRE of the 38.80/39.26/39.48
+                 ; cluster: within 0.50 ppm of BOTH neighbours, so all three are candidates.
+                 ; The intended C12 reading is independently corroborated from the other side by
+                 ; H 1.923 (C12Ha) -> 49.45 (2J) / 19.46 / 183.21, so this is not a 1J residual
+                 ; of the coincident C12Hb (1.535) even though that coincidence exists.
+HMBC 9  20       ; H 1.533 -> 45.82 (C9) 3J. Isolated F1
+;
+; -- H 2.170 (C9H) fan, 8 correlations --
+HMBC 8  9        ; -> 49.45 (C8) 2J, isolated F1, snr 456
+HMBC (12 13) 9   ; -> 38.80 (C13) 2J. Grouped: 39.26 is 0.46 ppm away
+HMBC (17 18) 9   ; -> 21.63 (C18) 3J. Grouped: 22.09 is 0.46 ppm away (same spacing as the
+                 ; 38.80/39.26 near-collision, so the same rule is applied for consistency)
+HMBC (19 20) 9   ; -> 19.46 (C20) 3J. Grouped: 19.73 is 0.27 ppm away
+HMBC 7  9        ; -> 75.12 (C7) 2J, isolated F1 (nearest 76.32 = 1.20 ppm). Reciprocal of COSY 7 9
+HMBC 1  9        ; -> 183.21 (C1) 3J, isolated by >35 ppm
+HMBC 3  9        ; -> 142.38 (C3) 3J, isolated F1 (nearest 147.48 = 5.10 ppm)
+HMBC 6  9        ; -> 76.32 (C6) 3J, isolated F1
+;
+; -- H 3.860 (C7H) fan, 5 correlations --
+HMBC (12 13) 7   ; -> 38.80 (C13). Grouped: 39.26 is 0.46 ppm away
+HMBC 4  7        ; -> 125.51 (C4), isolated by >13 ppm
+HMBC 6  7        ; -> 76.32 (C6) 2J, isolated F1. Reciprocal of COSY 6 7
+HMBC 8  7        ; -> 49.45 (C8), isolated F1, snr 100
+HMBC 9  7        ; -> 45.82 (C9) 2J, isolated F1. Reciprocal of COSY 7 9
+;
+; -- H 3.487 (C6H) fan, 5 correlations, ALL F1 isolated --
+HMBC 4  6        ; -> 125.51 (C4)
+HMBC 3  6        ; -> 142.38 (C3)
+HMBC 7  6        ; -> 75.12 (C7) 2J. Reciprocal of COSY 6 7
+HMBC 9  6        ; -> 45.82 (C9)
+HMBC 10 6        ; -> 40.65 (C10), isolated (nearest 39.48 = 1.17 ppm)
+;
+; -- H 2.421 (C10Ha) fan, 6 correlations --
+HMBC (14 15) 10  ; -> 35.81 (C15) 3J via C14. Grouped: G1, and 36.03 is NOT a listed target of
+                 ; H 2.421, so permutation-invariance does not apply here
+HMBC 4  10       ; -> 125.51 (C4), isolated
+HMBC 3  10       ; -> 142.38 (C3), isolated
+HMBC 2  10       ; -> 147.48 (C2), isolated. Reciprocal of HMBC 10 2 below
+HMBC 6  10       ; -> 76.32 (C6), isolated. Reciprocal of HMBC 10 6 above
+HMBC 16 10       ; -> 28.21 (C16), isolated (nearest 22.09 = 6.12 ppm). Reciprocal of HMBC 10 16
+;
+; -- H 5.808 (C2H, vinyl CH) fan, 4 correlations --
+HMBC 15 2        ; -> 35.81 (C15). Plain, NOT grouped: 35.81 AND 36.03 are BOTH observed targets
+HMBC 14 2        ; -> 36.03 (C14) 2J. Plain for the same permutation-invariance reason
+HMBC 10 2        ; -> 40.65 (C10) 3J via C14, isolated F1
+HMBC 16 2        ; -> 28.21 (C16) 3J via C14, isolated F1
+;
+; -- H 5.045 / 4.932 (C5H2, terminal =CH2) fan, 2 correlations --
+HMBC (14 15) 5   ; -> 36.03 (C14) 3J via C2. Grouped: G1, 35.81 is not a listed target of H5
+HMBC 2  5        ; -> 147.48 (C2) 2J, isolated F1
+;
+; --- HMBC batch 3 (iteration 3): the Tier-2 H 2.070 / 2.040 (C17H2) fan, 4 correlations ---
+; PURPOSE: iteration 2 accepted a single structure, but a relaxation probe showed that deleting
+; the single line "HMBC (11 12 13) 20" re-admits a bridged cyclopentene alternative that the 13C
+; predictor cannot discriminate (MAE 1.344 vs 1.372 - it ranks the alternative first, by noise).
+; The acceptance therefore rested on ONE correlation that itself carries a 1J-artifact risk.
+; This batch supplies INDEPENDENT evidence bearing on exactly that question.
+;
+; RAW-DATA VERIFICATION (hmbc_raw.json, snr floor 5.0):
+;   The C17 protons (HSQC 22.09 / 2.070, 2.040) give a single HMBC row picked at F2 2.094.
+;   That row is RESOLVED from its neighbours: the F1 column of C3 (raw 140.974) contains three
+;   distinct F2 rows - 2.094 (snr 46.0), 2.175 (snr 117.3 = H 2.170 C9H), 2.410 (snr 91.0 =
+;   H 2.421 C10Ha); the F1 column of C4 (raw 124.104) contains 2.094 (snr 43.1) and 2.410
+;   (snr 109.9) and NO 2.175 entry at all. The 2.094 cross-peaks are therefore genuine C17
+;   peaks, not tails of the C9H or C10Ha rows. Both F1 columns are sparse over the whole
+;   spectrum (8 and 9 peaks respectively), so neither is a t1 ridge.
+; RECIPROCAL NEGATIVE CONTROL (recorded, not encodable as a constraint): the H 1.923 / 1.535
+;   (C12H2) rows show NO correlation to 142.38 or to 125.51 anywhere down to the snr 5.0 floor.
+;   If C12 (39.26) were the allylic CH2 instead of C17, it would have to show them. It does not.
+; => the allylic CH2 of the tetrasubstituted C3=C4 alkene is C17 (22.09), not C12 (39.26).
+;
+HMBC 3  17       ; H 2.070 -> 142.38 (C3), snr 46.0. F1 isolated: the nearest major carbon
+                 ; 147.48 is 5.10 ppm away, so no grouping is required
+HMBC 4  17       ; H 2.070 -> 125.51 (C4), snr 43.1. F1 isolated by >13 ppm in both directions
+; [ABLATION] REMOVED: HMBC (14 15) 17  ; H 2.070 -> 35.92, snr 74.3. GROUPED: cluster G1 {35.81 C15, 36.03 C14} spans
+                 ; 0.22 ppm and only ONE member is an observed target of this proton, so
+                 ; permutation-invariance does not apply and the group-level form is mandatory
+; [ABLATION] REMOVED: HMBC (12 13) 17  ; H 2.100 -> 38.73, snr 12.5 (weak). GROUPED: 38.80 (C13) lies 0.46 ppm from
+                 ; 39.26 (C12), inside the 0.50 ppm rule, and C12 is not independently observed
+                 ; as a target of this proton
+; NOT ENCODED from this row: F1 44.360 (C9, snr 10.3, F2 2.048) - outside the chemist's vetted
+; Tier-2 list and on a different F2 pick from the main fan; F1 129.458 (snr 9.8) - matches no
+; major or minor carbon (nearest major C4 is 5.35 ppm away), i.e. noise.
+;
+; --- COSY (peak data, vicinal 3J-HH only) -------------------------------------------
+; Long-range W / homoallylic COSY flagged by the chemist are deliberately NOT encoded.
+COSY 6 7         ; 3.487 <-> 3.860, snr 3246, both protons isolated => C6-C7 (vicinal diol)
+COSY 7 9         ; 3.860 <-> 2.170, snr 4654, both protons isolated => C7-C9
+COSY 2 5         ; 5.808 <-> 5.045/4.932, snr 3433/2603 => C2-C5, fixes the terminal vinyl
+; -- iteration 2: the three remaining high-confidence vicinal pairs --
+COSY 19 11       ; 1.592 <-> 1.153 (C19Hb <-> C11Hb), snr 1124; corroborated by the second
+                 ; cross-peak 1.772 <-> 1.130 (C19Ha <-> C11Hb, snr 384) => C19-C11
+COSY 12 19       ; 1.923 <-> 1.596 (C12Ha <-> C19Hb), snr 490; corroborated by
+                 ; 1.927 <-> 1.785 (C12Ha <-> C19Ha, snr 242) => C12-C19
+COSY 17 15       ; 2.027 <-> 1.383 (C17H <-> C15Hb), snr 1328; corroborated by
+                 ; 2.033 <-> 1.550 (C17H <-> C15Ha, snr 585) => C17-C15
+;
+; --- Bonds: heteroatom placement, forced by the closed H/O budget (see inventory) ---
+BOND 1 21        ; C 183.21 = O   (carbonyl exception: Cq + 160-220 ppm + acid context + O in formula)
+BOND 1 22        ; C 183.21 - OH  (3 exchangeable H require 3 O-H, leaving exactly 1 O for the
+                 ; lone C=O; hence 183.21 = COOH. Ester/lactone would starve the H budget.)
+BOND 6 23        ; C 76.32 - OH   (only carbons in the C-O range are 76.32 and 75.12)
+BOND 7 24        ; C 75.12 - OH
+;
+; --- Ring exclusion (no epoxide possible: all 4 O are accounted for as COOH + 2 OH) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

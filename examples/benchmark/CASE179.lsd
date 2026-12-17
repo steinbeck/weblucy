@@ -1,0 +1,164 @@
+; Ailsa benchmark, dataset CASE179, C23H22O7
+; NMR data: nmrXiv study S427 (https://nmrxiv.org/S427); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 6 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; CASE179  C23H22O7   DBE 13     ITERATION 2
+; Atom indexing: C1..C23 in decreasing 13C shift (matches analysis/peaks/c13_final.csv)
+;                O24..O30 follow.
+; H budget: 7 CH + 2 (CH2) + 12 (4x CH3) = 21 C-H, + 1 OH = 22  -> matches H22
+; sp2 atoms: C1-C15 (15) + O24 (1) = 16  -> EVEN
+; Iteration 1 TIMED OUT at 480 s with solncounter = 0 and no "max stack level"
+; message -> search-space EXPLOSION (under-constrained), NOT over-constraint.
+; Iteration 2 therefore merges HMBC batch 2 + batch 3 in one step and closes
+; oxygen placement by valence arithmetic (R1) and by naming the two ether
+; oxygens that carry the methoxy groups (R2).
+; ---------------------------------------------------------------------------
+;
+; ---- atom status -----------------------------------------------------------
+MULT 1  C 2 0    ; 191.37 Cq   conjugated ketone C=O
+MULT 2  C 2 0    ; 160.78 Cq   aromatic C-O
+MULT 3  C 2 0    ; 156.67 Cq   aromatic C-O
+MULT 4  C 2 0    ; 151.10 Cq   aromatic C-OMe
+MULT 5  C 2 0    ; 148.39 Cq   aromatic C-O
+MULT 6  C 2 0    ; 143.97 Cq   aromatic C-OMe
+MULT 7  C 2 1    ; 128.84 CH   olefinic,  H 5.559 d 10.2
+MULT 8  C 2 1    ; 128.56 CH   aromatic,  H 7.727 d 8.6
+MULT 9  C 2 1    ; 115.41 CH   olefinic,  H 6.599 d 10.2
+MULT 10 C 2 1    ; 111.90 CH   aromatic,  H 6.471 d 8.8
+MULT 11 C 2 0    ; 111.09 Cq   aromatic
+MULT 12 C 2 1    ; 109.31 CH   aromatic,  H 6.561 s
+MULT 13 C 2 0    ; 109.15 Cq   aromatic
+MULT 14 C 2 0    ; 108.62 Cq   aromatic
+MULT 15 C 2 1    ; 101.08 CH   aromatic,  H 6.484 s
+MULT 16 C 3 0    ;  78.02 Cq   O-C(CH3)2
+MULT 17 C 3 1    ;  76.25 CH   O-CH,      H 4.571 d ~1.2
+MULT 18 C 3 0    ;  67.44 Cq   C-OH
+MULT 19 C 3 2    ;  63.87 CH2  O-CH2,     H 4.632 dd 12.2/2.2 + 4.496 d 12.2
+MULT 20 C 3 3    ;  56.37 CH3  ArOCH3,    H 3.733 s
+MULT 21 C 3 3    ;  55.88 CH3  ArOCH3,    H 3.819 s
+MULT 22 C 3 3    ;  28.54 CH3  gem-diMe,  H 1.450 s
+MULT 23 C 3 3    ;  28.30 CH3  gem-diMe,  H 1.390 s
+MULT 24 O 2 0    ; ketone oxygen (sp2)
+MULT 25 O 3 1    ; hydroxyl oxygen, H 4.406 (sharp exchangeable s, no HSQC crosspeak)
+MULT 26 O 3 0    ; ether oxygen  -- PINNED: C21-O26-C4  (methoxy on C 151.10)
+MULT 27 O 3 0    ; ether oxygen  -- PINNED: C20-O27-C6  (methoxy on C 143.97)
+MULT 28 O 3 0    ; ether/aryl-ether oxygen
+MULT 29 O 3 0    ; ether/aryl-ether oxygen
+MULT 30 O 3 0    ; ether/aryl-ether oxygen
+;
+; ---- one-bond C-H (HSQC) : ALL HSQC BEFORE ANY HMBC ------------------------
+HSQC 7  7        ; 128.84 / 5.559
+HSQC 8  8        ; 128.56 / 7.727
+HSQC 9  9        ; 115.41 / 6.599
+HSQC 10 10       ; 111.90 / 6.471
+HSQC 12 12       ; 109.31 / 6.561
+HSQC 15 15       ; 101.08 / 6.484
+HSQC 17 17       ;  76.25 / 4.571
+HSQC 19 19       ;  63.87 / 4.632 + 4.496 (both H get index 19)
+HSQC 20 20       ;  56.37 / 3.733
+HSQC 21 21       ;  55.88 / 3.819
+HSQC 22 22       ;  28.54 / 1.450
+HSQC 23 23       ;  28.30 / 1.390
+HSQC 25 25       ; declares the exchangeable OH proton H25 on O25 (no connectivity asserted)
+;
+; ---- HMBC batch 1 : highest-confidence, unambiguous sets (carried forward) --
+; -- methoxy set (2) : 227 sigma / 240 sigma, single response each
+HMBC 4  21       ; H 3.819 -> C 151.10  (3J through O26; see BOND 21 26 / BOND 4 26)
+HMBC 6  20       ; H 3.733 -> C 143.97  (3J through O27; see BOND 20 27 / BOND 6 27)
+; -- gem-dimethyl set (6)
+HMBC 16 22       ; H 1.450 -> C  78.02
+HMBC 23 22       ; H 1.450 -> C  28.30  (mutual gem-diMe, never to its own carbon)
+HMBC 7  22       ; H 1.450 -> C 128.84
+HMBC 16 23       ; H 1.390 -> C  78.02
+HMBC 22 23       ; H 1.390 -> C  28.54  (mutual gem-diMe)
+HMBC 7  23       ; H 1.390 -> C 128.84
+; -- hydroxyl set (3)
+HMBC 17 25       ; H 4.406 (OH) -> C  76.25
+HMBC 1  25       ; H 4.406 (OH) -> C 191.37
+HMBC 18 25       ; H 4.406 (OH) -> C  67.44
+; -- olefinic set (5)
+HMBC 16 9        ; H 6.599 -> C  78.02
+HMBC 2  9        ; H 6.599 -> C 160.78
+HMBC 16 7        ; H 5.559 -> C  78.02
+HMBC (12 13) 7   ; H 5.559 -> C 109.15, grouped with C12 109.31 (delta 0.16 < 0.35 ppm F1 tol)
+                 ; R3 TIGHTENING: C14 108.62 removed from this group, it is RESOLVED (0.53 ppm)
+HMBC (22 23) 7   ; H 5.559 -> C  28.54, grouped CH3 pair (span 0.24 ppm)
+;
+; ---- HMBC batch 2 : aromatic ring A / ring B closure (14) ------------------
+; -- H 7.727 (on C8, 128.56) : 3 responses, SNR 34 / 25 / 14
+HMBC 3  8        ; H 7.727 -> C 156.67
+HMBC 2  8        ; H 7.727 -> C 160.78
+HMBC 1  8        ; H 7.727 -> C 191.37   (CH peri to the ketone)
+; -- H 6.471 (on C10, 111.90) : 3 responses, SNR 47 / 22 / 9
+HMBC 11 10       ; H 6.471 -> C 111.09   (genuine 3J, F2 profile is the 8.7 Hz ortho doublet)
+HMBC (12 13) 10  ; H 6.471 -> C 109.15, grouped with C12 109.31 (F1-degenerate pair)
+HMBC 2  10       ; H 6.471 -> C 160.78
+; -- H 6.561 (on C12, 109.31) : 4 responses, SNR 65 / 63 / 40 / 42
+HMBC 4  12       ; H 6.561 -> C 151.10
+HMBC 5  12       ; H 6.561 -> C 148.39
+HMBC 6  12       ; H 6.561 -> C 143.97
+HMBC 18 12       ; H 6.561 -> C  67.44  at 42 sigma, far above the 8-17 sigma artifact band;
+                 ; the reciprocal 6.484->67.44 is only 10 sigma so the F2 tail runs the other way
+; -- H 6.484 (on C15, 101.08) : 4 responses, SNR 68 / 65 / 58 / 39
+HMBC 6  15       ; H 6.484 -> C 143.97
+HMBC 14 15       ; H 6.484 -> C 108.62  (UNGROUPED per R3: 108.62 resolved from 109.15/109.31)
+HMBC 5  15       ; H 6.484 -> C 148.39
+HMBC 4  15       ; H 6.484 -> C 151.10
+;
+; ---- HMBC batch 3 : oxygenated CH / CH2 core (6) ---------------------------
+; -- H 4.632 + H 4.496 (both on C19, 63.87) : 4.496->76.25 is a DUPLICATE of
+;    4.632->76.25 because both protons share LSD index 19 -> written ONCE
+HMBC 5  19       ; H 4.632 -> C 148.39  (through-oxygen linkage Ar-O-CH2)
+HMBC 17 19       ; H 4.632 / H 4.496 -> C  76.25
+HMBC 18 19       ; H 4.632 -> C  67.44
+; -- H 4.571 (on C17, 76.25) : 3 responses
+HMBC 14 17       ; H 4.571 -> C 108.62 at 27 sigma; independent confirmation that C18 sits on
+                 ; C14 (C17-C18-C14 makes this a 3J); mutually corroborates HMBC 18 12
+HMBC 18 17       ; H 4.571 -> C  67.44
+HMBC 19 17       ; H 4.571 -> C  63.87
+;
+; ---- COSY (peak data; geminal 4.632<->4.496 deliberately omitted) ----------
+COSY 9 7         ; H 6.599 <-> H 5.559, J = 10.2 Hz, vicinal olefinic
+COSY 8 10        ; H 7.727 <-> H 6.471, J = 8.7 Hz, aromatic ortho
+COSY 17 19 3 4   ; H 4.571 <-> H 4.632, J ~ 2 Hz weak; 3J (C17-C19) or 4J (C17-O-C19)
+;
+; ---- hard bonds -----------------------------------------------------------
+BOND 1 24        ; ketone C=O : Cq (HSQC-absent) + 191.37 ppm + conjugated ketone + O in formula
+; R2: the two methoxy ethers pinned THROUGH NAMED OXYGENS.
+;     NOT "BOND 4 21" -- that would assert a direct C-C bond and exclude the truth.
+BOND 21 26       ; H3C(21)-O26
+BOND 4  26       ; O26-C4(151.10)      => C21-O26-C4, explains the 227-sigma 3J
+BOND 20 27       ; H3C(20)-O27
+BOND 6  27       ; O27-C6(143.97)      => C20-O27-C6, explains the 240-sigma 3J
+;
+; ---- element lists and environment properties -----------------------------
+ELEM L1 O
+LIST L2 20 21          ; the two ArOCH3 carbons
+LIST L3 16 17 18 19    ; sp3 carbons at 78.02 / 76.25 / 67.44 / 63.87 ppm
+PROP L2 1 L1 +         ; CH3 at dC 55.9-56.4 / dH 3.73-3.82 in a C/H/O formula must be O-CH3
+PROP L3 1 L1 +         ; sp3 C at 63-78 ppm in a C/H/O formula must bear an oxygen
+PROP L1 0 L1 -         ; no O-O bonds (lucy detect hhb C23H22O7 -> allowed_pairs = [])
+; R1: oxygen placement closed by valence arithmetic.
+;   slots  : O24 (ketone, 1 C) + O25 (hydroxyl, 1 C) + 5 x "O 3 0" (2 C each) = 12
+;   demand : C1 + C20 + C21 + C16 + C17 + C18 + C19 + C4 + C6 + C2 + C3 + C5   = 12
+;   EXACTLY saturated => no other carbon can bear oxygen.
+LIST L4 2 3 5          ; aryl Cq at 160.78 / 156.67 / 148.39 ppm
+PROP L4 1 L1 +         ; an aryl C at 148-161 ppm in a C/H/O-only formula cannot be C-substituted;
+                       ; C5 additionally has direct through-oxygen evidence (H 4.632 -> 148.39)
+LIST L5 7 8 9 10 11 12 13 14 15 22 23   ; every remaining carbon
+PROP L5 0 L1 -         ; MINUS SIGN MANDATORY: "0 or less" = exactly zero O neighbours.
+                       ; An UNSIGNED 0 would mean "ALL neighbours in L1" - the opposite of intent.
+                       ; The only Cq in L5 are C11/C13/C14 at 108-111 ppm: classic ortho/para-to-
+                       ; oxygen positions, never O-bearing themselves.
+PROP 1 1 L1            ; ketone C1 has EXACTLY one oxygen (191.37 excludes ester/lactone)
+;
+; ---- ring exclusion (MUST persist in every iteration) ---------------------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

@@ -1,0 +1,65 @@
+; Ailsa benchmark, dataset CASE109, C10H12O
+; NMR data: nmrXiv study S576 (https://nmrxiv.org/S576); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 2 constitution(s); the published structure is among them.
+;
+;
+; Atom map (index : 13C shift : assignment)
+;   1  158.56 Cq  sp2  aromatic C-O (O bridge derived via HMBC 1 9 3 3 + BOND 9 11)
+;   2  130.80 Cq  sp2  aromatic, propenyl-bearing
+;   3  130.32 CH  sp2  olefinic, H 6.336 dq 15.75/1.39
+;   4  126.85 CH  sp2  aromatic 2C-equivalent (member A), H 7.248
+;   5  126.85 CH  sp2  aromatic 2C-equivalent (member B), H 7.248
+;   6  123.44 CH  sp2  olefinic, H 6.081 dq 15.69/6.60
+;   7  113.88 CH  sp2  aromatic 2C-equivalent (member A), H 6.822
+;   8  113.88 CH  sp2  aromatic 2C-equivalent (member B), H 6.822
+;   9   55.23 CH3 sp3  OCH3, H 3.779 3H s
+;  10   18.38 CH3 sp3  CH3, H 1.848 3H dd 6.60/1.60
+;  11   ---   O   sp3  ether oxygen (160-220 ppm empty -> no carbonyl)
+;
+; Ring topology implied by the equiv-pair COSY (1-7-5-2-4-8, para):
+;   C4 ortho partners = C2 and C8 ; C5 ortho partners = C2 and C7
+;   -> the 113.88/7.248 2J correlation is H4 -> C8 (adjacent), NOT H4 -> C7 (which is 4J).
+;
+MULT 1 C 2 0
+MULT 2 C 2 0
+MULT 3 C 2 1
+MULT 4 C 2 1
+MULT 5 C 2 1
+MULT 6 C 2 1
+MULT 7 C 2 1
+MULT 8 C 2 1
+MULT 9 C 3 3
+MULT 10 C 3 3
+MULT 11 O 3 0
+
+HSQC 3 3
+HSQC 4 4
+HSQC 5 5
+HSQC 6 6
+HSQC 7 7
+HSQC 8 8
+HSQC 9 9
+HSQC 10 10
+
+BOND 9 11      ; OCH3: methyl carbon on the ether oxygen (3H s 3.779 / 55.23, no carbonyl, no N)
+
+COSY 7 5 3 3    ; aromatic CH pair equivalence  ; equiv-pair
+COSY 8 4 3 3    ; aromatic CH pair equivalence  ; equiv-pair
+COSY 3 6 3 3    ; 6.327 <-> 6.094  I=4483149  High  trans olefin J=15.7 Hz
+COSY 6 10 3 3   ; 6.081 <-> 1.841  I=5850014  High  =CH-CH3 J=6.60 Hz
+
+HMBC 1 9 3 3    ; 158.56 / 3.779  I=6659170  3J OCH3 -> C-O aromatic (explicit range derives C1-O11)
+HMBC 6 10       ; 123.44 / 1.848  I=2878854  2J CH3 -> =CH
+HMBC 1 4        ; 158.56 / 7.248  I=1806702  3J (2C-equiv pair 4/5, representative 4)
+HMBC 1 7        ; 158.56 / 6.822  I=943103   2J (2C-equiv pair 7/8, representative 7)
+HMBC 2 7        ; 130.80 / 6.822  I=691576   3J (2C-equiv pair 7/8, representative 7)
+HMBC 2 4        ; 130.80 / 7.248  I=618121   2J (batch 2, representative 4)
+HMBC 2 6        ; 130.80 / 6.081  I=276992   3J links propenyl chain to ring
+HMBC 4 3        ; 126.85 / 6.336  I=232327   3J links propenyl chain to ring (representative 4)
+HMBC 8 4        ; 113.88 / 7.248  I=130718   2J (representative pair 4/8, ortho partners)
+
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"

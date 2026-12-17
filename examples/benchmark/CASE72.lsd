@@ -1,0 +1,117 @@
+; Ailsa benchmark, dataset CASE72, C10H16O2
+; NMR data: nmrXiv study S1655 (https://nmrxiv.org/S1655); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_04); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+; LSD input file: CASE72
+; Molecular formula: C10H16O2   DBE = 3  (1 alkyne triple bond = 2 DBE, 1 ring = 1 DBE)
+; Predecessor: analysis/iteration_03/compound.lsd  md5 7c31a2d875fd533a8e37555837f1d086 (verified before copy-forward)
+
+; ---------------------------------------------------------------------------
+; Atom definitions (MULT index element hybridisation nH)
+; hybridisation: 1 = sp, 2 = sp2, 3 = sp3
+; sp2 atom count = 0 (EVEN - OK).  sp atom count = 2 (the alkyne pair, EVEN - OK).
+; H budget: 15 C-H (3 CH + 3 CH2 + 2 CH3) + 1 O-H = 16 H  -> matches C10H16O2.
+; UNCHANGED from iterations 1, 2 and 3 (only the MULT 10 comment is corrected:
+; the CH3 triplet coupling is 7.40 Hz, re-measured from the 1D, not 7.7 Hz).
+; ---------------------------------------------------------------------------
+MULT 1  C 3 1    ; 86.32  CH   dH 3.085          (C-O window)
+MULT 2  C 1 0    ; 82.73  Cq   sp, internal alkyne carbon
+MULT 3  C 1 1    ; 72.82  CH   sp, TERMINAL alkyne CH, dH 2.5155 (1J = 251.7 Hz)
+MULT 4  C 3 1    ; 68.18  CH   dH 4.102/4.145    (C-O window)
+MULT 5  C 3 0    ; 68.05  Cq   OH-bearing quaternary
+MULT 6  C 3 2    ; 37.34  CH2  dH 1.775/1.566
+MULT 7  C 3 2    ; 29.05  CH2  dH 1.984/1.834
+MULT 8  C 3 3    ; 24.39  CH3  dH 1.123 (singlet -> on a quaternary)
+MULT 9  C 3 2    ; 21.53  CH2  dH 1.645/1.592
+MULT 10 C 3 3    ; 10.86  CH3  dH 1.019 (1:2:1 triplet, J = 7.40 +/- 0.02 Hz -> ethyl CH3-CH2)
+MULT 11 O 3 1    ; hydroxyl oxygen, exchangeable H at dH 2.340 (1 O-H total)
+MULT 12 O 3 0    ; second oxygen, NO proton - position deliberately LEFT OPEN
+
+; ---------------------------------------------------------------------------
+; Direct C-H correlations (HSQC) - MUST precede all HMBC and COSY lines
+; Atoms 2 and 5 are quaternary -> no HSQC.
+; Atom 11 (OH) is not used as an H-side of any HMBC -> no HSQC needed.
+; UNCHANGED from iterations 1, 2 and 3.
+; ---------------------------------------------------------------------------
+HSQC 1  1
+HSQC 3  3        ; nulled in HSQC-DEPT (1J 252 Hz far off the 145 Hz optimum); CH proven by 1J leakage doublet + 1H integral
+HSQC 4  4
+HSQC 6  6
+HSQC 7  7
+HSQC 8  8
+HSQC 9  9
+HSQC 10 10
+
+; ---------------------------------------------------------------------------
+; Long-range C-H correlations (HMBC) - BATCH 1 (5 correlations, COPIED FORWARD)
+; ---------------------------------------------------------------------------
+HMBC 1 8         ; H(CH3 24.39) -> C 86.32   3J   I = 1.05e7  (strongest, unique C, unique H)
+HMBC (4 5) 8     ; H(CH3 24.39) -> C 68.1    2J   I = 1.08e7  (68.18/68.05 unresolvable in F1 -> grouped)
+HMBC 6 8         ; H(CH3 24.39) -> C 37.34   3J   I = 9.49e6  (quaternary-adjacent, isolated C)
+HMBC 9 10        ; H(CH3 10.86) -> C 21.53   2J   I = 4.16e6  (ethyl CH3-CH2)
+HMBC 1 10        ; H(CH3 10.86) -> C 86.32   3J   I = 4.14e6  (isolated C, 3.6 ppm from nearest neighbour)
+
+; ---------------------------------------------------------------------------
+; Long-range C-H correlations (HMBC) - BATCH 2 (1 correlation, COPIED FORWARD)
+; ---------------------------------------------------------------------------
+HMBC 2 4         ; H(68.18) -> C 82.73  2J  I = 1.79e5 / 1.72e5 (two lines); alkyne-to-backbone link
+
+; ---------------------------------------------------------------------------
+; Long-range C-H correlations (HMBC) - BATCH 3 (2 correlations, COPIED FORWARD)
+; Both are genuine, isolated, above-noise-floor correlations held back from
+; earlier batches.  Both were re-verified against analysis/peaks_hmbc.json
+; before encoding (intensity vs the 95000 noise floor, and proton side checked
+; against the dH 1.52-1.65 overlap window).  Neither proton falls in that window.
+; No new HMBC is added in iteration 4.
+; ---------------------------------------------------------------------------
+HMBC (4 5) 3     ; H(terminal alkyne CH, dH 2.518) -> C 68.1  3J  I = 2.96e5 (3.12x floor); GROUPED (4 5): 68.18/68.05 are 0.124 ppm apart vs 0.216 ppm/pt F1 resolution = one unresolvable row
+HMBC 2 7         ; H(29.05, dH 2.010 and dH 2.048) -> C 82.73  3J  I = 1.36e5 / 1.12e5, two independent proton lines (rules out an F1 tail); carbon 82.73 isolated, nearest 13C 3.59 ppm away -> no grouping needed
+
+; ---------------------------------------------------------------------------
+; Vicinal H,H couplings (COSY) - PEAK-DATA COSY, NOT equivalence pairs.
+; The first three are copied forward unchanged from batch 2.
+; Explicit 3 3 bond range keeps them immune to any later ELIM escalation
+; (LSD manual line 521).  Geminal pairs and the flagged artefacts are excluded
+; (the 4J propargylic 4.109/2.518 and the t1 ridge 2.349/1.136 - see inventory).
+; ---------------------------------------------------------------------------
+COSY 1 9  3 3    ; H(86.32) <-> H(21.53)  I = 2.59e6 / 2.33e6 ; ties the ethyl unit to the C-O methine
+COSY 6 7  3 3    ; H(37.34) <-> H(29.05)  I = 2.20e7 / 1.52e7 / 2.71e6 ; strongest COSY in the spectrum
+COSY 4 7  3 3    ; H(68.18) <-> H(29.05)  I = 6.98e6 / 5.44e6 / 5.01e6 / 4.23e6 ; ties CH2-CH2 to the second C-O methine
+
+; ---------------------------------------------------------------------------
+; ITERATION 4 - THE SINGLE NEW CONSTRAINT (peak-data COSY, approved by the DA)
+; LOAD-BEARING DATUM = THE 1D MULTIPLICITY, NOT THE COSY CROSSPEAKS.
+; In 1H/pdata/1/peaklist.xml (SF 400.130034738 MHz) the dH 1.019 (2D frame) methyl
+; is a three-line multiplet at 0.914216 / 0.932754 / 0.951234 ppm with intensities
+; 4.3688 : 9.1925 : 4.8162 = 1 : 2.10 : 1.10 and equal spacings of 0.018538 and
+; 0.018480 ppm = 7.417 and 7.394 Hz, i.e. a 1:2:1 TRIPLET with J = 7.40 +/- 0.02 Hz.
+; A 1:2:1 triplet at a vicinal-alkane J means this methyl sees exactly TWO vicinal
+; protons on ONE adjacent carbon: CH3-CH2.  That fixes the C10-C9 bond by itself.
+; The COSY line below is only the LSD syntax by which that 1D fact is expressed.
+; CORROBORATION ONLY (not the basis): COSY crosspeaks 1.632/1.032 (1.40e7),
+; 1.592/1.006 (1.34e7), 1.697/1.006 (3.6e6), and the reciprocal HMBC 9 10 (2J, 4.16e6).
+; Explicit 3 3 range -> ELIM-immune, consistent with the three COSY lines above.
+; ---------------------------------------------------------------------------
+COSY 9 10 3 3    ; H(21.53 CH2) <-> H(10.86 CH3); ethyl, from the 1:2:1 1D triplet J = 7.40 Hz
+
+; ---------------------------------------------------------------------------
+; Required bonds (direct heteroatom connectivity evidence only)
+; LOAD-BEARING: removing BOND 5 11 took iteration 1 from 49 to 192 solutions.
+; It is also the only constraint currently forbidding an O-O peroxide.
+; If this iteration returns ZERO solutions this is the FIRST thing to relax
+; (to PROP 5 O 1, then removal) - never substituted by a different BOND.
+; ---------------------------------------------------------------------------
+BOND 5 11        ; hydroxyl O on quaternary C 68.05: exchangeable H dH 2.340 shows 2J -> 68.05 group, 3J -> CH3 24.39 and 3J -> 86.32; a 3J from OH to a CH3 carbon can only arise from HO-Cq-CH3
+
+; ---------------------------------------------------------------------------
+; Ring exclusion filters (persist across ALL iterations - carried forward unchanged)
+; Empirically active: 68 -> 49 solutions in iteration 1 (19 small-ring hits removed).
+; No 13C in 45-55 ppm -> epoxide exception does NOT apply -> keep ring3 exclusion.
+; ---------------------------------------------------------------------------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

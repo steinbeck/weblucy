@@ -1,0 +1,251 @@
+; Ailsa benchmark, dataset CASE56, C16H16O2
+; NMR data: nmrXiv study S1524 (https://nmrxiv.org/S1524); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_03); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 100 constitution(s); the published structure is among them.
+;
+;
+; ============================================================================
+; CASE56  --  C16H16O2, DBE 9
+; Iteration 3 -- built by copying analysis/iteration_02/compound.lsd forward
+;   VERBATIM and appending HMBC batch 3.  NOTHING was removed or rewritten.
+;   Iteration 2 result: 256 solutions in 3 s (ring exclusion loaded, no 401).
+; ============================================================================
+;
+; FORMULA ENCODING NOTE (read before diffing):
+;   LSD has NO `FORM` command (manual line 445 ff. lists MULT/VALE/BOND/HMQC/
+;   COSY/HMBC/LIST/PROP/...; there is no FORM). Writing `FORM C16H16O2` would
+;   raise LSD error 102 (unknown command). The molecular formula is defined
+;   IMPLICITLY and COMPLETELY by the MULT block below:
+;     C : atoms 1-16                                   -> C16
+;     H : sum of MULT P4 = 4x CH + 3x CH2 + 2x CH3
+;         = (1+1+1+1) + (2+2+2) + (3+3) = 4 + 6 + 6    -> H16
+;     O : atoms 17-18                                  -> O2
+;   => C16H16O2 exactly. Zero exchangeable H (both O are non-protonated
+;      carbonyl O, MULT P4 = 0), so carbon-bound H = formula H = 16.
+;
+; sp2 PARITY CHECK (LSD requires an EVEN sp2 count):
+;   sp2 C : 1,2,3,4,5,6,7,8,9,10                       = 10
+;   sp2 O : 17,18                                      =  2
+;   TOTAL                                              = 12  (EVEN, OK)
+;
+; ALLENE / CUMULENE EXCLUSION:
+;   An allene or cumulene centre requires an sp carbon (MULT P3 = 1).
+;   NO atom in this file is declared sp -- every MULT P3 is 2 or 3.
+;   Allenes/cumulenes are therefore excluded BY CONSTRUCTION; no extra
+;   filter is needed (and none exists in native LSD for this).
+;   Anti-Bredt bridgeheads are excluded via BRUL 1 (stated explicitly below,
+;   although 1 is the LSD default).
+;
+; ----------------------------------------------------------------------------
+; MULT -- atom definitions (18 heavy atoms; indices follow analysis/peaks/atoms.json)
+; ----------------------------------------------------------------------------
+MULT 1  C 2 0    ; 187.49  Cq  C=O          quinone carbonyl (DEPT/HSQC silent)
+MULT 2  C 2 0    ; 186.00  Cq  C=O          quinone carbonyl (peri to ArH 7.807)
+MULT 3  C 2 0    ; 143.60  Cq  aromatic     F1 group A member
+MULT 4  C 2 0    ; 143.00  Cq  aromatic     F1 group A member
+MULT 5  C 2 1    ; 140.88  CH  olefinic     quinone AB, H 6.849
+MULT 6  C 2 0    ; 140.88  Cq  aromatic     HIDDEN under atom 5 (proved 3 ways)
+MULT 7  C 2 1    ; 136.18  CH  olefinic     quinone AB, H 6.849
+MULT 8  C 2 0    ; 130.95  Cq  aromatic
+MULT 9  C 2 0    ; 127.51  Cq  aromatic
+MULT 10 C 2 1    ; 125.85  CH  aromatic     isolated singlet, H 7.807
+MULT 11 C 3 2    ;  37.60  CH2 benzylic     H 3.515 / 2.754 (diastereotopic)
+MULT 12 C 3 2    ;  30.06  CH2              H 1.981 / 1.423
+MULT 13 C 3 1    ;  28.62  CH  methine      H 1.765
+MULT 14 C 3 2    ;  28.34  CH2 benzylic     H 2.862 / 2.690
+MULT 15 C 3 3    ;  21.96  CH3 secondary    H 1.156 (d, J 6.6)
+MULT 16 C 3 3    ;  20.63  CH3 aryl         H 2.373 (s)
+MULT 17 O 2 0    ; sp2 carbonyl O on C1  -- 0 H (no exchangeable proton)
+MULT 18 O 2 0    ; sp2 carbonyl O on C2  -- 0 H (no exchangeable proton)
+;
+; ----------------------------------------------------------------------------
+; HSQC -- one line per protonated carbon.  ALL HSQC PRECEDE ALL HMBC.
+; No heteroatom HSQC lines: both O are non-protonated (0 exchangeable H),
+; so no OH/NH proton exists to declare.
+; Diastereotopic CH2 protons share the parent carbon index (LSD default) --
+; no separate H numbering and no geminal COSY (LSD COSY minimum path = 3 bonds).
+; ----------------------------------------------------------------------------
+HSQC 5  5        ; C 140.88 - H 6.849
+HSQC 7  7        ; C 136.18 - H 6.849
+HSQC 10 10       ; C 125.85 - H 7.807
+HSQC 11 11       ; C  37.60 - H 3.515 / 2.754
+HSQC 12 12       ; C  30.06 - H 1.981 / 1.423
+HSQC 13 13       ; C  28.62 - H 1.765
+HSQC 14 14       ; C  28.34 - H 2.862 / 2.690
+HSQC 15 15       ; C  21.96 - H 1.156
+HSQC 16 16       ; C  20.63 - H 2.373
+;
+; ----------------------------------------------------------------------------
+; HMBC batch 1 -- 5 correlations, HIGH CONFIDENCE ONLY  (carried forward verbatim)
+; ----------------------------------------------------------------------------
+; Selection criteria applied: (a) unique/isolated proton column, (b) target
+; carbon resolved in F1 OR encoded as an ambiguous set, (c) high snr,
+; (d) quaternary involvement.  Four of the five come from the two cleanest,
+; most isolated proton columns in the whole dataset (H 7.807 singlet, and
+; H 1.423).  Nothing here is drawn from the DEFER (possible-4J) pool.
+;
+; H 7.807 is the single most reliable proton in the spectrum: an isolated
+; aromatic singlet, COSY-verified negative, far from every other 1H.
+HMBC 16 10       ; C 20.63 <- H 7.807   snr  167  3J  ArCH3 ortho to this ArH
+HMBC (3 4) 10    ; C 143.60 OR C 143.00 <- H 7.807  snr 130  2J/3J
+                 ;   F1 GROUP A: 143.60 and 143.00 are NOT separable
+                 ;   (HMBC TD1=32 NUS, F1 FWHM ~2 ppm; single broad max at
+                 ;   143.74). Encoded as an AMBIGUOUS SET -- deliberately NOT
+                 ;   pinned to either carbon.
+HMBC 9 10        ; C 127.51 <- H 7.807  snr  112  3J   ring-fusion Cq
+HMBC 2 10        ; C 186.00 <- H 7.807  snr   93  3J   ArH is peri to THIS
+                 ;   carbonyl only; 187.49 is ABSENT from the 7.807 column
+                 ;   (no F1 max), so C1 is deliberately NOT correlated here.
+HMBC 11 12 3 3   ; C 37.60 <- H 1.423 (on C 30.06)  snr 56
+                 ;   DECISIVE chain closure. Explicit 3 3 bond range is
+                 ;   EVIDENCE-BACKED, not a 4J tolerance hack: the 2-bond
+                 ;   reading (C11-C12 directly bonded) is EXCLUDED by a
+                 ;   VERIFIED-NEGATIVE COSY -- the 3.515/2.754 row shows
+                 ;   nothing at 1.423/1.981, so C37.60 and C30.06 are NOT
+                 ;   vicinal. Only the 3-bond path C12-C13-C11 survives.
+                 ;   Side effect (accepted): explicit range makes this line
+                 ;   ELIM-immune, which is correct for a decisive correlation.
+;
+; ----------------------------------------------------------------------------
+; HMBC batch 2 -- 12 correlations, DA-APPROVED  (carried forward verbatim)
+; ----------------------------------------------------------------------------
+; ENCODING RULE for the H 6.849 column (F1 group C): the 6.849 proton sits on
+; BOTH C5 (140.88 CH) and C7 (136.18 CH). LSD HMBC P2 accepts only a SINGLE
+; hydrogen (no list), while P1 accepts an atom LIST. Therefore each of the two
+; candidate protons is written against the AMBIGUOUS carbon pair. This
+; constrains C1 -- which had NO HMBC at all after batch 1 -- without asserting
+; the para-quinone reading or pinning either proton.
+HMBC (1 2) 5     ; H 6.849 -> C 187.49 (snr 356) / C 186.00 (snr 439)
+HMBC (1 2) 7     ; same correlation, other candidate proton carrier
+HMBC (8 9) 5     ; H 6.849 -> ring-fusion Cq  snr 83 / 62
+HMBC (8 9) 7     ; same correlation, other candidate proton carrier
+;
+HMBC (3 4) 16    ; H 2.373 (ArCH3) -> 143.x   snr 2171  STRONGEST peak in the
+                 ;   whole HMBC. 2J to ipso + 3J to ortho both land in F1
+                 ;   group A -- encoded as the ambiguous set, never pinned.
+HMBC 11 15       ; H 1.156 (CH3 d) -> C 37.60  snr 1134  3J via C13
+HMBC (12 13 14) 15
+                 ; H 1.156 (CH3 d) -> 29.x blob  snr 1491
+                 ;   F1 GROUP B [30.06, 28.62, 28.34] is unresolved; encoded as
+                 ;   the full ambiguous 3-carbon set, never pinned.
+HMBC 6 11        ; H 3.515 / 2.754 -> C 140.88 (Cq, atom 6)  snr 33 / 48
+                 ;   2J ipso -- pins the benzylic attachment of the CH2.
+HMBC 9 11        ; H 3.515 / 2.754 -> C 127.51  snr 14 / 12   3J
+HMBC (3 4) 11    ; H 3.515 / 2.754 -> 143.x   snr 22 / 34   3J  (F1 group A)
+HMBC (3 4) 14    ; H 2.862 / 2.690 -> 143.x   snr 53 / 29   2J+3J (F1 group A)
+HMBC 14 12       ; H 1.981 / 1.423 -> C 28.34  snr 116   2J
+;
+; ----------------------------------------------------------------------------
+; HMBC batch 3 -- 4 correlations, NEW IN ITERATION 3
+; ----------------------------------------------------------------------------
+; These four EXHAUST the non-deferred HMBC pool.  None was used in batch 1 or 2
+; (checked line-by-line against the iteration-02 file, not from memory).  The
+; DEFER / possible-4J pool remains UNSPENT and no ELIM is added.
+;
+HMBC (12 13 14) 11
+                 ; H 3.515 / 2.754 (on C11, 37.60) -> 29.x blob  snr 47 / 72
+                 ;   F1 GROUP B [30.06, 28.62, 28.34] again unresolved, so it is
+                 ;   written as the FULL ambiguous 3-carbon set and NEVER pinned.
+                 ;   Note the set is not vacuous even though BOND 13 11 already
+                 ;   exists: C13 is a legal 2J member, C12 a legal 3J member, and
+                 ;   C14 would demand a further 2-3J path that the rest of the
+                 ;   constraint set must supply -- LSD chooses, we do not.
+HMBC (12 13 14) 14
+                 ; H 2.862 / 2.690 (on C14, 28.34) -> 29.x blob  snr 24 / 46
+                 ;   Same F1 group B ambiguity from the other benzylic column.
+                 ;   C14 is the CARRIER carbon of this proton; LSD's corrvar()
+                 ;   detects that, silently removes it from the list and rebuilds
+                 ;   a (12 13) list (LsdSrc/start.c, "p2 is in the p1 list and it
+                 ;   must be removed from it", s > 2 branch). No error 252 is
+                 ;   raised. Written as the full honest experimental set anyway,
+                 ;   so the file records what was observed, not a pre-filtered
+                 ;   interpretation.
+HMBC 15 11       ; H 3.515 / 2.754 (on C11) -> C 21.96 (CH3)  snr 43
+                 ;   3J via C13 -- the reciprocal of the batch-2 line HMBC 11 15.
+                 ;   Target is UNAMBIGUOUS: 21.96 is fully resolved in F1 and is
+                 ;   >6 ppm from the nearest other carbon (28.34).
+HMBC 13 12       ; H 1.981 (on C12, 30.06) -> C 28.62  snr 9
+                 ;   2J. Weakest of the batch but NOT from the DEFER pool: it is
+                 ;   a 2-bond reading fully consistent with BOND 12 14 / BOND
+                 ;   13 11 chain topology, and 28.62 is the F1 maximum of that
+                 ;   trace. Deliberately entered WITHOUT an explicit bond range
+                 ;   so that it stays ELIM-eligible if escalation is ever needed.
+;
+; DEFER pool deliberately STILL NOT added (reserved for a later ELIM step):
+;   H 2.373 -> C6 (snr 38); H 2.862/2.690 -> C6 (snr 14);
+;   H 1.981/1.423 -> C3 (snr 11/13); H 6.849 -> C7 (snr 29, 1J leakage suspect).
+;
+; ----------------------------------------------------------------------------
+; COSY -- none written.
+; All accepted COSY of confidence HIGH have been promoted to hard BOND
+; constraints below (a vicinal 3J H-C-C-H IS a C-C bond).  Geminal COSY are
+; excluded (LSD COSY minimum path length is 3 bonds; a geminal pair is 2).
+; t1-ridge artefacts (2.373 streaks) excluded.  No equivalence COSY: the
+; compound has NO symmetry (0 equivalent pairs), so cosy_equiv_pairs = [].
+; ----------------------------------------------------------------------------
+;
+; ----------------------------------------------------------------------------
+; BOND -- hard connectivity  (all 6 carried forward verbatim)
+; ----------------------------------------------------------------------------
+; (a) The two C=O.  Carbonyl exception, convergent multi-source evidence:
+;     1. Cq confirmed -- absent from HSQC, absent from DEPT-135/90.
+;     2. Shift 187.49 / 186.00, squarely in the 160-220 C=O window.
+;     3. Unambiguous C=O context: there is NO 13C signal anywhere between
+;        40 and 125 ppm, so no sp3 C-O (and no sp3 C-N) carbon can exist;
+;        with 2 O in the formula and 0 exchangeable H (integrals sum to
+;        16.06 H, all on carbon), both oxygens MUST be doubly bonded,
+;        terminal carbonyl O.
+;     4. Both quinone olefin protons (H 6.849) HMBC to both 187.49 and
+;        186.00 -- carbonyl context corroborated by correlation data.
+;     No detect-neighbours statistic was used (lucy detect has_data:false).
+BOND 1 17        ; C=O  (187.49)
+BOND 2 18        ; C=O  (186.00)
+;
+; (b) C-C bonds from HIGH-confidence vicinal COSY (3J H-C-C-H).
+BOND 5 7         ; C140.88(CH)=C136.18(CH): mutually coupled AB, J 10.4 Hz,
+                 ;   isolated -CH=CH- (peaks_cosy.csv type AB, conf High)
+BOND 13 15       ; C28.62-C21.96 : COSY 1.765/1.156 HIGH (strongest COSY),
+                 ;   independently required by the CH3 doublet J 6.6
+BOND 13 11       ; C28.62-C37.60 : COSY 1.765/2.754 HIGH and 1.765/3.515 HIGH
+BOND 12 14       ; C30.06-C28.34 : COSY 1.423/2.690 HIGH, 1.423/2.862 HIGH,
+                 ;   1.981/2.690 HIGH
+;
+; NOT bonded here (deliberate): C13-C12 (28.62-30.06). Its COSY is only
+; MEDIUM/Low (1.765/1.423 at 0.065% of max). It is instead carried by the
+; HMBC 11 12 3 3 line above, which forces exactly that path without
+; asserting it as an axiom.  Batch 3's HMBC 13 12 likewise CORRELATES the
+; pair without ASSERTING the bond -- still no BOND 12 13.
+;
+; ----------------------------------------------------------------------------
+; Structure-sanity switches
+; ----------------------------------------------------------------------------
+BRUL 1           ; exclude anti-Bredt bridgehead alkenes (LSD default; explicit)
+;
+; ----------------------------------------------------------------------------
+; Ring exclusion -- MUST persist in EVERY subsequent iteration
+; ----------------------------------------------------------------------------
+; ring3/ring4 are the generic LSD filters: SSTR A (2 3) (0 1 2) = any element,
+; sp2 OR sp3, 0-2 H. They therefore forbid 3- and 4-membered rings whether or
+; not they contain sp2 carbons -- which is exactly what is required here
+; (cyclopropene / cyclobutadiene / benzocyclopropene fusions to the quinone
+; are chemically absurd for this compound).
+; No epoxide exception is taken: there is no 13C between 40 and 125 ppm, so
+; no sp3 C-O carbon exists and an epoxide is impossible.
+;
+; ITERATION-2 BUGFIX (DA-confirmed, PRESERVED HERE): DEFF P2 is a PATH, not a
+; bare filter name (manual: DEFF F3 "Filters/ring3"). A bare name or a relative
+; path does NOT resolve because LSD is executed from the iteration directory --
+; iteration 1 died with `error 401 - Cannot open file ring3 that defines
+; fragment F1` and generated no structures. ABSOLUTE paths below, verified to
+; load (iteration-2 stderr showed two `Reading fragment file:` lines).
+DEFF F1 "~/opt/LSD-3.5.3/Filters/ring3"
+DEFF F2 "~/opt/LSD-3.5.3/Filters/ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+; ----------------------------------------------------------------------------
+; NO ELIM in iteration 3. Per the ELIM escalation protocol, ELIM is added only
+; after ALL HMBC are in and 0 plausible solutions remain. Batch 3 exhausts only
+; the NON-DEFERRED pool; the DEFER/possible-4J pool above is still unspent, so
+; escalation remains premature.
+; ----------------------------------------------------------------------------

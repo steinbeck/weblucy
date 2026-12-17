@@ -16,7 +16,12 @@ async function page(hash) {
     const html = fs.readFileSync(path.join(REPO, 'index.html'), 'utf8').replace(/<script[^>]*><\/script>/g, '');
     const dom = new JSDOM(html, { url: 'https://example.org/weblucy/?lang=de' + (hash || ''), runScripts: 'outside-only', pretendToBeVisual: true });
     const w = dom.window;
-    w.fetch = (url) => Promise.resolve({ ok: true, text: () => Promise.resolve(fs.readFileSync(path.join(REPO, url), 'utf8')) });
+    w.fetch = (url) => {
+        const file = path.join(REPO, url);
+        if (!fs.existsSync(file)) return Promise.resolve({ ok: false, status: 404 });
+        const body = fs.readFileSync(file, 'utf8');
+        return Promise.resolve({ ok: true, text: () => Promise.resolve(body), json: () => Promise.resolve(JSON.parse(body)) });
+    };
     const initRDKit = require(path.join(REPO, 'vendor/rdkit/RDKit_minimal.js'));
     w.initRDKitModule = () => initRDKit();
     const errors = [];
@@ -132,4 +137,20 @@ test('the logo links to the front page and keeps ?lang', { skip: !JSDOM && 'jsdo
     const { $ } = await page('#lucy/butan-2-ol');
     assert.equal($('#home-link').getAttribute('href'), './?lang=de');
     assert.equal($('#home-link').textContent, 'WebLucy');
+});
+
+test('Ailsa benchmark dataset: load, solve, reveal the published structure', { skip: (!JSDOM && 'jsdom not installed') || (!fs.existsSync(path.join(REPO, 'examples/benchmark/index.json')) && 'no benchmark data') }, async () => {
+    const index = JSON.parse(fs.readFileSync(path.join(REPO, 'examples/benchmark/index.json'), 'utf8'));
+    const pick = index.filter(b => b.ms < 300).sort((a, b) => a.solutions - b.solutions)[0];
+    const { w, $, $$, errors } = await page('#lucy/benchmark/' + pick.id);
+    await sleep(800);
+    assert.equal(w.LucyUI.state.bench.id, pick.id);
+    assert.ok($('#lucy-bench'), 'benchmark select present');
+    $('#run-all').click();
+    const t0 = Date.now();
+    while (!/Fertig/.test($('.run-message').textContent) && Date.now() - t0 < 20000) await sleep(50);
+    assert.equal(w.LucyUI.state.groups.size, pick.solutions);
+    $('[data-act="reveal"]').click();
+    assert.equal($$('.card.published .pub-badge').length, 1, 'published structure marked once in the gallery');
+    assert.deepEqual(errors, []);
 });

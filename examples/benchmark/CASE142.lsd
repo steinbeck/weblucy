@@ -1,0 +1,50 @@
+; Ailsa benchmark, dataset CASE142, C7H10O5
+; NMR data: nmrXiv study S1327 (https://nmrxiv.org/S1327); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_03); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 53 constitution(s); the published structure is among them.
+;
+; CASE142 -- C7H10O5 (DBE 3), D2O, 700 MHz
+; Iteration 01: full HSQC + COSY + HMBC constraint set
+;
+; 13C (APT, globally re-phased) + edited HSQC (t1=0 sign analysis):
+;   172.89  C  (sp2, quaternary)  carboxyl
+;   139.95  CH (sp2)   dH 6.825
+;   132.46  C  (sp2, quaternary)
+;    73.73  CH (sp3)   dH 3.787
+;    69.28  CH (sp3)   dH 4.034
+;    68.47  CH (sp3)   dH 4.457
+;    33.02  CH2 (sp3)  dH 2.731 / 2.211
+; H on carbon = 6; formula H = 10  -> 4 exchangeable H
+; O5 = carboxyl (2 O, 1 OH) + 3 OH
+
+MULT 1 C 2 0    ; 172.89 carboxyl C
+MULT 2 C 2 1    ; 139.95 olefinic CH
+MULT 3 C 2 0    ; 132.46 olefinic quaternary C
+MULT 4 C 3 1    ;  73.73 CH-O
+MULT 5 C 3 1    ;  69.28 CH-O
+MULT 6 C 3 1    ;  68.47 CH-O
+MULT 7 C 3 2    ;  33.02 CH2
+MULT 8 O 2 0    ; carbonyl O
+MULT 9 O 3 1    ; carboxyl OH
+MULT 10 O 3 1   ; OH
+MULT 11 O 3 1   ; OH
+MULT 12 O 3 1   ; OH
+
+; C = 7, O = 5, H = 1+1+1+1+2+1+1+1+1 = 10, sp2 count = 4 (even)
+
+HSQC 2 2
+HSQC 4 4
+HSQC 5 5
+HSQC 6 6
+HSQC 7 7
+
+; carboxyl group (172.89 with no attached H, 2 remaining O)
+
+; COSY (vicinal, 3J) -- allylic H2/H7 4J correlation deliberately excluded
+COSY 2 6
+COSY 6 4
+COSY 4 5
+COSY 5 7
+
+; HMBC (2J/3J)

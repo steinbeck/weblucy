@@ -1,0 +1,56 @@
+; Ailsa benchmark, dataset CASE123, C8H15N
+; NMR data: nmrXiv study S1287 (https://nmrxiv.org/S1287); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_01); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 2 constitution(s); the published structure is among them.
+;
+;
+; FORM C8H15N     (comment only - bare FORM is not a native LSD-3.5.x command, error 102)
+; DBE = 2 = one C=N (171.21, sp2 Cq, no oxygen in formula) + one ring.
+; H budget: 6 CH2 x 2 + 1 CH3 x 3 = 15 = formula H count -> N carries NO hydrogen.
+; sp2 atoms: atom 1 (C 171.21) + atom 9 (N) = 2 -> EVEN.
+; Atom numbering: carbons 1-8 by DESCENDING 13C shift, heteroatom last (atom 9).
+;
+; --- MULT: atom definitions (9 heavy atoms = 8 C + 1 N) ---
+MULT 1 C 2 0    ; 171.21 Cq sp2, no HSQC, APT positive(Cq/CH2 group); only C > 55 ppm
+MULT 2 C 3 2    ; 49.05  CH2  (H 3.54) - most deshielded protonated C, N-CH2 range
+MULT 3 C 3 2    ; 43.02  CH2  (H 2.13)
+MULT 4 C 3 2    ; 28.95  CH2  (H 2.10)
+MULT 5 C 3 2    ; 21.90  CH2  (H 1.55)
+MULT 6 C 3 2    ; 19.79  CH2  (H 1.55)  [unresolved from atom 7 in F1]
+MULT 7 C 3 2    ; 19.57  CH2  (H 1.68)  [unresolved from atom 6 in F1]
+MULT 8 C 3 3    ; 13.89  CH3  (H 0.92) - only negative-phase APT signal
+MULT 9 N 2 0    ; N sp2, ZERO H (H budget closed by carbons); sp2 forced by DBE:
+;                 the sole sp2 carbon (171.21) has no sp2 carbon partner
+;                 (13C is empty 49.9-171.2 ppm), so its double-bond partner is N.
+;
+; --- HSQC: 1-bond C-H (7 protonated carbons; atom 1 is quaternary) ---
+HSQC 2 2        ; 49.05 / 3.54
+HSQC 3 3        ; 43.02 / 2.13
+HSQC 4 4        ; 28.95 / 2.10
+HSQC 5 5        ; 21.90 / 1.55
+HSQC 6 6        ; 19.79 / 1.55
+HSQC 7 7        ; 19.57 / 1.68
+HSQC 8 8        ; 13.89 / 0.92
+;
+; --- HMBC batch 1 (all HSQC precede all HMBC) ---
+HMBC 3 8        ; C43.02 <- H0.92  SNR 347, strongest peak, unambiguous proton (only CH3 at 0.92)
+HMBC (6 7) 8    ; C19.79/19.57 <- H0.92  SNR 301; carbon pair unresolved in F1 -> parenthesised list
+HMBC 1 2        ; C171.21 <- H3.54  SNR 40, unambiguous proton (only C49.05 at 3.54); decisive for N placement
+;
+; --- COSY: 3-bond H-H, high confidence only; carbon-side ambiguity as list on P1 ---
+COSY (5 6) 8    ; H1.55/1.53 <- H0.92 : CH3 neighbour is C21.90 or C19.79
+COSY (5 6) 2    ; H1.56 <- H3.54     : C49.05 neighbour is C21.90 or C19.79
+COSY (5 6) 7    ; H1.54 <- H1.67     : C19.57 neighbour is C21.90 or C19.79
+COSY (3 4) 7    ; H2.10/2.14 <- H1.67/1.70 : C19.57 neighbour is C43.02 or C28.95 (F2 overlap 2.13/2.10)
+; NOTE: no explicit bond range on these COSY lines - they are DATA correlations and must stay
+; ELIM-eligible in later iterations. No equivalence-derived COSY exists (13C shows NO symmetry).
+;
+; --- Ring exclusion (MUST persist in every iteration) ---
+DEFF F1 "ring3"                 ; exclude 3-membered rings
+DEFF F2 "ring4"                 ; exclude 4-membered rings
+FEXP "NOT F1 AND NOT F2"        ; single FEXP; if a fragment goodlist F3 is added later,
+;                                 merge into ONE expression: "F3 AND NOT F1 AND NOT F2"
+;
+; --- No ELIM on the first run (ELIM budget = 0) ---
+EXIT

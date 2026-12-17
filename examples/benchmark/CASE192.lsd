@@ -1,0 +1,120 @@
+; Ailsa benchmark, dataset CASE192, C20H20O4
+; NMR data: nmrXiv study S441 (https://nmrxiv.org/S441); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 230 constitution(s); the published structure is among them.
+;
+;
+; ---- atom map (13C ppm -> LSD atom) ----
+; 1=196.23 Cq  2=163.74 Cq  3=162.25 Cq  4=159.63 Cq  5=138.70 Cq  6=134.99 Cq
+; 7=128.80 CH  8=128.80 CH  9=128.68 CH  10=125.95 CH 11=125.95 CH 12=121.57 CH
+; 13=106.23 Cq 14=103.20 Cq 15=96.93 CH  16=78.99 CH  17=43.32 CH2 18=25.83 CH3
+; 19=21.81 CH2 20=17.84 CH3
+; 21=O(sp2, ketone)  22=O-H (dH 11.994)  23=O-H (dH 6.243)  24=O(sp3, 0H)
+;
+; ---- sp2 atom count: 15 C (atoms 1-15) + 1 O (atom 21) = 16  EVEN  ----
+; ---- H budget: 18 C-bound + 2 O-bound = 20  == C20H20O4  ----
+;
+; MULT: carbons
+MULT 1 C 2 0    ; 196.23 ketone C=O
+MULT 2 C 2 0    ; 163.74 aromatic C-O
+MULT 3 C 2 0    ; 162.25 aromatic C-O
+MULT 4 C 2 0    ; 159.63 aromatic C-O (ether vs phenol NOT forced)
+MULT 5 C 2 0    ; 138.70 phenyl ipso
+MULT 6 C 2 0    ; 134.99 olefinic Cq
+MULT 7 C 2 1    ; 128.80 phenyl CH (2C pair, member a)
+MULT 8 C 2 1    ; 128.80 phenyl CH (2C pair, member b)
+MULT 9 C 2 1    ; 128.68 phenyl para CH
+MULT 10 C 2 1   ; 125.95 phenyl CH (2C pair, member a)
+MULT 11 C 2 1   ; 125.95 phenyl CH (2C pair, member b)
+MULT 12 C 2 1   ; 121.57 olefinic CH
+MULT 13 C 2 0   ; 106.23 aromatic Cq
+MULT 14 C 2 0   ; 103.20 aromatic Cq
+MULT 15 C 2 1   ; 96.93 aromatic CH (singlet)
+MULT 16 C 3 1   ; 78.99 O-CH
+MULT 17 C 3 2   ; 43.32 CH2 (diastereotopic)
+MULT 18 C 3 3   ; 25.83 CH3
+MULT 19 C 3 2   ; 21.81 CH2
+MULT 20 C 3 3   ; 17.84 CH3
+; MULT: oxygens (4 O; H budget forces exactly 2 O-H)
+MULT 21 O 2 0   ; sp2 carbonyl oxygen
+MULT 22 O 3 1   ; hydroxyl, dH 11.994 (chelated)
+MULT 23 O 3 1   ; hydroxyl, dH 6.243
+MULT 24 O 3 0   ; ether / substituted oxygen
+;
+; ---- HSQC (all one-bond C-H; MUST precede HMBC) ----
+HSQC 7 7        ; dH 7.438
+HSQC 8 8        ; dH 7.438
+HSQC 9 9        ; dH 7.387
+HSQC 10 10      ; dH 7.454
+HSQC 11 11      ; dH 7.454
+HSQC 12 12      ; dH 5.219
+HSQC 15 15      ; dH 6.031
+HSQC 16 16      ; dH 5.426
+HSQC 17 17      ; dH 3.062 / 2.854
+HSQC 18 18      ; dH 1.7284
+HSQC 19 19      ; dH 3.330
+HSQC 20 20      ; dH 1.7261
+; ---- heteroatom-H declarations (information-free; REQUIRED before any HMBC using these protons) ----
+HSQC 22 22      ; dH 11.994 exchangeable O-H
+HSQC 23 23      ; dH 6.243 exchangeable O-H
+;
+; ---- COSY (peak data, 3J) ----
+COSY 16 17      ; 5.426 <-> 3.062 and 5.426 <-> 2.854 (vicinal, same CH2 carbon)
+COSY 12 19      ; 5.219 <-> 3.330 (allylic CH2-CH=)
+; ---- COSY (equivalence, from lucy detect aromatic-cosy; explicit range = ELIM-immune) ----
+COSY 10 8 3 3   ; aromatic CH pair equivalence  ; equiv-pair
+COSY 11 7 3 3   ; aromatic CH pair equivalence  ; equiv-pair
+;
+; ---- HMBC batch 1 (5 highest-confidence, structurally decisive) ----
+HMBC 1 17       ; H 3.062 (C 43.32) -> C 196.23   SNR_r 22.6
+HMBC 6 18       ; H 1.727 (CH3) -> C 134.99       SNR_r 26.1
+HMBC 12 18      ; H 1.727 (CH3) -> C 121.57       SNR_r 25.7
+HMBC 13 19      ; H 3.330 (CH2 21.81) -> C 106.23 SNR_r 20.7
+HMBC 3 15       ; H 6.031 (CH 96.93) -> C 162.25  SNR_r 17.2
+;
+; ---- HMBC batch 2 (26 correlations) ----
+; -- from chelated O-H dH 11.994 (atom 22) --
+HMBC 3 22       ; -> C 162.25  SNR_r 22.1
+HMBC 14 22      ; -> C 103.20  SNR_r 19.5
+HMBC 15 22      ; -> C 96.93   SNR_r 15.2
+; -- from O-H dH 6.243 (atom 23) --
+HMBC 2 23       ; -> C 163.74  SNR_r 17.7
+HMBC 13 23      ; -> C 106.23  SNR_r 19.9
+HMBC 15 23      ; -> C 96.93   SNR_r 18.4
+; -- from aromatic CH 96.93 (H 6.031, atom 15) --
+HMBC 13 15      ; -> C 106.23  SNR_r 18.4
+HMBC 14 15      ; -> C 103.20  SNR_r 17.2
+HMBC 2 15       ; -> C 163.74  SNR_r 15.5
+; -- from CH2 21.81 (H 3.330, atom 19) --
+HMBC 12 19      ; -> C 121.57  SNR_r 20.6
+HMBC 6 19       ; -> C 134.99  SNR_r 15.8
+HMBC 2 19       ; -> C 163.74  SNR_r 14.1
+HMBC 4 19       ; -> C 159.63  SNR_r 11.6
+; -- from olefinic CH 121.57 (H 5.219, atom 12): pins the gem-dimethyl --
+HMBC 18 12      ; -> C 25.83   SNR_r 8.0
+HMBC 20 12      ; -> C 17.84   SNR_r 7.5
+; -- from CH2 43.32 (H 3.062 / 2.854, atom 17) --
+HMBC 5 17       ; -> C 138.70  SNR_r 14.6
+HMBC 16 17      ; -> C 78.99   SNR_r 14.5
+HMBC 14 17      ; -> C 103.20  SNR_r 9.0 (from H 2.854)
+; -- from O-CH 78.99 (H 5.426, atom 16) --
+HMBC (10 11) 16 ; -> C 125.95  SNR_r 15.0  AMBIGUOUS 2C pair
+HMBC 5 16       ; -> C 138.70  SNR_r 8.8
+HMBC 1 16       ; -> C 196.23  SNR_r 5.7
+; -- from phenyl CH dH 7.454 (representative atom 10 of the 125.95 pair) --
+HMBC 5 10       ; -> C 138.70  SNR_r 16.6
+HMBC 16 10      ; -> C 78.99   SNR_r 13.0
+; -- from phenyl CH dH 7.438 (representative atom 7 of the 128.80 pair) --
+HMBC 5 7        ; -> C 138.70  SNR_r 16.2
+HMBC (10 11) 7  ; -> C 125.95  SNR_r 9.0   AMBIGUOUS 2C pair
+; -- from phenyl para CH dH 7.387 (atom 9) --
+HMBC (10 11) 9  ; -> C 125.95  SNR_r 22.5  AMBIGUOUS 2C pair
+;
+; ---- BOND (carbonyl exception only) ----
+BOND 1 21       ; ketone C=O
+;
+; ---- ring-size exclusion ----
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"

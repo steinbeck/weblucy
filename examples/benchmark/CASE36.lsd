@@ -1,0 +1,325 @@
+; Ailsa benchmark, dataset CASE36, C28H35NO6
+; NMR data: nmrXiv study S1339 (https://nmrxiv.org/S1339); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_04_NH); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 73 constitution(s); the published structure is among them.
+;
+;
+; ==========================================================================
+;  C28H35NO6   DBE 12   CD3OD, 500.32 MHz
+;  ITERATION 4 -- ARM NH   (MULT 29 N 3 1 / MULT 32 O 3 0)  +  ELIM 3 0
+;  Sibling arm: analysis/iteration_04_N0H -- identical apart from the two MULT
+;  lines for atoms 29 and 32 and the arm-labelling comments / JSON fields.
+;  Atom map (index -> 13C ppm)  *** USE THIS MAP, NEVER c13_assignments.csv ***
+;    1=217.026 Cq(ketone)   2=178.691 Cq(C=O)      3=139.037 Cq(Ph ipso)
+;    4=130.759 CH(Ph o-a)   5=130.759 CH(Ph o-b)   6=129.781 CH(Ph m-a)
+;    7=129.781 CH(Ph m-b)   8=127.950 CH(Ph para)  9=133.389 Cq(alkene)
+;   10=128.644 Cq(alkene)  11=133.355 CH(olef.)   12=132.859 CH(olef.)
+;   13= 78.070 Cq(C-O)     14= 73.291 CH(C-O)     15= 70.395 CH(C-O)
+;   16= 62.386 CH          17= 61.211 CH          18= 56.678 CH
+;   19= 54.946 Cq          20= 51.701 CH          21= 48.830 CH
+;   22= 45.682 CH2(benzyl) 23= 43.094 CH          24= 39.398 CH2(allyl)
+;   25= 22.490 CH3         26= 19.522 CH3         27= 17.142 CH3
+;   28= 14.390 CH3
+;   29=N  30=O(sp2, ketone)  31=O(sp2, C=O of atom 2)
+;   32/33/34/35 = sp3 O (see arm block below)
+;  csv->LSD divergence WARNING (DA): c13_assignments.csv atom_no 4 = 133.389 is
+;  LSD atom 9; csv atom_no 5 = 133.355 is LSD atom 11. EVERY correlation below
+;  was mapped through THIS header, not through the csv atom_no column.
+; ==========================================================================
+;
+; --- Atom definitions: 28 C ------------------------------------------------
+; sp2 carbons (12): 1 2 3 4 5 6 7 8 9 10 11 12
+MULT 1  C 2 0    ; 217.026 ketone C=O, unconjugated (Cq by HSQC absence)
+MULT 2  C 2 0    ; 178.691 carboxyl / lactone / lactam C=O (Cq by HSQC absence)
+MULT 3  C 2 0    ; 139.037 phenyl ipso (Cq by HSQC absence)
+MULT 4  C 2 1    ; 130.759 phenyl ortho  (2C signal -> duplicated as 4 and 5)
+MULT 5  C 2 1    ; 130.759 phenyl ortho  (2C signal -> duplicated as 4 and 5)
+MULT 6  C 2 1    ; 129.781 phenyl meta   (2C signal -> duplicated as 6 and 7)
+MULT 7  C 2 1    ; 129.781 phenyl meta   (2C signal -> duplicated as 6 and 7)
+MULT 8  C 2 1    ; 127.950 phenyl para
+MULT 9  C 2 0    ; 133.389 tetrasubstituted alkene Cq (bears CH3 17.142)
+MULT 10 C 2 0    ; 128.644 tetrasubstituted alkene Cq (bears CH3 14.390)
+MULT 11 C 2 1    ; 133.355 olefinic CH, dH 5.460
+MULT 12 C 2 1    ; 132.859 olefinic CH, dH 5.762
+; sp3 carbons (16)
+MULT 13 C 3 0    ; 78.070 oxygenated quaternary C
+MULT 14 C 3 1    ; 73.291 CH-O, dH 4.054
+MULT 15 C 3 1    ; 70.395 CH-O, dH 3.629
+MULT 16 C 3 1    ; 62.386 CH, dH 3.223
+MULT 17 C 3 1    ; 61.211 CH, dH 3.453
+MULT 18 C 3 1    ; 56.678 CH, dH 3.116
+MULT 19 C 3 0    ; 54.946 sp3 quaternary C
+MULT 20 C 3 1    ; 51.701 CH, dH 2.724
+MULT 21 C 3 1    ; 48.830 CH, dH 2.295
+MULT 22 C 3 2    ; 45.682 CH2 benzylic, dH 2.908/2.776 (DEPT negative)
+MULT 23 C 3 1    ; 43.094 CH, dH 3.175
+MULT 24 C 3 2    ; 39.398 CH2 allylic, dH 2.410/1.981 (DEPT negative)
+MULT 25 C 3 3    ; 22.490 CH3 singlet, dH 1.427
+MULT 26 C 3 3    ; 19.522 CH3 doublet, dH 1.046 (J ~6.6 Hz)
+MULT 27 C 3 3    ; 17.142 CH3 singlet (vinyl), dH 1.065
+MULT 28 C 3 3    ; 14.390 CH3 singlet (vinyl), dH 1.512
+;
+; --- Heteroatoms: 1 N + 6 O ------------------------------------------------
+; H ledger: 31 C-H + 4 exchangeable = 35 H  (formula C28H35NO6)
+; ARM NH : NH + 3 C-OH + one ether/ester O  ==>  N carries 1 H, 3 O carry 1 H.
+; N placement itself is left COMPLETELY OPEN (no BOND / LIST / PROP on atom 29).
+MULT 29 N 3 1    ; ARM-N: nitrogen, sp3, 1 H (NH). Placement OPEN -- no constraint.
+MULT 30 O 2 0    ; sp2 O of the ketone (atom 1)
+MULT 31 O 2 0    ; sp2 O of the 178.691 carbonyl (atom 2)
+MULT 32 O 3 0    ; ARM-O: sp3 O with 0 H (ether / ester / lactone O). Position OPEN.
+MULT 33 O 3 1    ; hydroxyl O. Position OPEN.
+MULT 34 O 3 1    ; hydroxyl O. Position OPEN.
+MULT 35 O 3 1    ; hydroxyl O. Position OPEN.
+;
+; sp2 atom count = 12 C + 2 O = 14  -> EVEN (LSD hybridisation rule satisfied)
+;
+; --- HSQC: 21 protonated carbon atoms (ALL HSQC BEFORE ANY HMBC) -----------
+HSQC 4  4        ; 130.759 / 7.183
+HSQC 5  5        ; 130.759 / 7.183  (2C equivalent partner)
+HSQC 6  6        ; 129.781 / 7.234
+HSQC 7  7        ; 129.781 / 7.234  (2C equivalent partner)
+HSQC 8  8        ; 127.950 / 7.150
+HSQC 11 11       ; 133.355 / 5.460
+HSQC 12 12       ; 132.859 / 5.762
+HSQC 14 14       ;  73.291 / 4.054
+HSQC 15 15       ;  70.395 / 3.629
+HSQC 16 16       ;  62.386 / 3.223
+HSQC 17 17       ;  61.211 / 3.453
+HSQC 18 18       ;  56.678 / 3.116
+HSQC 20 20       ;  51.701 / 2.724
+HSQC 21 21       ;  48.830 / 2.295
+HSQC 22 22       ;  45.682 / 2.908 + 2.776 (both H of the CH2 share index 22)
+HSQC 23 23       ;  43.094 / 3.175
+HSQC 24 24       ;  39.398 / 2.410 + 1.981 (both H of the CH2 share index 24)
+HSQC 25 25       ;  22.490 / 1.427
+HSQC 26 26       ;  19.522 / 1.046
+HSQC 27 27       ;  17.142 / 1.065
+HSQC 28 28       ;  14.390 / 1.512
+; No HSQC line is emitted for atoms 29/32/33/34/35: no HMBC in this file uses an
+; exchangeable proton as its H side (CD3OD -- OH/NH not observed).
+;
+; --- HMBC batch 1 (5 correlations, carried forward verbatim) ---------------
+HMBC 13 25       ; H 1.427 (CH3 22.490) -> C  78.070   I=382072
+HMBC 1  25       ; H 1.427 (CH3 22.490) -> C 217.026   I=365565
+HMBC 17 25       ; H 1.427 (CH3 22.490) -> C  61.211   I=314480
+HMBC 1  26       ; H 1.046 (CH3 19.522) -> C 217.026   I=185473
+HMBC 23 26       ; H 1.046 (CH3 19.522) -> C  43.094   I=162985
+;
+; --- HMBC batch 2 (9 correlations, carried forward verbatim) ---------------
+HMBC 3  6        ; H 7.234 (Ph meta) -> C 139.037 ipso        I=50263  (3J)
+HMBC 3  22       ; H 2.908 (benzylic CH2) -> C 139.037 ipso   I=35540  (2J)
+HMBC 4  22       ; H 2.908 (benzylic CH2) -> C 130.759 ortho  I=53351  (3J)
+HMBC 22 4        ; H 7.183 (Ph ortho) -> C 45.682 benzylic    I=27000  (3J)
+HMBC 10 28       ; H 1.512 (CH3 14.390) -> C 128.644          I=140841 (2J)
+HMBC 10 27       ; H 1.065 (CH3 17.142) -> C 128.644          I=144009 (3J across C=C)
+HMBC (9 11) 28   ; H 1.512 (CH3 14.390) -> C 133.3/133.4      I=160937 (F1 ambiguous)
+HMBC 20 27       ; H 1.065 (CH3 17.142) -> C  51.701          I=82363  (3J)
+HMBC 15 28       ; H 1.512 (CH3 14.390) -> C  70.395          I=64496  (3J)
+;
+; --- HMBC batch 3 (38 correlations, coordinator decisive injection) --------
+; ALL remaining reliable HMBC from analysis/hmbc_correlations.csv. Only four csv
+; rows are withheld (2 quarantined + 2 of the chemist's 4J set -- see the
+; exclusion note after this block). Seven further csv rows collapse onto lines
+; already written because the two protons of a CH2 share one carbon index
+; (2.776 / 2.908 -> 22 ; 1.981 / 2.410 -> 24), so 59 of 63 curated correlations
+; are carried by the 52 HMBC statements in this file.
+HMBC 24 26       ; H 1.046 (CH3 19.522) -> C  39.398          I=133593
+HMBC (9 11) 27   ; H 1.065 (CH3 17.142) -> C 133.3/133.4      I=124800 (F1 ambiguous)
+HMBC 17 14       ; H 4.054 (CH 73.291)  -> C  61.211          I=77740
+HMBC 21 14       ; H 4.054 (CH 73.291)  -> C  48.830          I=72601
+HMBC 18 14       ; H 4.054 (CH 73.291)  -> C  56.678          I=71483
+HMBC 20 14       ; H 4.054 (CH 73.291)  -> C  51.701          I=65171
+HMBC 19 14       ; H 4.054 (CH 73.291)  -> C  54.946          I=63763
+HMBC 8  4        ; H 7.183 (Ph ortho)   -> C 127.950 para     I=54064  (3J)
+HMBC (9 11) 21   ; H 2.295 (CH 48.830)  -> C 133.3/133.4      I=52160  (F1 ambiguous)
+HMBC 13 17       ; H 3.453 (CH 61.211)  -> C  78.070          I=48137
+HMBC 19 21       ; H 2.295 (CH 48.830)  -> C  54.946          I=44589
+HMBC 4  8        ; H 7.150 (Ph para)    -> C 130.759 ortho    I=42230  (3J)
+HMBC 15 21       ; H 2.295 (CH 48.830)  -> C  70.395          I=37117
+HMBC 14 18       ; H 3.116 (CH 56.678)  -> C  73.291          I=36244
+HMBC 2  21       ; H 2.295 (CH 48.830)  -> C 178.691          I=35206
+HMBC 16 22       ; H 2.908/2.776 (CH2)  -> C  62.386          I=31823/28263
+HMBC 20 22       ; H 2.908/2.776 (CH2)  -> C  51.701          I=28027/15070
+HMBC 10 20       ; H 2.724 (CH 51.701)  -> C 128.644          I=21092
+HMBC (9 11) 24   ; H 1.981/2.410 (CH2)  -> C 133.3/133.4      I=20251/12457/11063
+HMBC 2  20       ; H 2.724 (CH 51.701)  -> C 178.691          I=19415
+HMBC 21 11       ; H 5.460 (=CH 133.355)-> C  48.830          I=18879
+HMBC 24 11       ; H 5.460 (=CH 133.355)-> C  39.398          I=18307
+HMBC 16 20       ; H 2.724 (CH 51.701)  -> C  62.386          I=17802
+HMBC 1  24       ; H 1.981 (CH2 39.398) -> C 217.026          I=17167
+HMBC (9 11) 20   ; H 2.724 (CH 51.701)  -> C 133.3/133.4      I=16947  (F1 ambiguous)
+HMBC 14 20       ; H 2.724 (CH 51.701)  -> C  73.291          I=16932
+HMBC 12 24       ; H 2.410 (CH2 39.398) -> C 132.859          I=16744
+HMBC 24 12       ; H 5.762 (=CH 132.859)-> C  39.398          I=16651
+HMBC 2  16       ; H 3.223 (CH 62.386)  -> C 178.691          I=14462
+HMBC 18 25       ; H 1.427 (CH3 22.490) -> C  56.678          I=14436
+HMBC 22 20       ; H 2.724 (CH 51.701)  -> C  45.682          I=13899
+HMBC 18 17       ; H 3.453 (CH 61.211)  -> C  56.678          I=13842
+HMBC 23 24       ; H 1.981/2.410 (CH2)  -> C  43.094          I=13502/10255
+HMBC 16 28       ; H 1.512 (CH3 14.390) -> C  62.386          I=13375
+HMBC 22 16       ; H 3.223 (CH 62.386)  -> C  45.682          I=11976
+HMBC 14 21       ; H 2.295 (CH 48.830)  -> C  73.291          I=10711
+HMBC 13 22       ; H 2.908 (CH2 45.682) -> C  78.070          I=10274
+HMBC 17 18       ; H 3.116 (CH 56.678)  -> C  61.211          I=10162
+;
+; DELIBERATELY NOT USED -- 4 csv rows withheld, reason per row:
+;   7.234->129.781  I=44390  1J leakage (dC/dH identical to HSQC pair)  [chemist]
+;   2.724->139.037  I=21870  F2 bleed / 4J, csv batch E-suspect         [chemist]
+;   1.512->127.950  I=11818  chemist 4J-flagged                         [coord.]
+;   3.223->128.644  I=17355  chemist 4J-flagged                         [coord.]
+; The remaining members of the coordinator's 4J exclusion list
+; (1.065->127.950 / 129.781 / 130.759 and 1.427->133.355) are absent from
+; hmbc_correlations.csv -- those exclusions are no-ops.
+; QUARANTINE LIFTED this iteration: 7.183->127.950 and 7.150->130.759 are now
+; HMBC 8 4 / HMBC 4 8. With the benzene closed by explicit BOND both are exact
+; 3J and are satisfied by the asserted ring regardless of any 1J admixture.
+;
+; --- COSY: vicinal (3J) peak data ------------------------------------------
+; Plain form = exactly 3 bonds between the two heavy atoms (LSD default),
+; i.e. H-C-C-H. Left ELIM-eligible on purpose.
+COSY 18 17       ; dH 3.116 <-> 3.453 : CH 56.678 -- CH 61.211      I=158602
+COSY 21 12       ; dH 2.295 <-> 5.762 : CH 48.830 -- =CH 132.859    I=32931
+COSY 22 16       ; dH 2.908/2.776 <-> 3.223 : CH2 45.682 -- CH 62.386
+COSY 24 11       ; dH 2.410/1.981 <-> 5.460 : CH2 39.398 -- =CH 133.355
+; REMOVED this iteration, PROMOTED to BOND 26 23 (coordinator directive (a)):
+;   COSY 26 23  (dH 1.046 <-> 3.175, methyl doublet on CH 43.094). Identical
+;   heavy-atom assertion in a stronger form; keeping both would duplicate.
+; NOT encoded (5J homoallylic, NOT vicinal -- would be a false bond):
+;   1.065 <-> 1.512, 1.512 <-> 2.724, 1.065 <-> 3.629, and the 4J 1.512 <-> 3.629.
+;   The 1.065<->1.512 / 1.512<->2.724 / 1.065<->3.629 network IS the evidence for
+;   the tetrasubstituted alkene and is encoded as BOND 9 10 / 27 9 / 28 10 below.
+; ALSO NOT encoded: 3.109<->3.325 (weak, near solvent, ambiguous) and the two
+;   geminal pairs 2.776<->2.908 / 1.981<->2.410 (same carbon index already).
+;
+; --- COSY equivalence pairs: REMOVED this iteration ------------------------
+; Iteration 1 carried four 3 3-ranged equivalence lines
+;   COSY 5 6 3 3 / COSY 4 7 3 3 / COSY 6 8 3 3 / COSY 7 8 3 3
+; each asserting one aromatic C-C bond. The benzene is now closed by explicit
+; BOND (below) and the ring pairing was deliberately chosen to AGREE with the
+; lucy detect aromatic-cosy output (4-7 and 5-6, not 4-6 and 5-7). Retaining the
+; COSY lines alongside the BONDs would double-assert a bond at an already
+; valence-saturated aromatic position -> LSD error 283. cosy_equiv_pairs = []
+; is therefore a deliberate promotion to BOND, NOT a constraint loss.
+;
+; --- BOND: carbonyls (carbonyl exception, convergent multi-source) ----------
+; Atom 1: Cq confirmed by HSQC absence + DEPT + dC 217.026 (160-220 window) +
+;   unconjugated-ketone context + O present in formula -> C=O.
+; Atom 2: Cq confirmed by HSQC absence + DEPT + dC 178.691 (160-220 window) +
+;   carboxyl/lactone/lactam context (all three carry a C=O) + O in formula.
+BOND 1 30        ; ketone C=O
+BOND 2 31        ; C=O of the 178.691 carbon
+;
+; --- BOND: mono-substituted benzene, CLOSED EXPLICITLY ----------------------
+; RING-BOND ESCALATION, coordinator directive (a), iteration 2. Evidence is
+; convergent and not speculative: 5 aromatic H; two 2C CH signals (intensity
+; ratios 2.11 / 1.92) + one 1C CH + one Cq ipso; observed ortho<->meta and
+; para<->meta 3J COSY; HMBC 3 6 / 3 22 / 4 22 / 22 4 / 8 4 / 4 8.
+; Emergent-ring via cross-ring COSY was attempted in iteration 1 and failed to
+; constrain (~453k / ~531k solutions, still climbing at timeout).
+; Connectivity: 3(ipso)-4, 3-5, 4-7, 5-6, 6-8, 7-8. Every aromatic valence is
+; exactly filled -> no position can accept a further bond.
+BOND 3 4         ; ipso -> ortho-a
+BOND 3 5         ; ipso -> ortho-b
+BOND 4 7         ; ortho-a -> meta-b   (matches lucy detect aromatic-cosy pair)
+BOND 5 6         ; ortho-b -> meta-a   (matches lucy detect aromatic-cosy pair)
+BOND 6 8         ; meta-a -> para
+BOND 7 8         ; meta-b -> para
+BOND 22 3        ; benzylic CH2 45.682 -> ipso 139.037
+;                ;   H2.908->C139.037 2J I=35540, H2.908->C130.759 3J I=53351,
+;                ;   reciprocal H7.183->C45.682 3J I=27000
+;
+; --- BOND: the two alkenes and the two methyl attachments ------------------
+; Tetrasubstituted alkene: two vinyl-methyl singlets, mutually consistent 5J
+; homoallylic COSY network 1.065<->1.512 (I=97683) plus the 2J/3J HMBC pattern
+; 1.512->128.644 (2J) / 1.065->128.644 (3J) / both ->133.3-133.4.
+; Both atoms are MULT C 2 0 (sp2, no H); the C=C bond order follows from the
+; sp2 declaration -- no bond-order argument is written (plain BOND only).
+BOND 9 10        ; tetrasubstituted alkene C133.389 = C128.644
+BOND 27 9        ; CH3 17.142 on C 133.389
+BOND 28 10       ; CH3 14.390 on C 128.644
+; Disubstituted alkene: dH 5.460 / 5.762, dd J ~16, 10 Hz, both MULT C 2 1.
+BOND 11 12       ; CH=CH  C133.355 = C132.859
+;
+; --- BOND: methyl attachments fixed by dominant 2J HMBC ---------------------
+BOND 25 13       ; CH3 22.490 on Cq 78.070 -- strongest correlation in the whole
+;                ;   dataset, H1.427->C78.070 I=382072, 2J
+BOND 26 23       ; CH3 19.522 (the only methyl doublet, J ~6.6 Hz) on CH 43.094
+;                ;   -- COSY 1.046<->3.175 I=21829 + HMBC 23 26 I=162985 (2J);
+;                ;   promoted from COSY 26 23 per coordinator directive (a)
+;
+; --- Oxygen environment (formula ledger + shift range; NO statistics) -------
+; lucy detect neighbours returned has_data:false for every shift -> NOTHING
+; below is detection-derived. Evidence used instead:
+;   atom 1  : dC 217.026, Cq (HSQC absent) -> ketone, exactly one O. A second O
+;             would make it an anhydride/ester carbon (dC < 180). EXACTLY 1.
+;   atom 13 : Cq (HSQC absent) + dC 78.070 + formula has 6 O. An sp3 C bearing
+;             TWO oxygens (ketal/orthoester) resonates at 95-110 ppm, not 78.
+;   atom 14 : CH, dC 73.291 / dH 4.054 -> C-O. Two O would put it at 95-105.
+;   atom 15 : CH, dC 70.395 / dH 3.629 -> C-O. Two O would put it at 95-105.
+; "Exactly 1" bounds the O count on these carbons; it does NOT say which O, and
+; it does NOT forbid a 4th oxygenated carbon elsewhere (16/17 remain free).
+ELEM L1 O
+; --- NEW, ITERATION 4, FIX (A): heteroatom list {N,O} for the 178.691 carbonyl --
+; List-building commands are interpreted in the order written (LSD manual), so
+; L2 and L3 are created here, AFTER L1 and BEFORE every PROP that uses them.
+; UNIO creates L3 and leaves L1 untouched -- verified by control experiment
+; (PROP 1 1 L1 + PROP 1 2 L3 -> solution; PROP 1 2 L1 -> none).
+ELEM L2 N        ; the single nitrogen (non-empty: formula has exactly 1 N)
+UNIO L1 L2 L3    ; L3 = all heteroatoms {N, O}
+PROP 1  1 L1     ; ketone carbon: exactly 1 oxygen neighbour
+PROP 13 1 L1     ; Cq  78.070: exactly 1 oxygen neighbour
+PROP 14 1 L1     ; CH  73.291: exactly 1 oxygen neighbour
+PROP 15 1 L1     ; CH  70.395: exactly 1 oxygen neighbour
+; FIX (A): the 178.691 carbon MUST bear a heteroatom besides its carbonyl O.
+; Atom 2 is MULT C 2 0 -> 3 neighbours. BOND 2 31 already fixes one of them as
+; the sp2 carbonyl O, so "exactly 2 in {N,O}" == exactly ONE further N or O
+; (acid / ester / lactone / lactam / amide) and exactly one carbon.
+; Evidence: HOSE prediction, not a detect-neighbours frequency. 165 of the 203
+; iteration-3 candidates flanked atom 2 with two carbons (plain dialkyl ketone),
+; predicted 209.8-214.1 ppm vs observed 178.691 -- a +26 to +35 ppm systematic
+; miss. That construction is now forbidden.
+PROP 2  2 L3     ; C 178.691: EXACTLY 2 neighbours in {N,O}
+; NO constraint whatsoever on nitrogen (atom 29): the candidate set
+; 62.386/61.211/56.678/54.946/51.701/48.830 cannot be narrowed without direct
+; HMBC/HSQC evidence, and a LIST+PROP over that set would force EVERY listed
+; atom to touch N, which is chemically false for a single-N molecule.
+;
+; --- Ring exclusion (native badlist filters) -------------------------------
+; FIX (B), ITERATION 4: the epoxide exception, CHECKED AND REJECTED in
+; iterations 1-3 by both the chemist and the devils-advocate, is OVERTURNED
+; here on prediction-based evidence they did not have (see inventory).
+; F1 no longer loads the stock blanket "ring3" (SSTR P2 = A = Any, which
+; forbids EVERY 3-membered ring and therefore killed oxirane as collateral
+; damage). It loads the LOCAL, SURGICAL "ring3c" instead:
+;     ring3c  ==  stock ring3 with P2 of all three SSTR changed A -> C
+;   FORBIDS  : all-carbon 3-membered rings (cyclopropane, cyclopropene)
+;   PERMITS  : oxirane (epoxide), aziridine, thiirane -- any 3-ring with a
+;              heteroatom in it, because such a ring no longer matches F1
+; The iteration_03 ring3 file was NOT mutated; ring3c is a new file in this
+; directory. ring4 is byte-identical to iteration 3 and still forbids ALL
+; 4-membered rings. FEXP is unchanged.
+; Verified on LSD-3.5.3: propylene oxide -> 0 solutions under stock ring3,
+; 1 solution under ring3c; cyclopropane -> 0 solutions under ring3c.
+DEFF F1 "ring3c"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+; --- ELIM: escalated to 3 (iteration 3) ------------------------------------
+; Iteration 2 (ELIM 0) returned ZERO solutions on BOTH arms with a clean parse.
+; Coordinator titration on a scratch copy of the N0H arm:
+;     ELIM 0     -> max stack 11, 0 solutions
+;     ELIM 1 0   -> max stack 26, 0 solutions
+;     ELIM 2 0   -> max stack 32, 0 solutions
+;     ELIM 3 0   -> 20 solutions
+; ELIM 3 is therefore the MINIMAL budget that satisfies the correlation set;
+; the stopping rule (smallest N giving >= 1 plausible solution) is honoured.
+; P2 = 0 : no bond-distance limit, LSD chooses WHICH <=3 correlations to drop.
+; N = 3 IS THE PROTOCOL CAP -- do NOT escalate to 4. Report instead.
+; ITERATION 4: ELIM HELD AT 3 0, unchanged. Fixes (A) and (B) alter the
+; satisfiability landscape, so the budget may bind differently than it did
+; in iteration 3. A zero-solution outcome IS the result and is reported as
+; such -- the budget is NOT raised to compensate.
+ELIM 3 0
+;
+EXIT

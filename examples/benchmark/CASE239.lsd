@@ -1,0 +1,126 @@
+; Ailsa benchmark, dataset CASE239, C21H22FN3O3
+; NMR data: nmrXiv study S726 (https://nmrxiv.org/S726); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_04); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+;
+; ---------------- ring exclusion (3- and 4-membered rings) ----------------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+; ---------------- atom definitions ----------------
+MULT 1 C 2 0     ; 172.601 Cq  ester C=O
+MULT 2 C 2 0     ; 162.484 Cq  C-F ipso (1J CF 247.0 Hz)
+MULT 3 C 2 0     ; 162.376 Cq  amide C=O
+MULT 4 C 2 0     ; 140.792 Cq  aromatic
+MULT 5 C 2 0     ; 137.348 Cq  aromatic
+MULT 6 C 2 0     ; 131.730 Cq  F-ring para ipso (4J CF 2.9 Hz)
+MULT 7 C 2 1     ; 128.964 CH  F-ring (3J CF 8.7 Hz) copy A
+MULT 8 C 2 1     ; 128.964 CH  F-ring copy B
+MULT 9 C 2 1     ; 127.094 CH  benzo (H 7.390)
+MULT 10 C 2 0    ; 123.331 Cq  aromatic ring-fusion
+MULT 11 C 2 1    ; 122.963 CH  benzo (H 8.392)
+MULT 12 C 2 1    ; 122.898 CH  benzo (H 7.287)
+MULT 13 C 2 1    ; 115.822 CH  F-ring (2J CF 21.8 Hz) copy A
+MULT 14 C 2 1    ; 115.822 CH  F-ring copy B
+MULT 15 C 2 1    ; 109.438 CH  benzo (H 7.345)
+MULT 16 C 3 1    ; 56.803  CH  alpha methine
+MULT 17 C 3 2    ; 52.940  CH2 N-CH2-Ar (2H s, 5.622)
+MULT 18 C 3 3    ; 52.182  CH3 O-CH3
+MULT 19 C 3 1    ; 31.616  CH  iPr methine
+MULT 20 C 3 3    ; 19.160  CH3 iPr
+MULT 21 C 3 3    ; 18.105  CH3 iPr
+MULT 22 O 2 0    ; ester carbonyl O
+MULT 23 O 3 0    ; ester ether O
+MULT 24 O 2 0    ; amide carbonyl O
+MULT 25 N 3 1    ; amide N-H (7.515)
+MULT 26 N 3 0    ; heteroaromatic N (pyrrole-type)
+MULT 27 N 2 0    ; heteroaromatic N (pyridine-type, sp2)
+MULT 28 F 3 0    ; fluorine (monovalent, sp3 - MULT n F 3 0 is the only legal form)
+; sp2 total = 15 C + O22 + O24 + N27 = 18 (EVEN)
+;
+; ---------------- one-bond C/H (HSQC) ----------------
+HSQC 7 7         ; 128.964 / 7.222
+HSQC 8 8         ; 128.964 / 7.222
+HSQC 9 9         ; 127.094 / 7.390
+HSQC 11 11       ; 122.963 / 8.392
+HSQC 12 12       ; 122.898 / 7.287
+HSQC 13 13       ; 115.822 / 7.034
+HSQC 14 14       ; 115.822 / 7.034
+HSQC 15 15       ; 109.438 / 7.345
+HSQC 16 16       ; 56.803  / 4.836
+HSQC 17 17       ; 52.940  / 5.622
+HSQC 18 18       ; 52.182  / 3.813
+HSQC 19 19       ; 31.616  / 2.335
+HSQC 20 20       ; 19.160  / 1.083
+HSQC 21 21       ; 18.105  / 1.066
+HSQC 25 25       ; declares exchangeable NH proton H25 (7.515); no connectivity asserted
+;
+; ---------------- COSY ----------------
+COSY 13 8 3 3    ; aromatic CH pair equivalence  ; equiv-pair
+COSY 14 7 3 3    ; aromatic CH pair equivalence  ; equiv-pair
+COSY 11 12 3 3   ; 8.392 <-> 7.287
+COSY 12 9 3 3    ; 7.287 <-> 7.390
+COSY 9 15 3 3    ; 7.390 <-> 7.345
+;
+; ---------------- HMBC batch 1 ----------------
+HMBC 1 18        ; H 3.813 (OCH3)  -> 172.601   SNR 660
+HMBC 1 16        ; H 4.836         -> 172.601   SNR 71
+HMBC 4 17        ; H 5.622 (NCH2)  -> 140.792   SNR 238
+HMBC 17 7        ; H 7.222 (F-ring)-> 52.940    SNR 85
+HMBC 4 11        ; H 8.392         -> 140.792   SNR 118
+; ---------------- HMBC batch 2 ----------------
+HMBC 17 8        ; symmetry copy of HMBC 17 7
+HMBC (7 8) 17    ; H 5.622 -> 128.964           SNR 885
+HMBC 10 15       ; H 7.345 -> 123.331           SNR 182
+HMBC 15 12       ; H 7.287 -> 109.438           SNR 145
+HMBC 6 13        ; H 7.034 -> 131.730           SNR 129
+HMBC 6 14        ; symmetry copy
+HMBC 9 11        ; H 8.392 -> 127.094           SNR 122
+HMBC 4 9         ; H 7.390 -> 140.792           SNR 103
+HMBC (13 14) 7   ; H 7.222 -> 115.822           SNR 90
+HMBC (13 14) 8   ; symmetry copy
+HMBC (2 3) 7     ; H 7.222 -> 162.484 (group)   SNR 89
+HMBC (2 3) 8     ; symmetry copy
+HMBC (7 8) 13    ; H 7.034 -> 128.964           SNR 67
+HMBC (7 8) 14    ; symmetry copy
+HMBC (2 3) 13    ; H 7.034 -> 162.484 (group)   SNR 65
+HMBC (2 3) 14    ; symmetry copy
+HMBC 21 16       ; H 4.836 -> 18.105            SNR 53
+HMBC (2 3) 16    ; H 4.836 -> 162.376 (group)   SNR 37
+HMBC 5 11        ; H 8.392 -> 137.348           SNR 15
+HMBC 9 12        ; H 7.287 -> 127.094           SNR 13
+HMBC 10 11       ; H 8.392 -> 123.331           SNR 11
+HMBC (2 3) 25    ; H 7.515 (NH) -> 162.376      SNR 9.1
+HMBC 1 19        ; H 2.335 -> 172.601           SNR 27
+; REMOVED in iteration 4: HMBC 5 17  (H 5.622 -> 137.348, SNR 21) = genuine 4J, path H-CH2-N-N-C
+; REMOVED in iteration 4: HMBC 10 9  (H 7.390 -> 123.331, SNR 6.3) = genuine 4J across benzo ring
+; ELIM removed in iteration 4 (elim_budget = 0): conflict fixed at source, not budgeted around
+;
+; ---------------- hard bonds ----------------
+BOND 1 22        ; ester C=O
+BOND 1 23        ; ester C-O
+BOND 18 23       ; O-CH3
+BOND 3 24        ; amide C=O
+BOND 2 28        ; C-F, 1J(CF) = 247.0 Hz
+BOND 16 25       ; N-H / C-H 3J(HH) = 8.9 Hz
+BOND 16 19       ; COSY 4.836 <-> 2.335
+BOND 19 20       ; isopropyl CH3
+BOND 19 21       ; isopropyl CH3
+; --- para-disubstituted fluorobenzene ring, fixed by the C-F J ladder ---
+BOND 2 13        ; ipso(C-F) - ortho CH, 2J(CF) 21.8 Hz
+BOND 2 14        ; ipso(C-F) - ortho CH, 2J(CF) 21.8 Hz
+BOND 13 8        ; ortho CH - meta CH, 3J(CF) 8.7 Hz  (remapped from DA 13-7 to stay consistent with COSY 13 8 3 3)
+BOND 14 7        ; ortho CH - meta CH, 3J(CF) 8.7 Hz  (remapped from DA 14-8 to stay consistent with COSY 14 7 3 3)
+BOND 8 6         ; meta CH - para Cq, 4J(CF) 2.9 Hz
+BOND 7 6         ; meta CH - para Cq
+BOND 6 17        ; para Cq - CH2 (reciprocal 3J HMBC: 5.622->128.964 SNR 885, 7.222->52.940 SNR 85)
+;
+; ---------------- C17 nitrogen neighbour ----------------
+LIST L1 17       ; the 52.940 / 5.622 methylene
+ELEM L2 N        ; all nitrogens
+PROP L1 1 L2     ; C17 has at least one N neighbour (O budget exhausted; Ar-CH2-Ar excluded)
+;
+EXIT

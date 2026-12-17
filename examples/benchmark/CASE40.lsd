@@ -1,0 +1,123 @@
+; Ailsa benchmark, dataset CASE40, C10H11NO3
+; NMR data: nmrXiv study S81 (https://nmrxiv.org/S81); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_03); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; CASE40  C10H11NO3   MW 193.20   DBE 6
+; Iteration 3 - iterations 1+2 carried forward VERBATIM + HMBC batch 3
+;               (regiochemistry-discrimination batch: ties the exocyclic methine
+;                H 3.694 into three different ring positions and closes the ring
+;                path from H 8.111 to the ester carbonyl)
+; ---------------------------------------------------------------------------
+; ATOM MAP (index -> 13C ppm / multiplicity / 1H ppm / 1J(CH))
+;   1  = C 165.49 Cq  sp2   (ester carbonyl window)
+;   2  = C 147.73 CH  sp2   H 8.677   1J 179.3 Hz (N-adjacent aromatic CH)
+;   3  = C 147.45 Cq  sp2
+;   4  = C 137.48 Cq  sp2
+;   5  = C 133.76 CH  sp2   H 7.678   1J 164.0 Hz
+;   6  = C 124.97 CH  sp2   H 8.111   1J 167.8 Hz
+;   7  = C  59.77 CH  sp3   H 3.072   1J 175.5 Hz
+;   8  = C  56.87 CH  sp3   H 3.694   1J 175.5 Hz
+;   9  = C  53.00 CH3 sp3   H 4.010   1J 148.8 Hz -> O-CH3 (not N-CH3)
+;   10 = C  17.86 CH3 sp3   H 1.505   1J 118.3 Hz
+;   11 = N  sp2 0H          15N-HMBC dN ~310 ppm -> aromatic ring N, no N-H
+;   12 = O  sp2 0H          carbonyl oxygen
+;   13 = O  sp3 0H          ester / ether oxygen (bonded to OCH3, see BOND 9 13)
+;   14 = O  sp3 0H          third oxygen - placement left OPEN (DA: must NOT be pinned)
+;
+; H BUDGET: 1(CH,C2) + 1 + 1 + 1(CH,C7) + 1(CH,C8) + 3(CH3,C9) + 3(CH3,C10) = 11/11
+;           all carbon-bound; NO exchangeable NH/OH -> N and all O carry 0 H.
+; sp2 COUNT: C1,C2,C3,C4,C5,C6 (6) + N11 (1) + O12 (1) = 8  -> EVEN. OK. (unchanged)
+; ---------------------------------------------------------------------------
+
+; --- atom definitions (carried forward VERBATIM from iterations 1-2) ---
+MULT 1 C 2 0     ; 165.49 Cq sp2
+MULT 2 C 2 1     ; 147.73 CH sp2
+MULT 3 C 2 0     ; 147.45 Cq sp2
+MULT 4 C 2 0     ; 137.48 Cq sp2
+MULT 5 C 2 1     ; 133.76 CH sp2
+MULT 6 C 2 1     ; 124.97 CH sp2
+MULT 7 C 3 1     ; 59.77 CH sp3
+MULT 8 C 3 1     ; 56.87 CH sp3
+MULT 9 C 3 3     ; 53.00 CH3 sp3 (O-CH3)
+MULT 10 C 3 3    ; 17.86 CH3 sp3
+MULT 11 N 2 0    ; sp2 aromatic ring nitrogen, 0 H (15N-HMBC dN ~310)
+MULT 12 O 2 0    ; carbonyl oxygen
+MULT 13 O 3 0    ; sp3 oxygen
+MULT 14 O 3 0    ; sp3 oxygen - OPEN placement
+
+; --- HSQC (carried forward VERBATIM; all one-bond C-H; MUST precede all HMBC) ---
+HSQC 2 2         ; H 8.677
+HSQC 5 5         ; H 7.678
+HSQC 6 6         ; H 8.111
+HSQC 7 7         ; H 3.072
+HSQC 8 8         ; H 3.694
+HSQC 9 9         ; H 4.010
+HSQC 10 10       ; H 1.505
+
+; --- HMBC batch 1 (carried forward VERBATIM from iteration 1) ---
+HMBC 7 10        ; H 1.505 -> C 59.77   snr 3654  2J  CH3 -> adjacent methine
+HMBC 1 9         ; H 4.010 -> C 165.49  snr 3308  3J  OCH3 -> ester carbonyl
+HMBC 8 10        ; H 1.505 -> C 56.87   snr 3261  3J  CH3 -> second methine
+HMBC 4 6         ; H 8.111 -> C 137.48  snr 1895  3J  ring CH -> ring Cq
+HMBC 4 8         ; H 3.694 -> C 137.48  snr 1543  2J  methine on aromatic Cq
+
+; --- HMBC batch 2 (carried forward VERBATIM from iteration 2) ---
+HMBC (2 3) 5     ; H 7.678 -> 147.4-147.8  snr 2036  GROUPED: F1 blob is unresolved
+                 ; (0.28 ppm = 1.2 F1 points) and carrier atom 5 is NOT in the group,
+                 ; so the ambiguity is real -> either C2 or C3.
+HMBC 4 2         ; H 8.677 -> C 137.48  snr 1708
+HMBC 3 2         ; H 8.677 -> C 147.45  snr 1405  UNGROUPED (DA Finding 12): the carrier
+                 ; is atom 2, which is itself a member of the {2,3} blob; a proton cannot
+                 ; correlate long-range to its own carbon, so the target can ONLY be atom 3.
+                 ; (This is genuine long-range, NOT 1J leakage - the 1J satellites are the
+                 ;  8.830/8.531 doublet.)
+HMBC 5 2         ; H 8.677 -> C 133.76  snr 1133
+HMBC 8 5         ; H 7.678 -> C 56.87   snr 893   ring CH -> exocyclic methine across C4
+
+; --- HMBC batch 3 (NEW - regiochemistry discrimination) ---
+HMBC 5 8         ; H 3.694 -> C 133.76  snr 735   exocyclic methine -> ring CH
+HMBC (2 3) 8     ; H 3.694 -> 147.4-147.8  snr 639  GROUPED: carrier atom 8 is NOT a member
+                 ; of the {2,3} blob, so the F1 ambiguity is genuine -> either C2 or C3.
+                 ; (DA Finding 12 scope rule checked and does NOT fire here.)
+HMBC 8 2         ; H 8.677 -> C 56.87   snr 467   ring CH -> exocyclic methine
+HMBC 1 6         ; H 8.111 -> C 165.49  snr 336   ring CH ortho to the ester-bearing Cq
+HMBC 7 8         ; H 3.694 -> C 59.77   snr 328   2J across the two sp3 methines
+
+; --- COSY (carried forward VERBATIM): only couplings whose J proves a genuine 3J ---
+COSY 5 6         ; 8.111/7.678 J = 8.09 Hz ortho -> C5-C6 adjacent
+COSY 7 8         ; 3.694/3.072 J = 1.7-2.0 Hz -> C7-C8 adjacent (trans-disubst. strained ring)
+COSY 7 10        ; 3.072/1.505 J = 5.08 Hz -> C7-CH3 adjacent
+; NOT used: 8.677/7.678 (J = 2.07 Hz meta 4J), 3.694/1.505 (4J W), 8.677/8.111 (5J)
+
+; --- hard bonds from DIRECT (non-statistical) evidence only (carried forward VERBATIM) ---
+BOND 1 12        ; C=O carbonyl exception: Cq by DEPT + 165.49 ppm + exclusive strong 3J
+                 ; from a 3H singlet + O present in formula (convergent, FIX-10 sanctioned)
+BOND 9 13        ; O-CH3: 1J(CH) = 148.8 Hz is diagnostic of O-CH3 (N-CH3 ~138, C-CH3 ~125),
+                 ; corroborated by the exclusive 3J HMBC H9 -> C1 (H-C-O-C=O). O13/O14 are
+                 ; interchangeable sp3 O, so this only breaks a label symmetry.
+; NO PROP/ELEM heteroatom priors: lucy detect neighbours/hybridisation returned NO DATA (FIX-10).
+; Third oxygen (14) left COMPLETELY unconstrained - no BOND, no PROP, no ELEM.
+; The epoxide must EMERGE from the solver and be confirmed by ranking (DA requirement 4).
+; The aryl-methine link C4-C8 likewise stays HMBC-only - no hard BOND.
+; Aromaticity is NOT asserted: no ring BOND, no SKEL, no aromatic filter. It must emerge.
+
+; --- ring exclusion filters (carried forward UNCHANGED) ---
+; F1 "ring3" is DELIBERATELY OMITTED again (documented epoxide exception):
+;   DBE 6 = aromatic ring(4) + C=O(1) + ONE further ring; the only atoms left for that ring
+;   are C7/C8/C10 + the free O14, and both methines show 1J(CH) = 175.5 Hz (~30 Hz above a
+;   normal sp3 C-O methine, the classic 3-membered-ring value). Excluding 3-rings here would
+;   very likely exclude the true structure. Ranking, not this filter, must discriminate.
+;   EMPIRICAL CONFIRMATION (DA, iteration 1): 363 of the 705 solutions contain a 3-ring,
+;   so re-enabling DEFF F1 would silently delete >half the search space. KEEP IT OMITTED.
+;   No narrowed / bespoke 3-ring filter is added either (DA requirement 5).
+;   The "ring4" file has been copied into this iteration directory so the DEFF-by-filename
+;   reference resolves rather than silently no-opping.
+DEFF F2 "ring4"
+FEXP "NOT F2"
+
+; --- ELIM budget still 0 (escalation only after ALL HMBC are in) ---
+EXIT

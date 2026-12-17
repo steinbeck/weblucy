@@ -1,0 +1,208 @@
+; Ailsa benchmark, dataset CASE230, C25H24FNO
+; NMR data: nmrXiv study S717 (https://nmrxiv.org/S717); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_03_relaxed); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+
+; ---------------------------------------------------------------------------
+; Atom definitions.  Indices follow analysis/peak_table.csv exactly.
+; 25 C (1-25) + O26 + N27 + F28 = 28 heavy atoms = C25H24FNO.
+;
+; sp2 PARITY: hybridisation-2 atoms are C1-C19 (19 aromatic/carbonyl carbons)
+; plus the ketone oxygen O26  ->  20 sp2 atoms = EVEN.  OK.
+; N27 is a FULLY SUBSTITUTED pyrrole-type ring nitrogen: three SINGLE bonds
+; (C21 + two ring carbons), NO C=N double bond, therefore hybridisation state 3.
+; Declaring it as 2 would (a) be chemically wrong for an N-alkylated, fully
+; substituted aromatic N and (b) make the sp2 count 21 = ODD.  DO NOT CHANGE.
+; F28 is monovalent (MULT ... F 3 0), NOT dropped.
+;
+; H budget: 11 CH (aromatic) + 5 CH2 (10 H) + 1 CH3 (3 H) = 24 H = formula. Exact.
+; No OH / NH anywhere -> no heteroatom HSQC declaration is needed.
+; ---------------------------------------------------------------------------
+; ---------------------------------------------------------------------------
+; Ring-size exclusion (badlist) -- MOVED AHEAD OF THE MULT BLOCK (DA WARNING-1)
+; so that the filters are provably declared before any structural command.
+; LSD resolves these names against the CURRENT WORKING DIRECTORY; ring3 and
+; ring4 are copied into this iteration directory and the solver is launched
+; with cwd = this directory.
+; ---------------------------------------------------------------------------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+MULT 1  C 2 0    ; 192.249 Cq   ketone C=O, conjugated
+MULT 2  C 2 1    ; 137.722 CH   H 7.387  (isolated CH, system B)
+MULT 3  C 2 0    ; 137.510 Cq   system A
+MULT 4  C 2 0    ; 136.973 Cq   system B (N-substituted ring junction)
+MULT 5  C 2 0    ; 136.734 Cq   system A, bears CH3
+MULT 6  C 2 0    ; 132.850 Cq   system A ring fusion
+MULT 7  C 2 0    ; 130.904 Cq   system A ring fusion
+MULT 8  C 2 0    ; 127.083 Cq   system B ring fusion
+MULT 9  C 2 1    ; 126.617 CH   H 8.268
+MULT 10 C 2 1    ; 126.419 CH   H 7.505
+MULT 11 C 2 1    ; 126.168 CH   H 7.592
+MULT 12 C 2 1    ; 125.872 CH   H 7.592
+MULT 13 C 2 1    ; 125.299 CH   H 7.406
+MULT 14 C 2 1    ; 124.248 CH   H 8.102
+MULT 15 C 2 1    ; 123.634 CH   H 7.387
+MULT 16 C 2 1    ; 123.028 CH   H 8.518
+MULT 17 C 2 1    ; 122.859 CH   H 7.392
+MULT 18 C 2 0    ; 117.857 Cq   system B, acyl-bearing
+MULT 19 C 2 1    ; 109.859 CH   H 7.417
+MULT 20 C 3 2    ; 83.575  CH2  H 4.443/4.376 ; CH2-F, 1J(CF)=165.0 Hz
+MULT 21 C 3 2    ; 47.011  CH2  H 4.119       ; N-CH2, 5J(CF)=0
+MULT 22 C 3 2    ; 29.865  CH2  H 1.705       ; 2J(CF)=19.9 Hz
+MULT 23 C 3 2    ; 29.489  CH2  H 1.889       ; 4J(CF)<2 Hz
+MULT 24 C 3 2    ; 22.802  CH2  H 1.433       ; 3J(CF)=4.8 Hz
+MULT 25 C 3 3    ; 19.844  CH3  H 2.802       ; Ar-CH3
+MULT 26 O 2 0    ; ketone oxygen (sp2, double bonded to C1)
+MULT 27 N 3 0    ; fully substituted aromatic N, three single bonds, no NH
+MULT 28 F 3 0    ; fluorine, monovalent terminal
+
+; ---------------------------------------------------------------------------
+; One-bond C-H correlations (HSQC).  ALL HSQC lines precede ALL HMBC lines.
+; Both diastereotopic protons of C20 (4.443 / 4.376) share index 20 per manual.
+; ---------------------------------------------------------------------------
+HSQC 2  2
+HSQC 9  9
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 19 19
+HSQC 20 20
+HSQC 21 21
+HSQC 22 22
+HSQC 23 23
+HSQC 24 24
+HSQC 25 25
+
+; ---------------------------------------------------------------------------
+; HMBC batch 1 (carried forward VERBATIM from iteration_01).
+; Written as plain `HMBC X Y` (no explicit bond range) so a later ELIM
+; escalation could relax them.  No ELIM is present in this iteration.
+; ---------------------------------------------------------------------------
+HMBC (4 5) 25    ; H 2.802 (CH3) -> 136.734 : 2J to the ipso aryl carbon.
+HMBC 6 25        ; H 2.802 (CH3) -> 132.850 : 3J to an ortho quaternary carbon.
+HMBC 13 25       ; H 2.802 (CH3) -> 125.299 : 3J to an ortho CH.
+HMBC (2 3) 21    ; H 4.119 (N-CH2) -> 137.722 : 3J through N27.
+HMBC (4 5) 21    ; H 4.119 (N-CH2) -> 136.973 : 3J through N27.
+HMBC (4 5) 16    ; H 8.518 -> 136.973.
+HMBC 15 16       ; H 8.518 -> 123.634.
+HMBC (16 17) 19  ; H 7.417 -> 122.859.
+HMBC 8 19        ; H 7.417 -> 127.083.
+
+; ---------------------------------------------------------------------------
+; HMBC batch 2 - the reserve aromatic set, promoted.
+; Carbon-side F1 ambiguity keeps the native parenthesised group syntax.
+; The proton side can never be grouped (LSD error 116), so every proton-side
+; index below is a proton whose F2 position is unambiguous, EXCEPT the single
+; branched line `HMBC 1 11` (see branch note) and its companion `HMBC (4 5) 11`.
+; ---------------------------------------------------------------------------
+
+; -- H 8.268 (on C9) ------------------------------------------------------
+HMBC (2 3) 9     ; 8.268 -> Cobs 137.51 : F1 group (137.722 / 137.510).
+HMBC 6 9         ; 8.268 -> 132.850 : F1-isolated (Cobs 132.89).
+HMBC (10 11 12) 9   ; 8.268 -> Cobs 126.12 : near-degenerate pair 126.168 / 125.872.
+
+; -- H 8.102 (on C14) -----------------------------------------------------
+HMBC (4 5) 14    ; 8.102 -> Cobs 136.76 : F1 group (136.973 / 136.734).
+HMBC 6 14        ; 8.102 -> 132.850 (Cobs 132.89, dD 0.04).
+HMBC 7 14        ; 8.102 -> 130.904 (Cobs 130.95) : F1-isolated, strong.
+HMBC (9 10) 14   ; 8.102 -> Cobs 126.44 : near-degenerate pair 126.617 / 126.419.
+
+; -- H 7.505 (on C10) -----------------------------------------------------
+HMBC 7 10        ; 7.505 -> 130.904 : F1-isolated, strong.
+HMBC 14 10       ; 7.505 -> 124.248 (Cobs 124.29) : F1-isolated.
+;   NOT written: 7.505 -> 137.7  (PERMANENT hard exclusion, 1J leakage of
+;   C2(137.722)/H7.387) and 7.505 -> 125.299 (leak=true).
+
+; -- H 7.406 (on C13, the CH ortho to the CH3-bearing carbon) --------------
+HMBC (2 3) 13    ; 7.406 -> Cobs 137.51 : F1 group.
+HMBC (4 5) 13    ; 7.406 -> Cobs 136.97 : F1 group.
+HMBC 6 13        ; 7.406 -> 132.850.
+HMBC 25 13       ; 7.406 -> 19.844 : CH3 RECIPROCITY. Together with the batch-1
+                 ; HMBC 13 25 this locks C13 two/three bonds from C25 in both
+                 ; directions and fixes C13 ortho to the CH3-bearing carbon.
+;   NOT written: 7.406 -> 127.083 / 122.859 / 117.857 (F2 spill-over from the
+;   7.387-7.392 cluster, only 0.014-0.019 ppm away).
+
+; -- H 7.387 (on C2, the fully-substituted-N heteroaromatic CH) -----------
+HMBC 21 2        ; 7.387 -> 47.011 : 3J THROUGH NITROGEN. Among the protons in
+                 ; the 7.386-7.396 cluster only a CH directly bonded to N27 can
+                 ; reach the N-CH2 in three bonds, so this row belongs to C2 and
+                 ; identifies C2 (137.722) as the N-bonded CH. Reciprocal of the
+                 ; batch-1 HMBC (2 3) 21.
+HMBC 18 2        ; 7.387 -> 117.857 : 2J, uniquely attributable to the same CH.
+HMBC (8 9) 2         ; 7.387 -> 127.083 : 3J to the ring-fusion carbon.
+HMBC (4 5) 2     ; 7.387 -> Cobs 136.97 : 3J to the N-substituted ring junction.
+;   NOT written: 7.387 -> 132.85 / 19.844 (spill-over from 7.406) and the two
+;   leak=true rows at Cobs 126.87 / 126.65.
+
+; -- H 7.417 (on C19) -----------------------------------------------------
+HMBC (4 5) 19    ; 7.417 -> Cobs 136.97 : 2J to the N-substituted ring junction.
+;   NOT written: 7.417 -> 137.51 / 132.85 / 19.844 (F2 spill-over from 7.406,
+;   0.011 ppm away - those are naphthalenic carbons that H19 cannot reach).
+
+; -- H 7.592 : BRANCH 02a -------------------------------------------------
+; The 7.592 multiplet contains TWO protons (C11 126.168 and C12 125.872).
+; LSD forbids a parenthesised group on the HMBC proton side (error 116), so the
+; assignment is resolved by ENUMERATION: branch 02a puts the ketone-reporting
+; proton on C11, branch 02b on C12; the reported answer is the UNION.
+; Only the two rows that are chemically attributable to ONE AND THE SAME proton
+; are carried here: the 192.249 ketone (3J) and the Cobs 136.76 group (3J to the
+; CH3-bearing carbon).  The remaining 7.592 rows (132.850 / 130.904 / 127.083)
+; belong to the OTHER proton hidden under the same multiplet and are held back.
+HMBC 1 12        ; 7.592 -> 192.249  [BRANCH 02b]
+HMBC (4 5) 12    ; 7.592 -> Cobs 136.76  [BRANCH 02b, same proton]
+
+; ---------------------------------------------------------------------------
+; Proton-proton correlations (COSY), vicinal 3J only. Carried forward verbatim.
+; The aliphatic chain COSYs are omitted because BOND already fixes that chain.
+; The geminal 4.443 <-> 4.376 pair is omitted (same carbon, no information).
+; The 2.802 <-> 7.406 crosspeak is 4J BENZYLIC and is EXCLUDED as a 3J bond.
+; ---------------------------------------------------------------------------
+COSY 9 10 3 3      ; 8.268 <-> 7.505 ; both F2-isolated. Locked, ELIM-immune.
+COSY (11 12) 10    ; 7.505 <-> 7.592 ; the 7.592 partner is H11 or H12.
+COSY (11 12) 14    ; 8.102 <-> 7.592 ; same 7.592 ambiguity.
+COSY (11 12) 13    ; 7.406 <-> 7.592 ; same 7.592 ambiguity (the AB pair).
+COSY (2 15 17) 16  ; 8.518 <-> 7.39 cluster (H2 7.387 / H15 7.387 / H17 7.392).
+COSY (2 15 17) 19  ; 7.417 <-> 7.389 cluster. Same superset argument.
+
+; ---------------------------------------------------------------------------
+; Required bonds. Carried forward verbatim from iteration_01.
+;  (a) The N-(5-fluoropentyl) chain, fully determined by the J(CF) ladder
+;      (165.0 / 19.9 / 4.8 / <2 / 0 Hz), the COSY chain and the H 1.433
+;      double-3J to 83.575 and 47.011.
+;  (b) The ketone (carbonyl exception: Cq by HSQC absence, 192.249 ppm,
+;      single O in the formula, ketone context).
+; ---------------------------------------------------------------------------
+BOND 28 20   ; F-CH2
+BOND 20 22   ; CH2(F)-CH2
+BOND 22 24   ; CH2-CH2
+BOND 24 23   ; CH2-CH2
+BOND 23 21   ; CH2-CH2(N)
+BOND 21 27   ; CH2-N
+BOND 1 26    ; C=O
+
+; ---------------------------------------------------------------------------
+; Atom-environment constraints, both from DIRECT connectivity evidence.
+; PROP 1 2 L1 : the carbonyl carbon has exactly two CARBON neighbours.
+; ITERATION-3 RELAXATION: LIST L2 / PROP 27 2 L2 DELETED. N27 is now free to
+; bond to ANY carbon. The positive evidence that motivated it is RETAINED:
+; BOND 21 27, HMBC (2 3) 21 and HMBC (4 5) 21 all stay in place.
+; (original wording of the deleted constraint follows, for the record)
+;   PROP 27 2 L2: N27 has exactly two neighbours among C2/C3/C4/C5 (every aromatic
+;               HMBC of the N-CH2 protons marks an N-bonded carbon; exactly two
+;               exist, at 137.722 and 136.973).
+; ---------------------------------------------------------------------------
+ELEM L1 C
+PROP 1  2 L1
+
+
+EXIT

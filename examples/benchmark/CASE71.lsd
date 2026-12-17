@@ -1,0 +1,78 @@
+; Ailsa benchmark, dataset CASE71, C10H14O
+; NMR data: nmrXiv study S1654 (https://nmrxiv.org/S1654); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+;
+; FORM C10H14O   (LSD has no FORM command - recorded as comment; the MULT block below is authoritative)
+; DBE 4 = alkyne(2) + trisubstituted alkene(1) + EXACTLY ONE RING(1)
+; H budget: 0+1+0+1+1+1+2+2+3+3 = 14 on carbon, O carries 0 H -> no OH, no NH. O is an ETHER.
+; Hybridisation codes: 1=sp, 2=sp2, 3=sp3.
+;
+; ---------------- atom status (MULT) ----------------
+MULT 1  C 2 0   ; C1  135.27  Cq  sp2   trisubstituted alkene, bears Me-9
+MULT 2  C 2 1   ; C2  119.94  CH  sp2   dH 5.47
+MULT 3  C 1 0   ; C3   83.36  Cq  sp    internal alkyne carbon (1J doublet partner of C5, 252 Hz)
+MULT 4  C 3 1   ; C4   78.55  CH  sp3   oxygenated methine, dH 4.043
+MULT 5  C 1 1   ; C5   72.62  CH  sp    TERMINAL alkyne =CH, dH 2.404 (d, 2.1), 1J = 252 Hz MEASURED
+MULT 6  C 3 1   ; C6   63.77  CH  sp3   oxygenated methine, dH 4.185 (ddd 8.0/5.4/2.5)
+MULT 7  C 3 2   ; C7   32.12  CH2 sp3   dH 2.31 / 2.06
+MULT 8  C 3 2   ; C8   25.36  CH2 sp3   dH 1.735 / 1.49
+MULT 9  C 3 3   ; C9   18.97  CH3 sp3   dH 1.524 (br s), vinylic methyl
+MULT 10 C 3 3   ; C10   8.21  CH3 sp3   dH 0.843 (t, 7.34) -> ethyl terminus
+MULT 11 O 3 0   ; O11  ether oxygen, sp3, 0H - PLACEMENT OPEN, no BOND/PROP asserted
+; sp2 atoms (code 2): 1, 2 = 2 -> EVEN, OK
+; sp  atoms (code 1): 3, 5 = 2 -> EVEN, OK (one triple bond)
+;
+; ---------------- one-bond C-H (HSQC) : ALL HSQC BEFORE ANY HMBC ----------------
+HSQC 2  2       ; 119.94 / 5.47
+HSQC 4  4       ;  78.55 / 4.043
+HSQC 5  5       ;  72.62 / 2.404
+HSQC 6  6       ;  63.77 / 4.185
+HSQC 7  7       ;  32.12 / 2.31, 2.06
+HSQC 8  8       ;  25.36 / 1.735, 1.49
+HSQC 9  9       ;  18.97 / 1.524
+HSQC 10 10      ;   8.21 / 0.843
+;
+; ---------------- HMBC batch 1 (5 highest-confidence, all 2J/3J) - CARRIED FORWARD ----------------
+HMBC 8  10      ; C 25.36 <- H 0.843   snr 194  ethyl CH3->CH2, isolated C and isolated H
+HMBC 4  10      ; C 78.55 <- H 0.843   snr 176  ethyl CH3 -> 3J oxygenated methine
+HMBC 1  9       ; C135.27 <- H 1.52    snr 164  vinyl-Me -> alkene Cq (2J)
+HMBC 2  9       ; C119.94 <- H 1.52    snr 141  vinyl-Me -> alkene CH  (3J)
+HMBC 3  7       ; C 83.36 <- H 2.31    snr  20  CH2 -> internal alkyne C, links alkyne to skeleton
+;
+; ---------------- HMBC batch 2 (8 new, all unambiguous H side) ----------------
+HMBC 10 8       ; C  8.21 <- H 1.49    snr 24   reciprocal of HMBC 8 10, locks the C8-C10 ethyl
+HMBC 6  5       ; C 63.77 <- H 2.404   snr 14   terminal alkyne H -> oxygenated methine C6 (3J)
+HMBC 4  2       ; C 78.55 <- H 5.47    snr 10   olefinic H -> oxygenated methine C4
+HMBC 6  2       ; C 63.77 <- H 5.47    snr 9.8  olefinic H -> oxygenated methine C6
+HMBC 9  2       ; C 18.97 <- H 5.47    snr 8.3  olefinic H -> vinylic methyl (3J across C1=C2)
+HMBC 7  2       ; C 32.12 <- H 5.47    snr 8.2  olefinic H -> CH2
+HMBC 2  7       ; C119.94 <- H 2.06    snr 6.4  CH2 -> olefinic CH
+HMBC 3  6       ; C 83.36 <- H 4.19    snr 5.2  oxygenated methine H -> internal alkyne C
+; DEFERRED (ambiguous H side, Me-9 / H-8a overlap): 78.55 <- H 1.52/1.49  snr 77  -- NOT ENCODED
+; EXCLUDED 1J residual doublets: (72.62;2.72/2.09) (18.97;1.68/1.36) (8.21;1.00/0.68) (63.77;4.19)
+;
+; ---------------- COSY (vicinal 3J, peak data - NOT equivalence) ----------------
+COSY 2  7       ; H 5.47 <-> H 2.06/2.28   olefinic CH - CH2
+COSY 8  10      ; H 1.735/1.49 <-> H 0.843 ethyl CH2 - CH3
+COSY 6  7       ; H 4.19 <-> H 2.31/2.08   oxygenated methine - CH2
+COSY 4  8       ; H 4.04 <-> H 1.52/1.43/1.73  oxygenated methine - CH2
+; EXCLUDED from COSY (4J/5J, would inject false 3-bond constraints):
+;   4.19<->2.404 (4J propargylic, 6-5) ; 2.29<->1.52 (5J homoallylic, 7-9)
+;   5.46<->1.52 (4J allylic, 2-9)      ; 5.46<->4.02 (4J allylic, 2-4) ; all geminal pairs
+;
+; ---------------- heteroatom environment ----------------
+; NONE asserted. The single oxygen has no OH proton and no C=O (160-220 ppm empty), so it is an
+; ether; but no BOND or PROP is written - which two carbons it bridges is left for LSD to explore
+; and for 13C ranking to discriminate. (FIX-10 / G-PROP-EVIDENCE compliant.)
+;
+; ---------------- ring exclusion (native goodlist/badlist) ----------------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+; ---------------- execution ----------------
+; ELIM budget 0 (no ELIM command). Escalation only after 0 plausible solutions.
+EXIT

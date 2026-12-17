@@ -1,0 +1,100 @@
+; Ailsa benchmark, dataset CASE68, C18H24O3
+; NMR data: nmrXiv study S1625 (https://nmrxiv.org/S1625); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_03); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 4 constitution(s); the published structure is among them.
+;
+
+; ---------------------------------------------------------------------------
+; C18H24O3, DBE 7 = 2 ketone C=O + 2 C=C + 3 rings
+; SET 1 ONLY (sample is a ~1:1 mixture of two stereoisomers of ONE constitution;
+; all 36 carbon lines = 2 x 18).  No Set-2 shift appears in this file.
+; 4 CH3 / 3 CH2 / 6 CH / 5 Cq = 24 H, ALL carbon-bound.  No OH, no NH.
+; sp2 atom count = 6 C (1,2,3,4,5,6) + 2 O (19,20) = 8  -> EVEN
+;
+; ITERATION 3 = iteration 2 with EXACTLY the DA-C1 remediation applied:
+;   -HMBC 6 11   +HMBC 6 16   HMBC 12 9 -> HMBC (11 12) 9   + comment corrections.
+; Nothing else changed.  HMBC total unchanged at 18.
+; ---------------------------------------------------------------------------
+
+; Atom definitions (MULT)
+MULT 1 C 2 0    ; 201.09  Cq  ketone C=O
+MULT 2 C 2 0    ; 198.40  Cq  ketone C=O
+MULT 3 C 2 1    ; 145.02  CH  olefinic (dH 6.801)
+MULT 4 C 2 1    ; 138.61  CH  olefinic (dH 6.697)
+MULT 5 C 2 0    ; 137.98  Cq  olefinic (tetrasubst. C=C)
+MULT 6 C 2 0    ; 126.33  Cq  olefinic (tetrasubst. C=C)
+MULT 7 C 3 1    ; 80.44   CH  O-CH (dH 3.630)
+MULT 8 C 3 3    ; 61.17   CH3 OCH3 (dH 3.210)
+MULT 9 C 3 1    ; 56.54   CH  (dH 2.937)
+MULT 10 C 3 1   ; 51.62   CH  (dH 3.476)
+MULT 11 C 3 2   ; 36.98   CH2 (dH 2.00 / 1.91)
+MULT 12 C 3 0   ; 35.74   Cq  sp3 quaternary
+MULT 13 C 3 2   ; 31.46   CH2 (dH 1.79 / 1.09)
+MULT 14 C 3 3   ; 29.47   CH3 singlet (dH 1.051)
+MULT 15 C 3 1   ; 28.71   CH  (dH 1.682)
+MULT 16 C 3 2   ; 25.27   CH2 (dH 2.15 / 2.10)
+MULT 17 C 3 3   ; 25.11   CH3 singlet (dH 1.417)
+MULT 18 C 3 3   ; 22.06   CH3 doublet J=6.4 (dH 0.963)
+MULT 19 O 2 0   ; ketone oxygen on C1 (201.09)
+MULT 20 O 2 0   ; ketone oxygen on C2 (198.40)
+MULT 21 O 3 0   ; ether oxygen, CH3(61.17)-O-CH(80.44)
+
+; Direct C-H correlations (HSQC) -- one line per protonated carbon (13 total)
+HSQC 3 3
+HSQC 4 4
+HSQC 7 7
+HSQC 8 8
+HSQC 9 9
+HSQC 10 10
+HSQC 11 11
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+
+; Long-range C-H correlations (HMBC) -- BATCH 1 (5 correlations, highest confidence)
+; NOTE: the "C unique" claims below were CORRECTED at iteration 3 (DA W-B). Each now
+; quotes the true nearest neighbour computed against ALL 36 carbon lines, not just Set-1.
+HMBC 9 17       ; H 1.417 (CH3 25.11) -> C 56.54   SNR 1297; true nearest C 55.962, delta 0.57 (INSIDE +/-0.8) but 55.962 is the Set-2 partner of 56.536 -> SAME Set-1 index 9, constraint stands ungrouped
+HMBC (4 5) 17   ; H 1.417 (CH3 25.11) -> C ~137.98 SNR 1256; GROUPED: 137.98/138.61 unresolved in HMBC F1
+HMBC 11 18      ; H 0.963 (CH3-d 22.06) -> C 36.98  SNR 1296; true nearest C 36.160, delta 0.82 (marginal) -> Set-2 partner of 36.975, SAME Set-1 index 11, constraint stands ungrouped
+HMBC 13 18      ; H 0.963 (CH3-d 22.06) -> C 31.46  SNR 1084; true nearest C 30.518, delta 0.95 (outside tolerance) -> Set-2 partner of 31.464, SAME Set-1 index 13, constraint stands ungrouped
+HMBC 2 9        ; H 2.937 (CH 56.54) -> C 198.40    SNR 257;  true nearest C 198.323, delta 0.08 (INSIDE) -> Set-2 partner of 198.404, SAME Set-1 index 2, constraint stands ungrouped; quaternary carbonyl anchor
+
+; Long-range C-H correlations (HMBC) -- BATCH 2 (13 correlations; revised at iteration 3)
+HMBC (14 15) 18 ; H 0.963 (CH3-d 22.06) -> C 28.71  SNR 902;  DA W5 anchor. GROUPED per DA W3: 28.705/29.474 span 0.769 < 0.8 ppm HMBC-F1 tolerance
+HMBC 1 3        ; H 6.801 (CH 145.02) -> C ~201.09  SNR 95;   PROVENANCE CORRECTED (DA W-D): the raw picked carbon is 200.76, the SET-2 carbonyl, NOT 201.09. delta to Set-1 C1 = 0.33 < 0.8 and the next carbon (198.40) is 2.36 away, so the Set-1 index C1 is the only assignment; enedione closure
+HMBC 9 3        ; H 6.801 (CH 145.02) -> C 56.54    SNR 65;   PROVENANCE CORRECTED (DA W-B/W-D): the h=6.801 ROW is isomer-MIXED (it also carries 200.76 and 138.25, both Set-2), so this is NOT a clean same-isomer row. Carbon axis is safe: true nearest C 55.962 at delta 0.57 is the Set-2 partner -> SAME Set-1 index 9. Ties CH-56.54 to the olefinic AB
+HMBC 2 4        ; H 6.697 (CH 138.61) -> C 198.40   SNR 29;   enedione closure; true nearest C 198.323 (delta 0.08) is the Set-2 partner -> SAME Set-1 index 2
+HMBC 10 4       ; H 6.697 (CH 138.61) -> C 51.62    SNR 61;   true nearest C 51.323 (delta 0.29) is the Set-2 partner -> SAME Set-1 index 10; ties CH-51.62 to the olefinic AB
+HMBC 10 9       ; H 2.937 (CH 56.54) -> C 51.62     SNR 163;  true nearest C 51.323 (delta 0.29) -> SAME Set-1 index 10; corroborated by COSY 9 10
+HMBC 1 9        ; H 2.937 (CH 56.54) -> C 201.09    SNR 114;  true nearest C 200.764 (delta 0.33) is the Set-2 partner -> SAME Set-1 index 1; second carbonyl seen by H9 (H9 -> C2 already in batch 1)
+HMBC (11 12) 9  ; H 2.937 (CH 56.54) -> C 35.74     SNR 106;  GROUPED at iteration 3 (DA W-A). True nearest C 36.160 at delta 0.42 is INSIDE the +/-0.8 ppm tolerance and maps to Set-1 index C11, a DIFFERENT Set-1 index from C12 -- so the old ungrouped "12 9 / C unique" form was not justified. Grouping is the honest encoding; the underlying 2J/3J onto the gem-dimethyl Cq region is unchanged
+HMBC 1 10       ; H 3.476 (CH 51.62) -> C ~201.09   SNR 56;   raw 200.76 = Set-2 partner, delta 0.33 < 0.8 -> Set-1 index C1 is the only assignment (DA W-C: this row is largely Set-2; carbon-axis snap is nevertheless unambiguous)
+HMBC 2 10       ; H 3.476 (CH 51.62) -> C ~198.40   SNR 47;   raw 198.32 = Set-2 partner, delta 0.08 < 0.8 -> Set-1 index C2 (same W-C caveat, same unambiguous snap)
+HMBC 9 7        ; H 3.630 (CH-O 80.44) -> C 56.54   SNR 61;   PROVENANCE CORRECTED (DA): the "CLEAN same-isomer both axes" label is WITHDRAWN -- the h=3.630 row also carries 126.12, 138.25 and 60.88, ALL Set-2, so the row is isomer-mixed. Carbon axis remains safe: true nearest C 55.962 at delta 0.57 is the Set-2 partner -> SAME Set-1 index 9. Ties the methyl-ether CH into the CH-56.54 fragment
+HMBC 6 7        ; H 3.630 (CH-O 80.44) -> C ~126.33 SNR 109;  raw 126.12 = Set-2 partner, delta 0.21 < 0.8 -> Set-1 index C6; ties CH-O(80.44) to the tetrasubstituted alkene
+HMBC 6 16       ; H 2.101 (CH2 25.27) -> C 126.33   SNR 16;   ADDED at iteration 3, REPLACES the deleted cross-isomer HMBC 6 11 (DA CRITICAL C1). CLEAN SET-1 ON BOTH AXES: h 2.101 is the Set-1 C16 CH2 proton (HSQC 25.269 / 2.15,2.10) and c 126.33 IS the Set-1 alkene Cq (no snap needed). The discarded row h 2.005 -> c 126.12 was Set-2 on both axes: its proton belongs to the 23.416 CH2 (h 2.31/2.00, Set-1 index 16) - proved by that CH2's other geminal proton h 2.303 -> c 126.12 (SNR 29) and by COSY 2.323<->2.006 - while C11's geminal partner shows NO 126 correlation at all
+
+; H-H correlations (COSY)
+COSY 3 4 3 3    ; olefinic AB 6.799<->6.672, J~5.0 Hz, strong; explicit 3-bond range = ELIM-immune  ; peak-data COSY
+COSY 9 10 3 3   ; 3.464<->2.944 (medium) = H9(2.937)<->H10(3.476); forces C9-C10 bond; ELIM-immune  ; peak-data COSY
+COSY 15 18 3 3  ; 1.664<->0.954 (DA W5) = H15(1.682)<->H18(0.963); CH3 22.06 is a DOUBLET J=6.4 so it must sit on the CH 28.71; ELIM-immune  ; peak-data COSY
+
+; Required bonds (derived from spectroscopic data)
+BOND 1 19       ; ketone C=O at 201.09 (Cq + 160-195 ppm window empty at 5 sigma -> not ester/acid/lactone)
+BOND 2 20       ; ketone C=O at 198.40 (same convergent carbonyl evidence)
+BOND 7 21       ; CH(80.44)-O  methyl ether; provenance corrected (DA W2) - held by oxygen accounting + H3.210->C80.44 SNR 984
+BOND 8 21       ; CH3(61.17)-O methyl ether; 61.17 ppm CH3 cannot be carbon-bound
+BOND 12 14      ; gem-dimethyl: CH3 29.47 on Cq 35.74
+BOND 12 17      ; gem-dimethyl: CH3 25.11 on Cq 35.74
+
+; Ring exclusion filters
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

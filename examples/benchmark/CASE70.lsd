@@ -1,0 +1,155 @@
+; Ailsa benchmark, dataset CASE70, C22H34O4
+; NMR data: nmrXiv study S1652 (https://nmrxiv.org/S1652); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+; LSD input file: CASE70 iteration 02
+; FORM C22H34O4
+; DBE 6 ; 3 C=C + 1 C=O + 2 rings
+
+; Atom definitions (22 C + 4 O)   -- CARRIED FORWARD UNCHANGED FROM ITERATION 01
+MULT 1 C 2 0     ; 171.407 Cq sp2 ester/lactone C=O
+MULT 2 C 2 0     ; 169.403 Cq sp2 enol-ether C-O
+MULT 3 C 2 1     ; 140.313 CH olefinic (H 5.868)
+MULT 4 C 2 0     ; 137.851 Cq olefinic
+MULT 5 C 2 1     ; 128.904 CH olefinic (H 5.269)
+MULT 6 C 2 1     ; 126.398 CH olefinic (H 5.633)
+MULT 7 C 2 0     ; 102.684 Cq sp2 enol-ether beta-C
+MULT 8 C 3 1     ; 85.928 O-CH (H 2.935)
+MULT 9 C 3 1     ; 83.502 O-CH (H 3.662)
+MULT 10 C 3 1    ; 76.974 O-CH ester (H 4.823)
+MULT 11 C 3 3    ; 56.357 OCH3 (H 3.862 s)
+MULT 12 C 3 1    ; 35.856 CH (H 3.193) -- grouped with 13
+MULT 13 C 3 1    ; 35.659 CH (H 1.339) -- grouped with 12
+MULT 14 C 3 2    ; 34.275 CH2 (H 1.855/1.281)
+MULT 15 C 3 2    ; 31.995 CH2 (H 1.644/1.480)
+MULT 16 C 3 2    ; 30.341 CH2 (H 2.860/2.657, AB 2J 17.4)
+MULT 17 C 3 2    ; 26.917 CH2 (H 1.726/1.433)
+MULT 18 C 3 3    ; 21.059 CH3 d J6.7 (H 1.116)
+MULT 19 C 3 3    ; 18.058 CH3 d J6.7 (H 0.847)
+MULT 20 C 3 3    ; 13.410 CH3 s allylic (H 1.680)
+MULT 21 C 3 3    ; 9.964 CH3 t J7.4 (H 0.975)
+MULT 22 C 3 3    ; 8.856 CH3 s allylic (H 1.732)
+MULT 23 O 2 0    ; carbonyl O (=O)
+MULT 24 O 3 0    ; ester/lactone O
+MULT 25 O 3 0    ; OMe O
+MULT 26 O 3 0    ; ether-ring O
+; sp2 atoms: 1,2,3,4,5,6,7 (C) + 23 (O) = 8 -> EVEN
+; H budget: 6 CH3(18) + 4 CH2(8) + 8 CH(8) = 34 = H34, zero exchangeable
+
+; Direct C-H correlations (HSQC) -- all 18 protonated carbons
+; CARRIED FORWARD UNCHANGED FROM ITERATION 01
+HSQC 3 3
+HSQC 5 5
+HSQC 6 6
+HSQC 8 8
+HSQC 9 9
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+HSQC 21 21
+HSQC 22 22
+
+; ---------------------------------------------------------------------------
+; HMBC batch 1 (iteration 01) -- CARRIED FORWARD UNCHANGED, all 5 present
+; ---------------------------------------------------------------------------
+HMBC 4 20        ; 1.680 -> 137.851  SNR 5331  (2J, allylic CH3 on olefinic Cq)
+HMBC 5 18        ; 1.116 -> 128.904  SNR 4649
+HMBC 3 18        ; 1.116 -> 140.313  SNR 4545
+HMBC 8 19        ; 0.847 -> 85.928   SNR 4504
+HMBC 2 11        ; 3.862 -> 169.403  SNR 4488  (OCH3-O-C, 3J)
+
+; ---------------------------------------------------------------------------
+; HMBC batch 2a (iteration 02) -- RING-CLOSING / OXYGEN-PLACING evidence
+; Encoded as HMBC (not BOND) so LSD decides which O bridges which pair.
+; ---------------------------------------------------------------------------
+HMBC 1 10        ; 4.823 -> 171.407  SNR 14   3J H-C10-O24-C1  (lactone; only 3J onto C=O from the ring-O side)
+HMBC 10 16       ; 2.657 -> 76.974   SNR 221  (2J CH2-30.34 -> C10)
+HMBC 2 16        ; 2.657/2.860 -> 169.403  SNR 235/272  (2J CH2-30.34 -> C2)
+HMBC 8 9         ; 3.662 -> 85.928   SNR 47   3J H-C9-O26-C8  (ether ring, forward)
+HMBC 9 8         ; 2.935 -> 83.502   SNR 25   3J H-C8-O26-C9  (ether ring, reciprocal)
+
+; ---------------------------------------------------------------------------
+; HMBC batch 2b (iteration 02) -- next 19 correlations by SNR
+; Parenthesised group form used for EVERY correlation landing on the
+; unresolvable {35.856, 35.659} F1 pair (atoms 12 / 13).
+; ---------------------------------------------------------------------------
+HMBC 7 22        ; 1.732 -> 102.684  SNR 4311 (2J)
+HMBC 14 19       ; 0.847 -> 34.275   SNR 4050 (3J)
+HMBC (12 13) 18  ; 1.116 -> 35.856   SNR 4049 (2J; grouped pair)
+HMBC 5 20        ; 1.680 -> 128.904  SNR 3949 (3J)
+HMBC (12 13) 19  ; 0.847 -> 35.659   SNR 3873 (2J; grouped pair)
+HMBC 9 20        ; 1.680 -> 83.502   SNR 2949 (3J)
+HMBC 17 21       ; 0.975 -> 26.917   SNR 2737 (2J, ethyl)
+HMBC 2 22        ; 1.732 -> 169.403  SNR 2607 (3J)
+HMBC 8 21        ; 0.975 -> 85.928   SNR 2599 (3J)
+HMBC 1 22        ; 1.732 -> 171.407  SNR 2413 (3J)
+HMBC 20 5        ; 5.269 -> 13.410   SNR 517  (3J, reciprocal of HMBC 5 20)
+HMBC 9 5         ; 5.269 -> 83.502   SNR 487  (3J)
+HMBC 10 3        ; 5.868 -> 76.974   SNR 480  (3J)
+HMBC 8 17        ; 1.433 -> 85.928   SNR 473  (2J)
+HMBC 21 17       ; 1.433 -> 9.964    SNR 416  (2J, ethyl reciprocal)
+HMBC (12 13) 6   ; 5.633 -> 35.856   SNR 367  (3J; grouped pair)
+HMBC 4 15        ; 1.644 -> 137.851  SNR 347  (3J)
+HMBC 5 3         ; 5.868 -> 128.904  SNR 268  (3J)
+HMBC (12 13) 3   ; 5.868 -> 35.856   SNR 266  (2J; grouped pair)
+
+; ---------------------------------------------------------------------------
+; COSY -- 13 informative vicinal (3-bond H-C-C-H) couplings, iteration 02.
+; Default 3-bond range => each line asserts a C-C bond between the two atoms.
+; Allylic 4J couplings (1.680<->5.269, 1.680<->3.662) and geminal AB pairs are
+; deliberately NOT encoded. These are peak-data COSY, NOT equivalence pairs.
+; ---------------------------------------------------------------------------
+COSY 3 6         ; 5.868 <-> 5.633   CH=CH
+COSY 3 12        ; 5.868 <-> 3.193
+COSY 6 10        ; 5.633 <-> 4.823
+COSY 5 12        ; 5.269 <-> 3.193
+COSY 10 16       ; 4.823 <-> 2.860/2.657
+COSY 9 15        ; 3.662 <-> 1.644/1.480
+COSY 12 18       ; 3.193 <-> 1.116   CH3 d J6.7 on CH
+COSY 8 17        ; 2.935 <-> 1.433
+COSY 8 13        ; 2.935 <-> 1.339
+COSY 14 15       ; 1.855/1.281 <-> 1.644/1.480
+COSY 13 14       ; 1.339 <-> 1.855/1.281
+COSY 17 21       ; 1.726/1.433 <-> 0.975   ethyl CH2-CH3
+COSY 13 19       ; 1.339 <-> 0.847   CH3 d J6.7 on CH
+
+; ---------------------------------------------------------------------------
+; Required bonds (direct connectivity evidence only)
+; ---------------------------------------------------------------------------
+BOND 1 23        ; CARRIED FWD. C=O: Cq confirmed by HSQC absence + 171.41 ppm + ester/lactone context + O in formula (carbonyl exception)
+BOND 11 25       ; CARRIED FWD. OCH3 C-O: 56.36/3.862 s CH3, no N in formula, zero exchangeable H -> methyl must sit on O
+BOND 2 25        ; CARRIED FWD. O-C2: H11(OCH3) 3J HMBC onto 169.40 Cq is the C11-O25-C2 path (encoded as HMBC 2 11 above)
+BOND 1 24        ; NEW it02. Second (ester) O on C1. Converging sources: (i) 13C 171.407 excludes ketone (195-215 ppm);
+;   (ii) DEPT/HSQC show C1 is Cq -> excludes aldehyde; (iii) H budget 34 = all C-bound -> zero exchangeable H
+;   -> excludes COOH, so the 2nd O is a divalent ester O; (iv) O25 is already saturated (BOND 11 25 + BOND 2 25)
+;   and O23 is the C=O, so the 2nd O must be O24 or O26 -- both are identical unconstrained "O 3 0" atoms,
+;   so naming it O24 is pure symmetry-breaking and injects no extra chemistry.
+;   The C10 end of the lactone is deliberately NOT bonded here: it rests on the single weak
+;   4.823->171.407 (SNR 14), so it is left to LSD via HMBC 1 10 + the O-valence arithmetic below.
+
+; O-bearing sp3 methines: deterministic from formula + shift + exact H budget (no OH possible)
+; CARRIED FORWARD UNCHANGED FROM ITERATION 01.
+; LSD PROP is an EXACT count (manual line 567): each of C8/C9/C10 has exactly 1 O neighbour.
+; Combined with BOND 1 24 this closes the O budget exactly: O24 has 1 free valence, O26 has 2
+; -> 3 free O slots for exactly 3 demands (C8, C9, C10). Hence one O necessarily BRIDGES two of
+; {C8,C9,C10} (the ether ring) and the other carries C1 (the lactone) -- without hard-coding which.
+LIST L1 8 9 10
+ELEM L2 O
+PROP L1 1 L2
+
+; Ring exclusion filters -- CARRIED FORWARD UNCHANGED FROM ITERATION 01
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

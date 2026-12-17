@@ -65,6 +65,15 @@ darf, auf die <code>ELIM</code>-Ausnahmen an; WebLucy nicht.</li>
 </ul>
 <p>Mit solchen Dateien kann WebLucy also mehr Lösungen finden als LSD. Ohne diese Fälle stimmen die Lösungsmengen überein.</p>
 
+<h2>Echte Datensätze: der Ailsa-Benchmark</h2>
+<p>Unter „Ailsa-Benchmark (nmrXiv)“ stehen {benchCount} Datensätze organischer Verbindungen aus
+<a href="https://nmrxiv.org" target="_blank" rel="noopener">nmrXiv</a>. Ihre LSD-Eingaben haben die Sprachmodell-Agenten
+von <a href="https://github.com/steinbeck/ailsa" target="_blank" rel="noopener">Ailsa</a> beim blinden Lösen aufgestellt;
+sie stammen aus dem <a href="https://steinbeck.github.io/ailsa-benchmark/" target="_blank" rel="noopener">Ailsa-Benchmark-Explorer</a>
+(CC BY 4.0). Aufgenommen sind die Fälle, in denen die veröffentlichte Struktur unter den Lösungen ist und WebLucy alle
+Lösungen in wenigen Sekunden findet. Die veröffentlichte Struktur zeigt WebLucy erst auf Knopfdruck. Spektren und
+Strukturen gehören zu den verlinkten nmrXiv-Datensätzen; wer die Daten nutzt, zitiert LSD und Ailsa.</p>
+
 <h2>Unterstützte LSD-Befehle</h2>
 <p><code>MULT</code>, <code>HSQC</code>/<code>HMQC</code>, <code>HMBC</code> (auch mit Pfadlängen und Atomgruppen in Klammern),
 <code>COSY</code>, <code>BOND</code>, <code>ELIM</code>, <code>SHIX</code>, <code>SHIH</code>, Listen (<code>LIST</code>, <code>ELEM</code>,
@@ -132,6 +141,15 @@ the <code>ELIM</code> exceptions; WebLucy does not.</li>
 </ul>
 <p>With such files WebLucy may therefore find more solutions than LSD. Apart from these cases the solution sets agree.</p>
 
+<h2>Real datasets: the Ailsa benchmark</h2>
+<p>“Ailsa benchmark (nmrXiv)” offers {benchCount} datasets of organic compounds from
+<a href="https://nmrxiv.org" target="_blank" rel="noopener">nmrXiv</a>. Their LSD input was set up by the language-model agents
+of <a href="https://github.com/steinbeck/ailsa" target="_blank" rel="noopener">Ailsa</a> while solving them blind; the files come
+from the <a href="https://steinbeck.github.io/ailsa-benchmark/" target="_blank" rel="noopener">Ailsa benchmark explorer</a>
+(CC BY 4.0). Included are the cases in which the published structure is among the solutions and WebLucy finds all solutions
+within a few seconds. WebLucy shows the published structure only on request. Spectra and structures belong to the linked
+nmrXiv records; work that uses the data should cite LSD and Ailsa.</p>
+
 <h2>Supported LSD commands</h2>
 <p><code>MULT</code>, <code>HSQC</code>/<code>HMQC</code>, <code>HMBC</code> (with path lengths and atom groups in parentheses),
 <code>COSY</code>, <code>BOND</code>, <code>ELIM</code>, <code>SHIX</code>, <code>SHIH</code>, lists (<code>LIST</code>, <code>ELEM</code>,
@@ -159,7 +177,8 @@ For exhaustive structure generation from a formula: <a href="https://github.com/
 
     function parseHash() {
         const h = (location.hash || '').replace(/^#/, '');
-        const [view, arg] = h.split('/');
+        const [view, ...rest] = h.split('/');
+        const arg = rest.join('/');   // e.g. "alpha-pinen" or "benchmark/CASE99"
         return { view: views.includes(view) ? view : 'lucy', arg: arg ? decodeURIComponent(arg) : null };
     }
 
@@ -184,7 +203,9 @@ For exhaustive structure generation from a formula: <a href="https://github.com/
     function renderAbout() {
         const meta = document.querySelector('meta[name="weblucy-version"]');
         const v = meta ? `<p class="hint">Version ${meta.content} (${meta.dataset.date}) · <a href="https://github.com/steinbeck/weblucy/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG</a></p>` : '';
-        document.getElementById('view-about').innerHTML = I18N.t('about.html').replace('</h1>', '</h1>' + v);
+        const n = root.LucyUI && root.LucyUI.state.benchIndex.length;
+        document.getElementById('view-about').innerHTML = I18N.t('about.html').replace('</h1>', '</h1>' + v)
+            .replace(/\{benchCount\}/g, n ? String(n) : (I18N.lang === 'de' ? 'über hundert' : 'more than a hundred'));
     }
 
     let started = false;

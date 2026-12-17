@@ -1,0 +1,224 @@
+; Ailsa benchmark, dataset CASE105, C26H32N6O7
+; NMR data: nmrXiv study S86 (https://nmrxiv.org/S86); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 4 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; CASE105  C26H32N6O7  DBE 14  39 heavy atoms (26 C + 6 N + 7 O)
+; Atom map (13C ppm -> LSD index):
+;   1 =172.769 C=O    2 =171.940 C=O    3 =171.718 C=O    4 =170.828 C=O
+;   5 =169.999 C=O    6 =168.334 C=O    7 =137.277 ipso A  8 =134.918 ipso B
+;   9,10 =129.262 ortho A (2C)   11,12 =128.062 meta A (2C)   13 =126.451 para A
+;  14,15 =129.390 ortho B (2C)   16,17 =128.386 meta B (2C)   18 =126.970 para B
+;  19 = 53.964 CH (H 4.686)      20 = 53.458 CH (H 3.974)
+;  21 = 49.616a CH (H 4.549)     22 = 49.616b CH (H 4.467)   [2 DISTINCT carbons]
+;  23 = 37.988 CH2 (benzylic A)  24 = 37.131 CH2 (benzylic B)
+;  25 = 36.794 CH2 (H 2.46/2.48) 26 = 36.403 CH2 (H 2.508/2.604)
+;  27 = N of NH 8.874   28 = N of NH 8.707   29 = N of NH 8.089
+;  30 = N of NH2 7.364/6.884   31 = N of NH2 7.109/7.080   32 = N, 2H unobserved (OPEN)
+;  33..38 = the six sp2 carbonyl O   39 = sp3 O with 1 H (OPEN placement)
+;
+; H BUDGET: 22 C-bound (10 ArH + 4 CH + 8 CH2) + 9 N-bound + 1 O-bound = 32 = formula.
+; sp2 COUNT: 18 C (6 C=O + 2 ipso + 10 ArCH) + 6 O = 24  -> EVEN.
+;
+; RING BUDGET -- CORRECTED STATEMENT (iteration 02; supersedes the iteration-01 wording):
+;   The MULT block sums to 80 heavy-atom connections -> 40 bonds over 39 atoms
+;   => the skeleton contains EXACTLY 2 RINGS. That much is FORCED by MULT alone.
+;   *** The MULT block does NOT force those two rings to BE the benzene rings. ***
+;   In iteration 01 this corollary was wrongly asserted as "encoded implicitly": LSD in fact
+;   spent the 2-ring budget on 9-14-membered conjugated enol/enamine macrocycles in 224 of
+;   236 solutions, and only 4/236 contained the two monosubstituted benzenes.
+;   Iteration 02 therefore forces the benzenes EXPLICITLY with 12 ring-closure BOND lines
+;   (below). With those 12 bonds the 2-ring budget is fully consumed by the two phenyls, and
+;   ONLY THEN is the remainder of the skeleton necessarily ACYCLIC, closing DBE as
+;   8 (2 x Ph) + 6 (6 x C=O) = 14.
+; ---------------------------------------------------------------------------
+
+; --- carbonyl quaternaries (sp2, 0H) ---
+MULT 1 C 2 0    ; 172.769 C=O
+MULT 2 C 2 0    ; 171.940 C=O
+MULT 3 C 2 0    ; 171.718 C=O
+MULT 4 C 2 0    ; 170.828 C=O
+MULT 5 C 2 0    ; 169.999 C=O
+MULT 6 C 2 0    ; 168.334 C=O
+; --- aromatic ipso quaternaries ---
+MULT 7 C 2 0    ; 137.277 ipso ring A
+MULT 8 C 2 0    ; 134.918 ipso ring B
+; --- aromatic CH ---
+MULT 9 C 2 1    ; 129.262 ortho A
+MULT 10 C 2 1   ; 129.262 ortho A'
+MULT 11 C 2 1   ; 128.062 meta A
+MULT 12 C 2 1   ; 128.062 meta A'
+MULT 13 C 2 1   ; 126.451 para A
+MULT 14 C 2 1   ; 129.390 ortho B
+MULT 15 C 2 1   ; 129.390 ortho B'
+MULT 16 C 2 1   ; 128.386 meta B
+MULT 17 C 2 1   ; 128.386 meta B'
+MULT 18 C 2 1   ; 126.970 para B
+; --- sp3 methines ---
+MULT 19 C 3 1   ; 53.964 CH
+MULT 20 C 3 1   ; 53.458 CH
+MULT 21 C 3 1   ; 49.616a CH
+MULT 22 C 3 1   ; 49.616b CH
+; --- sp3 methylenes ---
+MULT 23 C 3 2   ; 37.988 CH2
+MULT 24 C 3 2   ; 37.131 CH2
+MULT 25 C 3 2   ; 36.794 CH2
+MULT 26 C 3 2   ; 36.403 CH2
+; --- nitrogens (H counts forced by the exchangeable-H budget, placement OPEN) ---
+MULT 27 N 3 1   ; NH 8.874
+MULT 28 N 3 1   ; NH 8.707
+MULT 29 N 3 1   ; NH 8.089
+MULT 30 N 3 2   ; NH2 7.364 / 6.884
+MULT 31 N 3 2   ; NH2 7.109 / 7.080
+MULT 32 N 3 2   ; NH2, protons broad/unobserved -- position NOT constrained
+; --- oxygens ---
+MULT 33 O 2 0   ; carbonyl O
+MULT 34 O 2 0   ; carbonyl O
+MULT 35 O 2 0   ; carbonyl O
+MULT 36 O 2 0   ; carbonyl O
+MULT 37 O 2 0   ; carbonyl O
+MULT 38 O 2 0   ; carbonyl O
+MULT 39 O 3 1   ; 7th O, sp3 with 1 H -- position NOT constrained (acid OH / other)
+
+; === HSQC (one-bond C-H) -- MUST precede every HMBC ===
+HSQC 9 9
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+HSQC 21 21
+HSQC 22 22
+HSQC 23 23
+HSQC 24 24
+HSQC 25 25
+HSQC 26 26
+; heteroatom H declarations (information-free; REQUIRED before HMBC from NH protons)
+HSQC 27 27
+HSQC 28 28
+HSQC 29 29
+HSQC 30 30
+HSQC 31 31
+
+; === BOND: C=O only (convergent evidence: Cq by HSQC absence + 168-173 ppm +
+; ===       6 C=O required by DBE closure + 7 O in formula). Pairing of a given
+; ===       sp2 O to a given C=O carbon is pure symmetry-breaking.
+BOND 1 33
+BOND 2 34
+BOND 3 35
+BOND 4 36
+BOND 5 37
+BOND 6 38
+
+; === BOND: the two monosubstituted benzene rings, FORCED explicitly (iteration 02) ===
+; Evidence is DIRECT, not statistical -- FIX-10 is not engaged (no heteroatom is involved):
+;   * 10 carbons in 110-160 ppm, no sp2 CH2 anywhere -> no alkene alternative
+;   * per ring: 1 ipso Cq + one 2C-equivalent ortho CH + one 2C-equivalent meta CH
+;     + one 1C para CH  (integrated-area ratios vs the 1C para carbons)
+;   * classic monosubstituted-benzene shift pattern (ipso 137.3/134.9; o/m 128-129.4; p 126.5/127.0)
+;   * intra-ring 2J/3J HMBC: 7<-11, 13<-9, 13<-11, (9 10)<-13 | 8<-16, 8<-14, 18<-14, (16 17)<-14, (14 15)<-18
+;   * benzylic CH2 2J to ipso + 3J to ortho: 7<-23, (9 10)<-23, 23<-9 | 8<-24, (14 15)<-24, 24<-14
+;   * aromatic COSY equivalence pairs (below) are consistent at exactly 3 bonds in these rings
+; Ring A: 7(ipso)-9(o)-11(m)-13(p)-12(m')-10(o')-7
+BOND 7 9
+BOND 9 11
+BOND 11 13
+BOND 13 12
+BOND 12 10
+BOND 10 7
+; Ring B: 8(ipso)-14(o)-16(m)-18(p)-17(m')-15(o')-8
+BOND 8 14
+BOND 14 16
+BOND 16 18
+BOND 18 17
+BOND 17 15
+BOND 15 8
+
+; === COSY: RETIRED in iteration 02 (DA requirement 2) ===
+; The four `; equiv-pair` COSY lines from iteration 01 (COSY 11 10 / 12 9 / 16 15 / 17 14,
+; all `3 3`) are REMOVED. LSD counts the COSY bond range H-to-H, so `COSY 11 10 3 3` means
+; H11-C11-C10-H10 = C11 and C10 DIRECTLY BONDED. In the correct monosubstituted ring
+; 7-9-11-13-12-10-7 those two carbons are three C-C bonds apart, so the lines contradicted
+; the explicit ring BONDs -> error 283 (atom 10 already at max neighbours).
+; Per DA requirement 2 the COSY lines are dropped and the 12 ring BONDs are KEPT; the
+; aromatic equivalence they were meant to encode is now subsumed by the explicit rings.
+; (NB: this also means the iteration-01 equiv-pair COSY were asserting an INCORRECT
+;  benzene connectivity, an additional contributor to the 98.3% non-aromatic yield.)
+
+; === HMBC batch 1 (53 correlations) -- carried forward VERBATIM from iteration 01 ===
+; --- ring A + benzylic A ---
+HMBC 7 11        ; 137.277 <- H 7.271 (meta A)      404k
+HMBC 7 23        ; 137.277 <- H 2.727/3.012 (CH2)   151k/161k
+HMBC 7 19        ; 137.277 <- H 4.686 (CH)           12k
+HMBC (9 10) 13   ; 129.262 <- H 7.179 (para A)      427k
+HMBC (9 10) 23   ; 129.262 <- H 2.727/2.987 (CH2)   318k/281k
+HMBC 13 9        ; 126.451 <- H 7.247 (ortho A)     288k
+HMBC 13 11       ; 126.451 <- H 7.261 (meta A)       61k
+HMBC 23 9        ;  37.988 <- H 7.247 (ortho A)     275k
+; --- ring B + benzylic B ---
+HMBC 8 16        ; 134.918 <- H 7.234 (meta B)      221k
+HMBC 8 24        ; 134.918 <- H 2.563/2.796 (CH2)   229k/149k
+HMBC 8 20        ; 134.918 <- H 3.974 (CH)           60k
+HMBC 8 14        ; 134.918 <- H 7.001 (ortho B)      22k
+HMBC (14 15) 24  ; 129.390 <- H 2.563/2.796 (CH2)   586k/282k
+HMBC (14 15) 18  ; 129.390 <- H 7.234 (para B)      217k
+HMBC (16 17) 14  ; 128.386 <- H 7.001 (ortho B)      45k
+HMBC 18 14       ; 126.970 <- H 7.001 (ortho B)    1072k
+HMBC 24 14       ;  37.131 <- H 7.001 (ortho B)     109k
+; --- C=O 168.334 (unit of CH 53.458) ---
+HMBC 6 27        ; 168.334 <- NH 8.874              104k
+HMBC 6 24        ; 168.334 <- H 2.796/2.563          85k/69k
+HMBC 6 20        ; 168.334 <- H 3.974                60k
+; --- C=O 169.999 ---
+HMBC 5 29        ; 169.999 <- NH 8.089              316k
+HMBC 5 26        ; 169.999 <- H 2.604/2.508          90k/50k
+HMBC 5 21        ; 169.999 <- H 4.549                86k
+HMBC 5 22        ; 169.999 <- H 4.467                78k
+HMBC 5 28        ; 169.999 <- NH 8.707               17k
+; --- C=O 170.828 ---
+HMBC 4 28        ; 170.828 <- NH 8.707              388k
+HMBC 4 23        ; 170.828 <- H 2.987/2.727          61k/61k
+HMBC 4 21        ; 170.828 <- H 4.549                55k
+HMBC 4 19        ; 170.828 <- H 4.686                16k
+; --- C=O 171.718 ---
+HMBC 3 26        ; 171.718 <- H 2.604/2.508         174k/109k
+HMBC 3 21        ; 171.718 <- H 4.549                70k
+; --- C=O 171.940 (primary carboxamide) ---
+HMBC 2 25        ; 171.940 <- H 2.477/2.448         914k/158k
+HMBC 2 22        ; 171.940 <- H 4.467               201k
+HMBC 2 30        ; 171.940 <- NH2 7.364/6.884        62k/23k
+; --- C=O 172.769 (primary carboxamide) ---
+HMBC 1 22        ; 172.769 <- H 4.467               220k
+HMBC 1 25        ; 172.769 <- H 2.463               220k
+HMBC 1 31        ; 172.769 <- NH2 7.080/7.109        56k/28k
+; --- sp3 carbon targets ---
+HMBC 19 23       ;  53.964 <- H 2.698/2.987         166k/61k
+HMBC 19 27       ;  53.964 <- NH 8.874               13k
+HMBC 20 24       ;  53.458 <- H 2.563/2.796         364k/139k
+HMBC 21 26       ;  49.616a <- H 2.604/2.508        154k/69k
+HMBC 21 28       ;  49.616a <- NH 8.707              52k
+HMBC 22 25       ;  49.616b <- H 2.481/2.463        443k/403k
+HMBC 22 29       ;  49.616b <- NH 8.089              53k
+HMBC 22 31       ;  49.616b <- NH2 7.109            263k
+HMBC 23 19       ;  37.988 <- H 4.686                15k
+HMBC 23 27       ;  37.988 <- NH 8.874               13k
+HMBC 24 20       ;  37.131 <- H 3.974                63k
+HMBC 25 22       ;  36.794 <- H 4.467               228k
+HMBC 25 29       ;  36.794 <- NH 8.089               22k
+HMBC 25 30       ;  36.794 <- NH2 6.884             166k
+HMBC 26 21       ;  36.403 <- H 4.549                84k
+HMBC 26 28       ;  36.403 <- NH 8.707               29k
+
+; === ring exclusion (persist across ALL iterations) ===
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"

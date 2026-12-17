@@ -1,0 +1,136 @@
+; Ailsa benchmark, dataset CASE164, C20H30O
+; NMR data: nmrXiv study S303 (https://nmrxiv.org/S303); licence of the record applies.
+; LSD input written by the Ailsa agents (run controls/C7_strict_withring); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+;
+; CASE164  C20H30O  DBE 6  CD3OD  13C calibrated -0.502 ppm
+; sp2 atoms: 6 (C1-C6 aromatic) -> EVEN, OK
+; H on carbon: 5*CH3(15) + 4*CH2(8) + 6*CH(6) = 29 ; + 1 O-H = 30, OK
+; DBE accounting: 1 aromatic ring (4 DBE) + 2 saturated carbocycles (2 DBE) = 6
+;
+; formula C20H30O implied by the MULT block (LSD 3.5.3 has no FORM command - FORM triggers error 102)
+;
+; ---------- ring exclusion (declared before use, ahead of the atom block) ----------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+; ---------- atom definitions ----------
+MULT 1 C 2 0     ; 148.575 aromatic Cq
+MULT 2 C 2 0     ; 147.059 aromatic Cq (iPr-bearing)
+MULT 3 C 2 0     ; 139.102 aromatic Cq
+MULT 4 C 2 1     ; 126.427 aromatic CH   H 7.030
+MULT 5 C 2 1     ; 126.295 aromatic CH   H 7.350 (isolated, meta-only)
+MULT 6 C 2 1     ; 125.228 aromatic CH   H 7.123
+MULT 7 C 3 1     ;  71.838 CH-O          H 4.695 dd J 10.5/7.2 (benzylic carbinol)
+MULT 8 C 3 1     ;  50.721 CH            H 1.342
+MULT 9 C 3 2     ;  42.582 CH2           H 1.498/1.253
+MULT 10 C 3 2    ;  40.138 CH2           H 2.291/1.300
+MULT 11 C 3 0    ;  39.394 Cq (benzylic, methyl-bearing)
+MULT 12 C 3 1    ;  35.051 CH            H 2.831 septet J 7.0 (iPr methine)
+MULT 13 C 3 0    ;  34.070 Cq (gem-dimethyl)
+MULT 14 C 3 3    ;  33.667 CH3           H 0.969 s
+MULT 15 C 3 2    ;  30.780 CH2           H 2.170/1.700
+MULT 16 C 3 3    ;  25.703 CH3           H 1.248 s
+MULT 17 C 3 3    ;  24.490 CH3           H 1.213 d  (iPr)
+MULT 18 C 3 3    ;  24.457 CH3           H 1.213 d  (iPr)
+MULT 19 C 3 3    ;  22.059 CH3           H 0.958 s
+MULT 20 C 3 2    ;  20.252 CH2           H 1.800/1.592
+MULT 21 O 3 1    ; hydroxyl oxygen, carries the single non-carbon H
+;
+; ---------- one-bond correlations (HSQC) : ALL before HMBC ----------
+HSQC 4 4
+HSQC 5 5
+HSQC 6 6
+HSQC 7 7
+HSQC 8 8
+HSQC 9 9
+HSQC 10 10
+HSQC 12 12
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+;
+; ---------- COSY (peak-data 3J HH, strong/replicated rows only) ----------
+COSY 6 4         ; H7.123/H7.030 ortho ArH-ArH (strong)
+COSY 15 8        ; H2.170,H1.700 <-> H1.342 : CH2 30.78 - CH 50.72 (strong)
+COSY 7 15        ; H4.695 <-> H2.170,H1.700 : CH(O) 71.84 - CH2 30.78 (strong)
+COSY 10 20       ; H2.291 <-> H1.592 : CH2 40.14 - CH2 20.25 (medium)
+COSY 20 9        ; H1.8/1.784/1.598 <-> H1.23/1.494 : CH2 20.25 - CH2 42.58 (weak x3, replicated)
+;
+; ---------- HMBC batch 1 : 5 strongest unflagged, proton-unambiguous rows ----------
+HMBC 2 17        ; H1.213 -> C147.059  rel 0.9231 strong : attaches iPr to aromatic ring
+HMBC 8 14        ; H0.969 -> C 50.721  rel 0.9523 strong : Cq 34.070 bears CH 50.721
+HMBC 9 14        ; H0.969 -> C 42.582  rel 0.7804 strong : Cq 34.070 bears CH2 42.582
+HMBC 8 19        ; H0.958 -> C 50.721  rel 0.6920 strong : second methyl corroborates
+HMBC 9 19        ; H0.958 -> C 42.582  rel 0.7492 strong : second methyl corroborates
+;
+; ---------- HMBC batch 2 ----------
+; -- the closed CH3 25.703 fan (proton bin 1.248 disambiguated: partner-proton S/N
+;    ratio test bimodal with a ~7x gap, R 54-500 vs R 2.9-8.1, plus fan closure).
+;    A methyl singlet permits exactly a 4-carbon fan and these are exactly four,
+;    so Cq 39.394 = C(CH3 25.703)(ArCq 148.575)(CH 50.721)(CH2 40.138), all 4 bonds set.
+HMBC 11 16       ; H1.248 -> C 39.394  S/N 3407  2J : methyl on the quaternary
+HMBC 1 16        ; H1.248 -> C148.575  S/N 3409  3J : that quaternary is benzylic on C1
+HMBC 8 16        ; H1.248 -> C 50.721  S/N 2771  3J
+HMBC 10 16       ; H1.248 -> C 40.138  S/N 2961  3J
+; -- benzylic carbinol junction: CH-OH sits on aromatic C3 (139.102)
+HMBC 3 7         ; H4.695 -> C139.102  S/N  128  2J ipso
+HMBC 3 15        ; H2.170 -> C139.102  S/N  346  3J via C7
+; -- strongest aromatic long-range row; corroborates the ring ordering (C6 meta to C2)
+HMBC 2 6         ; H7.123 -> C147.059  S/N  660  3J
+; NOTE on carbon-side grouping: no batch-2 row lands near 34 ppm or near 126.3-126.4,
+; so no parenthesised carbon list is required this iteration. The rule stands for any
+; future row: near 34 ppm -> "(13 14)", near 126.3-126.4 -> "(4 5)". Parentheses are
+; legal on the CARBON side only; the iPr proton-side degeneracy stays on BOND 12-17/12-18.
+;
+; ---------- explicit bonds ----------
+BOND 7 21        ; C-OH : sole oxygen in formula, no carbonyl (160-220 ppm empty),
+; only oxygenated sp3 carbon (dC 71.838 / dH 4.695 dd, HSQC CH),
+; and the H budget requires exactly one non-carbon H -> O must be OH on C7
+BOND 12 17       ; isopropyl: both CH3 on the C12 methine (H2.831 clean septet J 7.0)
+BOND 12 18       ; isopropyl second methyl (same parent, gem-pair native encoding)
+BOND 13 14       ; gem-dimethyl, CH3 33.667 on Cq 34.070 : its own proton H0.969 shows the
+; 2J to C34.070 (S/N 3012, superposed on the 1J leak - usable as bond evidence, not as HMBC)
+BOND 13 19       ; gem-dimethyl second methyl, CH3 22.059 on Cq 34.070 : its own proton
+; H0.958 -> C34.070 rel 1.000 strong 2J, plus H0.969 -> C22.059 rel 0.9606 (3J CH3-C13-CH3)
+;
+; ---------- benzene ring (six explicit bonds) ----------
+; LSD models sp2 hybridisation but has no concept of aromaticity: without these bonds only
+; 12 of the 891 iteration-1 solutions contained a benzene ring. Ordering derived
+; independently and concordantly by two agents:
+;   COSY 7.123<->7.030 strong ortho => C6-C4 adjacent
+;   COSY 7.350<->7.030 weak meta    => C5/C4 are 1,3 ; H7.350 isolated, meta-only multiplicity
+;   H4.695 -> 139.102 (2J ipso) + 148.575 and 126.295 (3J to both ortho) => CHOH on C3,
+;     ortho partners C1 and C5 ; reciprocated by H7.350 -> 71.838
+;   H1.213 -> 147.059 (3J via C12) and H2.831 -> 147.059 (2J)  => iPr on C2 ;
+;     both H7.350 and H7.030 -> 35.051 => the two CH ortho to C2 are C5 and C4
+;   H1.248 -> 148.575 and H7.123 -> 39.394 => C11 on C1, with C6 ortho to C1
+; Net: 1,2,4-trisubstituted benzene, substituents on C1 / C2 / C3.
+BOND 1 6
+BOND 6 4
+BOND 4 2
+BOND 2 5
+BOND 5 3
+BOND 3 1
+;
+; strict
+HMBC 1 5
+HMBC 7 5
+HMBC 12 5
+HMBC 3 6
+HMBC 11 6
+HMBC 1 4
+HMBC 12 4
+HMBC (4 5) 12
+HMBC 2 12
+HMBC 1 7
+HMBC (4 5) 7
+;
+EXIT

@@ -1,0 +1,90 @@
+; Ailsa benchmark, dataset CASE61, C16H18O2
+; NMR data: nmrXiv study S1539 (https://nmrxiv.org/S1539); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_06_F4_rev); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 4 constitution(s); the published structure is among them.
+;
+;
+; ---- atom definitions (family F4: 4 CH2 + 2 CH + 2 CH3 sp3; H total = 2 + 8 + 2 + 6 = 18) ----
+MULT 1 C 2 0    ; 187.41 quinone C=O
+MULT 2 C 2 0    ; 186.81 quinone C=O
+MULT 3 C 2 0    ; 143.05 substituted quinone-ring Cq
+MULT 4 C 2 0    ; 139.29 substituted quinone-ring Cq
+MULT 5 C 2 1    ; 136.76 quinone-ring CH  dH 6.68
+MULT 6 C 2 1    ; 135.89 quinone-ring CH  dH 6.73
+MULT 7 C 2 0    ; 131.44 tetrasubstituted alkene C
+MULT 8 C 2 0    ; 118.01 tetrasubstituted alkene C
+MULT 9 C 3 2    ; 41.25 CH2  dH 1.923/1.359
+MULT 10 C 3 2   ; 33.47 CH2  dH 1.632/1.581
+MULT 11 C 3 1   ; 33.22 CH   dH 3.419   (RESTORED - genuine component A)
+MULT 12 C 3 2   ; 30.34 CH2  dH 3.007 (2H coincident)
+MULT 13 C 3 1   ; 28.20 CH   dH 2.088
+MULT 14 C 3 2   ; 24.61 CH2  dH 2.545/1.993
+MULT 15 C 3 3   ; 17.95 CH3  dH 1.239 (DOUBLET)
+MULT 16 C 3 3   ; 17.66 CH3  dH 1.746 (vinyl)
+MULT 17 O 2 0   ; carbonyl O on C1
+MULT 18 O 2 0   ; carbonyl O on C2
+; sp2 atoms: 1,2,3,4,5,6,7,8,17,18 = 10 (EVEN)
+;
+; ---- HSQC (all before HMBC) ----
+HSQC 5 5
+HSQC 6 6
+HSQC 9 9
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+;
+; ---- HMBC batch 1 (CH3-doublet spin system) ----
+HMBC 13 15      ; 28.203/1.256 SNR 332  2J CH3-d on CH 28.20
+HMBC 9 15       ; 41.254/1.256 SNR 334  3J
+HMBC 10 15      ; 33.472/1.256 SNR 308  3J
+HMBC 3 12       ; 143.045/3.005 SNR 37.6
+HMBC 4 12       ; 139.286/3.009 SNR 25.6  (component-A proton; it04 cited B's 2.951)
+; ---- HMBC batch 2 (quinone ring CH; grouped on the CARBON side) ----
+HMBC (1 2) 5    ; 187.412/6.708 : ring CH -> a carbonyl (H5/H6 unresolved, F1 linewidth ~1 ppm)
+HMBC (3 4) 5    ; 143.045/6.682 : ring CH -> a substituted ring Cq
+HMBC (1 2) 6    ; ditto for the second ring CH
+HMBC (3 4) 6    ; 139.286/6.711 : ditto for the second ring CH
+HMBC 7 12       ; 131.437/3.005 SNR 26.9
+HMBC 8 12       ; 118.007/3.005 SNR 38.5
+; ---- HMBC batch 3 (the single vinyl methyl, dH 1.746) ----
+HMBC 7 16       ; 131.437/1.750 SNR 429 (methyl on alkene: 2J or 3J to C7)
+HMBC 8 16       ; 118.007/1.750 SNR 512 (methyl on alkene: 2J or 3J to C8)
+HMBC 12 16      ; 30.339/1.750 SNR 376
+; ---- HMBC batch 4 (sp3 chain wiring) ----
+HMBC 7 10       ; 131.437/1.585 SNR 34.6  H10 -> alkene C7
+HMBC 7 14       ; 131.437/2.543 SNR 28.1  H14 -> alkene C7
+HMBC 10 9       ; 33.472/1.370 SNR 56.0   H9  -> C10
+HMBC 15 9       ; 17.951/1.373 SNR 81.0   H9  -> CH3 C15
+; ---- HMBC batch 5 (DA-required addition) ----
+HMBC 3 9        ; 143.045/1.370 SNR 30.3  H9 -> quinone ring Cq  (clean, unflagged, component A)
+;
+; ---- COSY (experimental, component A) ----
+COSY 13 15      ; 2.095<->1.245 SNR 6802 : CH3 doublet on CH 28.20 (strongest peak in spectrum)
+; COSY 11 12  -- REMOVED: 5J homoallylic H11-C11-C3=C4-C12-H12 across the forced quinone C3=C4,
+;               not 3J. Incompatible with HMBC 3 12 + 4 12 + ring4 exclusion (proved by
+;               exhaustive drop-one scan: every single-drop variant still gives 0).
+COSY 11 9       ; 3.413<->1.385 SNR 387  : CH 33.22 - CH2 41.25
+; COSY 11 13  -- REMOVED: 4J W-coupling H11-C11-C9-C13-H13 (SNR 59, weakest of the set).
+;               3J would demand C11-C13, but C13 is already saturated by
+;               HMBC 13 15 / 9 15 / 10 15 (SNR 332/334/308) + COSY 13 15 (SNR 6802).
+;
+; ---- carbonyl bonds (convergent evidence, see inventory) ----
+BOND 1 17
+BOND 2 18
+; ---- 2,3-dialkyl-1,4-benzoquinone core (WLOG within the interchangeable label pairs) ----
+BOND 5 6        ; the two ring CH are adjacent
+BOND 1 5        ; carbonyl C1 - ring CH C5
+BOND 2 6        ; carbonyl C2 - ring CH C6
+BOND 3 4        ; the two substituted ring Cq are adjacent (2,3-disubstitution)
+;
+; ---- ring exclusion ----
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

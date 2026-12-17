@@ -1,0 +1,143 @@
+; Ailsa benchmark, dataset CASE22, C15H24N2O
+; NMR data: nmrXiv study S1258 (https://nmrxiv.org/S1258); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_04); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+;
+; C15H24N2O, DBE 5 = 1 amide C=O + 1 terminal vinyl C=C + 3 RINGS
+; H budget: 4 CH + 10 CH2 = 4 + 20 = 24 H = formula exactly -> NO NH, NO OH.
+; Both N are FULLY TERTIARY (0 H). The single O is the amide carbonyl O.
+; sp2 atoms: 1 (C=O), 2 (=CH), 3 (=CH2), 18 (O) = 4 -> EVEN.
+; No aromatic ring expected (only 2 sp2 carbons besides the carbonyl).
+;
+; Atom map (index : 13C ppm : mult : 1H ppm)
+;   1 : 171.69 : Cq  : -            (amide C=O)
+;   2 : 137.14 : CH  : 5.78         (vinyl =CH)
+;   3 : 115.51 : CH2 : 5.03 / 4.96  (vinyl =CH2, terminal)
+;   4 :  59.50 : CH  : 3.305
+;   5 :  57.65 : CH2 : 2.36 / 2.25
+;   6 :  56.66 : CH2 : 3.14 / 2.11
+;   7 :  54.66 : CH2 : 3.04 / 1.99
+;   8 :  42.48 : CH2 : 4.81 / 2.36  (delta-delta 2.45 -> amide N-CH2 alpha to C=O)
+;   9 :  39.62 : CH  : 2.554        (alpha to C=O)
+;  10 :  32.71 : CH  : 1.944        (ring-junction methine)
+;  11 :  31.32 : CH2 : 2.18 / 2.18
+;  12 :  29.34 : CH2 : 1.56 / 1.67  \ F1-degenerate pair, H->C pairing NOT firm
+;  13 :  28.89 : CH2 : 1.87 / 1.87  /
+;  14 :  25.49 : CH2 : 1.67 / 1.40  \ F1-degenerate pair, H->C pairing NOT firm
+;  15 :  25.07 : CH2 : 1.87 / 1.40  /
+;  16 : amide nitrogen  (tertiary, 0 H)
+;  17 : amine nitrogen  (tertiary, 0 H)
+;  18 : carbonyl oxygen (sp2, 0 H)
+;
+; --- MULT: atom definitions ---
+MULT 1 C 2 0     ; 171.69 amide carbonyl, sp2 quaternary
+MULT 2 C 2 1     ; 137.14 sp2 CH (vinyl, internal)
+MULT 3 C 2 2     ; 115.51 sp2 CH2 (vinyl, terminal)
+MULT 4 C 3 1     ; 59.50 CH
+MULT 5 C 3 2     ; 57.65 CH2
+MULT 6 C 3 2     ; 56.66 CH2
+MULT 7 C 3 2     ; 54.66 CH2
+MULT 8 C 3 2     ; 42.48 CH2
+MULT 9 C 3 1     ; 39.62 CH
+MULT 10 C 3 1    ; 32.71 CH
+MULT 11 C 3 2    ; 31.32 CH2
+MULT 12 C 3 2    ; 29.34 CH2
+MULT 13 C 3 2    ; 28.89 CH2
+MULT 14 C 3 2    ; 25.49 CH2
+MULT 15 C 3 2    ; 25.07 CH2
+MULT 16 N 3 0    ; tertiary amide N (no H - H budget is exact)
+MULT 17 N 3 0    ; tertiary amine N (no H - H budget is exact)
+MULT 18 O 2 0    ; carbonyl O, sp2, no H
+;
+; --- HSQC: one-bond C-H (ALL HSQC before ANY HMBC) ---
+; No HSQC on 16/17/18: there are NO exchangeable protons in this molecule
+; (H budget 24 = formula 24), so no OH/NH proton is ever used as an HMBC H-side.
+HSQC 2 2         ; H 5.78
+HSQC 3 3         ; H 5.03 / 4.96
+HSQC 4 4         ; H 3.305
+HSQC 5 5         ; H 2.36 / 2.25
+HSQC 6 6         ; H 3.14 / 2.11
+HSQC 7 7         ; H 3.04 / 1.99
+HSQC 8 8         ; H 4.81 / 2.36
+HSQC 9 9         ; H 2.554
+HSQC 10 10       ; H 1.944
+HSQC 11 11       ; H 2.18 / 2.18
+HSQC 12 12       ; H 1.56 / 1.67
+HSQC 13 13       ; H 1.87 / 1.87
+HSQC 14 14       ; H 1.67 / 1.40
+HSQC 15 15       ; H 1.87 / 1.40
+;
+; --- HMBC batch 1 (5 correlations, all HIGH confidence) - CARRIED FORWARD VERBATIM ---
+HMBC 1 9         ; 171.69 <- H 2.554 (C9)  2J, alpha-methine on the carbonyl
+HMBC 1 6         ; 171.69 <- H 2.11  (C6)  3J -> ties C6 into the C1-C9 unit
+HMBC 1 8         ; 171.69 <- H 4.81  (C8)  3J across the amide N; 4.81 is the most
+                 ;   isolated proton in the whole 1H spectrum (next signal 1.6 ppm away)
+HMBC 2 11        ; 137.14 <- H 2.18  (C11) 2J
+HMBC 3 11        ; 115.51 <- H 2.18  (C11) 3J -> C11-C2=C3 homoallyl terminus
+;
+; --- HMBC batch 2 (8 correlations) - CARRIED FORWARD VERBATIM ---
+HMBC 7 6         ; 54.66  <- H 3.14 (C6a)  snr 73.6 ; C7/C6 relayed through the amine N
+HMBC 13 6        ; 28.89  <- H 3.14 (C6a)  snr 72.4 ; first entry into the 28.89 ring CH2
+HMBC 4 7         ; 59.50  <- H 1.99 (C7b)  snr 176.9 ; strongest 59.50 row
+HMBC 5 7         ; 57.65  <- H 1.99 (C7b)  snr 57.9 ; ties C5 to the C7 environment
+HMBC 7 4         ; 54.66  <- H 3.30 (H4)   snr 47.7 ; reciprocal of HMBC 4 7
+HMBC 10 4        ; 32.71  <- H 3.30 (H4)   snr 22.3 ; 2J, corroborates COSY 4 10
+HMBC 4 8         ; 59.50  <- H 4.81 (C8a)  snr 35.6 ; C4 within 3 bonds of the amide N-CH2
+HMBC 11 2        ; 31.32  <- H 5.78 (H2)   snr 31.8 ; 2J reciprocal of HMBC 2 11
+;
+; --- HMBC batch 3 (12 correlations, NEW in iteration 3) ---
+; All 12 H-sides are unambiguous proton windows: 3.14 (H6a), 3.04 (H7a), 2.26 (H5b),
+; 2.18 (H11), 5.78 (H2), 5.03/4.96 (H3), 4.81 (H8a), 2.11 (H6b).
+; No 1.40-1.90 forest row, no dH 2.36 row, no permanently-excluded artifact.
+HMBC 9 6         ; 39.62  <- H 3.14 (C6a)  snr 50.8 ; 2J, corroborates COSY 6 9
+HMBC 6 7         ; 56.66  <- H 3.04 (C7a)  snr 52.8 ; C6/C7 relayed through the amine N
+HMBC 13 7        ; 28.89  <- H 3.04 (C7a)  snr 58.5 ; second anchor on the 28.89 ring CH2
+HMBC 5 6         ; 57.65  <- H 2.11 (C6b)  snr 51.9 ; C5/C6 relayed through the amine N
+HMBC 2 5         ; 137.14 <- H 2.26 (C5b)  snr 115.3 ; homoallyl chain N-C5-C11-C2=C3
+HMBC 7 5         ; 54.66  <- H 2.26 (C5b)  snr 99.1 ; C7/C5 relayed through the amine N
+HMBC 6 5         ; 56.66  <- H 2.26 (C5b)  snr 95.3 ; C6/C5 relayed through the amine N
+HMBC 11 3        ; 31.32  <- H 4.96 (C3)   snr 95.2 ; 3J, closes the vinyl terminus
+HMBC 5 2         ; 57.65  <- H 5.78 (H2)   snr 22.3 ; 3J back down the homoallyl chain
+HMBC 15 8        ; 25.07  <- H 4.81 (C8a)  snr 43.4 ; ties the 25 ppm CH2 to the amide N-CH2
+HMBC 14 8        ; 25.49  <- H 4.81 (C8a)  snr 23.4 ; second 25 ppm CH2 anchored on H8a
+HMBC 5 11        ; 57.65  <- H 2.18 (C11)  snr 168.4 ; 2J across the verified C5-C11 bond
+                 ;   (naive 1J-ARTIFACT flag in hmbc.csv explicitly un-flagged by nmr-chemist)
+;
+; --- HMBC batch 4 (3 correlations, NEW in iteration 4; MEDIUM intensity, clean proton side) ---
+; Each was tested INDIVIDUALLY against the 3-solution iteration-3 set before being applied.
+; The two MEDIUM rows that gave 0 (57.65<-2.55 and 56.66<-1.94) are NOT here - they conflict.
+HMBC 1 4         ; 171.69 <- H 3.30 (H4)   snr 14.3, n=4 ; the decisive amide row: it is only
+                 ;   satisfiable if C4 sits on the SAME nitrogen as the carbonyl. 3 -> 1 solution.
+HMBC 10 7        ; 32.71  <- H 3.04 (C7a)  snr 12.8 ; 2J, corroborates COSY 7 10. Neutral (3 -> 3).
+HMBC (13 12) 4   ; 29.34  <- H 3.30 (H4)   snr 15.0 ; carbon side grouped over the F1-degenerate
+                 ;   pair 29.34/28.89 (0.45 ppm = ~2 HMBC F1 points). Neutral (3 -> 3).
+;
+; --- COSY batch 1 (peak-data, 3-bond H-H; NOT equivalence pairs) ---
+COSY 2 3         ; 5.78 <-> 5.03 and 5.78 <-> 4.96 : H-C2=C3-H vinyl, certain
+COSY 5 11        ; 2.25 <-> 2.18 : C5-C11; reciprocally corroborated by HMBC 57.65<-2.18 and 31.32<-2.26
+COSY 6 9         ; 3.14 <-> 2.554 and 2.554 <-> 2.11 : C6-C9; corroborated by HMBC 39.62<-3.14/2.11 and 171.69<-2.11
+COSY 4 10        ; 3.305 <-> 1.944 : C4-C10; corroborated by HMBC 32.71<-3.30 (2J)
+COSY 7 10        ; 3.04 <-> 1.944 and 1.99 <-> 1.944 : C7-C10, two independent cross-peaks
+;
+; --- Carbonyl bond (carbonyl exception: convergent multi-source evidence) ---
+BOND 1 18        ; 171.69 C=O
+;
+; --- Hetero-hetero exclusion (from HHB analysis: no N-N / N-O / O-O) ---
+ELEM L1 N
+ELEM L2 O
+PROP L1 0 L1 -   ; every N has 0 nitrogen neighbours
+PROP L1 0 L2 -   ; every N has 0 oxygen neighbours
+PROP L2 0 L1 -   ; every O has 0 nitrogen neighbours
+PROP L2 0 L2 -   ; every O has 0 oxygen neighbours
+;
+; --- Ring exclusion (native badlist filters) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+; --- Runaway guard (carried forward) ---
+MAXS 50000
+;
+EXIT

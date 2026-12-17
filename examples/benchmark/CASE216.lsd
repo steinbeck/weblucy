@@ -1,0 +1,112 @@
+; Ailsa benchmark, dataset CASE216, C21H22O4
+; NMR data: nmrXiv study S641 (https://nmrxiv.org/S641); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 52 constitution(s); the published structure is among them.
+;
+;
+; --------------------------------------------------------------------------
+; CASE216  C21H22O4  DBE 11   iteration 02
+; Atom numbering = peaks.json carbon ids 1-21, oxygens 22-25 (identical to iteration 01).
+; sp2 inventory: C1..C15 (15 sp2 C) + O22 (sp2 carbonyl O) = 16 sp2 atoms -> EVEN
+; H budget: 7 CH + 3 CH2 (6H) + 3 CH3 (9H) = 22 H, all carbon-bound -> matches C21H22O4
+; DA amendment 4: ring-exclusion block moved ABOVE MULT 1 (was after MULT in iteration 01).
+; --------------------------------------------------------------------------
+;
+; ---- ring exclusion (MUST persist in every iteration) ----
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+; ---- MULT : carbon skeleton (delta C / multiplicity from edited HSQC) ----
+MULT 1  C 2 0    ; 161.48  Cq  sp2  (lactone/ester C=O)
+MULT 2  C 2 0    ; 158.28  Cq  sp2
+MULT 3  C 2 0    ; 152.80  Cq  sp2
+MULT 4  C 2 0    ; 149.12  Cq  sp2
+MULT 5  C 2 1    ; 145.03  CH  sp2   H 7.591 (d 2.3)
+MULT 6  C 2 0    ; 143.19  Cq  sp2
+MULT 7  C 2 1    ; 139.78  CH  sp2   H 8.160 (d 9.8)
+MULT 8  C 2 0    ; 132.17  Cq  sp2
+MULT 9  C 2 1    ; 123.64  CH  sp2   H 5.056 (br t)
+MULT 10 C 2 1    ; 119.01  CH  sp2   H 5.532 (br t)
+MULT 11 C 2 0    ; 114.37  Cq  sp2
+MULT 12 C 2 1    ; 112.70  CH  sp2   H 6.268 (d 9.8)
+MULT 13 C 2 0    ; 107.68  Cq  sp2
+MULT 14 C 2 1    ; 105.20  CH  sp2   H 6.956 (d 2.3)
+MULT 15 C 2 1    ;  94.38  CH  sp2   H 7.153 (s)
+MULT 16 C 3 2    ;  69.90  CH2 sp3   H 4.946 (d 6.9)  O-CH2
+MULT 17 C 3 2    ;  39.63  CH2 sp3   H ~2.09
+MULT 18 C 3 2    ;  26.35  CH2 sp3   H ~2.13
+MULT 19 C 3 3    ;  25.81  CH3 sp3   H 1.673
+MULT 20 C 3 3    ;  17.84  CH3 sp3   H 1.597
+MULT 21 C 3 3    ;  16.81  CH3 sp3   H 1.687
+;
+; ---- MULT : the four oxygens (formula O4, 0 OH -> no O-H) ----
+MULT 22 O 2 0    ; sp2 carbonyl oxygen (pairs with C1 to keep sp2 count even)
+MULT 23 O 3 0    ; sp3 ether/ester oxygen, position OPEN
+MULT 24 O 3 0    ; sp3 ether/ester oxygen, position OPEN
+MULT 25 O 3 0    ; sp3 ether/ester oxygen, position OPEN
+;
+; ---- HSQC : one line per protonated carbon (13) ; MUST precede all HMBC ----
+HSQC 5  5
+HSQC 7  7
+HSQC 9  9
+HSQC 10 10
+HSQC 12 12
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+HSQC 21 21
+;
+; ---- COSY : high-confidence 3J HH only (weak 4J allylic pairs deliberately omitted) ----
+COSY 7  12        ; 8.160/6.268 strong, J = 9.8 Hz cis CH=CH
+COSY 16 10        ; 4.946/5.532 strong, J = 6.9 Hz  O-CH2-CH=
+COSY 17 18        ; 2.09/2.13 strong  -CH2-CH2-
+COSY 5  14        ; 7.591/6.956 J = 2.3 Hz, 3J on a five-membered O-heterocycle
+COSY (17 18) 9    ; 5.056 couples to ONE of the two overlapped CH2 (39.63/26.35 protons coincide) - grouped, not both
+;
+; ---- HMBC batch 1 (iteration 01, carried forward VERBATIM) ----
+HMBC 1  7         ; 161.48 <- H 8.160  rel 99  High
+HMBC 1  12        ; 161.48 <- H 6.268  rel 85  High
+HMBC 3  7         ; 152.80 <- H 8.160  rel 100 High
+HMBC 13 12        ; 107.68 <- H 6.268  rel 100 High
+HMBC 4  16        ; 149.12 <- H 4.946  rel 45  High  KEY: O-CH2 across the ether O to an aryl C-O
+;
+; ---- HMBC batch 2, Block A (14) : isoprenoid chain, DA-approved as a unit ----
+HMBC 6  16        ; 143.19 <- H 4.946  rel 100 High
+HMBC 10 16        ; 119.01 <- H 4.946  rel 82  High
+HMBC 21 10        ;  16.81 <- H 5.532  rel 100 High
+HMBC 17 10        ;  39.63 <- H 5.532  rel 85  High
+HMBC 6  21        ; 143.19 <- H 1.687  rel 100 High
+HMBC 10 21        ; 119.01 <- H 1.687  rel 77  High
+HMBC 17 21        ;  39.63 <- H 1.687  rel 54  High
+HMBC 18 9         ;  26.35 <- H 5.056  rel 100 High
+HMBC 19 9         ;  25.81 <- H 5.056  rel 84  High
+HMBC 20 9         ;  17.84 <- H 5.056  rel 79  High
+HMBC 8  19        ; 132.17 <- H 1.673  rel 100 High
+HMBC 9  19        ; 123.64 <- H 1.673  rel 96  High
+HMBC 8  20        ; 132.17 <- H 1.597  rel 100 High
+HMBC 9  20        ; 123.64 <- H 1.597  rel 85  High
+;
+; ---- HMBC batch 2, Block B (8) : aromatic/heteroaromatic core, DA-amended ----
+HMBC 2  5         ; 158.28 <- H 7.591  rel 100 High
+HMBC 11 5         ; 114.37 <- H 7.591  rel 92  High
+HMBC 3  15        ; 152.80 <- H 7.153  rel 100 High
+HMBC 4  7         ; 149.12 <- H 8.160  rel 69  High  DA: biggest omission - ties geranyl-bearing aryl C-O into the pyranone ring
+HMBC 2  15        ; 158.28 <- H 7.153  rel 72  High
+HMBC 2  14        ; 158.28 <- H 6.956  rel 100 High
+HMBC 11 15        ; 114.37 <- H 7.153  rel 91  High
+HMBC 13 15        ; 107.68 <- H 7.153  rel 89  High
+;
+; ---- BOND : carbonyl exception only (FIX-10 compliant) ----
+BOND 1 22         ; C=O, convergent evidence (Cq + 161.48 ppm + alpha,beta-unsat lactone context + O4/no OH)
+;
+; ---- LIST/PROP : DA-recommended generation-time prune on the O-CH2 ----
+ELEM L1 O         ; L1 = all four oxygens
+PROP 16 1 L1 +    ; C16 (69.90 CH2, H 4.946) has >= 1 O neighbour - carbon-only CH2 tops out ~45 ppm
+;
+EXIT

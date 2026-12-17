@@ -1,0 +1,65 @@
+; Ailsa benchmark, dataset CASE111, C10H18O
+; NMR data: nmrXiv study S1343 (https://nmrxiv.org/S1343); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_01); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+; LSD input file: CASE111
+; Molecular formula: C10H18O   DBE = 2
+
+; Atom definitions
+; --- sp2 carbons (4 total, EVEN) ---
+MULT 1 C 2 1     ; 145.079 CH olefinic
+MULT 2 C 2 0     ; 131.932 Cq olefinic (trisubstituted alkene)
+MULT 3 C 2 1     ; 124.348 CH olefinic
+MULT 4 C 2 2     ; 111.676 =CH2 terminal
+; --- sp3 carbons ---
+MULT 5 C 3 0     ; 73.468 Cq sp3 (C-O candidate, placement left OPEN)
+MULT 6 C 3 2     ; 42.088 CH2
+MULT 7 C 3 3     ; 27.887 CH3
+MULT 8 C 3 3     ; 25.702 CH3
+MULT 9 C 3 2     ; 22.816 CH2
+MULT 10 C 3 3    ; 17.699 CH3
+; --- heteroatom ---
+MULT 11 O 3 1    ; hydroxyl O: sp3, 1 exchangeable H (H budget 18 - 17 C-bound = 1)
+
+; Chemical shifts
+SHIX 1 145.08
+SHIX 2 131.93
+SHIX 3 124.35
+SHIX 4 111.68
+SHIX 5 73.47
+SHIX 6 42.09
+SHIX 7 27.89
+SHIX 8 25.70
+SHIX 9 22.82
+SHIX 10 17.70
+
+; Direct C-H correlations (HSQC) -- MUST precede all HMBC
+HSQC 1 1
+HSQC 3 3
+HSQC 4 4
+HSQC 6 6
+HSQC 7 7
+HSQC 8 8
+HSQC 9 9
+HSQC 10 10
+
+; Long-range C-H correlations (HMBC) -- batch 1 (5 highest-SNR, unambiguous)
+HMBC 5 7        ; H1.282(C7 CH3) -> C5 73.47   2J  SNR 980
+HMBC 6 7        ; H1.282(C7 CH3) -> C6 42.09   3J  SNR 812
+HMBC 1 7        ; H1.282(C7 CH3) -> C1 145.08  3J  SNR 787
+HMBC 2 8        ; H1.686(C8 CH3) -> C2 131.93  2J  SNR 490
+HMBC 2 10       ; H1.616(C10 CH3) -> C2 131.93 2J  SNR 453
+
+; H-H correlations (COSY) -- high-confidence 3J only, allylic 4J excluded
+COSY 1 4        ; H5.913(C1) <-> H5.21/5.05(C4) vinyl 3J
+COSY 9 6        ; H2.028(C9) <-> H1.565(C6) CH2-CH2 3J
+COSY 3 9        ; H5.133(C3) <-> H2.028(C9) =CH-CH2 3J
+
+; Ring exclusion filters
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+
+EXIT

@@ -1,0 +1,293 @@
+; Ailsa benchmark, dataset CASE128, C6H13NO5
+; NMR data: nmrXiv study S1303 (https://nmrxiv.org/S1303); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_03); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 10 constitution(s); the published structure is among them.
+;
+;
+; ------------------------------------------------------------------
+; CASE128  C6H13NO5   DBE = 1  (exactly one ring, ZERO sp2 atoms)
+; Sample is a 63:37 alpha/beta anomeric mixture of ONE constitution.
+; This file models the MAJOR (63%) anomer 6-carbon set ONLY.
+;
+; Atom index -> shift map (major anomer; from nmr-chemist SETUP-COMPLETE)
+;   1   C  91.887  CH    H 5.445 (d, 3.5 Hz)      anomeric, O-CH-O
+;   2   C  57.051  CH    H 3.299/3.300 (dd)       most shielded ring CH -> C-N
+;   3   C  72.349  CH    H 3.894                  degenerate with atom 4
+;   4   C  72.349  CH    H 3.490                  degenerate with atom 3
+;   5   C  74.336  CH    H 3.870
+;   6   C  63.092  CH2   H 3.835 / 3.755          primary CH2-O
+;   7   N  (NH2)                                  1 N from formula
+;   8   O  (ether / ring O, 0 H)
+;   9-12 O (OH, 1 H each)                         4 hydroxyls
+;
+; Atoms 3 and 4 are DEFINED by their attached protons (3.894 vs 3.490),
+; not by any 13C assignment -- the two 13C shifts are exactly degenerate,
+; so every HMBC hitting 72.349 is written as the ambiguous group (3 4).
+;
+; Exchangeable-H distribution rationale (required: LSD needs a fixed H
+; count per heteroatom; 13 H total - 7 H on carbon = 6 exchangeable over
+; 5 O + 1 N).  The partition space is exactly BINARY:
+;   family A = N with 2 H -> 4 OH + 1 ether O   (MODELLED HERE)
+;   family B = N with 1 H -> 5 OH + 0 ether O   (ring N-H, azasugar)
+;   (N with 0 H is impossible: it would need 6 H over 5 O.)
+;
+; CORRECTION vs iteration_01 (retained): the two arguments recorded there --
+; "an alpha/beta equilibrium requires a cyclic hemiacetal" and
+; "C2 at 57 ppm -> C-N" -- are STRUCK. The devils-advocate ruled both
+; non-probative: hemiaminals/azasugars mutarotate too (so 63:37 and
+; J 3.5/8.5 Hz establish an anomeric centre in a 6-ring, NOT the identity
+; of the ring heteroatom), and family B also has exactly one carbon
+; near 57 ppm, so that shift does not discriminate. They are replaced by
+; the DA's three surviving arguments for family A:
+;   (1) With all 5 O as OH, the only carbon that can bear two heteroatoms
+;       is a hemiaminal N-CH(OH), which sits at ~74-85 ppm. Observed
+;       91.887 (and minor 95.472) is 8-15 ppm ABOVE that window and
+;       squarely in the cyclic-hemiacetal anomeric window; a CH bearing
+;       one OH and two carbons cannot exceed ~80 ppm. In family B,
+;       91.887 is unassignable. (Uses only the 13C shift + the O/N
+;       inventory -- survives any later revision of the correlations.)
+;   (2) The C(91.887)-C(57.051) direct bond forced by the High-confidence
+;       COSY 5.445<->3.300 (3J H,H, both protons resolved, I=6.77e7,
+;       reinforced by the reciprocal 2J HMBC pair) is topologically
+;       FORBIDDEN in family B: there the secondary ring N sits BETWEEN
+;       those two carbons, making them 1,3 across nitrogen -- a 4-bond
+;       path that would show no COSY.
+;   (3) Family B needs TWO N-bonded carbons and only one exists:
+;       63.092 is APT-negative CH2 and CH2-N is 40-50 ppm, not 63
+;       (63 is CH2-O); 72.349 and 74.336 are canonical O-CH; and
+;       91.887 is excluded by (1).
+; Family B remains a LIVE, LOGGED CONTINGENCY. Binding re-open trigger:
+; it graduates to a mandatory separate search if (i) a run returns 0
+; solutions with the full HMBC set loaded AND the binding removal
+; ordering below has been exhausted, OR (ii) ranking's best 13C MAE
+; stays > ~3 ppm across the family-A solution set, OR (iii) the
+; C(91.887)-C(57.051) bond is invalidated. None fired at iterations 1-2
+; (223 and 212 solutions, neither 0).
+;
+; NO bond/PROP places any heteroatom on any carbon: WHICH O is the ether
+; and WHICH carbons carry the OH/NH2 groups is left entirely to LSD.
+; The single LIST/PROP pair in this file only forbids heteroatoms from
+; bonding to EACH OTHER (see the iteration-3 note below).
+; ------------------------------------------------------------------
+;
+; ==================================================================
+; DEVILS-ADVOCATE ITERATION-2 DOCUMENTATION CORRECTIONS (both carried
+; in verbatim as required; they change the RECORD, not the constraints)
+;
+; DA RULING 1 -- concerning `HMBC 1 5` (91.887 / H 3.806, 6.8%):
+;   * STRUCK: the iteration-2 justification "the proton is read as H5
+;     and not H6a because an H6->C1 correlation would be a >=4-bond
+;     path". That reasoning is CIRCULAR -- it presupposes exactly the
+;     ring size that this correlation is supposed to establish.
+;   * STRUCK: the claim that this is "the only datum that closes
+;     C1..C5 across the ether oxygen and therefore the only one that
+;     fixes ring SIZE". That claim is FALSE. Ring size is fixed
+;     INDEPENDENTLY of this peak by three other observations:
+;       (i) the MINOR anomer's cleanly resolved H1' at 4.944 (no proton
+;           within 0.7 ppm) has 3J partners 74.754 (42.7%) and 78.908
+;           (37.2%), BOTH of them CH carbons, while the CH2 carbon
+;           63.238 carries only 1.9% (ridge level). The ring O
+;           therefore sits on a CH, not on the CH2 -> six-membered
+;           ring; and both anomers share one constitution.
+;      (ii) the anomeric Delta-delta pattern: C5 4.6 ppm vs C6 0.15 ppm.
+;           The second ring-O carbon must show a large alpha/beta
+;           Delta-delta; C6's 0.15 says C6 is remote from the ring O.
+;     (iii) C6 at 63.09/63.24 is a primary exocyclic CH2-OH, whereas a
+;           ring O-CH2 in a 7-membered oxepane sits at ~68-72 ppm.
+;   * RECORDED: on F2 evidence alone the H5 read is DISFAVOURED. At
+;     tolerance H = 0.035, major H6a 3.835 is Delta -0.029 (INSIDE
+;     tolerance) while major H5 3.870 is Delta +0.064 (1.8x tolerance),
+;     and the H6a/H6b centroid 3.794 is only 0.012 away. Item 21's own
+;     F2 (3.806) therefore belongs more plausibly to the H6 column.
+;     LSD has no ambiguous-PROTON syntax (manual L468/L489-494: the
+;     parenthesised group is valid only on the CARBON argument), so the
+;     only available moves were assign-or-hold.
+;   * The line is RETAINED because its CONTENT -- C1 lies within 2-3
+;     bonds of C5, exactly right for C1-O-C5 -- is independently
+;     established by (i)-(iii) above and does not exclude the truth.
+;     The septanose (7-ring) alternative, which is the model that would
+;     explain 3.806 naturally, was explicitly TESTED and rejected on
+;     four independent contradictions (C6 would be a ring O-CH2 with a
+;     large Delta-delta: observed 63.09 / Delta 0.15, wrong twice; C5
+;     would be a remote carbinol with a small Delta-delta: observed
+;     4.6, wrong; the minor H1' 3J set would land on 63.238 (observed
+;     1.9%) instead of 78.908 (observed 37.2%), wrong; and the two
+;     peaks a septanose needs to be strong are the two weakest in the
+;     list). No mandatory-search item opened.
+;   * BINDING: if this run returns 0 solutions, `HMBC 1 5` is the FIRST
+;     line removed -- before ELIM, before any BOND, before family B.
+;
+; DA RULING 2 -- concerning the 3.895 F2 split (`HMBC 1 3` + `HMBC 6 5`):
+;   * The split itself is LEGITIMATE: H3 (3.894) and H5 (3.870) are
+;     0.024 apart, below the 0.035 tolerance, so the picker cannot
+;     resolve them and one slice may feed two protons.
+;   * `HMBC 1 3` is SOUND and zero-risk: F1 91.887 is anomer-resolved
+;     (minor C1' is 3.6 ppm away) so the proton must be major, H3 fits
+;     to 0.001 ppm, and H3->C1 is already forced by the established
+;     C1-C2-C3 chain -- redundant confirmation.
+;   * STRUCK: the iteration-2 reason given for assigning the other half
+;     to H5, namely "C6 is reachable in <=3 bonds from H5 but not from
+;     H3 in any structure consistent with the batch-1 skeleton". That
+;     is OVERSTATED: batch 1 fixes only C1-C2-C3, and nothing in it
+;     forbids a C3-X-C6 path in a branched topology.
+;   * The DEFENSIBLE reason is ELIMINATION over the protons inside
+;     tolerance of 3.895: major H3 (0.001), minor H6'a (0.005), major
+;     H5 (0.025). Minor H6'a->C6' would be 1J, which in this dataset
+;     appears as +/-0.181 ppm satellites (confirmed: the chemist's
+;     excluded leaks at 3.665 and 3.925 are the outer components of the
+;     H6a/H6b 1J doublets), so it is not that; major H3->C6 would
+;     require a C3-X-C6 path. By elimination major H5->C6 2J is the
+;     best reading. F1 63.092 is NOT anomer-resolved (minor C6' at
+;     63.238, inside both the 0.3 F1 tolerance and the F1 linewidth),
+;     so residual risk remains -- but HMBC means 2 OR 3 bonds, so
+;     `6 5` is satisfied by either C5-C6 or C4-C6-via-C5 and is not
+;     solution-excluding for the C4/C5/C6 arrangement.
+;   * BINDING: second line removed on a zero-solution outcome.
+; ==================================================================
+;
+; --- Atom definitions (all sp3; sp2 count = 0, EVEN) ---
+MULT 1 C 3 1     ; C1  91.887 CH   anomeric
+MULT 2 C 3 1     ; C2  57.051 CH   C-N
+MULT 3 C 3 1     ; C3  72.349 CH   (H 3.894)
+MULT 4 C 3 1     ; C4  72.349 CH   (H 3.490)
+MULT 5 C 3 1     ; C5  74.336 CH
+MULT 6 C 3 2     ; C6  63.092 CH2
+MULT 7 N 3 2     ; NH2
+MULT 8 O 3 0     ; ether oxygen (0 H)
+MULT 9 O 3 1     ; OH
+MULT 10 O 3 1    ; OH
+MULT 11 O 3 1    ; OH
+MULT 12 O 3 1    ; OH
+;
+; --- One-bond C-H (HSQC; every carbon is protonated, 0 quaternary) ---
+HSQC 1 1         ; 91.887 / 5.445
+HSQC 2 2         ; 57.051 / 3.299
+HSQC 3 3         ; 72.349 / 3.894
+HSQC 4 4         ; 72.349 / 3.490
+HSQC 5 5         ; 74.336 / 3.870
+HSQC 6 6         ; 63.092 / 3.835 + 3.755 (both H of the CH2 share index 6)
+;
+; --- HMBC batch 1 (Tier 1, major anomer only; 4 correlations) ---
+HMBC (3 4) 2     ; 72.349 / H 3.300  100.0%  H2->C3 (2J) and/or H2->C4 (3J)
+HMBC 1 2         ; 91.887 / H 3.300   74.2%  H2->C1 (2J)
+HMBC (3 4) 1     ; 72.349 / H 5.445   66.4%  H1->C3 (3J) and/or H1->C4
+HMBC 2 1         ; 57.051 / H 5.445    5.2%  H1->C2 (2J)
+;
+; --- HMBC batch 2 (ring closure + Tier 2, major anomer only; 5 corr.) ---
+HMBC 1 5         ; 91.887 / H 3.806    6.8%  H5->C1 3J THROUGH THE RING O
+;                  (Tier 3 item 21) alpha ring-closure. Weak (6.8%) but
+;                  above the MAD SNR floor; Pitfall-12 forbids discarding
+;                  on %max alone. The iteration-2 justification for this
+;                  line has been STRUCK as circular and its "only datum
+;                  that fixes ring size" claim as FALSE -- see DA RULING 1
+;                  above for the three independent ring-size arguments
+;                  that actually carry it, for the F2 evidence favouring
+;                  the H6 column, and for the tested-and-rejected
+;                  septanose alternative. FIRST line to remove on 0.
+HMBC (3 4) 6     ; 72.349 / H 3.794   73.4%  H6->C4 3J (Tier 2 item 11)
+;                  carbon is the degenerate 72.349 pair -> ambiguous group.
+;                  F2 3.794 is the unresolved centroid of H6a 3.835/H6b
+;                  3.755 (midpoint 3.795, Delta 0.001); nearest non-H6
+;                  major proton is H5 3.870 at Delta 0.076 (>2x tolerance).
+;                  DA RULING 3: centroid claim VERIFIED, most robust of
+;                  the batch-2 lines. No action.
+HMBC 2 3         ; 57.051 / H 3.925   47.9%  H3->C2 2J (Tier 2 item 14)
+;                  shares an F2 with the excluded leak 63.092/3.925 but
+;                  sits in a different, anomer-resolved F1 row (minor C2'
+;                  is 2.4 ppm away).
+HMBC 1 3         ; 91.887 / H 3.895   29.3%  H3->C1 3J (Tier 2 item 15)
+;                  SOUND, zero-risk: F1 anomer-resolved, H3 fits to 0.001,
+;                  already implied by C1-C2-C3 (DA RULING 2).
+HMBC 6 5         ; 63.092 / H 3.895   20.3%  H5->C6 2J (Tier 2 item 19)
+;                  same F2 slice as the line above. The iteration-2 reason
+;                  ("C6 unreachable from H3 in any structure consistent
+;                  with batch 1") is STRUCK as OVERSTATED -- batch 1 fixes
+;                  only C1-C2-C3 and does not forbid a C3-X-C6 path in a
+;                  branched topology. The defensible basis is ELIMINATION
+;                  over the protons within tolerance of 3.895 (DA RULING 2).
+;                  SECOND line to remove on 0.
+;
+; --- HMBC batch 3 (the held H ~3.46-3.50 cluster; 3 correlations) ---
+; All three source from H4 (HSQC 72.349/3.490) and make atom index 4
+; load-bearing for the first time. Held through iterations 1-2 on purpose
+; so that any adverse count move is attributable to this cluster alone.
+; DA caveat carried forward: the HSQC cross-peak defining index 4 (major
+; 72.349/3.490) is inseparable from the minor anomer's 72.455/3.490.
+; That caveat is TOLERABLE because both anomers share ONE constitution,
+; so a minor-anomer correlation maps onto the same constitutional
+; constraint in the major index set (the same reasoning the DA accepted
+; for `HMBC (3 4) 6`).
+HMBC 5 4         ; 74.336 / H 3.497   64.3%  H4->C5 2J (Tier 2 item 12)
+;                  F1 74.336 is major-anomer resolved (minor C5' 78.908 is
+;                  4.6 ppm away, minor C3' 74.754 is 0.42 ppm away -- just
+;                  outside the 0.3 F1 tolerance). F2 Delta = +0.007.
+HMBC 6 4         ; 63.092 / H 3.476   55.8%  H4->C6 3J (Tier 2 item 13)
+;                  F2 Delta = -0.014. NOTE: F1 63.092 is NOT anomer-resolved
+;                  (minor C6' 63.238, Delta 0.146) and minor H5' also lies
+;                  near 3.48. A minor H5'->C6' reading would be a 2J that
+;                  maps onto C5-C6, which `HMBC 6 5` already asserts -- so
+;                  neither reading is solution-excluding.
+HMBC 2 4         ; 57.051 / H 3.462   23.4%  H4->C2 3J (Tier 2 item 17)
+;                  STRONGEST provenance of the three despite the lowest %:
+;                  F1 57.051 is cleanly anomer-resolved (minor C2' 59.489 is
+;                  2.4 ppm away) so the proton MUST be major-anomer, and the
+;                  only major proton within the 0.035 tolerance of 3.462 is
+;                  H4 at 3.490 (Delta 0.028); the next nearest major proton
+;                  is H2 at 3.299 (Delta 0.163, 4.7x tolerance).
+;
+; --- COSY batch 1 (peak-data 3J H,H; the two High-confidence, resolved
+;     major-anomer cross peaks -- NOT equivalence pairs) ---
+COSY 1 2         ; 5.445 - 3.300  High conf  H1-H2  I=6.77e7
+COSY 2 3         ; 3.300 - 3.894  High conf  H2-H3  I=2.18e7
+;
+; --- COSY batch 2 (held congested pairs, released to close the spin
+;     system C1-C2-C3-C4-C5; NOT equivalence pairs) ---
+COSY 3 4         ; 3.894 - 3.490  Medium conf  H3-H4  I=3.54e7
+;                  Corroborated independently: H4->C2 3J (batch 3) already
+;                  requires C4 within 3 bonds of C2, which in a chain means
+;                  C2-C3-C4. This COSY only forces the C3-C4 bond that the
+;                  HMBC set already implies.
+COSY 4 5         ; 3.490 - 3.870  LOW conf    H4-H5  I=3.54e7
+;                  INCLUDED, with the risk logged. Rationale: the C4-C5
+;                  bond is already implied from two independent directions
+;                  -- H4->C5 2J (batch 3, 64.3%) and H6->C4 3J (batch 2,
+;                  73.4%, which needs C4-C5-C6) -- so this line forces a
+;                  bond the data already favour rather than introducing a
+;                  new hypothesis. CAUTION: it carries the SAME intensity
+;                  (3.54e7) as COSY 3 4, i.e. the two were split out of one
+;                  overlapped blob in the congested 3.44-3.96 window.
+;                  BINDING: this is the THIRD line to remove on a
+;                  zero-solution outcome (after HMBC 1 5 and HMBC 6 5) and
+;                  the FIRST COSY to be dropped.
+;
+; --- Heteroatom topology constraint (iteration 3; LIST/PROP order IS
+;     significant per manual L151-153, so the LIST is defined first and
+;     the PROP that consumes it immediately follows) ---
+LIST L1 7 8 9 10 11 12   ; all six heteroatoms: N7 + the five oxygens
+PROP L1 0 L1 -           ; each atom of L1 has 0-or-less neighbours in L1
+;                          => EXACTLY ZERO hetero-hetero bonds.
+;                          Manual L578: "PROP 12 0 L3 -: Atom 12 has 0 or
+;                          less (meaning exactly 0) neighbor in L3."
+;                          NOT a manufactured statistical prior: detect
+;                          neighbours has_data=false everywhere and detect
+;                          hhb returned EMPTY allowed_pairs AND EMPTY
+;                          forbidden_pairs. This constraint was PRE-
+;                          REGISTERED at iteration 1 with the numeric
+;                          trigger "iteration >=3 ONLY if count stays >100";
+;                          iteration_02 returned 212 and fired it. The
+;                          evidence is the SOLVER'S OWN OUTPUT: 192/212
+;                          (91%) of the iteration-02 solutions contain an
+;                          adjacent O-O or N-O bond, i.e. peroxides and
+;                          hydroxylamines, which are excluded on elementary
+;                          chemical grounds for a stable compound isolated
+;                          in D2O and are supported by nothing in the NMR.
+;                          It asserts NOTHING about which O is the ether or
+;                          which carbon carries which OH/NH2.
+;
+; --- Ring exclusion badlist (MUST persist in every iteration) ---
+DEFF F1 "ring3"  ; exclude 3-membered rings
+DEFF F2 "ring4"  ; exclude 4-membered rings
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

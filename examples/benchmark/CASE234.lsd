@@ -1,0 +1,139 @@
+; Ailsa benchmark, dataset CASE234, C22H23FN2O3
+; NMR data: nmrXiv study S721 (https://nmrxiv.org/S721); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 379 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; C22H23FN2O3   DBE 12
+; 22 C-borne H + 1 exchangeable NH (dH 6.505, d J=8.6) = 23 H
+; Atom map (index : dC : assignment)
+;   1 173.15 Cq ester C=O      |  2 164.75 Cq amide C=O   |  3 162.47 Cq C-F
+;   4 136.70 Cq                |  5 131.93 CH (singlet)   |  6 131.80 Cq ipso (4J CF)
+;   7 128.76 CH  (2C pair a)   |  8 128.76 CH (2C pair b) |  9 125.57 Cq
+;  10 122.89 CH               | 11 121.94 CH             | 12 120.24 CH
+;  13 115.94 CH (2C pair a)   | 14 115.94 CH (2C pair b) | 15 111.34 Cq
+;  16 110.59 CH               | 17  56.94 CH (dd 8.6,4.9)| 18  52.21 CH3 (s, 3.785)
+;  19  49.96 CH2 (NEG, 5.300) | 20  31.70 CH (m, 2.302)  | 21  19.11 CH3 (d 6.9)
+;  22  18.09 CH3 (d 6.9)      | 23 F                     | 24 N-H (amide)
+;  25 N (fully substituted)   | 26 O (=C1)               | 27 O (sp3, ester alkoxy)
+;  28 O (=C2)
+; sp2 atoms: C1-C16 (16) + O26 + O28 (2) = 18  -> EVEN
+;
+; Proton index map used on the HMBC P2 (hydrogen) axis:
+;   H5  7.758 (s)   H7/H8 7.119   H10 7.270   H11 7.293   H12 8.024
+;   H13/H14 7.003   H16 7.293/7.24 (congested)  H17 4.867  H18 3.785
+;   H19 5.300       H20 2.302     H21 1.049    H22 1.023   H24 6.505 (NH)
+; NOTE: LSD manual line 528-529 -- HMBC P1 may be a list, P2 must be a SINGLE
+; hydrogen index. H-side ambiguity therefore cannot be encoded with parentheses;
+; congested F2 picks are resolved below on the carbon side or by self-consistency.
+; ---------------------------------------------------------------------------
+
+; ---- MULT: atom definitions -------------------------------------------------
+MULT 1 C 2 0     ; 173.15 Cq, ester carbonyl
+MULT 2 C 2 0     ; 164.75 Cq, amide carbonyl
+MULT 3 C 2 0     ; 162.47 Cq, C-F (1J 247.0 Hz)
+MULT 4 C 2 0     ; 136.70 Cq
+MULT 5 C 2 1     ; 131.93 CH, singlet dH 7.758
+MULT 6 C 2 0     ; 131.80 Cq, ipso of F-ring (4J CF 2.9 Hz)
+MULT 7 C 2 1     ; 128.76 CH (2C pair, 3J CF 8.7 Hz)
+MULT 8 C 2 1     ; 128.76 CH (2C pair, 3J CF 8.7 Hz)
+MULT 9 C 2 0     ; 125.57 Cq
+MULT 10 C 2 1    ; 122.89 CH, dH 7.270
+MULT 11 C 2 1    ; 121.94 CH, dH 7.293
+MULT 12 C 2 1    ; 120.24 CH, dH 8.024
+MULT 13 C 2 1    ; 115.94 CH (2C pair, 2J CF 21.1 Hz)
+MULT 14 C 2 1    ; 115.94 CH (2C pair, 2J CF 21.1 Hz)
+MULT 15 C 2 0    ; 111.34 Cq (no HSQC; 7.314 ridge = F1 leakage, rejected)
+MULT 16 C 2 1    ; 110.59 CH, dH 7.293
+MULT 17 C 3 1    ; 56.94 CH, dH 4.867 dd (8.6, 4.9) -- alpha-CH
+MULT 18 C 3 3    ; 52.21 CH3, dH 3.785 s (OCH3)
+MULT 19 C 3 2    ; 49.96 CH2, dH 5.300 s, HSQC NEGATIVE
+MULT 20 C 3 1    ; 31.70 CH, dH 2.302 m -- isopropyl methine
+MULT 21 C 3 3    ; 19.11 CH3, dH 1.049 d (6.9)
+MULT 22 C 3 3    ; 18.09 CH3, dH 1.023 d (6.9)
+MULT 23 F 3 0    ; fluorine (LSD: halogen must be hyb 3; hyb 1 = sp1 -> error 214)
+MULT 24 N 3 1    ; amide N-H (exchangeable, dH 6.505 d J=8.6)
+MULT 25 N 3 0    ; second N, fully substituted (no H)
+MULT 26 O 2 0    ; carbonyl O on C1
+MULT 27 O 3 0    ; third O, sp3 -- ester alkoxy (CH3-O-C=O), applied iteration 2
+MULT 28 O 2 0    ; carbonyl O on C2
+
+; ---- HSQC: proton declarations (ALL HSQC BEFORE ANY HMBC) -------------------
+HSQC 5 5
+HSQC 7 7
+HSQC 8 8
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+HSQC 21 21
+HSQC 22 22
+HSQC 24 24      ; exchangeable NH proton declaration (information-free; required for COSY/HMBC on H24)
+
+; ---- COSY -------------------------------------------------------------------
+COSY 21 20                ; 1.049 <-> 2.302  isopropyl CH3-CH
+COSY 22 20                ; 1.023 <-> 2.302  isopropyl CH3-CH
+COSY 24 17                ; 6.505 NH <-> 4.867 alpha-H, J = 8.6 Hz (matches NH doublet)
+COSY 13 8 3 3             ; aromatic CH pair equivalence  ; equiv-pair
+COSY 14 7 3 3             ; aromatic CH pair equivalence  ; equiv-pair
+
+; ---- HMBC batch 1 (ranks 1-5, top 5 by SNR) ---------------------------------
+HMBC 17 22                ; r01  56.94 <- H 1.023   SNR 406
+HMBC 20 22                ; r02  31.70 <- H 1.023   SNR 372
+HMBC (6 5) 19             ; r03  {131.80/131.93} <- H 5.300  SNR 366 (F1-grouped, span 0.13 ppm)
+HMBC (7 8) 19             ; r04  128.76 (2C) <- H 5.300  SNR 321
+HMBC 22 21                ; r05  18.09 <- H 1.049   SNR 284
+
+; ---- HMBC batch 2 (ranks 6-33, ALL remaining correlations) ------------------
+; Batching abandoned for this molecule: iteration 1 (28 atoms / 5 HMBC) did not
+; terminate in 560 s. This is under-constraint, so the entire remaining ranked
+; list is added at once. No ELIM. Excluded as 1J-leak (tier X): 128.76 <- 7.119
+; and 115.94 <- 7.003 -- deliberately NOT present below.
+HMBC 1 18                 ; r06  173.15 <- H 3.785  SNR 242  OCH3 -> ester C=O (3J)
+HMBC 4 5                  ; r07  136.70 <- H 7.758  SNR 120
+HMBC 9 5                  ; r08  125.57 <- H 7.758  SNR 119
+HMBC (15 16) 5            ; r09  111.34 <- H 7.758  SNR 114  (F1-grouped {111.34/110.59}, span 0.75 ppm)
+HMBC 4 19                 ; r10  136.70 <- H 5.300  SNR 102
+HMBC 10 12                ; r11  122.89 <- H 8.024  SNR 71
+HMBC (6 5) 13             ; r12  {131.80/131.93} <- H 7.003  SNR 67 (F1-grouped, span 0.13 ppm)
+HMBC 4 12                 ; r13  136.70 <- H 8.024  SNR 57
+HMBC 11 16                ; r14  121.94 <- H 7.310  SNR 46  (H side: H11 excluded as self/1J; assigned H16)
+HMBC (15 16) 11           ; r15  110.59 <- H 7.293  SNR 44  (F1-grouped; H side: H16 excluded as self/1J; assigned H11)
+HMBC 3 7                  ; r16  162.47 <- H 7.119  SNR 37  (F-ring 2C pair; atom 7 chosen, symmetry-equivalent to 8)
+HMBC 19 7                 ; r17  49.96  <- H 7.119  SNR 36
+HMBC 12 10                ; r18  120.24 <- H 7.240  SNR 29  (nearest HSQC proton 7.270 = H10; reciprocal of r11)
+HMBC 4 10                 ; r19  136.70 <- H 7.240  SNR 29  (same proton assignment as r18)
+HMBC 3 13                 ; r20  162.47 <- H 7.003  SNR 27  (F-ring 2C pair; atom 13 chosen, symmetry-equivalent to 14)
+HMBC 1 17                 ; r21  173.15 <- H 4.867  SNR 18
+HMBC 9 11                 ; r22  125.57 <- H 7.293  SNR 16  (H side assigned H11, exact HSQC match)
+HMBC (21 22) 20           ; r23  {19.11/18.09} <- H 2.302  SNR 15 (F1-grouped, span 1.02 ppm)
+HMBC 20 17                ; r24  31.70  <- H 4.867  SNR 12
+HMBC 17 20                ; r25  56.94  <- H 2.302  SNR 10.5
+HMBC 19 5                 ; r26  49.96  <- H 7.758  SNR 9.9
+HMBC (21 22) 17           ; r27  {19.11/18.09} <- H 4.867  SNR 9.8 (F1-grouped, span 1.02 ppm)
+HMBC (15 16) 12           ; r28  111.34 <- H 8.024  SNR 9.5 (F1-grouped, span 0.75 ppm)
+HMBC 9 12                 ; r29  125.57 <- H 8.024  SNR 7.1
+HMBC 2 5                  ; r30  164.75 <- H 7.758  SNR 7.0  KEY: amide C=O onto singlet-CH ring
+HMBC 1 20                 ; r31  173.15 <- H 2.302  SNR 6.5
+HMBC 2 17                 ; r32  164.75 <- H 4.867  SNR 6.1  KEY
+HMBC 2 24                 ; r33  164.75 <- H 6.505 (NH)  SNR 6.0  KEY
+
+; ---- BOND: direct-evidence heteroatom placements only -----------------------
+BOND 3 23                 ; C-F: measured 1J(C,F) = 247.0 Hz on 162.47 (direct coupling evidence)
+BOND 1 26                 ; ester C=O: Cq (HSQC-absent) + 173.15 ppm + OCH3 present + O in formula
+BOND 2 28                 ; amide C=O: Cq (HSQC-absent) + 164.75 ppm + exchangeable NH + O in formula
+BOND 18 27                ; OCH3 -> alkoxy O; unlocked by HMBC 1 18 (r06, SNR 242)
+BOND 27 1                 ; alkoxy O -> ester C=O; completes CH3-O-C(=O) chain
+
+; ---- Ring exclusion (MUST persist across ALL iterations) --------------------
+DEFF F1 "ring3"           ; exclude 3-membered rings
+DEFF F2 "ring4"           ; exclude 4-membered rings
+FEXP "NOT F1 AND NOT F2"

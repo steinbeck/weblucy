@@ -1,0 +1,138 @@
+; Ailsa benchmark, dataset CASE139, C20H26O7
+; NMR data: nmrXiv study S1323 (https://nmrxiv.org/S1323); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_04); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 9 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------------------
+; C20H26O7  DBE 8 = 2 C=O + 4 C=C + 2 rings
+; Atoms 1-20  = carbons C1..C20 (nmr-chemist numbering)
+; Atoms 21-22 = the two carbonyl oxygens (sp2)
+; Atoms 23-25 = the three exchangeable OH oxygens (sp3, 1H)
+; Atoms 26-27 = the two remaining single-bonded O (ether and/or ester) - placement LEFT OPEN
+; sp2 tally: C1..C10 (10) + O21,O22 (2) = 12  -> EVEN
+; H tally  : 1*CH3 + 7*CH2 + 6*CH = 23 C-bound + 3 O-bound = 26  -> matches C20H26O7
+; ---------------------------------------------------------------------------
+;
+; --- carbons: sp2 block (C1..C10) ---
+MULT 1 C 2 0     ; 169.183 Cq  ester/lactone C=O
+MULT 2 C 2 0     ; 164.580 Cq  conjugated ester C=O
+MULT 3 C 2 0     ; 143.958 Cq  olefinic
+MULT 4 C 2 0     ; 141.371 Cq  olefinic
+MULT 5 C 2 0     ; 135.920 Cq  olefinic
+MULT 6 C 2 0     ; 131.548 Cq  olefinic, methyl-bearing
+MULT 7 C 2 1     ; 128.922 CH  olefinic  H 5.020
+MULT 8 C 2 1     ; 127.273 CH  olefinic  H 4.855
+MULT 9 C 2 2     ; 125.302 CH2 exocyclic =CH2  H 6.217/5.966
+MULT 10 C 2 2    ; 123.311 CH2 exocyclic =CH2  H 6.076/5.724
+; --- carbons: sp3 block (C11..C20) ---
+MULT 11 C 3 1    ; 75.969 CH   O-CH   H 5.223
+MULT 12 C 3 1    ; 72.297 CH   O-CH   H 5.074
+MULT 13 C 3 1    ; 69.806 CH   O-CH   H 4.347
+MULT 14 C 3 2    ; 65.036 CH2  O-CH2  H 3.494/3.283
+MULT 15 C 3 2    ; 58.751 CH2  AB Jgem 13.8, no vicinal H  H 4.065/3.870
+MULT 16 C 3 1    ; 51.400 CH   H 3.298
+MULT 17 C 3 2    ; 47.458 CH2  H 2.516/2.407
+MULT 18 C 3 2    ; 33.533 CH2  H 2.524/1.843
+MULT 19 C 3 2    ; 25.430 CH2  H 2.172/2.109
+MULT 20 C 3 3    ; 16.102 CH3  singlet -> on quaternary C  H 1.437
+; --- oxygens ---
+MULT 21 O 2 0    ; carbonyl O of C1
+MULT 22 O 2 0    ; carbonyl O of C2
+MULT 23 O 3 1    ; OH
+MULT 24 O 3 1    ; OH
+MULT 25 O 3 1    ; OH
+MULT 26 O 3 0    ; single-bonded O (ether/ester) - position OPEN
+MULT 27 O 3 0    ; single-bonded O (ether/ester) - position OPEN
+;
+; --- HSQC: one line per protonated carbon (MUST precede all HMBC) ---
+HSQC 7 7
+HSQC 8 8
+HSQC 9 9
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+;
+; --- BOND: carbonyl exception only ---
+BOND 1 21        ; C1 169.183 Cq -> C=O
+BOND 2 22        ; C2 164.580 Cq -> C=O
+;
+; --- COSY: high-confidence vicinal 3J-HH spin systems (carried forward) ---
+COSY 13 14       ; H 4.347 <-> 3.494/3.283
+COSY 8 11        ; H 4.855 <-> 5.223
+COSY 11 16       ; H 5.223 <-> 3.290
+COSY 12 16       ; H 5.074 <-> 3.290
+COSY 12 17       ; H 5.074 <-> 2.516/2.407
+COSY 18 19       ; H 1.843 <-> 2.172
+COSY 7 19        ; H 5.020 <-> 2.172
+;
+; --- HMBC batch 1 (carried forward from iteration 01) ---
+HMBC 6 20
+HMBC 7 20
+HMBC 17 20
+HMBC 2 9
+HMBC 1 10
+; --- HMBC batch 2 (carried forward from iteration 02) ---
+HMBC 13 9
+HMBC 4 9
+HMBC 3 15
+HMBC 8 15
+HMBC 18 15
+HMBC 15 8
+HMBC 18 8
+HMBC 16 8
+HMBC 8 18
+HMBC 3 18
+HMBC 16 10
+HMBC 5 10
+HMBC 13 14
+HMBC 4 14
+HMBC 12 11
+HMBC 3 11
+HMBC 6 19
+HMBC 18 19
+HMBC 7 19
+HMBC 4 13
+HMBC 14 13
+HMBC 12 17
+HMBC 20 17
+HMBC 6 17
+HMBC 19 18
+; --- HMBC batch 3: MEDIUM-confidence block (11 new, valence-checked) ---
+HMBC 16 17       ; H 2.516/2.407 (C17) -> C16 51.40
+HMBC 9 13        ; H 4.347 -> C9 125.30
+HMBC 15 18       ; H 1.843 (clean, C18 only) -> C15 58.75
+HMBC 7 17        ; H 2.407 (clean, C17 only) -> C7 128.92
+HMBC 16 11       ; H 5.223 -> C16 51.40   2J
+HMBC 2 13        ; H 4.347 -> C2 164.58
+HMBC 5 16        ; H 3.290 (C16-H) -> C5 135.92   2J
+HMBC 8 11        ; H 5.223 -> C8 127.27   2J
+HMBC 20 7        ; H 5.020 -> C20 16.10
+HMBC 12 16       ; H 3.290 (C16-H) -> C12 72.30   2J
+HMBC 17 7        ; H 5.020 -> C17 47.46
+; --- HMBC batch 4: valence-checked LOW-confidence block (6 new) ---
+HMBC 11 12       ; H 5.074 -> C11 75.97      3J via C16
+HMBC 3 8         ; H 4.855 -> C3 143.96      2J
+HMBC 8 16        ; H 3.290 (C16-H) -> C8 127.27   3J via C11
+HMBC 17 16       ; H 3.290 (C16-H) -> C17 47.46   3J via C12
+HMBC 11 16       ; H 3.290 (C16-H) -> C11 75.97   2J
+HMBC 2 12        ; H 5.074 -> C2 164.58  DECISIVE: C12 already has C16+C17+O, so the
+                 ; only 2-3J path is C12-O-C2 -> pins one ester linkage
+;
+; --- global chemistry filter: no O-O bonds (HHB: peroxides forbidden) ---
+ELEM L1 O
+PROP L1 0 L1 -
+;
+; --- ring exclusion (native filters, persisted from iterations 01-02) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"

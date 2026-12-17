@@ -1,0 +1,171 @@
+; Ailsa benchmark, dataset CASE141, C21H30O2
+; NMR data: nmrXiv study S1325 (https://nmrxiv.org/S1325); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+;
+; ---------------------------------------------------------------
+; ATOM DEFINITIONS (MULT) - defines formula C21 H30 O2
+; CARRIED FORWARD VERBATIM FROM iteration_01 - all 23 lines
+; sp2 carbons: 1,2,3,4,5,6,7,8  -> 8 sp2 atoms (EVEN, no sp2 heteroatom)
+; H budget: CH x5 (5,6,8,10,12)=5 + CH2 x6 (11,13,14,15,17,19)=12
+;           + CH3 x4 (16,18,20,21)=12  => 29 C-H ; + 1 O-H (atom 22) = 30
+; ---------------------------------------------------------------
+MULT 1 C 2 0     ; 154.739 aromatic quaternary C-O
+MULT 2 C 2 0     ; 154.199 aromatic quaternary C-O
+MULT 3 C 2 0     ; 142.819 aromatic quaternary C (alkyl-substituted)
+MULT 4 C 2 0     ; 134.350 trisubstituted alkene quaternary C
+MULT 5 C 2 1     ; 123.785 alkene CH   (H 6.309)
+MULT 6 C 2 1     ; 110.082 aromatic CH (H 6.271)
+MULT 7 C 2 0     ; 109.083 aromatic quaternary C
+MULT 8 C 2 1     ; 107.618 aromatic CH (H 6.134)
+MULT 9 C 3 0     ; 77.280  OXYGENATED sp3 quaternary C - hidden under CDCl3 triplet
+MULT 10 C 3 1    ; 45.827  CH  (H 1.700)
+MULT 11 C 3 2    ; 35.488  CH2 (H 2.426)
+MULT 12 C 3 1    ; 33.601  CH  (H 3.193)
+MULT 13 C 3 2    ; 31.536  CH2 (H 1.295)
+MULT 14 C 3 2    ; 31.186  CH2 (H 2.164)
+MULT 15 C 3 2    ; 30.659  CH2 (H 1.546)
+MULT 16 C 3 3    ; 27.577  CH3 (H 1.410)
+MULT 17 C 3 2    ; 25.040  CH2 (H 1.910 / 1.400, diastereotopic)
+MULT 18 C 3 3    ; 23.385  CH3 (H 1.674) vinyl methyl
+MULT 19 C 3 2    ; 22.558  CH2 (H 1.303)
+MULT 20 C 3 3    ; 19.285  CH3 (H 1.087)
+MULT 21 C 3 3    ; 14.033  CH3 (H 0.872) terminal methyl
+MULT 22 O 3 1    ; hydroxyl oxygen, carries the single exchangeable H (dH 4.894)
+MULT 23 O 3 0    ; ether oxygen
+;
+; ---------------------------------------------------------------
+; ONE-BOND CORRELATIONS (HSQC) - ALL HSQC BEFORE ANY COSY/HMBC
+; CARRIED FORWARD VERBATIM FROM iteration_01 - all 16 lines
+; ---------------------------------------------------------------
+HSQC 5 5
+HSQC 6 6
+HSQC 8 8
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+HSQC 21 21
+HSQC 22 22   ; declares the exchangeable OH proton H22 (information-free; required before any HMBC ? 22)
+;
+; ---------------------------------------------------------------
+; PROTON-PROTON CORRELATIONS (COSY) - NEW IN ITERATION 2 (9 lines)
+; P1/P2 are HYDROGEN atom indices. These are peak-data COSY, NOT
+; equivalence pairs (this compound has zero equivalent carbons).
+; Explicit ranges are used wherever the path is not 3 bonds.
+; ---------------------------------------------------------------
+COSY 6 8 4 4   ; H6.271<->H6.134 META aromatic 4J (H-C6-C-C8-H); weak I=7.2 vs 20-45 for 3J COSY; both ArH narrow singlets
+COSY 5 18 4 4  ; H6.309<->H1.674 ALLYLIC 4J (H-C5=C4-C18-H) - NOT 3J; a plain COSY here would wrongly bond C18 to C5
+COSY 12 10     ; H3.193<->H1.700 vicinal CH-CH, strongest COSY I=21.5 -> C12-C10 bond
+COSY 12 5      ; H3.193<->H6.309 vicinal allylic =CH-CH -> C12-C5 bond; corroborated by HMBC 12 5 (2J)
+COSY 14 17     ; H2.164<->H1.910 and H2.164<->H1.400 (same atom pair, emitted ONCE) -> C14-C17 bond
+COSY 10 17     ; H1.700<->H1.400 -> C10-C17 bond
+COSY 11 15     ; H2.426<->H1.546 pentyl C1'-C2' -> C11-C15 bond
+COSY 15 13     ; H1.546<->H1.295 pentyl C2'-C3' -> C15-C13 bond
+COSY 19 21     ; H1.303<->H0.872 pentyl C4'-C5' -> C19-C21 bond
+;
+; ---------------------------------------------------------------
+; HMBC BATCH 1 (5) - CARRIED FORWARD VERBATIM FROM iteration_01
+; ---------------------------------------------------------------
+HMBC 9 20    ; H 1.087 -> C 77.280  I=4639e6  2J  gem-CH3 onto the oxygenated quaternary
+HMBC 16 20   ; H 1.087 -> C 27.577  I=4120e6  3J  CH3-C9-CH3 gem-dimethyl pairing
+HMBC 10 20   ; H 1.087 -> C 45.827  I=2555e6  3J  C9 also bears the CH at 45.8
+HMBC 4 18    ; H 1.674 -> C134.350  I=1533e6  2J  vinyl CH3 on the alkene quaternary
+HMBC 5 18    ; H 1.674 -> C123.785  I=1327e6  3J  vinyl CH3 across the C4=C5 double bond
+;
+; ---------------------------------------------------------------
+; HMBC BATCH 2a - F1-RESOLVED (unambiguous carbon), 32 lines
+; ---------------------------------------------------------------
+HMBC 9 16    ; H 1.410 -> C 77.280  I=4801e6
+HMBC 20 16   ; H 1.410 -> C 19.285  I=4001e6  gem-dimethyl partner
+HMBC 10 16   ; H 1.410 -> C 45.827  I=3777e6
+HMBC 9 10    ; H 1.700 -> C 77.280  I=249e6
+HMBC 20 10   ; H 1.700 -> C 19.285  I=156e6
+HMBC 16 10   ; H 1.700 -> C 27.577  I=62e6
+HMBC 17 10   ; H 1.700 -> C 25.040  I=145e6
+HMBC 12 10   ; H 1.700 -> C 33.601  I=115e6
+HMBC 4 17    ; H 1.910 -> C134.350  I=121e6
+HMBC 12 17   ; H 1.910 -> C 33.601  I=106e6
+HMBC 10 17   ; H 1.910 -> C 45.827  I=87e6
+HMBC 9 17    ; H 1.910 -> C 77.280  I=38e6   medium
+HMBC 5 14    ; H 2.164 -> C123.785  I=52e6
+HMBC 17 14   ; H 2.164 -> C 25.040  I=49e6
+HMBC 4 14    ; H 2.164 -> C134.350  I=40e6
+HMBC 10 14   ; H 2.164 -> C 45.827  I=33e6
+HMBC 12 5    ; H 6.309 -> C 33.601  I=76e6
+HMBC 10 5    ; H 6.309 -> C 45.827  I=77e6   medium
+HMBC 5 12    ; H 3.193 -> C123.785  I=7.5e6  medium
+HMBC 10 12   ; H 3.193 -> C 45.827  I=7.4e6  medium
+HMBC 3 11    ; H 2.426 -> C142.819  I=292e6  benzylic CH2 onto the alkyl-bearing aromatic C
+HMBC 8 11    ; H 2.426 -> C107.618  I=260e6  NOTE C107.618 IS ATOM 8 - deliberately UNGROUPED, it is outside the (6 7) F1 group
+HMBC 11 15   ; H 1.546 -> C 35.488  I=231e6
+HMBC 3 15    ; H 1.546 -> C142.819  I=166e6
+HMBC 21 13   ; H 1.295 -> C 14.033  I=101e6
+HMBC 11 13   ; H 1.295 -> C 35.488  I=58e6   medium
+HMBC 7 6     ; H 6.271 -> C109.083  I=772e6  group (6 7) reduced: C6 is the self carbon (1-bond, impossible)
+HMBC 8 6     ; H 6.271 -> C107.618  I=713e6  NOTE C107.618 IS ATOM 8 - deliberately UNGROUPED
+HMBC 11 6    ; H 6.271 -> C 35.488  I=613e6
+HMBC 11 8    ; H 6.134 -> C 35.488  I=777e6
+HMBC 3 8     ; H 6.134 -> C142.819  I=48e6   medium
+HMBC 8 22    ; H 4.894 OH -> C107.618  I=677e6  phenolic OH, 3J to an ortho aromatic CH
+;
+; ---------------------------------------------------------------
+; HMBC BATCH 2b - F1-UNRESOLVED, parenthesised groups, 21 lines
+; groups: (1 2)=C154.7/C154.2  (6 7)=C110.1/C109.1
+;         (13 14 15)=C31.5/C31.2/C30.7  (18 19)=C23.4/C22.6
+; duplicates within a group are emitted ONCE
+; ---------------------------------------------------------------
+HMBC (6 7) 10        ; H 1.700 -> C109.083  I=20e6   medium
+HMBC (13 14 15) 17   ; H 1.910 -> C 31.186  I=96e6
+HMBC (18 19) 14      ; H 2.164 -> C 23.385  I=18e6   medium
+HMBC (13 14 15) 18   ; H 1.674 -> C 31.186  I=843e6
+HMBC (6 7) 12        ; H 3.193 -> C109.083  I=9.3e6  medium
+HMBC (6 7) 11        ; H 2.426 -> C110.082  I=263e6
+HMBC (13 14 15) 11   ; H 2.426 -> C 30.659 + C 31.536 (same group, emitted once)  I=377e6/342e6
+HMBC (13 14) 15      ; H 1.546 -> C 31.536  I=346e6  group reduced: C15 is the self carbon
+HMBC (18 19) 15      ; H 1.546 -> C 22.558  I=240e6
+HMBC (14 15) 13      ; H 1.295 -> C 30.659  I=276e6  group reduced: C13 is the self carbon
+HMBC (18 19) 13      ; H 1.295 -> C 22.558  I=415e6  (chemist flags soft/1J-ambiguous; safe because 1-bond cannot satisfy an HMBC)
+HMBC (13 14 15) 21   ; H 0.872 -> C 31.536  I=2002e6
+HMBC (18 19) 21      ; H 0.872 -> C 22.558  I=1920e6
+HMBC (1 2) 6         ; H 6.271 -> C154.739  I=388e6  medium
+HMBC (6 7) 8         ; H 6.134 -> C110.082 + C109.083 (two near-equal maxima, emitted once)  I=1295e6/1272e6
+HMBC (1 2) 8         ; H 6.134 -> C154.199  I=268e6  medium
+HMBC (18 19) 5       ; H 6.309 -> C 23.385  I=151e6
+HMBC (13 14 15) 5    ; H 6.309 -> C 31.186  I=136e6
+HMBC (6 7) 5         ; H 6.309 -> C109.083  I=80e6   medium
+HMBC (6 7) 22        ; H 4.894 OH -> C109.083  I=1514e6  strongest OH correlation
+HMBC (1 2) 22        ; H 4.894 OH -> C154.199  I=921e6   places the OH oxygen on an aromatic C-O
+;
+; ---------------------------------------------------------------
+; EXCLUDED - flagged 4J / F1 bleed / 1J artifacts. DO NOT RE-ADD.
+;   H1.410->C154.739, H1.410->C154.199   (4J)
+;   H2.426->C109.083, H1.910->C109.083, H1.674->C109.083 (4J / F1 bleed)
+;   H0.872->C23.385, H0.872->C30.659     (F1 bleed)
+;   1J: (6.271,110.082) (6.134,107.618) (1.546,30.659)
+; ---------------------------------------------------------------
+;
+; ---------------------------------------------------------------
+; RING EXCLUSION (native badlist) - MUST PERSIST IN EVERY ITERATION
+; CARRIED FORWARD VERBATIM FROM iteration_01
+; ---------------------------------------------------------------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+; ---------------------------------------------------------------
+; RUN GUARDS (output/runtime limiters, not chemical constraints)
+; ---------------------------------------------------------------
+MAXS 5000
+MAXT 1800
+;
+EXIT

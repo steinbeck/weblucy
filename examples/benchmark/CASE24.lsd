@@ -1,0 +1,113 @@
+; Ailsa benchmark, dataset CASE24, C16H28N2O2
+; NMR data: nmrXiv study S1260 (https://nmrxiv.org/S1260); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+;
+; ---------- atom definitions: 16 C + 2 N + 2 O ----------
+; sp2 atoms: 1 (C=O carbon) and 19 (carbonyl O) => 2, EVEN
+MULT 1  C 2 0    ; 155.09 Cq carbamate C=O
+MULT 2  C 3 0    ; 78.40  Cq O-C(CH3)3
+MULT 3  C 3 1    ; 65.88  CH  (H 1.91)
+MULT 4  C 3 2    ; 61.21  CH2 (H 2.79/2.22)
+MULT 5  C 3 2    ; 57.54  CH2 (H 2.60/1.66)
+MULT 6  C 3 2    ; 49.53  CH2 (H 4.15/3.00)
+MULT 7  C 3 2    ; 44.08  CH2 (H 4.44/2.72)
+MULT 8  C 3 1    ; 34.96  CH  (H 1.41)
+MULT 9  C 3 2    ; 34.56  CH2 (H 1.74/1.69)
+MULT 10 C 3 2    ; 30.76  CH2 (H 1.83/1.32)
+MULT 11 C 3 1    ; 29.99  CH  (H 1.67)
+MULT 12 C 3 3    ; 28.73  CH3 tBu (1 of 3 equivalent)
+MULT 13 C 3 3    ; 28.73  CH3 tBu (2 of 3 equivalent)
+MULT 14 C 3 3    ; 28.73  CH3 tBu (3 of 3 equivalent)
+MULT 15 C 3 2    ; 25.66  CH2 (H 1.50/1.45)
+MULT 16 C 3 2    ; 25.13  CH2 (H 1.73/1.20)
+MULT 17 N 3 0    ; tertiary carbamate N (no NH: nothing 3.6-9.9 ppm)
+MULT 18 N 3 0    ; tertiary amine N   (no NH: nothing 3.6-9.9 ppm)
+MULT 19 O 2 0    ; carbamate carbonyl O (sp2)
+MULT 20 O 3 0    ; carbamate ester O (sp3)
+;
+; ---------- HSQC: every protonated carbon (ALL HSQC before ANY HMBC) ----------
+; no OH/NH protons exist (1H shows nothing 3.6-9.9 ppm) => no heteroatom HSQC lines
+HSQC 3  3
+HSQC 4  4
+HSQC 5  5
+HSQC 6  6
+HSQC 7  7
+HSQC 8  8
+HSQC 9  9
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+;
+; ---------- Boc fragment hard-wired (consumes BOTH oxygens) ----------
+; Evidence: Cq 155.09 (carbamate, not ester ~170 / not carbonate ~153) + Cq 78.40 + 9H singlet
+; 1.44 with 2J -> 78.40 (6440k). Formula has exactly 2 O; both are used here, therefore NO other
+; C-O bond can exist anywhere (65.88 / 61.21 / 57.54 are C-N, enforced by O saturation below).
+BOND 1 19        ; C=O
+BOND 1 20        ; C(=O)-O
+BOND 2 20        ; O-C(CH3)3   -> O20 now fully saturated
+BOND 2 12        ; tBu methyl 1
+BOND 2 13        ; tBu methyl 2  (3 equivalent CH3 encoded natively by 3x BOND to same parent)
+BOND 2 14        ; tBu methyl 3  -> C2 fully saturated
+BOND 1 17        ; carbamate C-N -> C1 fully saturated (O19, O20, N17)
+;
+; ---------- Boc-N flanked by exactly two CH2 (49.53, 44.08) ----------
+; Evidence: both CH2 give 3J HMBC -> 155.09; both carry carbamate-deshielded protons
+; (4.15/3.00 and 4.44/2.72); reciprocal cross-N 3J pair 49.53<-H4.44 (46k) and 44.08<-H4.15 (45k).
+BOND 17 6
+BOND 17 7        ; -> N17 fully saturated (C1, C6, C7): tertiary carbamate N
+;
+; ---------- tertiary amine N bonded to three carbons ----------
+; Evidence: mutual 3J-through-N 65.88<-H2.79 (116k), 65.88<-H2.60 (54k),
+; 57.54<-H2.22 (25k), 57.54<-H1.91 (11k); all three shifts are C-N (no O available).
+BOND 18 3
+BOND 18 4
+BOND 18 5        ; -> N18 fully saturated (C3, C4, C5): tertiary bridgehead amine N
+;
+; ---------- COSY-derived vicinal C-C bonds ----------
+BOND 3 10        ; H1.91 (C65.88) <-> H1.83/1.32 (C30.76)
+BOND 5 15        ; H2.60 (C57.54) <-> H1.50 (C25.66)
+COSY 15 16 3 3   ; H1.50 (C25.66) <-> H1.20/1.73 (C25.13)  ; explicit 3-bond range = ELIM-immune
+COSY 16 10 3 3   ; H1.20 (C25.13) <-> H1.83 (C30.76)       ; explicit 3-bond range = ELIM-immune
+;
+; ---------- HMBC BATCH A: carbamate / Boc-N (highest confidence) ----------
+HMBC 1 7         ; 155.09 <- H2.72 (72k) and H4.44 (32k)   3J through N17
+HMBC 1 6         ; 155.09 <- H3.00 (39k) and H4.15 (32k)   3J through N17
+HMBC 2 12        ; 78.40  <- H1.44 (6440k)                 2J tBu CH3 -> OC(CH3)3
+HMBC 6 7         ; 49.53  <- H4.44 (46k)                   3J cross-N
+HMBC 7 6         ; 44.08  <- H4.15 (45k)                   3J cross-N
+;
+; ---------- HMBC BATCH B: bispidine core (cross-core 3J through the CH bridges) ----------
+HMBC 4 6         ; 61.21  <- H3.00 (84k)                   3J from C49.53-Hb via the C34.96 methine
+HMBC 6 4         ; 49.53  <- H2.22 (92k)                   3J from C61.21-Hb via the C34.96 methine (reciprocal of above)
+HMBC 11 10       ; 29.99  <- H1.32 (207k)                  strongest non-tBu peak; 3J from C30.76-Hb
+HMBC 7 3         ; 44.08  <- H1.91 (44k)                   3J from C65.88-H via the C29.99 methine
+HMBC 3 4         ; 65.88  <- H2.79 (116k)                  3J via amine N18 from C61.21-Ha
+HMBC 3 5         ; 65.88  <- H2.60 (54k)                   3J via amine N18 from C57.54-Ha
+HMBC 5 4         ; 57.54  <- H2.22 (25k)                   3J via amine N18 from C61.21-Hb
+; --- correlations into the F1-degenerate 34.96/34.56 block: GROUPED, never plain ---
+; 34.96 and 34.56 are 0.40 ppm apart, below the HMBC F1 digital resolution of 0.217 ppm/pt,
+; so the experiment CANNOT assign these cross-peaks to one carbon; (8 9) states exactly that.
+HMBC (8 9) 4     ; 34.96 <- H2.79 (80k) / 34.56 <- H2.79 (88k)   F1 UNRESOLVED
+HMBC (8 9) 6     ; 34.96 <- H4.15 (51k) / 34.56 <- H4.15 (62k)   F1 UNRESOLVED
+HMBC (8 9) 7     ; 34.96 <- H4.44 (68k)                          F1 UNRESOLVED
+;
+; ---------- HMBC BATCH B (cont.): piperidine ring closure ----------
+HMBC 10 16       ; 30.76 <- H1.20 (39k)                    2J to C25.13-H
+HMBC 5 16        ; 57.54 <- H1.20 (15k)                    3J from C25.13-H
+HMBC 15 16       ; 25.66 <- H1.20 (36k)                    2J to C25.13-Hb
+HMBC 16 15       ; 25.13 <- H1.51 (63k)                    2J to C25.66-H (reciprocal)
+HMBC 15 10       ; 25.66 <- H1.83 (41k)                    3J from C30.76-Ha via C25.13
+HMBC 16 5        ; 25.13 <- H2.60 (66k)                    3J from C57.54-Ha via C25.66
+HMBC 15 5        ; 25.66 <- H2.60 (67k)                    2J to C57.54-Ha
+;
+; ---------- ring exclusion (MUST persist in every iteration) ----------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"

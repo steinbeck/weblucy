@@ -1,0 +1,70 @@
+; Ailsa benchmark, dataset CASE12, C6H5NO2
+; NMR data: nmrXiv study S73 (https://nmrxiv.org/S73); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 3 constitution(s); the published structure is among them.
+;
+;
+; FORM C6H5NO2   (LSD has no FORM command - recorded as comment; MULT block below is authoritative)
+; DBE 5 ; 9 heavy atoms = C6 N1 O2 ; H = 4 CH-H + 1 exchangeable = 5
+; 13C referencing correction +1.40 ppm already applied to all shifts quoted below.
+;
+; ---------------- atom status (MULT) ----------------
+MULT 1 C 2 0    ; C1  167.74  Cq   sp2  (carbonyl/carboxyl region; DEPT-135 absent snr 1.8, no HSQC)
+MULT 2 C 2 1    ; C2  153.65  CH   sp2  dH 8.748
+MULT 3 C 2 1    ; C3  151.25  CH   sp2  dH 9.139
+MULT 4 C 2 1    ; C4  139.24  CH   sp2  dH 8.421
+MULT 5 C 2 0    ; C5  128.68  Cq   sp2  (DEPT-135 absent snr 2.3, no HSQC)
+MULT 6 C 2 1    ; C6  125.24  CH   sp2  dH 7.581
+MULT 7 N 2 0    ; N7  sp2, 0H  (sp2 forced by parity + DBE 5 with all 6 C sp2; placement OPEN)
+MULT 8 O 2 0    ; O8  sp2, 0H  (one O must be doubly bonded; partner NOT fixed)
+MULT 9 O 3 1    ; O9  sp3, 1H  (carries the single exchangeable H; attachment NOT fixed)
+; sp2 atoms: 1,2,3,4,5,6,7,8 = 8 -> EVEN, OK
+;
+; ---------------- one-bond C-H (HSQC) ----------------
+HSQC 2 2        ; 153.65 / 8.748
+HSQC 3 3        ; 151.25 / 9.139
+HSQC 4 4        ; 139.24 / 8.421
+HSQC 6 6        ; 125.24 / 7.581
+;
+; ---------------- COSY (strong vicinal 3J only) ----------------
+; explicit 3 3 range = ELIM-immune (manual line 521); SNR 1227-2446, unambiguous 3J
+COSY 4 6 3 3    ; H8.421 <-> H7.581  strong 3J
+COSY 2 6 3 3    ; H8.748 <-> H7.581  strong 3J
+; informative ABSENCES (not encodable): H9.140<->H8.748 and H9.140<->H7.581 -> H3 isolated
+; weak meta 4J NOT encoded: H9.140<->H8.421 (snr 332), H8.748<->H8.421 (snr 113)
+;
+; ---------------- HMBC batch 1 (5 highest-confidence) ----------------
+HMBC 1 4        ; 167.74 / 8.421  snr 29  carbonyl anchor
+HMBC 1 3        ; 167.74 / 9.140  snr 14  second carbonyl anchor
+HMBC 5 3        ; 128.68 / 9.140  snr 63  quaternary anchor (strongest cross-peak)
+HMBC 5 6        ; 128.68 / 7.581  snr 36  quaternary anchor, other side
+HMBC 2 3        ; 153.65 / 9.140  snr 51
+;
+; ---------------- HMBC batch 2 (remaining 7 - all above-threshold correlations now used) ----------------
+HMBC 4 3        ; 139.24 / 9.140  snr 46  DISCRIMINATOR: d(C4,C3) <= 2
+HMBC 3 4        ; 151.25 / 8.421  snr 24  DISCRIMINATOR: reciprocal of the above
+HMBC 2 4        ; 153.65 / 8.421  snr 39
+HMBC 6 2        ; 125.24 / 8.748  snr 36
+HMBC 4 2        ; 139.24 / 8.748  snr 30
+HMBC 3 2        ; 151.25 / 8.748  snr 25
+HMBC 2 6        ; 153.65 / 7.581  snr 20
+; sub-threshold, never to be encoded: 5/2, 6/3, 3/6, 1/2, 1/6
+;
+; ---------------- inferred heteroatom environment (soft) ----------------
+; Carbonyl exception (convergent evidence): atom 1 is Cq (DEPT-135 absent AND HSQC absent),
+; delta 167.74 lies in 160-220, formula carries 2 O, and no other carbon is below 125 ppm.
+; Encoded as a soft PROP (>=1 O neighbour) rather than a hard BOND so that LSD - not the
+; chemist - decides WHICH oxygen, whether it is the sp2 or the sp3 one, and where O9-H sits.
+; The trailing '+' is load-bearing: without it the carboxyl would be silently FORBIDDEN.
+ELEM L1 O
+PROP 1 1 L1 +
+;
+; ---------------- ring exclusion (native goodlist/badlist) ----------------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+; ---------------- execution ----------------
+; No ELIM (escalation ladder stays at N=0; elim_budget 0).
+EXIT

@@ -1,0 +1,158 @@
+; Ailsa benchmark, dataset CASE237, C23H30ClN3O
+; NMR data: nmrXiv study S724 (https://nmrxiv.org/S724); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_04); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 326 constitution(s); the published structure is among them.
+;
+;
+; C23H30ClN3O   DBE = 10
+; 23 carbons / 17 unique 13C signals: C12-C14 (41.91), C15-C17 (36.48), C19-C21 (29.57) are 3-fold equivalent
+;
+; ---------- atom definitions (MULT) ----------
+MULT 1 C 2 0     ; 161.97 Cq  C=O (amide)
+MULT 2 C 2 0     ; 140.85 Cq arom
+MULT 3 C 2 0     ; 138.19 Cq arom
+MULT 4 C 2 1     ; 126.67 CH  arom  H 7.410
+MULT 5 C 2 1     ; 123.22 CH  arom  H 8.412
+MULT 6 C 2 0     ; 122.85 Cq  arom
+MULT 7 C 2 1     ; 122.41 CH  arom  H 7.278
+MULT 8 C 2 1     ; 108.96 CH  arom  H 7.445
+MULT 9 C 3 0     ; 51.89  Cq  sp3 (cage quaternary)
+MULT 10 C 3 2    ; 48.95  CH2 H 4.402 (t)
+MULT 11 C 3 2    ; 44.66  CH2 H 3.545 (t)
+MULT 12 C 3 2    ; 41.91  CH2 H 2.230  (equiv set A)
+MULT 13 C 3 2    ; 41.91  CH2 H 2.230  (equiv set A)
+MULT 14 C 3 2    ; 41.91  CH2 H 2.230  (equiv set A)
+MULT 15 C 3 2    ; 36.48  CH2 H 1.770  (equiv set B)
+MULT 16 C 3 2    ; 36.48  CH2 H 1.770  (equiv set B)
+MULT 17 C 3 2    ; 36.48  CH2 H 1.770  (equiv set B)
+MULT 18 C 3 2    ; 32.02  CH2 H 1.838
+MULT 19 C 3 1    ; 29.57  CH  H 2.169  (equiv set C)
+MULT 20 C 3 1    ; 29.57  CH  H 2.169  (equiv set C)
+MULT 21 C 3 1    ; 29.57  CH  H 2.169  (equiv set C)
+MULT 22 C 3 2    ; 29.02  CH2 H 1.985
+MULT 23 C 3 2    ; 24.11  CH2 H 1.500
+MULT 24 N 3 0    ; ring N, pyrrole-type (sp3, no H)
+MULT 25 N 2 0    ; ring N, pyridine-type (sp2, no H)
+MULT 26 N 3 1    ; amide N-H, H 6.829 (exchangeable)
+MULT 27 O 2 0    ; carbonyl O
+MULT 28 Cl 3 0   ; chlorine
+;
+; ---------- one-bond correlations (HSQC) : must precede all HMBC ----------
+HSQC 4 4
+HSQC 5 5
+HSQC 7 7
+HSQC 8 8
+HSQC 10 10
+HSQC 11 11
+HSQC 12 12
+HSQC 13 13
+HSQC 14 14
+HSQC 15 15
+HSQC 16 16
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+HSQC 21 21
+HSQC 22 22
+HSQC 23 23
+HSQC 26 26   ; declares exchangeable NH proton H26
+;
+; ---------- COSY ----------
+COSY 5 7     ; 8.412 <-> 7.278 aromatic ortho
+COSY 4 7     ; 7.410 <-> 7.278 aromatic ortho
+COSY 10 22   ; 4.402 <-> 1.985
+COSY 22 23   ; 1.985 <-> 1.500
+COSY 23 18   ; 1.500 <-> 1.838
+COSY 18 11   ; 1.838 <-> 3.545
+COSY (19 20 21) 15   ; cage CH(29.57) <-> CH2(36.48)
+COSY (19 20 21) 16
+COSY (19 20 21) 17
+COSY (19 20 21) 12   ; cage CH(29.57) <-> CH2(41.91)
+COSY (19 20 21) 13
+COSY (19 20 21) 14
+;
+; ---------- HMBC batch 1 ----------
+HMBC 9 12    ; 51.89 <- 2.230  (SNR 280)
+HMBC 9 13    ; 51.89 <- 2.230
+HMBC 9 14    ; 51.89 <- 2.230
+HMBC 23 11   ; 24.11 <- 3.545  (SNR 187)
+HMBC 23 10   ; 24.11 <- 4.402  (SNR 146)
+HMBC 2 10    ; 140.85 <- 4.402 (SNR 87) key N-alkyl ring attachment
+HMBC 2 5     ; 140.85 <- 8.412 (SNR 92)
+;
+; ---------- HMBC batch 2 : amide NH block ----------
+HMBC 1 26    ; 161.97 <- NH 6.829 (SNR 5.3)
+HMBC 9 26    ; 51.89  <- NH 6.829 (SNR 8.2)
+HMBC 12 26   ; 41.91  <- NH 6.829 (SNR 21)
+HMBC 13 26   ; 41.91  <- NH 6.829
+HMBC 14 26   ; 41.91  <- NH 6.829
+;
+; ---------- HMBC batch 2 : cage block ----------
+HMBC (15 16 17) 12   ; 36.48 <- 2.230 (SNR 324)
+HMBC (15 16 17) 13
+HMBC (15 16 17) 14
+HMBC (19 20 21) 15   ; 29.57 <- 1.770 (SNR 43)
+HMBC (19 20 21) 16
+HMBC (19 20 21) 17
+HMBC (12 13 14) 15   ; 41.91 <- 1.770 (SNR 41)
+HMBC (12 13 14) 16
+HMBC (12 13 14) 17
+;
+; ---------- HMBC batch 2 : (CH2)5 chain block ----------
+HMBC 18 11   ; 32.02 <- 3.545 (SNR 94)
+HMBC 22 10   ; 29.02 <- 4.402 (SNR 131)
+HMBC 10 22   ; 48.95 <- 1.985 (SNR 68)
+HMBC 23 22   ; 24.11 <- 1.985 (SNR 53)
+HMBC 22 23   ; 29.02 <- 1.500 (SNR 45)
+HMBC 18 22   ; 32.02 <- 1.985 (SNR 42)
+HMBC 18 23   ; 32.02 <- 1.500 (SNR 41)
+HMBC 11 23   ; 44.66 <- 1.500 (SNR 41)
+HMBC 10 23   ; 48.95 <- 1.500 (SNR 33)
+;
+; ---------- HMBC batch 2 : aromatic block (HMBC 2 7 REMOVED, reclassified 4J) ----------
+HMBC 8 7     ; 108.96 <- 7.278 (SNR 119)
+HMBC 4 5     ; 126.67 <- 8.412 (SNR 95)
+HMBC 3 5     ; 138.19 <- 8.412 (SNR 11)
+HMBC 7 8     ; 122.41 <- 7.445 (SNR 10)
+HMBC 4 7     ; 126.67 <- 7.278 (SNR 7.6)
+;
+; ---------- HMBC batch 3 : grouped correlations into the 122-123 ppm cluster ----------
+HMBC (5 6) 7    ; 122.85 <- 7.278, F1-unresolvable -> either-or
+HMBC (6 7) 5    ; 122.85 <- 8.412, F1-unresolvable -> either-or
+;
+; ---------- HMBC batch 4 : dH 7.410 entries (H4, distinct from H8 at 7.445) ----------
+HMBC 2 4     ; 140.85 <- 7.410 (SNR 68)
+HMBC 5 4     ; 123.22 <- 7.410 (SNR 65)
+;
+; ---------- deduced bonds ----------
+BOND 1 27    ; C=O
+BOND 11 28   ; CH2-Cl
+BOND 1 26    ; amide N-C(=O)
+BOND 9 26    ; amide N-C(cage quaternary)
+BOND 9 12    ; cage Cq - CH2(41.91)
+BOND 9 13
+BOND 9 14
+BOND 10 24   ; N-alkyl CH2 on the sp3 ring nitrogen
+;
+; ---------- benzo ring escalation (documented; see inventory applied_from_detection) ----------
+BOND 4 7     ; COSY 3J
+BOND 5 7     ; COSY 3J
+BOND 4 8     ; 108.96 <- 8.412 is 4J => C8 not on C5; HMBC 108.96 <- 7.278 (3J) => C8 on C4
+BOND 2 8     ; HMBC 140.85 <- 7.410 can only be 3J via C8 (C4 is valence-saturated)
+LIST L1 3 6
+PROP 5 1 L1 +   ; benzo ring closes on C5 through C3 or C6
+PROP 2 1 L1 +   ; benzo ring closes on C2 through C3 or C6
+;
+; ---------- C3-symmetry equivalence encoding for the cage ----------
+BOND 12 19   ; equiv-bijection CH2(41.91) -> CH(29.57), arbitrary labelling of equivalent atoms
+BOND 13 20   ; equiv-bijection
+BOND 14 21   ; equiv-bijection
+;
+; ---------- ring-size exclusion ----------
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
+;
+EXIT

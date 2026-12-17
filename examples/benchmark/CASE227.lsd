@@ -1,0 +1,315 @@
+; Ailsa benchmark, dataset CASE227, C24H23FN2O
+; NMR data: nmrXiv study S714 (https://nmrxiv.org/S714); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_03); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 643 constitution(s); the published structure is among them.
+;
+; ===========================================================================
+; ITERATION-3 REBUILD -- implements DIAGNOSTIC-REPORT.md (P1, P2, P3, S1, S2)
+; ===========================================================================
+; Iteration 2's single solution (a fused 10-/11-membered aromatic macrocycle)
+; was REJECTED by the coordinator. Two specialists diagnosed the failure:
+;
+;  EXONERATED  the `; INV` inversion trick (18/18 predicate + 28/28 identity
+;              tests). All 6 INV lines are KEPT unchanged.
+;  EXONERATED  the "over-tight COSY on the 7.52 block" suspicion. Isolated
+;              system B returns exactly 1 solution with all 4 COSY rows in
+;              place. All 6 COSY lines are KEPT unchanged.
+;
+;  P1 FIXED    `HMBC 8 12` and `HMBC (11 12) 16` were ENCODING FAULTS: an
+;              F1-UNRESOLVED carbon band written as a resolved single index.
+;              Every P1 group has been recomputed from the digital resolution
+;              (0.215 ppm/pt; +/-2 pts = +/-0.43 ppm) and capped at 4 members.
+;  P2 FIXED    `HMBC (8 9 10) 17` (snr 29) DELETED -- a genuine F1-shoulder
+;              artefact (0.73 ppm = 3.4 pts below the 121.0x <- 7.520 row,
+;              snr 37) that welds the two COSY-DISJOINT aromatic systems
+;              together. Proven causally to be the sole macrocycle generator.
+;  P3 FIXED    SAFE large-ring badlist installed (see bottom of file).
+;  S1 FIXED    5 wrongly-rejected TRUE rows restored (snr 74/42/28/23/15),
+;              plus `HMBC (8 9 10) 15` which becomes valid once re-encoded.
+;  S2 FIXED    Benzo contiguity BONDs 19-13 / 13-14 / 14-17 added.
+;
+; ===========================================================================
+; NEW UNDOCUMENTED LSD 3.5.3 LIMIT -- AMBIGUITY GROUPS ARE CAPPED AT 4
+; ===========================================================================
+; A parenthesised group of >=5 members causes exit 255 with NO message and NO
+; `solncounter` file -- indistinguishable from "0 solutions" if you only read
+; the counter. Applies to both HMBC and COSY.
+; ASSERTION FOR THIS FILE: the largest group written below is `(9 10 11 12)`
+; = 4 members. No 5-member group exists anywhere in this file.
+; ===========================================================================
+;
+; ---------------------------------------------------------------------------
+; ATOM MAP (index = atoms.json id; 25/26 = N, 27 = O, 28 = F)
+;   1 163.95 Cq | 2 136.68 Cq | 3 134.24 Cq | 4 132.93 Cq | 5 132.11 CH
+;   6 128.82 CH | 7 127.49 Cq | 8 126.34 CH | 9 125.98 CH | 10 125.92 CH
+;  11 125.60 Cq (hidden) | 12 125.58 CH | 13 122.83 CH | 14 121.93 CH
+;  15 121.06 CH | 16 120.91 CH | 17 120.26 CH | 18 111.04 Cq | 19 110.47 CH
+;  20 83.66 CH2-F | 21 46.85 N-CH2 | 22 29.94 CH2 | 23 29.62 CH2 | 24 22.86 CH2
+;  25 N (aromatic, pyrrole-type, 3 sigma bonds, 0 H) | 26 N-H (exchangeable, dH 8.14)
+;  27 O (sp2, carbonyl-type) | 28 F (aliphatic, on C20; 1J_CF 165.0 Hz)
+;
+; F1 BAND STRUCTURE (0.215 ppm/pt; two carbons within +/-2 pts = +/-0.43 ppm
+; CANNOT be resolved in F1 and must share one ambiguity group):
+;   126.34 (C8) | 125.98 (C9) | 125.92 (C10) | 125.60 (C11) | 125.58 (C12)
+;   F1 row 126.34 -> atoms within 0.43 ppm: 8 (0.00), 9 (0.36), 10 (0.42)  => (8 9 10)
+;   F1 row 125.93 -> atoms within 0.43 ppm: 9, 10, 11, 12 (+ 8 at 0.41)    => (9 10 11 12) [cap 4; 8 dropped, it is the furthest]
+;   F1 row 125.50 -> atoms within 0.43 ppm: 11 (0.10), 12 (0.08), 10 (0.42) => (10 11 12)
+;
+; PROTON MAP (F2 axis) -- which dH belongs to which atom
+;   7.837 = H5   | 7.900 = H6   | 7.733 = H12 | 7.437 = H19
+;   8.080 = H15  | 8.000 = H16
+;   4.489/4.373 = H20 | 4.188 = H21 | 1.755/1.694 = H22 | 1.942 = H23 | 1.473 = H24
+;   AMBIGUOUS (F2-degenerate, dH gap << 0.0064 ppm/pt digital resolution):
+;     7.520 = H8 OR H9 OR H10   (3-fold overlap)
+;     7.340 = H13 OR H14        (7.341 vs 7.337 = 0.004 ppm, sub-point)
+;     8.144 = H17 OR H26(NH)    (H17 HSQC 8.146; NH 8.14)
+;
+; VERIFICATION
+;   sp2 atoms: C1..C19 (19) + O27 (1) = 20 -> EVEN  (LSD parity requirement satisfied)
+;   sp3 atoms: C20..C24 (5) + N25 + N26 + F28
+;   H budget : 12 aromatic CH + 5 CH2 x2 = 22 C-bound H, + 1 NH on N26 = 23 = formula H
+;   Formula  : C24 H23 F1 N2 O1  (28 heavy atoms defined)
+;   DBE 14   : 19 sp2 C + 1 sp2 O consume 10 double bonds ... 4 rings supplied by LSD
+;   Max ambiguity group: 4 (OK, LSD 3.5.3 limit)
+;   BOND duplicates: none (9 distinct unordered pairs) -- avoids error 282
+; ---------------------------------------------------------------------------
+;
+; ===========================================================================
+; AMBIGUITY-INVERSION NOTE  (why some rows are written "backwards")  -- VALID
+; ===========================================================================
+; LSD 3.5.3 accepts a parenthesised ambiguity group ONLY in the P1 (carbon)
+; slot; `HMBC 1 (2 3)` aborts with error 116. However `HMBC A B` imposes the
+; purely skeletal condition dist(A, C_B) in [1,2], which is SYMMETRIC in A and
+; C_B, and a parenthesised P1 group is a DISJUNCTION. This was verified
+; exhaustively by the diagnostic specialist (18/18 fixed-skeleton predicate
+; tests, 28/28 solution-set identity tests; LSD manual line 544 confirms).
+; Therefore "C_X <- H(ambiguous over {a,b,..})" IS EXACTLY `HMBC (a b ..) X`
+; whenever C_X bears a declared proton. Lines tagged `; INV` use this. The
+; trick is SOUND -- do NOT remove these lines.
+;
+; --- ATOM DEFINITIONS (MULT) -----------------------------------------------
+MULT 1 C 2 0     ; 163.95 Cq  sp2, amide/imine-type carbon (linker between the two ring systems)
+MULT 2 C 2 0     ; 136.68 Cq  sp2, on the alkylated aromatic N (HMBC H4.188 -> 172 sigma)
+MULT 3 C 2 0     ; 134.24 Cq  sp2, ring system B
+MULT 4 C 2 0     ; 132.93 Cq  sp2, ring system B
+MULT 5 C 2 1     ; 132.11 CH  sp2, ISOLATED ArH dH 7.837 (no COSY partner), on the alkylated N
+MULT 6 C 2 1     ; 128.82 CH  sp2, dH 7.900, system B
+MULT 7 C 2 0     ; 127.49 Cq  sp2, ring system B
+MULT 8 C 2 1     ; 126.34 CH  sp2, dH 7.52 (3-fold overlap)
+MULT 9 C 2 1     ; 125.98 CH  sp2, dH 7.52 (3-fold overlap)
+MULT 10 C 2 1    ; 125.92 CH  sp2, dH 7.52 (3-fold overlap)
+MULT 11 C 2 0    ; 125.60 Cq  sp2, HIDDEN under the 125.58 CH (13C area 1.38 = CH 1.00 + Cq 0.38)
+MULT 12 C 2 1    ; 125.58 CH  sp2, dH 7.733
+MULT 13 C 2 1    ; 122.83 CH  sp2, dH 7.341, system A
+MULT 14 C 2 1    ; 121.93 CH  sp2, dH 7.337, system A
+MULT 15 C 2 1    ; 121.06 CH  sp2, dH 8.080, system B
+MULT 16 C 2 1    ; 120.91 CH  sp2, dH 8.000, system B
+MULT 17 C 2 1    ; 120.26 CH  sp2, dH 8.146, system A
+MULT 18 C 2 0    ; 111.04 Cq  sp2, receives the strongest HMBC in the spectrum (257 sigma from H7.837)
+MULT 19 C 2 1    ; 110.47 CH  sp2, dH 7.437, system A
+MULT 20 C 3 2    ;  83.66 CH2 sp3, CH2-F (1J_CF 165.0 Hz; dH 4.43 dt, 2J_HF 47.2 Hz)
+MULT 21 C 3 2    ;  46.85 CH2 sp3, N-CH2 on the aromatic N (dH 4.188)
+MULT 22 C 3 2    ;  29.94 CH2 sp3, 2J_CF 20.3 Hz
+MULT 23 C 3 2    ;  29.62 CH2 sp3, 4J_CF ~0 Hz
+MULT 24 C 3 2    ;  22.86 CH2 sp3, 3J_CF 5.0 Hz
+MULT 25 N 3 0    ; aromatic pyrrole-type N: 3 sigma bonds, NO H (carries C21 + one sp2 CH + one sp2 Cq)
+MULT 26 N 3 1    ; the single exchangeable H (dH 8.14, no HSQC anywhere in -7.5..157.5 ppm F1 window)
+MULT 27 O 2 0    ; sp2 O; the ONLY oxygen. Placement LEFT OPEN this iteration (minimal bias).
+MULT 28 F 3 0    ; aliphatic F (monovalent, no double bond -> hybridisation 3). NOT on any sp2 carbon.
+;
+; --- ONE-BOND CORRELATIONS (HSQC) -- ALL HSQC BEFORE ANY HMBC --------------
+HSQC 5 5         ; 132.11 / 7.837
+HSQC 6 6         ; 128.82 / 7.894
+HSQC 8 8         ; 126.34 / 7.52
+HSQC 9 9         ; 125.98 / 7.52
+HSQC 10 10       ; 125.92 / 7.52
+HSQC 12 12       ; 125.58 / 7.726
+HSQC 13 13       ; 122.83 / 7.341
+HSQC 14 14       ; 121.93 / 7.337
+HSQC 15 15       ; 121.06 / 8.073
+HSQC 16 16       ; 120.91 / 7.997
+HSQC 17 17       ; 120.26 / 8.146
+HSQC 19 19       ; 110.47 / 7.437
+HSQC 20 20       ;  83.66 / 4.489+4.371 (CH2)
+HSQC 21 21       ;  46.85 / 4.188 (CH2)
+HSQC 22 22       ;  29.94 / 1.755+1.694 (CH2)
+HSQC 23 23       ;  29.62 / 1.942 (CH2)
+HSQC 24 24       ;  22.86 / 1.473 (CH2)
+HSQC 26 26       ; NH declaration ONLY (information-free): defines H26 so `HMBC (17 26) x` cannot abort (error 250)
+;
+; --- HARD BONDS (a): the fully determined 5-fluoropentyl chain --------------
+; Chain order fixed by THREE independent evidence lines:
+;   (a) C-F J ladder 1J 165.0 (C20) / 2J 20.3 (C22) / 3J 5.0 (C24) / 4J ~0 (C23) / 5J 0 (C21)
+;   (b) COSY 4.43 - 1.72 - 1.47 - 1.94 - 4.19
+;   (c) HMBC H4.188 -> C23 (2J, 155) and C24 (3J, 213); H4.43/4.489 -> C22 (2J, 33) and C24 (3J, 169)
+BOND 20 28       ; C20-F   : 1J_CF 165.0 Hz, dC 83.66, dH 4.43 dt 2J_HF 47.2 -- primary CH2-F
+BOND 20 22       ; C20-C22 : 2J_CF 20.3 Hz + COSY 4.43/1.72 + HMBC C20<-H1.694/1.755
+BOND 22 24       ; C22-C24 : 3J_CF 5.0 Hz + COSY 1.47/1.72 + HMBC C24<-H1.755 (2J)
+BOND 24 23       ; C24-C23 : COSY 1.473/1.942 (596) + HMBC C23<-H1.473 (2J) + 4J_CF ~0 at C23
+BOND 23 21       ; C23-C21 : COSY 1.942/4.192 (2023) + HMBC C23<-H4.188 (2J, 155) + 5J_CF 0 at C21
+BOND 21 25       ; C21-N25 : dC 46.85 / dH 4.188 = N-CH2 on an aromatic N; C21 is the 5J_CF=0 chain terminus
+;
+; --- HARD BONDS (b) NEW IN ITERATION 3: spin-system-A benzo contiguity ------
+; DIAGNOSTIC-REPORT S2. The 2J/3J HMBC intensity ladder fixes the CH order
+; C17-C14-C13-C19 via TWO INDEPENDENT 10:1 ratios:
+;   * `14 <- H19` snr 155 vs `13 <- H19` snr 14   (10:1) => C13 is 2J from H19 => C13-C19 bonded
+;   * `(17 26) <- 13` snr 186 vs `(17 26) <- 14` snr 18 (10:1) => C14 is 2J from H17 => C14-C17 bonded
+;   * COSY (13 14) 17 + COSY (13 14) 19 close the chain.
+; The molecular topology is IDENTICAL under either 13/14 ordering (7.341 vs
+; 7.337 are F2-degenerate and were merely shift-ordered), so this is safe.
+BOND 19 13       ; benzo contiguity (H19: C13 snr 14 = 2J, C14 snr 155 = 3J)
+BOND 13 14       ; benzo contiguity, middle bond of the 4-CH run
+BOND 14 17       ; benzo contiguity (H8.144: C14 snr 18 = 2J, C13 snr 186 = 3J)
+;
+; --- REMOVED IN ITERATION 3: BOND 1 27 -------------------------------------
+; Coordinator MINIMAL-BIAS directive (overrides report items S3 and the old
+; BOND 1 27). The devils-advocate showed BOND 1 27 is REDUNDANT (removing it
+; gave an identical result) and it contradicts the nmr-chemist's explicit
+; "heteroatom placement around C1 LEFT OPEN for LSD". `BOND 1 26` is likewise
+; NOT added (report rates it MEDIUM confidence only). The linker chemistry is
+; to be decided by the solver and by 13C ranking, not pinned here.
+;
+; --- COSY (peak data, 3J H-H) ; groups used where F2 is unresolved ----------
+; EXONERATED by the diagnostic (isolated system B = exactly 1 solution with all
+; 4 rows in place, uniquely determining a 1-substituted naphthalene). UNCHANGED.
+; System A (4 contiguous CH, ortho-fused benzo): 8.146 - {7.341/7.337} - 7.437
+COSY (13 14) 17  ; 8.150/7.340 snr 1244 (55.4%) ; 7.341 and 7.337 not F2-resolved -> grouped
+COSY (13 14) 19  ; 7.437/7.340 snr 2148 (95.7%) ; grouped for the same reason
+; System B (7 CH, peri-fused bicyclic aromatic); dH 7.52 is a 3-fold overlap = C8/C9/C10
+COSY (8 9 10) 12 ; 7.525/7.733 snr 2244 (100.0%)
+COSY (8 9 10) 6  ; 7.525/7.900 snr 1258 (56.0%)
+COSY (8 9 10) 16 ; 7.525/8.000 snr 1535 (68.4%)
+COSY (8 9 10) 15 ; 7.525/8.080 snr 1469 (65.5%)
+; NOTE: only crosspeaks with snr >= 1200 (rel >= 55%) are used. No equivalence
+; COSY exists (0 equivalent carbons, no symmetry) -> cosy_equiv_pairs = [].
+;
+; ===========================================================================
+; HMBC BATCH 1 (iteration 1, 5 correlations) -- COPIED FORWARD VERBATIM
+; ===========================================================================
+HMBC 18 5        ; C18 111.04 <- H7.837 : snr 257, the strongest peak in the spectrum
+HMBC 2 5         ; C2  136.68 <- H7.837 : snr 232, quaternary
+HMBC 5 21        ; C5  132.11 <- H4.188 : snr 237, strongest chain-to-ring correlation
+HMBC 2 21        ; C2  136.68 <- H4.188 : snr 172 -> N25 bears C21, C5 and C2
+HMBC 21 5        ; C21  46.85 <- H7.837 : snr 41, reciprocal of `HMBC 5 21`
+;
+; ===========================================================================
+; HMBC BATCH 2 (iteration 2) -- CARRIED FORWARD, WITH P1 RE-ENCODING APPLIED
+; ===========================================================================
+;
+; --- C1 163.95 : the amide-linker evidence -----------------------------------
+HMBC 1 5         ; 163.95 <- H5  (7.837) snr 11
+;
+; --- C2 136.68 Cq ---
+HMBC 2 19        ; 136.68 <- H19 (7.437) snr 11
+;
+; --- C3 134.24 Cq (system B) ---
+HMBC 3 16        ; 134.24 <- H16 (8.000) snr 49
+;
+; --- C4 132.93 Cq (system B) ---
+HMBC 4 15        ; 132.93 <- H15 (8.080) snr 41
+;
+; --- C7 127.49 Cq (system B) ---
+HMBC 7 15        ; 127.49 <- H15 (8.080) snr 173
+HMBC 7 12        ; 127.49 <- H12 (7.733) snr 111
+HMBC 7 6         ; 127.49 <- H6  (7.900) snr 51
+;
+; --- F1 row 126.34 : RE-ENCODED (P1). 126.34/125.98/125.92 are 0.36/0.42 ppm
+;     apart = < 2 F1 pts at 0.215 ppm/pt, so this band is UNRESOLVED. Writing
+;     it as the single index `8` was an ENCODING FAULT (two of these four rows
+;     were FALSE as written and drove the 0-solution result).
+HMBC (8 9 10) 6     ; was `HMBC 8 6`   snr 157
+HMBC (8 9 10) 16    ; was `HMBC 8 16`  snr 146
+HMBC (8 9 10) 12    ; was `HMBC 8 12`  snr  47  <-- was FALSE as written
+HMBC (8 9 10) 15    ; was `HMBC 8 15`  snr  43  <-- was FALSE as written; RESTORED here
+;
+; --- F1 row 125.93 : RE-ENCODED (P1), widened to the 4-member cap.
+;     Atoms 9/10/11/12 all lie within 0.43 ppm; atom 8 (0.41 ppm) is the
+;     furthest and is the one dropped to respect the LSD 4-member limit.
+HMBC (9 10 11 12) 5    ; snr 227
+HMBC (9 10 11 12) 16   ; snr 173
+HMBC (9 10 11 12) 6    ; snr 137
+HMBC (9 10 11 12) 15   ; snr 101
+HMBC (9 10 11 12) 12   ; snr  56
+HMBC (9 10 11 12) 19   ; snr  46
+;
+; --- F1 row 125.50 : RE-ENCODED (P1). Atom 10 (125.92) is 0.42 ppm from this
+;     row = within 2 F1 pts, so it belongs in the group.
+HMBC (10 11 12) 5      ; was `HMBC (11 12) 5`   snr 247
+HMBC (10 11 12) 16     ; was `HMBC (11 12) 16`  snr 149  <-- was FALSE as written
+HMBC (10 11 12) 15     ; was `HMBC (11 12) 15`  snr 101
+HMBC (10 11 12) 19     ; was `HMBC (11 12) 19`  snr  50
+;
+; --- C13 122.83 CH (system A) ---
+HMBC (17 26) 13     ; INV  122.83 <- H(8.144 = H17 or NH26) snr 186 -- strongest system-A row
+HMBC 13 19          ; 122.83 <- H19 (7.437) snr 14
+;
+; --- C14 121.93 CH (system A) ---
+HMBC 14 19          ; 121.93 <- H19 (7.437) snr 155
+HMBC (17 26) 14     ; INV  121.93 <- H(8.144 = H17 or NH26) snr 18
+;
+; --- F1 row 121.0x = C15 / C16 (F1-unresolved) ---
+HMBC (15 16) 12     ; 121.0x <- H12 (7.733) snr 144
+;
+; --- C17 120.26 CH (system A) ---
+HMBC (13 14) 17     ; INV  120.26 <- H(7.340 = H13 or H14) snr 46
+; DELETED (P2): HMBC (8 9 10) 17   ; 120.26 <- 7.520, snr 29.
+;   F1 shoulder (0.73 ppm = 3.4 pts) of the 121.0x <- 7.520 row (snr 37).
+;   It demands a system-B carbon within 2 bonds of a system-A carbon, which is
+;   impossible for two COSY-disjoint ring systems joined only through C1/N26.
+;   PROVEN causally to be the SOLE generator of the iteration-2 macrocycle.
+;
+; --- C19 110.47 CH (system A) ---
+HMBC (13 14) 19     ; INV  110.47 <- H(7.340 = H13 or H14) snr 46
+;
+; --- 5-fluoropentyl chain: every OK row consistent with the hard BONDs ------
+HMBC 20 22       ;  83.66 <- H22 (1.694/1.755) snr 35/36 : 2J
+HMBC 20 24       ;  83.66 <- H24 (1.473) snr 23          : 3J
+HMBC 21 23       ;  46.85 <- H23 (1.942) snr 83          : 2J
+HMBC 21 24       ;  46.85 <- H24 (1.473) snr 47          : 3J
+HMBC 22 20       ;  29.94 <- H20 (4.489/4.373) snr 33/32 : 2J
+HMBC 22 23       ;  29.94 <- H23 (1.942) snr 41          : 3J
+HMBC 22 24       ;  29.94 <- H24 (1.473) snr 96          : 2J
+HMBC 23 21       ;  29.62 <- H21 (4.188) snr 155         : 2J
+HMBC 23 22       ;  29.62 <- H22 (1.755) snr 37          : 3J
+HMBC 23 24       ;  29.62 <- H24 (1.473) snr 96          : 2J
+HMBC 24 21       ;  22.86 <- H21 (4.188) snr 213         : 3J
+HMBC 24 20       ;  22.86 <- H20 (4.489/4.373) snr 169/150 : 3J
+HMBC 24 23       ;  22.86 <- H23 (1.942) snr 68          : 2J
+HMBC 24 22       ;  22.86 <- H22 (1.755) snr 33          : 2J
+;
+; ===========================================================================
+; HMBC BATCH 3 (iteration 3, 5 NEW correlations) -- S1 RESTORATION
+; The iteration-2 greedy decreasing-SNR search had to sacrifice these five TRUE
+; rows in order to stay consistent with the three FALSE rows fixed above. Each
+; has been individually verified consistent with the recovered skeleton (E5).
+; ===========================================================================
+HMBC 6 12        ; 128.82 <- H12 (7.733) snr 74  -- the coordinator was right to insist on this one
+HMBC 4 16        ; 132.93 <- H16 (8.000) snr 42
+HMBC 3 12        ; 134.24 <- H12 (7.733) snr 28
+HMBC 7 16        ; 127.49 <- H16 (8.000) snr 23
+HMBC 3 6         ; 134.24 <- H6  (7.900) snr 15
+;
+; ===========================================================================
+; SAFE LARGE-RING EXCLUSION (P3) -- MUST persist in every later iteration
+; ===========================================================================
+; Generic `ringN` badlists match the PERIMETER of fused systems, NOT the SSSR.
+;   ring9  KILLS indole      (5-6 fused, perimeter 9)  -> NEVER ADD
+;   ring10 KILLS naphthalene (6-6 fused, perimeter 10) -> NEVER ADD
+; A blanket "forbid 7-12" would destroy exactly the two ring systems the
+; chemist established. This set bans everything else in 3..14.
+; (No 13C in 45-55 ppm with an epoxide context -- 46.85 is the N-CH2 -- so
+;  ring3 stays excluded.)
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+DEFF F3 "ring7"
+DEFF F4 "ring8"
+DEFF F5 "ring11"
+DEFF F6 "ring12"
+DEFF F7 "ring13"
+DEFF F8 "ring14"
+FEXP "NOT F1 AND NOT F2 AND NOT F3 AND NOT F4 AND NOT F5 AND NOT F6 AND NOT F7 AND NOT F8"
+;
+; --- NO ELIM in iteration 3 (elim_budget = 0) ------------------------------
+; ELIM is a zero-solution recovery tool that WIDENS the accepted set. With the
+; encoding fixed the constraint set is already satisfiable, so ELIM stays at 0.

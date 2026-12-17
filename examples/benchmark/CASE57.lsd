@@ -1,0 +1,55 @@
+; Ailsa benchmark, dataset CASE57, C10H16
+; NMR data: nmrXiv study S1530 (https://nmrxiv.org/S1530); licence of the record applies.
+; LSD input written by the Ailsa agents (run iteration_02); from the Ailsa benchmark explorer,
+; https://steinbeck.github.io/ailsa-benchmark/ (CC BY 4.0). Please cite LSD and Ailsa.
+; WebLucy finds 1 constitution(s); the published structure is among them.
+;
+;
+; --- Atom definitions (10 carbons, C10H16, H budget = 16) ---
+MULT 1 C 2 0    ; 143.639  Cq  sp2
+MULT 2 C 2 0    ; 136.202  Cq  sp2
+MULT 3 C 2 1    ; 124.590  CH  sp2   H 5.880
+MULT 4 C 2 2    ; 109.620  CH2 sp2   H 4.974 / 4.855 terminal =CH2
+MULT 5 C 3 2    ; 34.515   CH2 sp3   H 2.250 / 1.775
+MULT 6 C 3 2    ; 31.220   CH2 sp3   H 1.800 / 1.271
+MULT 7 C 3 1    ; 28.190   CH  sp3   H 1.651
+MULT 8 C 3 2    ; 25.590   CH2 sp3   H 2.329 / 2.215
+MULT 9 C 3 3    ; 21.735   CH3 sp3   H 0.992 doublet J 6.5 Hz
+MULT 10 C 3 3   ; 20.695   CH3 sp3   H 1.923 singlet
+;
+; --- HSQC (all protonated carbons; MUST precede all HMBC) ---
+HSQC 3 3
+HSQC 4 4
+HSQC 5 5
+HSQC 6 6
+HSQC 7 7
+HSQC 8 8
+HSQC 9 9
+HSQC 10 10
+;
+; --- HMBC batch 1 (carried forward verbatim from iteration 01) ---
+HMBC 1 10       ; 143.64 / 1.923  100.0 pct max
+HMBC 4 10       ; 109.62 / 1.928  91.8 pct
+HMBC 5 9        ; 34.52  / 0.992  85.3 pct
+HMBC 6 9        ; 31.22  / 0.992  79.6 pct
+HMBC 2 10       ; 136.20 / 1.924  67.9 pct
+;
+; --- HMBC batch 2 (8 new; H8 fan and H5 fan, mutually corroborating) ---
+HMBC 2 8        ; peak 19  136.20 / 2.337  H on C25.59 to C136.20
+HMBC 3 8        ; peak 16  124.59 / 2.219  H on C25.59 to C124.59
+HMBC 6 8        ; peak 17  31.22  / 2.219  H on C25.59 to C31.22
+HMBC 7 8        ; peak 18  28.19  / 2.337  H on C25.59 to C28.19
+HMBC 7 5        ; peak 21  28.19  / 1.779  H on C34.52 to C28.19
+HMBC 3 5        ; peak 23  124.59 / 1.769  H on C34.52 to C124.59
+HMBC 2 5        ; peak 22  136.20 / 1.772  H on C34.52 to C136.20
+HMBC 1 8        ; peak 28  143.64 / 2.333  H on C25.59 to C143.64 - key discriminator
+;
+; --- COSY vicinal (genuine 3J H-H only; geminal and 4J allylic EXCLUDED) ---
+COSY 7 9        ; H1.651 to H0.992  CH3 doublet on CH-28.19
+COSY 6 8        ; H2.330 / H2.220 to H1.275
+COSY 7 6        ; H1.651 to H1.275 plus H1.800
+;
+; --- Ring exclusion (badlist) ---
+DEFF F1 "ring3"
+DEFF F2 "ring4"
+FEXP "NOT F1 AND NOT F2"
