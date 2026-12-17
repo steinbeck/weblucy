@@ -250,3 +250,11 @@ test('polycarpol (C30H48O2, 42 HMBC): 6 constitutions as LSD, fast with dynamic 
     assert.equal(r.distinct.length, 6);
     assert.ok(Date.now() - t0 < 10000, 'took ' + (Date.now() - t0) + ' ms');
 });
+
+test('regression LUCY 1995: sp2 atoms must be able to pair into double bonds', () => {
+    // MOL.C (Nov. 1995) treated every bond, HMBC-derived or not, as a plain "1" and lowered the
+    // valence of sp2 atoms; it never checked that the sp2 atoms can be paired. For two sp2 CH2 and
+    // two CH2 it reported the chain 1-4-3-2 with the sp2 atoms at both ends (a biradical).
+    const r = run('MULT 1 C 2 2\nMULT 2 C 2 2\nMULT 3 C 3 2\nMULT 4 C 3 2\n');
+    assert.equal(r.solutions.length, 0);
+});

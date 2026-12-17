@@ -10,11 +10,13 @@
     /** Load RDKit once; resolves to the module or rejects when WebAssembly cannot be loaded. */
     function load() {
         if (loading) return loading;
-        if (typeof root.initRDKit !== 'function') {
+        // RDKit_minimal.js defines the global initRDKitModule (Emscripten factory)
+        const factory = root.initRDKitModule || root.initRDKit;
+        if (typeof factory !== 'function') {
             loading = Promise.reject(new Error('RDKit_minimal.js not loaded'));
             return loading;
         }
-        loading = root.initRDKit({ locateFile: () => 'vendor/rdkit/RDKit_minimal.wasm' }).then(m => {
+        loading = factory({ locateFile: () => 'vendor/rdkit/RDKit_minimal.wasm' }).then(m => {
             RD = m;
             try { RD.prefer_coordgen(true); } catch (e) { /* older RDKit */ }
             return RD;
@@ -44,7 +46,7 @@
     const DRAW_DEFAULTS = {
         clearBackground: false,
         bondLineWidth: 1.6,
-        annotationFontScale: 0.85,
+        annotationFontScale: 0.6,
         padding: 0.08,
         addStereoAnnotation: false
     };

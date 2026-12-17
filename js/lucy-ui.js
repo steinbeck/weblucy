@@ -740,7 +740,7 @@
         const hNote = S.targetH !== null ? ` <span class="${nH === S.targetH ? 'hint' : ''}" style="${nH === S.targetH ? '' : 'color:var(--red)'}">(${esc(T('atoms.hsum', { sum: nH, target: S.targetH }))})</span>` : '';
         return `
             <div class="facts">
-                <span>${esc(T('lucy.formula'))}: <b>${esc(subscript(formula))}</b>${hNote}</span>
+                <span>${esc(T('lucy.formula'))}: <b class="formula">${esc(subscript(formula))}</b>${hNote}</span>
                 <span>${esc(T('lucy.dbe'))}: <b>${esc(String(dbe))}</b></span>
                 <span>${esc(T('lucy.atoms'))}: <b>${S.ds.atoms.length}</b></span>
                 <span>HMBC: <b>${S.ds.hmbc.length}</b></span>

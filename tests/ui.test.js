@@ -18,7 +18,7 @@ async function page(hash) {
     const w = dom.window;
     w.fetch = (url) => Promise.resolve({ ok: true, text: () => Promise.resolve(fs.readFileSync(path.join(REPO, url), 'utf8')) });
     const initRDKit = require(path.join(REPO, 'vendor/rdkit/RDKit_minimal.js'));
-    w.initRDKit = () => initRDKit();
+    w.initRDKitModule = () => initRDKit();
     const errors = [];
     w.addEventListener('error', e => errors.push(e.message));
     for (const f of ['js/i18n.js', 'js/lucy-core.js', 'js/depict.js', 'js/explorer.js', 'js/lucy-ui.js', 'js/app.js']) {

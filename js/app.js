@@ -42,7 +42,9 @@ Bindung weniger zu vergeben, ein sp-Atom zwei.</p>
 verschiedene Verbindungen mit gleichem Gerüst für Duplikate (Beispiel „C₄H₁₀O-Ether“).</li>
 <li>Ein HMBC-Signal zwischen den beiden höchstnummerierten C-Atomen ließ die Suche in MOL über das Ende der Matrix laufen;
 hier nicht.</li>
-<li>Die Mehrfachbindungen werden tatsächlich verteilt; LUCY lieferte nur das Gerüst aus Einfachbindungen.</li>
+<li>Die Mehrfachbindungen werden tatsächlich verteilt. LUCY behandelte jede Bindung, auch jede aus einer HMBC-Deutung, als
+Einfachbindung und senkte nur die Bindigkeit der sp²-Atome; ob sich diese am Ende zu Doppelbindungen paaren ließen, prüfte es nicht.
+So meldete es auch unmögliche Gerüste (in der Arbeit etwa bei Acanthifolin 24 statt 8 Lösungen).</li>
 <li>Schon erfüllte Signale werden nicht neu gedeutet, und dieselbe Teilmatrix wird nur einmal vervollständigt (abschaltbar).</li>
 <li>Bredt-Regel und Ausnahmen für ⁴J-Korrelationen (<code>ELIM</code>) wie in LSD.</li>
 </ul>
@@ -93,7 +95,9 @@ an sp atom two.</p>
 <li>Duplicates are recognised by canonical SMILES. LUCY compared Morgan numbers without element and H count and therefore took
 different compounds with the same skeleton for duplicates (example "C₄H₁₀O ethers").</li>
 <li>An HMBC signal between the two highest-numbered carbons made MOL's search run past the end of its matrix; not here.</li>
-<li>Multiple bonds are actually distributed; LUCY returned only the skeleton of single bonds.</li>
+<li>Multiple bonds are actually distributed. LUCY treated every bond, including every bond from an HMBC interpretation, as a
+single bond and only lowered the valence of sp² atoms; it never checked that these could finally be paired into double bonds. So it
+also reported impossible skeletons (in the thesis e.g. 24 instead of 8 solutions for acanthifolin).</li>
 <li>Signals that are already satisfied are not interpreted again, and each partial matrix is completed only once (both optional).</li>
 <li>Bredt's rule and exceptions for ⁴J correlations (<code>ELIM</code>) as in LSD.</li>
 </ul>

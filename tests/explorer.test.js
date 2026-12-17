@@ -482,7 +482,7 @@ test('page: bond matrix view with real DOM, RDKit drawing and language switch', 
     const html = fs.readFileSync(path.join(REPO, 'index.html'), 'utf8').replace(/<script[^>]*><\/script>/g, '');
     const dom = new JSDOM(html, { url: 'https://example.org/weblucy/?lang=de#matrix', runScripts: 'outside-only', pretendToBeVisual: true });
     const w = dom.window;
-    w.initRDKit = () => Promise.resolve(RD);
+    w.initRDKitModule = () => Promise.resolve(RD);
     const errors = [];
     w.addEventListener('error', e => errors.push(e.message));
     for (const f of ['js/i18n.js', 'js/lucy-core.js', 'js/depict.js', 'js/explorer.js', 'js/lucy-ui.js', 'js/app.js']) {

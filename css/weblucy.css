@@ -141,6 +141,7 @@ table.data select { padding: 3px 4px; }
 .dataset-bar select { max-width: 340px; }
 .facts { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
 .facts b { font-family: var(--mono); font-weight: 500; }
+.facts b.formula { font-family: var(--font); font-weight: 600; }
 .lucy-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 14px; align-items: start; }
 @media (max-width: 1100px) { .lucy-grid { grid-template-columns: minmax(0, 1fr); } }
 .subtabs { display: flex; gap: 2px; flex-wrap: wrap; margin: -4px 0 12px; border-bottom: 1px solid var(--rule); padding-bottom: 8px; }
