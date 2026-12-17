@@ -127,3 +127,9 @@ test('English is the default language; German with ?lang=de', { skip: !JSDOM && 
         assert.equal(w.document.querySelector('.tabs [data-view="matrix"]').textContent, expected, query || 'default');
     }
 });
+
+test('the logo links to the front page and keeps ?lang', { skip: !JSDOM && 'jsdom not installed' }, async () => {
+    const { $ } = await page('#lucy/butan-2-ol');
+    assert.equal($('#home-link').getAttribute('href'), './?lang=de');
+    assert.equal($('#home-link').textContent, 'WebLucy');
+});

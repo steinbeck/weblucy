@@ -9,6 +9,7 @@
     I18N.add({
         'app.tagline': ['Strukturaufklärung aus 2D-NMR-Korrelationen', 'Structure elucidation from 2D NMR correlations'],
         'app.langTitle': ['Switch to English', 'Auf Deutsch umschalten'],
+        'app.home': ['Zur Startseite', 'To the front page'],
         'app.footerRdkit': ['Strukturzeichnung mit RDKit.js, lokal im Browser', 'Structure drawing with RDKit.js, locally in the browser'],
         'tab.lucy': ['LUCY', 'LUCY'],
         'tab.matrix': ['Bindungsmatrix', 'Bond matrix'],
@@ -192,6 +193,12 @@ For exhaustive structure generation from a formula: <a href="https://github.com/
         started = true;
         document.documentElement.lang = I18N.lang;
         I18N.apply();
+        // the logo leads to the front page; a language given in the link is kept
+        const home = document.getElementById('home-link');
+        if (home) {
+            const lang = new URLSearchParams(location.search).get('lang');
+            home.href = './' + (lang ? '?lang=' + encodeURIComponent(lang) : '');
+        }
         const toggle = document.getElementById('lang-toggle');
         const label = () => { toggle.textContent = I18N.lang === 'de' ? 'EN' : 'DE'; };
         label();

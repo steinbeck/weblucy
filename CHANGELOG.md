@@ -3,6 +3,10 @@
 The version number is shown at the top left next to “WebLucy”. Set a new version with
 `tools/bump-version.sh X.Y.Z`.
 
+## 2.4.1 (2026-12-17)
+
+- A click on the logo “WebLucy” at the top left leads to the front page (a `?lang=` in the link is kept).
+
 ## 2.4.0 (2026-12-17)
 
 - English is now the main language. German is used for browsers set to German, via the toggle in the top bar,
