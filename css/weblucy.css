@@ -288,3 +288,5 @@ table.bm th.hcol { padding-left: 10px; color: var(--ink); }
 table.bm td.hcount { border: none; padding-left: 10px; color: var(--ink); font-weight: 600; text-align: left; }
 /* "O5" in a monospaced font reads like "05": heteroatom labels in the text face */
 table.bm th.hetero, table.cgrid th, .facts .formula { font-family: var(--font); }
+/* interpretations dropped because an end atom is already saturated */
+.alts-box .alt.sat { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--ochre); opacity: .7; }

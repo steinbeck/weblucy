@@ -163,6 +163,17 @@
         'msg.satisfied': ['{label} ist schon erfüllt: Die Atome sind nah genug, es braucht keine neue Bindung.', '{label} is already satisfied: the atoms are close enough, no new bond is needed.'],
         'msg.rejected': ['{label} als {what} gestrichen: {why}', '{label} as {what} rejected: {why}'],
         'msg.tooClose': ['{label}: Die Atome sind schon näher, als das Signal erlaubt. Zweig gestrichen.', '{label}: the atoms are already closer than the signal allows. Branch rejected.'],
+        'msg.saturatedDead': ['{label}: {atoms} {verb} schon gesättigt, und kein Atom liegt zwischen ihnen. Keine Deutung ist mehr möglich; der Zweig wird gestrichen, ohne die {n} Deutungen einzeln zu probieren.',
+            '{label}: {atoms} {verb} already saturated, and no atom lies between them. No interpretation is possible; the branch is cut without trying the {n} interpretations one by one.'],
+        'msg.saturatedSome': ['{label}: {atoms} {verb} schon gesättigt. {n} Deutungen bräuchten dort eine neue Bindung und entfallen ohne Probe; {m} bleiben.',
+            '{label}: {atoms} {verb} already saturated. {n} interpretations would need a new bond there and are dropped without trying; {m} remain.'],
+        'word.atom': ['Atom', 'atom'],
+        'word.and': ['und', 'and'],
+        'word.is': ['ist', 'is'],
+        'word.are': ['sind', 'are'],
+        'opt.precheck': ['Gesättigte Atome vorab erkennen', 'Recognise saturated atoms beforehand'],
+        'opt.precheckHint': ['Verbesserung gegenüber 1995. Ist ein Atom des Signals schon gesättigt, entfallen alle Deutungen, die dort eine neue Bindung bräuchten. Aus: LUCY setzte jede Deutung und stellte erst danach fest, dass ein Atom zu viele Bindungen hätte.',
+            'Improvement over 1995. If an atom of the signal is already saturated, all interpretations that would need a new bond there are dropped. Off: LUCY set every interpretation and only then found that an atom had too many bonds.'],
         'msg.leaf': ['Alle Signale gedeutet. Die Tiefensuche füllt jetzt die übrigen Zellen.', 'All signals interpreted. The depth-first search now fills the remaining cells.'],
         'msg.leafRepeated': ['Diese Teilmatrix kam schon einmal vor und wird übersprungen.', 'This partial matrix occurred before and is skipped.'],
         'msg.cell': ['Zelle ({i},{j}) = {v}', 'Cell ({i},{j}) = {v}'],
@@ -273,6 +284,7 @@
         shownSelected: null,
         speed: 250,
         skipSatisfied: true,
+        precheck: true,
         memoLeaves: true,
         allPi: false,
         preprocessLog: '',
@@ -378,6 +390,7 @@
         S.run = L.createRun(S.problem, {
             trace: kind === 'trace',
             skipSatisfied: S.skipSatisfied,
+            precheckSaturated: S.precheck,
             memoLeaves: S.memoLeaves,
             allPiVariants: S.allPi,
             order: kind === 'fast' ? 'dynamic' : 'file',
@@ -466,6 +479,17 @@
                     const what = o.d === 1 ? `${j} ${lab(o.path[0])}–${lab(o.path[1])}` : o.path ? `${j} ${o.path.map(lab).join('–')}` : '';
                     setMsg(T('msg.rejected', { label: s.label, what, why: why(ev.reason, ev) }), 'error');
                 }
+                break;
+            }
+            case 'saturated': {
+                const st2 = S.altStatus[ev.k] || (S.altStatus[ev.k] = {});
+                ev.excluded.forEach(o => { st2[optionKey(o)] = 'sat'; });
+                const s2 = P.signals[ev.k];
+                const names = ev.atoms.map(i => `${T('word.atom')} ${atomLabel(P.atoms[i].id)} (${atomType(P.atoms[i])})`);
+                const atomsText = names.length > 1 ? names.slice(0, -1).join(', ') + ' ' + T('word.and') + ' ' + names[names.length - 1] : names[0];
+                const verb = names.length > 1 ? T('word.are') : T('word.is');
+                if (ev.dead) setMsg(T('msg.saturatedDead', { label: s2.label, atoms: atomsText, verb, n: ev.excluded.length }), 'error');
+                else setMsg(T('msg.saturatedSome', { label: s2.label, atoms: atomsText, verb, n: ev.excluded.length, m: ev.remaining }), 'warn');
                 break;
             }
             case 'leaf':
@@ -977,6 +1001,8 @@
             <h3 style="font-size:14px;margin:16px 0 4px">${esc(T('opt.search'))}</h3>
             <div class="option-row"><label><input type="checkbox" id="opt-skip" ${S.skipSatisfied ? 'checked' : ''}> ${esc(T('opt.skipSat'))}</label>
                 <span class="hint">${esc(T('opt.skipSatHint'))}</span></div>
+            <div class="option-row"><label><input type="checkbox" id="opt-precheck" ${S.precheck ? 'checked' : ''}> ${esc(T('opt.precheck'))}</label>
+                <span class="hint">${esc(T('opt.precheckHint'))}</span></div>
             <div class="option-row"><label><input type="checkbox" id="opt-memo" ${S.memoLeaves ? 'checked' : ''}> ${esc(T('opt.memo'))}</label>
                 <span class="hint">${esc(T('opt.memoHint'))}</span></div>
             <div class="option-row"><label><input type="checkbox" id="opt-allpi" ${S.allPi ? 'checked' : ''}> ${esc(T('opt.allPi'))}</label>
@@ -1062,7 +1088,7 @@
         const chips = shown.map(o => {
             const key = optionKey(o);
             const isNow = ch && optionKey(ch.option) === key;
-            const cls = isNow ? (ch.ok ? 'now' : 'now no') : status[key] === 'no' ? 'no' : status[key] === 'yes' ? 'done' : '';
+            const cls = isNow ? (ch.ok ? 'now' : 'now no') : status[key] === 'no' ? 'no' : status[key] === 'sat' ? 'sat' : status[key] === 'yes' ? 'done' : '';
             const text = o.elim ? 'ELIM' : o.later ? '…' : o.d === 1 ? `${JLABEL(1 + s.jOffset)} ${lab(o.path[0])}–${lab(o.path[1])}` : o.d === 2 ? `${JLABEL(2 + s.jOffset)}·${lab(o.path[1])}` : `${JLABEL(o.d + s.jOffset)}·${o.path.slice(1, -1).map(lab).join(',')}`;
             return `<span class="alt ${cls}">${esc(text)}</span>`;
         }).join('');
@@ -1307,6 +1333,8 @@
         if (eb) eb.addEventListener('change', elimChange);
         const sk = $('#opt-skip');
         if (sk) sk.addEventListener('change', () => { S.skipSatisfied = sk.checked; onReset(); });
+        const pc = $('#opt-precheck');
+        if (pc) pc.addEventListener('change', () => { S.precheck = pc.checked; onReset(); });
         const me = $('#opt-memo');
         if (me) me.addEventListener('change', () => { S.memoLeaves = me.checked; onReset(); });
         const ap2 = $('#opt-allpi');

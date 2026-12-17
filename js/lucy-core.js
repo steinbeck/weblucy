@@ -568,6 +568,7 @@
         signal: 'signal',
         noPi: 'noPiAssignment',
         bredt: 'bredt',              // double bond at a bridgehead of a small bicyclic (LSD BRUL)
+        saturated: 'saturated',      // both ends of a correlation are saturated and too far apart
         duplicate: 'duplicate'
     };
 
@@ -583,6 +584,8 @@
         const opts = Object.assign({
             trace: true,              // yield fine-grained events for the step mode
             skipSatisfied: true,      // a signal already satisfied by present bonds needs no new bonds
+            precheckSaturated: true,  // drop interpretations that need a new bond at an atom that is already saturated
+                                      // (MOL 1995 set the bonds of every interpretation first and checked afterwards)
             memoLeaves: true,         // do not complete the same partial matrix twice
             dedupLabelled: true,      // report each labelled structure once
             allPiVariants: false,     // all ways to place the double bonds on one skeleton (LSD and LUCY: one)
@@ -602,7 +605,7 @@
         P.props.forEach(p => propsByAtom[p.atom].push(p));
 
         const counters = {
-            interpretations: 0, rejectedInterpretations: 0, satisfiedSignals: 0,
+            interpretations: 0, rejectedInterpretations: 0, satisfiedSignals: 0, skippedSaturated: 0,
             leaves: 0, repeatedLeaves: 0, repeatedBranches: 0, nodes: 0, prunedNodes: 0,
             completed: 0, rejectedComplete: 0, solutions: 0, duplicateSolutions: 0,
             reasons: {}
@@ -738,7 +741,21 @@
             return list;
         }
 
-        const mode = new Array(P.signals.length).fill('normal');   // 'normal' | 'elim'
+        const mode = new Array(P.signals.length).fill('normal');
+
+        /**
+         * An interpretation needs a new bond at an end atom of the correlation unless the first (last)
+         * bond of its path is already there. If that end atom is saturated, the interpretation is
+         * impossible and need not be tried.
+         */
+        function endpointsFree(o) {
+            if (!o.path) return true;
+            const p = o.path;
+            const a = p[0], b = p[p.length - 1];
+            if (sum[a] >= sigma[a] && !bond[at(a, p[1])]) return false;
+            if (sum[b] >= sigma[b] && !bond[at(b, p[p.length - 2])]) return false;
+            return true;
+        }   // 'normal' | 'elim'
 
         function signalOk(k) {
             const s = P.signals[k];
@@ -1105,7 +1122,24 @@
                     return;
                 }
             }
-            const options = optionsOf(s, elimLeft);
+            let options = optionsOf(s, elimLeft);
+            if (opts.precheckSaturated) {
+                const kept = options.filter(endpointsFree);
+                const excluded = options.filter(o => !endpointsFree(o));
+                if (excluded.length) {
+                    counters.skippedSaturated += excluded.length;
+                    const saturatedAtoms = [];
+                    for (const [a, b] of s.pairs) for (const x of [a, b]) if (sum[x] >= sigma[x] && !saturatedAtoms.includes(x)) saturatedAtoms.push(x);
+                    const remaining = kept.filter(o => o.path).length;
+                    if (!remaining && !kept.length) {
+                        counters.rejectedInterpretations++;
+                        count(REASONS.saturated);
+                    }
+                    if (opts.trace) yield { type: 'saturated', k, excluded, remaining, atoms: saturatedAtoms, dead: !kept.length };
+                    if (!kept.length) return;
+                }
+                options = kept;
+            }
             for (const option of options) {
                 counters.interpretations++;
                 const added = [];
@@ -1158,6 +1192,7 @@
             }
             const out = [];
             for (const o of optionsOf(s, elimLeft)) {
+                if (opts.precheckSaturated && !endpointsFree(o)) continue;
                 if (!o.path) { out.push(o); continue; }
                 const added = [];
                 let ok = true;

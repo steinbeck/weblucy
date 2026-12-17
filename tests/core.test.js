@@ -258,3 +258,29 @@ test('regression LUCY 1995: sp2 atoms must be able to pair into double bonds', (
     const r = run('MULT 1 C 2 2\nMULT 2 C 2 2\nMULT 3 C 3 2\nMULT 4 C 3 2\n');
     assert.equal(r.solutions.length, 0);
 });
+
+test('precheck of saturated atoms: same solutions, fewer interpretations tried', () => {
+    const slow = ['lucy1995-acanthifolin.lsd', 'lucy1995-eurabidiol.lsd', 'lucy1995-precocen-ii.lsd', 'lucy1995-naphthofuran.lsd'];
+    for (const f of fs.readdirSync(EX).filter(x => x.endsWith('.lsd') && !slow.includes(x))) {
+        const on = run(read(f));
+        const off = run(read(f), { precheckSaturated: false });
+        assert.deepEqual(on.distinct, off.distinct, f);
+        assert.ok(on.counters.interpretations <= off.counters.interpretations, f);
+    }
+    const on = run(read('alpha-pinen-wenige-hmbc.lsd'));
+    const off = run(read('alpha-pinen-wenige-hmbc.lsd'), { precheckSaturated: false });
+    assert.ok(on.counters.interpretations < off.counters.interpretations / 2,
+        `${on.counters.interpretations} vs ${off.counters.interpretations}`);
+});
+
+test('precheck: HMBC 3 9 in pinene is cut at once when atoms 3 and 9 are both saturated', () => {
+    const P = L.buildProblem(L.parseLSD(read('alpha-pinen-wenige-hmbc.lsd')));
+    const r = L.createRun(P, { trace: true });
+    let dead = null;
+    for (const ev of r.iterator) {
+        if (ev.type === 'saturated' && ev.dead && P.signals[ev.k].label === 'HMBC 3 9') { dead = ev; break; }
+    }
+    assert.ok(dead, 'a dead branch at HMBC 3 9');
+    assert.deepEqual(dead.atoms.map(i => P.atoms[i].id).sort((a, b) => a - b), [3, 9]);
+    assert.equal(dead.remaining, 0);
+});

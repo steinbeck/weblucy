@@ -88,3 +88,12 @@ test('LUCY view: the bond matrix lists the H count of every atom at the right', 
     assert.deepEqual([...$$('#run-matrix td.hcount')].map(td => td.textContent), ['0', '1', '1', '1', '0', '2', '2', '3', '3', '3']);
     assert.deepEqual(errors, []);
 });
+
+test('LUCY view: saturated end atoms cut HMBC 3 9 in pinene without trying', { skip: !JSDOM && 'jsdom not installed' }, async () => {
+    const { $, errors } = await page('#lucy/alpha-pinen-wenige-hmbc');
+    await sleep(400);
+    let guard = 0;
+    while (!/HMBC 3 9: Atom 3 \(CH\) und Atom 9 \(CH₃\) sind schon gesättigt/.test($('.run-message').textContent) && guard++ < 5000) $('#run-step').click();
+    assert.match($('.run-message').textContent, /Zweig wird gestrichen/);
+    assert.deepEqual(errors, []);
+});
