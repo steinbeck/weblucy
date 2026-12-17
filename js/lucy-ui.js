@@ -171,6 +171,10 @@
         'msg.reject': ['Vollständige Matrix verworfen: {why}', 'Complete matrix rejected: {why}'],
         'msg.duplicate': ['Dieselbe Struktur mit derselben Nummerierung gab es schon.', 'The same structure with the same numbering was found before.'],
         'msg.solution': ['Lösung {n} gefunden.', 'Solution {n} found.'],
+        'msg.solutionPi': ['Lösung {n} gefunden. Das Gerüst aus Einfachbindungen ist vollständig; zum Schluss werden die Mehrfachbindungen auf die sp²- und sp-Atome verteilt: {list}.',
+            'Solution {n} found. The skeleton of single bonds is complete; finally the multiple bonds are distributed over the sp² and sp atoms: {list}.'],
+        'run.matrixWithPi': ['Bindungsmatrix: Lösung {n} mit verteilten Mehrfachbindungen', 'Bond matrix: solution {n} with its multiple bonds'],
+        'legend.multi': ['2, 3: Doppel-, Dreifachbindung (erst bei der Lösung verteilt)', '2, 3: double, triple bond (distributed only for a solution)'],
         'msg.done': ['Fertig: {s} Lösungen, davon {d} verschiedene Konstitutionen.', 'Done: {s} solutions, {d} distinct constitutions.'],
         'msg.doneNone': ['Fertig: keine Lösung. Die Randbedingungen widersprechen sich, oder eine Korrelation ist länger als angenommen (⁴J?).',
             'Done: no solution. The constraints contradict each other, or a correlation is longer than assumed (⁴J?).'],
@@ -425,6 +429,8 @@
     /** Process one event of the run: update the message and the tree bookkeeping. */
     function handleEvent(ev) {
         S.lastEvent = ev;
+        // the bond orders of a found solution are shown until the search moves on
+        if (ev.type !== 'solution' && ev.type !== 'duplicate') S.overlay = null;
         const P = S.problem;
         switch (ev.type) {
             case 'start':
@@ -479,10 +485,15 @@
             case 'duplicate':
                 setMsg(T('msg.duplicate'), 'warn');
                 break;
-            case 'solution':
+            case 'solution': {
                 addSolution(ev.solution);
-                setMsg(T('msg.solution', { n: ev.solution.index }), 'ok');
+                if (S.runKind === 'trace') S.overlay = ev.solution;
+                const multi = ev.solution.bonds.filter(b => b[2] > 1)
+                    .map(([i, j, o]) => `${atomLabel(P.atoms[i].id)}${o === 2 ? '=' : '≡'}${atomLabel(P.atoms[j].id)}`);
+                if (multi.length) setMsg(T('msg.solutionPi', { n: ev.solution.index, list: multi.join(', ') }), 'ok');
+                else setMsg(T('msg.solution', { n: ev.solution.index }), 'ok');
                 break;
+            }
             case 'presetFailed':
                 setMsg(T('msg.presetFailed', { label: ev.problem.label, why: why(ev.problem.reason, ev.problem) }), 'error');
                 break;
@@ -1098,11 +1109,12 @@
         P.signals.forEach(s => s.pairs.forEach(([a, b]) => (s.kind === 'COSY' ? cosyC : near).add(key(a, b))));
         P.fixed.forEach(f => (f.origin === 'COSY' ? cosyC : bondC).add(key(f.i, f.j)));
         let order = null;
-        if (sel) {
+        const shown = sel || S.overlay;
+        if (shown) {
             order = new Map();
-            sel.bonds.forEach(([i, j, o]) => order.set(key(i, j), o));
+            shown.bonds.forEach(([i, j, o]) => order.set(key(i, j), o));
         }
-        const cur = st && st.cell && !sel ? st.cell : null;
+        const cur = st && st.cell && !sel && !S.overlay ? st.cell : null;
         const lastFail = S.lastEvent && S.lastEvent.type === 'cell' && S.lastEvent.ok === false;
         const head = `<tr><th></th>${P.atoms.map(a => `<th class="${a.hetero ? 'hetero' : ''}" title="${esc(`${a.id} ${a.sym} sp${a.hyb === 3 ? '3' : a.hyb === 2 ? '2' : ''} H${a.h}`)}">${esc(atomLabel(a.id))}</th>`).join('')}</tr>`;
         const rows = P.atoms.map((a, i) => `<tr><th class="${a.hetero ? 'hetero' : ''}">${esc(atomLabel(a.id))}</th>${P.atoms.map((b, j) => {
@@ -1115,6 +1127,7 @@
             }
             let v = 0, o = 0;
             if (sel) { v = order.get(k) || 0; }
+            else if (S.overlay && st) { v = order.get(k) || 0; o = st.origin[i * N + j]; }
             else if (st) { v = st.bond[i * N + j]; o = st.origin[i * N + j]; }
             else {
                 const f = P.fixed.find(f2 => key(f2.i, f2.j) === k);
@@ -1122,9 +1135,9 @@
             }
             const ocls = o === 1 ? 'o-bond' : o === 2 ? 'o-cosy' : o === 3 ? 'o-hmbc' : v ? 'b1' : '';
             const curCls = cur && cur[0] === i && cur[1] === j ? (lastFail ? 'curfail' : 'cur') : '';
-            return `<td class="${ocls} ${v && !ocls ? 'b1' : ''} ${curCls}">${v || '·'}</td>`;
+            return `<td class="${ocls} ${v && !ocls ? 'b1' : ''} ${v > 1 ? 'multi' : ''} ${curCls}">${v || '·'}</td>`;
         }).join('')}</tr>`).join('');
-        const title = sel ? T('run.matrixSolution', { n: sel.index }) : T('run.matrix');
+        const title = sel ? T('run.matrixSolution', { n: sel.index }) : S.overlay ? T('run.matrixWithPi', { n: S.overlay.index }) : T('run.matrix');
         return `<div class="row"><span class="eyebrow">${esc(title)}</span>${sel ? `<button class="btn small" data-act="matrix-back">${esc(T('run.backToRun'))}</button>` : ''}</div>
             <div class="matrix-wrap"><table class="bm"><thead>${head}</thead><tbody>${rows}</tbody></table></div>
             <div class="legend">
@@ -1133,6 +1146,7 @@
                 <span><i style="background:var(--red)"></i>${esc(T('legend.hmbc'))}</span>
                 <span><i style="background:var(--ink-soft)"></i>${esc(T('legend.gen'))}</span>
                 <span><i style="background:var(--red-soft)"></i>${esc(T('legend.near'))}</span>
+                <span><i class="multi-key">2</i>${esc(T('legend.multi'))}</span>
             </div>`;
     }
 

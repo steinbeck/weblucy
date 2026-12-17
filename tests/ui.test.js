@@ -67,3 +67,16 @@ test('views switch by hash and language toggles', { skip: !JSDOM && 'jsdom not i
     assert.ok($('#view-matrix').children.length > 0, 'bond matrix view rendered');
     assert.deepEqual(errors, []);
 });
+
+test('LUCY view: a found solution shows its double bond in the bond matrix', { skip: !JSDOM && 'jsdom not installed' }, async () => {
+    const { w, $, $$, errors } = await page('#lucy/alpha-pinen');
+    await sleep(400);
+    let guard = 0;
+    while (!/Lösung 1 gefunden/.test($('.run-message').textContent) && guard++ < 20000) $('#run-step').click();
+    assert.match($('.run-message').textContent, /Mehrfachbindungen.*1=2/);
+    const multi = [...$$('#run-matrix td.multi')].map(td => td.textContent);
+    assert.deepEqual(multi, ['2']);
+    $('#run-step').click();
+    assert.equal($$('#run-matrix td.multi').length, 0, 'overlay ends when the search moves on');
+    assert.deepEqual(errors, []);
+});
