@@ -1,0 +1,69 @@
+// Headless test of the page with jsdom. Skipped when jsdom is not installed
+// (install it outside the repo and point NODE_PATH to it, e.g. `npm i --prefix /tmp/x jsdom`).
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+let JSDOM = null;
+try { ({ JSDOM } = require('jsdom')); } catch (e) { /* optional */ }
+
+const REPO = path.join(__dirname, '..');
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+async function page(hash) {
+    const html = fs.readFileSync(path.join(REPO, 'index.html'), 'utf8').replace(/<script[^>]*><\/script>/g, '');
+    const dom = new JSDOM(html, { url: 'https://example.org/weblucy/?lang=de' + (hash || ''), runScripts: 'outside-only', pretendToBeVisual: true });
+    const w = dom.window;
+    w.fetch = (url) => Promise.resolve({ ok: true, text: () => Promise.resolve(fs.readFileSync(path.join(REPO, url), 'utf8')) });
+    const initRDKit = require(path.join(REPO, 'vendor/rdkit/RDKit_minimal.js'));
+    w.initRDKit = () => initRDKit();
+    const errors = [];
+    w.addEventListener('error', e => errors.push(e.message));
+    for (const f of ['js/i18n.js', 'js/lucy-core.js', 'js/depict.js', 'js/explorer.js', 'js/lucy-ui.js', 'js/app.js']) {
+        w.eval(fs.readFileSync(path.join(REPO, f), 'utf8'));
+    }
+    w.document.dispatchEvent(new w.Event('DOMContentLoaded'));
+    await sleep(50);
+    return { w, $: (s) => w.document.querySelector(s), $$: (s) => w.document.querySelectorAll(s), errors };
+}
+
+test('LUCY view: load, step, run all, edit HMBC', { skip: !JSDOM && 'jsdom not installed' }, async () => {
+    const { w, $, $$, errors } = await page('#lucy/butan-2-ol');
+    await sleep(400);
+    assert.match($('.facts').textContent, /C₄H₁₀O/);
+    for (let i = 0; i < 6; i++) $('#run-step').click();
+    assert.ok($$('.tree .sig').length === 10);
+    assert.ok($('.tree .sig.current'));
+    $('#run-all').click();
+    await sleep(800);
+    assert.match($('.run-message').textContent, /1 Lösungen, davon 1 verschiedene/);
+    assert.equal($$('.card svg').length, 1);
+    $('[data-dtab="hmbc"]').click();
+    $$('#hmbc-grid td.on')[0].click();
+    await sleep(20);
+    assert.equal(w.LucyUI.state.ds.hmbc.length, 9);
+    assert.deepEqual(errors, []);
+});
+
+test('LUCY view: 4J trap reports no solution', { skip: !JSDOM && 'jsdom not installed' }, async () => {
+    const { $, errors } = await page('#lucy/essigester-4j-falle');
+    await sleep(400);
+    $('#run-next').click();
+    await sleep(500);
+    assert.match($('.run-message').textContent, /keine Lösung/);
+    assert.deepEqual(errors, []);
+});
+
+test('views switch by hash and language toggles', { skip: !JSDOM && 'jsdom not installed' }, async () => {
+    const { w, $, errors } = await page('#about');
+    assert.equal($('#view-about h1').textContent, 'WebLucy');
+    $('#lang-toggle').click();
+    assert.equal($('.tabs [data-view="matrix"]').textContent, 'Bond matrix');
+    w.location.hash = 'matrix';
+    await sleep(50);
+    assert.equal($('#view-matrix').hidden, false);
+    assert.ok($('#view-matrix').children.length > 0, 'bond matrix view rendered');
+    assert.deepEqual(errors, []);
+});

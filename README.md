@@ -1,147 +1,99 @@
 # WebLucy
 
-A web-based cheminformatics teaching tool for exploring molecular connection matrices and understanding structure elucidation algorithms.
+Structure elucidation from 2D NMR correlations in the browser — a teaching tool for cheminformatics.
 
-**[Try WebLucy Online](https://steinbeck.github.io/weblucy/)**
+**[Try WebLucy online](https://steinbeck.github.io/weblucy/)** · [α-pinene](https://steinbeck.github.io/weblucy/#lucy/alpha-pinen) · [butan-2-ol](https://steinbeck.github.io/weblucy/#lucy/butan-2-ol) · [bond matrix explorer](https://steinbeck.github.io/weblucy/#matrix)
 
-## Overview
+WebLucy is a new implementation of **LUCY**, the structure elucidation program of Christoph Steinbeck's PhD thesis
+(Bonn 1995) [1]. It reads the input format of **LSD** by Jean-Marc Nuzillard [2] and shows, step by step, how a
+deterministic structure generator turns HSQC, HMBC and COSY correlations into a set of candidate structures.
+The user interface is German or English (toggle in the top bar, or `?lang=en`).
 
-WebLucy is an interactive webapp designed to teach students how molecular structures can be systematically generated from a molecular formula. It visualizes the process of bond insertion in a connection matrix, demonstrating the depth-first search algorithm used in structure elucidation.
+## Two views
 
-The algorithm is based on the original LUCY (semiautomatische Strukturaufklärung) software [1]. The bond generation algorithm is extremely basic and not suited for the generation of larger molecules due to the lack of canonicalization. In the context of NMR-generated constraints, however, it works reasonably well.
+**LUCY** — the structure generator driven by correlations:
 
-For production-level structure generation from molecular formulas, consider using [SURGE](https://github.com/StructureGenerator/surge) (Structure Generator), a highly efficient and comprehensive tool for exhaustive structure enumeration with advanced canonicalization and symmetry handling.
+- Load an example, open an LSD file, or start a dataset from a molecular formula.
+- Edit the data the way the 1995 program did: atom table (element, hybridisation, H count, δC, "bound to a
+  heteroatom"), HSQC table, clickable HMBC and COSY grids, preset bonds, options (smallest ring, no
+  heteroatom–heteroatom bonds, Bredt's rule, `ELIM` for ⁴J correlations). Everything is kept as LSD text.
+- Step through the search: every HMBC signal is interpreted as ²J (direct bond) or ³J (one atom in between),
+  rejected interpretations are shown with their reason, the bond matrix is coloured by where each bond came from
+  (BOND ochre, COSY blue, HMBC red, depth-first search grey).
+- Compute all solutions and browse them as numbered structure drawings, with duplicates grouped by canonical SMILES.
 
-## Features
+**Bond matrix** — the original WebLucy: from a molecular formula it fills the bond matrix bond by bond, without
+spectroscopic data, and shows why a generator has to recognise duplicates.
 
-### Core Functionality
-- **Molecular Formula Input**: Enter any molecular formula (e.g., C5H12, C2H6O, C6H6)
-- **Connection Matrix Visualization**: See the NxN matrix of heavy atoms with color-coded bond orders
-- **Editable Hydrogen Distribution**: Freely adjust how hydrogens are distributed among heavy atoms
-- **Step-by-Step Algorithm**: Walk through the bond insertion process with Forward/Back buttons
-- **Connectivity Validation**: Only connected molecules are accepted as valid structures
-- **2D Structure Depiction**: Valid molecules are displayed using the [Cheminformatics Microservice](https://api.naturalproducts.net/latest/docs) [2]
-- **Structure Counter**: Track how many valid structures have been found (shown in panel heading)
+## How the LUCY search works
 
-### Auto-Step Mode
-- **Continuous Exploration**: Auto-step continues through all bond configurations until exhausted
-- **Adjustable Speed**: Choose from Slow (500ms), Medium (250ms), Fast (100ms), or Very Fast (50ms)
-- **Stop Anytime**: Click the Stop button to pause auto-stepping at any point
+The algorithm follows MOL, the structure generator module of LUCY (`MOL.C`, November 1995):
 
-### Bond Order Options
-- **Ascending Order (1→2→3)**: Try single bonds first, then double, then triple (default)
-- **Descending Order (3→2→1)**: Try triple bonds first, then double, then single
-- Useful for demonstrating how bond order affects structure discovery
-
-### Silent Generation
-- **Batch Generation**: Generate all valid structures for the current formula
-- **Unique H-Distributions**: Automatically enumerates all canonical hydrogen distributions
-- **SMILES Export**: Downloads all structures as a zipped SMILES file
-- **Includes Duplicates**: Intentionally preserves duplicates to demonstrate the need for canonicalization
-
-## How It Works
-
-1. **Enter a molecular formula** - The app parses the formula and creates a connection matrix for heavy atoms (non-hydrogen atoms)
-
-2. **Adjust hydrogen distribution** - Edit how many hydrogens are attached to each atom. The sum must match the formula (validated when you click Forward or Auto Step).
-
-3. **Select options** - Choose auto-step speed and bond order sequence (ascending or descending)
-
-4. **Explore bond configurations** - Use Forward/Back buttons or Auto Step to traverse the depth-first search:
-   - The algorithm traverses the lower triangle of the matrix column by column
-   - At each position, it tries bond orders in the selected sequence
-   - Valence constraints are checked at each step
-   - When the matrix is complete, connectivity is verified
-
-5. **View valid structures** - When a valid, connected structure is found, it's displayed as a 2D diagram with a structure count
-
-6. **Silent Generation** - Or click "Silent Generation" to enumerate all valid structures and download them as SMILES
-
-## Running Locally
-
-Simply open `index.html` in a web browser:
-
-```bash
-open index.html
+```
+fix bonds from BOND and COSY
+interpret(k):
+    if all HMBC signals are interpreted: complete(); return
+    for each interpretation of signal k:            # 2J: a-b,  3J: a-X-b for every X
+        add its bonds; if no atom exceeds its valence: interpret(k + 1)
+        remove its bonds
+complete():                                          # depth-first search with backtracking
+    fill the free cells of the lower triangle column by column with 0 or 1;
+    cut a branch when an atom gets too many bonds or can no longer reach its valence
+    at the end: connected? all correlations satisfied? ring sizes? then distribute the
+    double/triple bonds over the sp2/sp atoms and report the structure
 ```
 
-Or serve via a local HTTP server:
+Like MOL, WebLucy works on the skeleton of single bonds: an sp² atom has one bond less to give, an sp atom two.
+Improvements over 1995: duplicates are recognised by canonical SMILES (LUCY's Morgan numbers ignored element and
+H count), multiple bonds are actually distributed, signals already satisfied are not re-interpreted, identical
+partial matrices are completed once, and Bredt's rule and `ELIM` work as in LSD.
+
+On all teaching examples and on nine datasets of the 1995 thesis, WebLucy finds the same constitutions as LSD.
+
+## Supported LSD commands
+
+`MULT`, `HSQC`/`HMQC`, `HMBC` (with path lengths and atom groups), `COSY`, `BOND`, `ELIM`, `SHIX`, `SHIH`,
+atom lists (`LIST`, `ELEM`, `HETE`, `CARB`, `SP2`, `SP3`, `SP`, `QUAT`, `CH`, `CH2`, `CH3`, `FULL`), `PROP`,
+`BRUL`, and the ring filters `DEFF Fn "Filters/ringN"` with `FEXP "NOT F1 AND …"`. Other substructure filters are
+reported and ignored.
+
+## Running locally
+
+WebLucy is a static page without build step. Serve the folder over HTTP (WebAssembly and the examples need it):
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000
+and open <http://localhost:8000>. Tests run with Node 20 or newer:
 
-## Dependencies
-
-- [Kekule.js](https://partridgejiang.github.io/Kekule.js/) - For molecule representation and SMILES generation
-- [JSZip](https://stuk.github.io/jszip/) - For creating downloadable zip files
-- [Cheminformatics Microservice](https://api.naturalproducts.net/latest/docs) [2] - For 2D structure depiction
-
-## Algorithm
-
-The bond insertion algorithm performs a depth-first traversal of possible bond configurations.
-
-### Pseudo-code
-
-```
-FUNCTION GenerateStructures(matrix, position):
-    IF position is beyond last cell THEN
-        IF all valences satisfied AND molecule is connected THEN
-            OUTPUT valid structure
-        END IF
-        RETURN
-    END IF
-
-    FOR each bond_order IN sequence (1,2,3,0) or (3,2,1,0):
-        IF bond_order respects valence constraints THEN
-            SET matrix[position] = bond_order
-            GenerateStructures(matrix, next_position)    // Recurse
-            SET matrix[position] = 0                     // Backtrack
-        END IF
-    END FOR
-END FUNCTION
-
-FUNCTION IsConnected(matrix):
-    visited = {atom_1}
-    stack = [atom_1]
-    WHILE stack not empty:
-        atom = stack.pop()
-        FOR each neighbor bonded to atom:
-            IF neighbor not in visited THEN
-                visited.add(neighbor)
-                stack.push(neighbor)
-            END IF
-        END FOR
-    END WHILE
-    RETURN |visited| == N
-END FUNCTION
+```bash
+node --test tests/
 ```
 
-### Traversal Order
+## Layout
 
-The algorithm fills the lower triangle of the N×N connection matrix column by column:
-```
-Position sequence: (2,1) → (3,1) → ... → (N,1) → (3,2) → (4,2) → ... → (N,N-1)
-```
-
-## License
-
-MIT License
-
-## Author
-
-Christoph Steinbeck
+| Path | Content |
+|---|---|
+| `js/lucy-core.js` | LSD reader/writer, LUCY generator, SMILES writer (browser and Node) |
+| `js/lucy-ui.js` | the LUCY view |
+| `js/explorer.js` | the bond matrix view |
+| `js/depict.js` | drawing and canonical SMILES with RDKit.js |
+| `examples/` | teaching examples and the LUCY test datasets of the 1995 thesis |
+| `tests/` | Node tests, including comparisons with LSD |
+| `docs/PLAN.md` | development plan (German) |
 
 ## References
 
-[1] Steinbeck C. LUCY—A Program for Structure Elucidation from NMR Correlation Experiments. *Angew. Chem. Int. Ed. Engl.* 1996, 35(17), 1984-1986. [DOI: 10.1002/anie.199619841](https://doi.org/10.1002/anie.199619841)
+[1] C. Steinbeck, LUCY — A Program for Structure Elucidation from NMR Correlation Experiments.
+*Angew. Chem. Int. Ed. Engl.* 1996, 35, 1984–1986. [doi:10.1002/anie.199619841](https://doi.org/10.1002/anie.199619841)
 
-[2] Rajan K, Chandrasekhar V, Sharma N, Kanakam SRS, Steinbeck C. Cheminformatics Microservice: unifying access to open cheminformatics toolkits. *J Cheminform* 2023, 15, 107. [DOI: 10.1186/s13321-023-00762-4](https://doi.org/10.1186/s13321-023-00762-4)
+[2] J.-M. Nuzillard, G. Massiot, Logic for Structure Determination. *Tetrahedron* 1991, 47, 3655–3664.
+LSD: <https://nuzillard.github.io/LSD/>
 
-## Acknowledgments
+For exhaustive structure generation from a molecular formula see [Surge](https://github.com/StructureGenerator/surge).
 
-- [Kekule.js](https://partridgejiang.github.io/Kekule.js/) by Partridge Jiang
-- [JSZip](https://stuk.github.io/jszip/) by Stuart Knightley
-- [Cheminformatics Microservice](https://api.naturalproducts.net) ([Web App](https://app.naturalproducts.net/)) by the Steinbeck Lab
+## License
+
+MIT, see [LICENSE](LICENSE). Bundled: [RDKit.js](https://www.rdkitjs.com/) (BSD 3-Clause), IBM Plex and Space
+Grotesk fonts (SIL Open Font License).

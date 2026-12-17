@@ -224,3 +224,29 @@ test('LSD ring filters (DEFF ring3/ring4 + FEXP) set the minimum ring size and a
     assert.equal(again.minRing, 5);
     assert.deepEqual(again.warnings, []);
 });
+
+test('one double-bond arrangement per skeleton, as LSD and LUCY (sendarwin without ring limit: 188)', () => {
+    const text = fs.readFileSync(path.join(__dirname, 'data', 'sendarwin-ohne-ringgrenze.lsd'), 'utf8');
+    assert.equal(run(text).distinct.length, 188);
+    // all arrangements: the cyclobutadiene rings add their second Kekule structure
+    assert.equal(run(text, { allPiVariants: true }).distinct.length, 276);
+});
+
+test('dynamic signal order (most constrained first) finds the same solutions as file order', () => {
+    const files = fs.readdirSync(EX).filter(f => f.endsWith('.lsd'));
+    for (const f of files) {
+        const a = run(read(f));
+        const b = run(read(f), { order: 'dynamic' });
+        assert.deepEqual(b.distinct, a.distinct, f);
+    }
+    const text = fs.readFileSync(path.join(__dirname, 'data', 'sendarwin-ohne-ringgrenze.lsd'), 'utf8');
+    assert.equal(run(text, { order: 'dynamic' }).distinct.length, 188);
+});
+
+test('polycarpol (C30H48O2, 42 HMBC): 6 constitutions as LSD, fast with dynamic order', () => {
+    const text = fs.readFileSync(path.join(__dirname, 'data', 'polycarpol.lsd'), 'utf8');
+    const t0 = Date.now();
+    const r = run(text, { order: 'dynamic' });
+    assert.equal(r.distinct.length, 6);
+    assert.ok(Date.now() - t0 < 10000, 'took ' + (Date.now() - t0) + ' ms');
+});

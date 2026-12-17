@@ -1,0 +1,209 @@
+; Polycarpol aus Onychopetalum amazonicum, C30H48O2 (Triterpen)
+; Quelle: Kap. LUCTEST, Tab. "Eingabedaten des Polycarpol-Testdatensatzes"; Original-Eingabe: LUCY-VM/LUCY/AMAZ.COL
+; Zwei OH-Gruppen (O sp3, 1 H). C1-C6 sp2, C7 und C8 hetero-gebunden; sonst keine Vorgaben/Ringgrenze.
+; Erwartet (LUCY): 6 Loesungen in 1 h 5 min (100 % Prioritaet), Nr. 2 richtig (Abb. LUCTEST_010).
+; Groesster Fall der Arbeit: 42 HMBC + 7 COSY.
+; Gegenprobe LSD 3.5.3 (17.12.2026) mit genau dieser Datei: 6 Loesungen (wie LUCY)
+;
+; Atomtabelle (LUCY-Nummerierung = LSD-Nummerierung):
+;  Nr El Hyb nH  dC      dH
+;   1 C   2   0  146     
+;   2 C   2   0  142     
+;   3 C   2   0  131     
+;   4 C   2   1  125.5   5.2
+;   5 C   2   1  122     6
+;   6 C   2   1  116.3   5.3
+;   7 C   3   1  79      3.15
+;   8 C   3   1  74.8    4.3
+;   9 C   3   0  52.5    
+;  10 C   3   1  49.7    1.14
+;  11 C   3   1  49.3    1.65
+;  12 C   3   0  44.4    
+;  13 C   3   2  39.8    1.83/1.93
+;  14 C   3   0  39      
+;  15 C   3   2  38.8    2/2.26
+;  16 C   3   0  37.7    
+;  17 C   3   2  36.8    1.07/1.45
+;  18 C   3   1  36.4    1.32
+;  19 C   3   2  36.3    1.38/1.92
+;  20 C   3   3  28.3    1
+;  21 C   3   2  27.9    1.68
+;  22 C   3   3  25.9    1.66
+;  23 C   3   2  25.3    2
+;  24 C   3   2  23.3    2.05/2.14
+;  25 C   3   3  23      1.01
+;  26 C   3   3  18.7    0.87
+;  27 C   3   3  17.8    1.6
+;  28 C   3   3  17.5    1.04
+;  29 C   3   3  16.1    0.64
+;  30 C   3   3  16      0.91
+;  31 O   3   1  -       
+;  32 O   3   1  -       
+
+MULT 1 C 2 0
+MULT 2 C 2 0
+MULT 3 C 2 0
+MULT 4 C 2 1
+MULT 5 C 2 1
+MULT 6 C 2 1
+MULT 7 C 3 1
+MULT 8 C 3 1
+MULT 9 C 3 0
+MULT 10 C 3 1
+MULT 11 C 3 1
+MULT 12 C 3 0
+MULT 13 C 3 2
+MULT 14 C 3 0
+MULT 15 C 3 2
+MULT 16 C 3 0
+MULT 17 C 3 2
+MULT 18 C 3 1
+MULT 19 C 3 2
+MULT 20 C 3 3
+MULT 21 C 3 2
+MULT 22 C 3 3
+MULT 23 C 3 2
+MULT 24 C 3 2
+MULT 25 C 3 3
+MULT 26 C 3 3
+MULT 27 C 3 3
+MULT 28 C 3 3
+MULT 29 C 3 3
+MULT 30 C 3 3
+MULT 31 O 3 1
+MULT 32 O 3 1
+
+HSQC 4 4
+HSQC 5 5
+HSQC 6 6
+HSQC 7 7
+HSQC 8 8
+HSQC 10 10
+HSQC 11 11
+HSQC 13 13
+HSQC 15 15
+HSQC 17 17
+HSQC 18 18
+HSQC 19 19
+HSQC 20 20
+HSQC 21 21
+HSQC 22 22
+HSQC 23 23
+HSQC 24 24
+HSQC 25 25
+HSQC 26 26
+HSQC 27 27
+HSQC 28 28
+HSQC 29 29
+HSQC 30 30
+
+HMBC 1 5
+HMBC 1 15
+HMBC 1 25
+HMBC 2 6
+HMBC 2 28
+HMBC 3 22
+HMBC 3 27
+HMBC 4 22
+HMBC 4 27
+HMBC 5 24
+HMBC 6 15
+HMBC 8 28
+HMBC 9 28
+HMBC 9 29
+HMBC 10 20
+HMBC 10 25
+HMBC 10 30
+HMBC 11 26
+HMBC 11 29
+HMBC 12 6
+HMBC 12 11
+HMBC 12 28
+HMBC 12 29
+HMBC 14 10
+HMBC 14 20
+HMBC 14 21
+HMBC 14 30
+HMBC 15 29
+HMBC 16 10
+HMBC 16 21
+HMBC 16 25
+HMBC 17 26
+HMBC 18 26
+HMBC 19 25
+HMBC 20 30
+HMBC 22 27
+HMBC 25 10
+HMBC 27 22
+HMBC 29 11
+HMBC 29 15
+HMBC 30 10
+HMBC 30 20
+
+; HH-COSY (3J HH, d.h. die tragenden C-Atome sind direkt gebunden)
+COSY 5 24
+COSY 6 15
+COSY 7 21
+COSY 8 13
+COSY 11 13
+COSY 18 26
+COSY 19 21
+
+; Hetero-Attachment-Tabelle aus dem LUCY-Lauf: ja = mind. ein Heteroatom-Nachbar, nein = keiner
+HETE L1
+PROP 7 1 L1 + ; ja
+PROP 8 1 L1 + ; ja
+
+SHIX 1 146
+SHIX 2 142
+SHIX 3 131
+SHIX 4 125.5
+SHIX 5 122
+SHIX 6 116.3
+SHIX 7 79
+SHIX 8 74.8
+SHIX 9 52.5
+SHIX 10 49.7
+SHIX 11 49.3
+SHIX 12 44.4
+SHIX 13 39.8
+SHIX 14 39
+SHIX 15 38.8
+SHIX 16 37.7
+SHIX 17 36.8
+SHIX 18 36.4
+SHIX 19 36.3
+SHIX 20 28.3
+SHIX 21 27.9
+SHIX 22 25.9
+SHIX 23 25.3
+SHIX 24 23.3
+SHIX 25 23
+SHIX 26 18.7
+SHIX 27 17.8
+SHIX 28 17.5
+SHIX 29 16.1
+SHIX 30 16
+SHIH 4 5.2
+SHIH 5 6
+SHIH 6 5.3
+SHIH 7 3.15
+SHIH 8 4.3
+SHIH 10 1.14
+SHIH 11 1.65
+SHIH 13 1.83
+SHIH 15 2
+SHIH 17 1.07
+SHIH 18 1.32
+SHIH 19 1.38
+SHIH 20 1
+SHIH 21 1.68
+SHIH 22 1.66
+SHIH 23 2
+SHIH 24 2.05
+SHIH 25 1.01
+SHIH 26 0.87
+SHIH 27 1.6
+SHIH 28 1.04
+SHIH 29 0.64
+SHIH 30 0.91

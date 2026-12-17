@@ -585,6 +585,8 @@
             skipSatisfied: true,      // a signal already satisfied by present bonds needs no new bonds
             memoLeaves: true,         // do not complete the same partial matrix twice
             dedupLabelled: true,      // report each labelled structure once
+            allPiVariants: false,     // all ways to place the double bonds on one skeleton (LSD and LUCY: one)
+            order: 'file',            // 'file': signals in input order (LUCY, step mode); 'dynamic': most constrained first
             progressEvery: 20000,     // nodes between progress events
             maxSolutions: Infinity
         }, options || {});
@@ -601,7 +603,7 @@
 
         const counters = {
             interpretations: 0, rejectedInterpretations: 0, satisfiedSignals: 0,
-            leaves: 0, repeatedLeaves: 0, nodes: 0, prunedNodes: 0,
+            leaves: 0, repeatedLeaves: 0, repeatedBranches: 0, nodes: 0, prunedNodes: 0,
             completed: 0, rejectedComplete: 0, solutions: 0, duplicateSolutions: 0,
             reasons: {}
         };
@@ -751,6 +753,21 @@
 
         // ---- leaf completion (make_bond), iterative so that one generator frame suffices
         const seenLeaves = new Set();
+        const seenBranches = new Set();
+        const MEMO_LIMIT = 1500000;
+        let interpretTick = 0;
+        /** The lower triangle as a compact string (16 cells per character), used as a memo key. */
+        function packedMatrix() {
+            let out = '', word = 0, bit = 0;
+            for (let i = 1; i < N; i++) {
+                const row = i * N;
+                for (let j = 0; j < i; j++) {
+                    if (bond[row + j]) word |= (1 << bit);
+                    if (++bit === 16) { out += String.fromCharCode(word); word = 0; bit = 0; }
+                }
+            }
+            return bit ? out + String.fromCharCode(word) : out;
+        }
         const seenSolutions = new Set();
         function matrixKey() {
             let s = '';
@@ -815,14 +832,16 @@
             const order = new Uint8Array(N * N);
             for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (bond[at(i, j)]) order[at(i, j)] = 1;
             let found = 0;
+            const stop = { now: false };
             function* rec(u0, start) {
+                if (stop.now) return;
                 let u = u0;
                 if (u < 0 || need[u] === 0) {
                     u = -1;
                     for (let x = 0; x < N; x++) if (need[x] > 0) { u = x; break; }
                     start = 0;
                 }
-                if (u < 0) { found++; yield* onSolution(order); return; }
+                if (u < 0) { found++; yield* onSolution(order, stop); return; }
                 for (let v = start; v < N; v++) {
                     if (v === u || !bond[at(u, v)] || need[v] <= 0 || order[at(u, v)] >= 3) continue;
                     order[at(u, v)]++; order[at(v, u)]++; need[u]--; need[v]--;
@@ -907,13 +926,14 @@
             }
             let any = false;
             let bredtRejected = 0;
-            const it = distributePi(function* (order) {
+            const it = distributePi(function* (order, stop) {
                 if (P.bredt && antiBredt(order)) {
                     bredtRejected++;
                     if (opts.trace) yield { type: 'reject', reason: REASONS.bredt };
                     return;
                 }
                 any = true;
+                if (!opts.allPiVariants) stop.now = true;
                 const sol = makeSolution(order);
                 if (opts.dedupLabelled && seenSolutions.has(sol.key)) {
                     counters.duplicateSolutions++;
@@ -1044,6 +1064,19 @@
             state.phase = 'interpret';
             state.signalIndex = k;
             const s = P.signals[k];
+            if (opts.memoLeaves && seenBranches.size < MEMO_LIMIT) {
+                // the subtree below signal k depends only on the bonds set so far (and on ELIM choices)
+                let key = k + '|' + packedMatrix();
+                if (P.elim.budget > 0) key += '|' + mode.slice(0, k).map(m => (m === 'elim' ? 1 : 0)).join('');
+                if (seenBranches.has(key)) {
+                    counters.repeatedBranches++;
+                    if (opts.trace) yield { type: 'repeat', k };
+                    return;
+                }
+                seenBranches.add(key);
+            }
+            if (opts.trace) yield { type: 'enter', k };
+            else if (++interpretTick >= opts.progressEvery) { interpretTick = 0; yield { type: 'progress', counters }; }
             // impossible already? distances can only shrink when bonds are added
             if (s.dmin > 1 && !s.eliminable) {
                 let possible = false;
@@ -1106,6 +1139,95 @@
             mode[k] = 'normal';
         }
 
+        // ---- dynamic order: always interpret the signal with the fewest possible interpretations next
+        const doneSig = new Uint8Array(P.signals.length);
+
+        /** Interpretations of signal k that fit the present matrix; [] means the branch is dead. */
+        function feasible(k, elimLeft) {
+            const s = P.signals[k];
+            if (s.dmin > 1 && !s.eliminable) {
+                let possible = false;
+                for (const [a, b] of s.pairs) if (distance(a, b) >= s.dmin) { possible = true; break; }
+                if (!possible) return [];
+            }
+            if (opts.skipSatisfied) {
+                for (const [a, b] of s.pairs) {
+                    const d = distance(a, b, s.dmax);
+                    if (d >= s.dmin && d <= s.dmax) return [{ d: 0, path: null, satisfied: true }];
+                }
+            }
+            const out = [];
+            for (const o of optionsOf(s, elimLeft)) {
+                if (!o.path) { out.push(o); continue; }
+                const added = [];
+                let ok = true;
+                for (let p = 0; p + 1 < o.path.length; p++) {
+                    const u = o.path[p], v = o.path[p + 1];
+                    if (bond[at(u, v)]) continue;
+                    if (tryBond(u, v, ORIGIN.HMBC)) { ok = false; break; }
+                    added.push([u, v]);
+                }
+                for (let q = added.length - 1; q >= 0; q--) unsetBond(added[q][0], added[q][1]);
+                if (ok) out.push(o);
+            }
+            return out;
+        }
+
+        function* interpretDynamic(depth, elimLeft) {
+            if (counters.solutions >= opts.maxSolutions) return;
+            if (++interpretTick >= opts.progressEvery) { interpretTick = 0; yield { type: 'progress', counters }; }
+            if (depth === P.signals.length) {
+                yield* complete();
+                state.phase = 'interpret';
+                return;
+            }
+            if (opts.memoLeaves && seenBranches.size < MEMO_LIMIT) {
+                let key = 'd|' + packedMatrix();
+                if (P.elim.budget > 0) key += '|' + Array.from(doneSig).join('') + mode.map(m => (m === 'elim' ? 1 : 0)).join('');
+                else key += '|' + Array.from(doneSig).join('');
+                if (seenBranches.has(key)) { counters.repeatedBranches++; return; }
+                seenBranches.add(key);
+            }
+            let best = -1, bestOpts = null;
+            for (let k = 0; k < P.signals.length; k++) {
+                if (doneSig[k]) continue;
+                const f = feasible(k, elimLeft);
+                if (!f.length) {
+                    counters.rejectedInterpretations++;
+                    count(REASONS.valence);
+                    return;
+                }
+                if (!bestOpts || f.length < bestOpts.length) { best = k; bestOpts = f; if (f.length === 1) break; }
+            }
+            doneSig[best] = 1;
+            state.signalIndex = best;
+            for (const option of bestOpts) {
+                counters.interpretations++;
+                if (option.satisfied) counters.satisfiedSignals++;
+                const added = [];
+                let problem = null;
+                if (option.path) {
+                    for (let p = 0; p + 1 < option.path.length; p++) {
+                        const u = option.path[p], v = option.path[p + 1];
+                        if (bond[at(u, v)]) continue;
+                        const pr = tryBond(u, v, ORIGIN.HMBC);
+                        if (pr) { problem = pr; break; }
+                        added.push([u, v]);
+                    }
+                }
+                if (!problem) {
+                    mode[best] = option.elim ? 'elim' : 'normal';
+                    state.choices.push({ k: best, option, ok: true, satisfied: !!option.satisfied });
+                    yield* interpretDynamic(depth + 1, option.elim ? elimLeft - 1 : elimLeft);
+                    state.choices.pop();
+                }
+                for (let q = added.length - 1; q >= 0; q--) unsetBond(added[q][0], added[q][1]);
+                if (counters.solutions >= opts.maxSolutions) break;
+            }
+            mode[best] = 'normal';
+            doneSig[best] = 0;
+        }
+
         function* main() {
             yield { type: 'start', counters };
             if (presetProblem) {
@@ -1115,7 +1237,8 @@
                 // a single heavy atom: nothing to connect
                 yield* finish();
             } else {
-                yield* interpret(0, P.elim.budget);
+                if (opts.order === 'dynamic' && !opts.trace) yield* interpretDynamic(0, P.elim.budget);
+                else yield* interpret(0, P.elim.budget);
             }
             state.phase = 'done';
             state.finished = true;
@@ -1123,7 +1246,7 @@
             yield { type: 'done', counters };
         }
 
-        return { state, iterator: main(), problem: P, reasons: REASONS };
+        return { state, iterator: main(), problem: P, reasons: REASONS, optionsOf: (k) => optionsOf(P.signals[k], P.elim.budget) };
     }
 
     /** Run to the end and collect all solutions (Node tests, worker). */
