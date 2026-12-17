@@ -1,0 +1,93 @@
+/* WebLucy — bond matrix explorer (view "Bindungsmatrix"). Uses the tokens and building blocks of weblucy.css.
+   Bond orders in increasing strength: 1 blue (light), 2 ochre (medium), 3 red (full). */
+
+.xp { display: grid; gap: 14px; }
+
+/* input */
+.xp-form label { font-weight: 500; }
+.xp-form input.xp-formula { font: 500 16px var(--mono); width: 11em; }
+.xp-intro { margin: 10px 0 0; font-size: 14px; color: var(--muted); max-width: 75em; }
+
+/* controls */
+.xp-controls .row { gap: 6px; }
+.xp-controls label { font-size: 13px; color: var(--muted); margin-left: 4px; }
+.xp-sep { width: 1px; align-self: stretch; background: var(--rule); margin: 0 4px; }
+.xp-step { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; min-height: 1.6em; }
+.xp-step-text { font: 14px var(--mono); }
+.xp-step .leaf { font-weight: 600; font-size: 14px; }
+.xp-step .leaf.structure { color: var(--blue); }
+.xp-step .leaf.disconnected { color: var(--ochre); }
+.xp-step .leaf.incomplete { color: var(--muted); font-weight: 500; }
+.xp-step .replay { color: var(--muted); font-size: 13px; }
+
+/* three panels */
+.xp-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) minmax(0, 5fr); gap: 14px; align-items: start; }
+@media (max-width: 1200px) {
+    .xp-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .xp-matrix-panel { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) { .xp-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* bond matrix */
+.xp-matrix-wrap { overflow-x: auto; padding: 2px; }
+table.xm { border-collapse: collapse; font: 15px var(--mono); margin: 0 auto; }
+table.xm th { color: var(--muted); font-weight: 500; font-size: 13px; padding: 3px 6px; white-space: nowrap; }
+table.xm td {
+    width: 38px; min-width: 38px; height: 34px; text-align: center;
+    border: 1px solid var(--rule); font-variant-numeric: tabular-nums;
+}
+table.xm td.diag { background: var(--surface-2); color: var(--muted); }
+table.xm td.unset { color: var(--muted); opacity: .55; }
+table.xm td.b0 { color: var(--muted); }
+table.xm td.b1, .xp-legend i.xm-sw.b1 { background: var(--blue-soft); color: var(--blue); font-weight: 600; }
+table.xm td.b2, .xp-legend i.xm-sw.b2 {
+    background: var(--ochre-soft);
+    background: color-mix(in srgb, var(--ochre) 55%, transparent);
+    color: var(--ink); font-weight: 600;
+}
+table.xm td.b3, .xp-legend i.xm-sw.b3 { background: var(--red); color: #fff; font-weight: 600; }
+table.xm td.up { opacity: .55; }            /* upper triangle: mirror of the lower one */
+table.xm td.cur { outline: 3px solid var(--ink); outline-offset: -3px; opacity: 1; }
+
+.xp-legend i.xm-sw { width: 18px; height: 18px; font: 600 11px/16px var(--mono); font-style: normal; text-align: center; }
+.xp-legend i.xm-sw.unset, .xp-legend i.xm-sw.b0, .xp-legend i.xm-sw.cur { background: var(--surface); color: var(--muted); }
+.xp-legend i.xm-sw.cur { outline: 2px solid var(--ink); outline-offset: -2px; }
+
+/* atoms */
+.xp-atoms-hint { margin: -4px 0 8px; }
+.xp-atom-table input[type="number"] { width: 64px; text-align: center; }
+.xp-atom-table td.xp-free.zero { color: var(--blue); font-weight: 600; }
+.xp-sum { font-size: 14px; margin-top: 8px; }
+.xp-sum.bad { color: var(--red); font-weight: 500; }
+.xp-status { margin-top: 10px; }
+
+/* structure */
+.xp-count { font: 600 14px var(--mono); color: var(--blue); }
+.xp-pic {
+    height: 280px; display: flex; align-items: center; justify-content: center;
+    background: var(--struct-bg); color: #1A1A1A; border: 1px solid var(--rule); border-radius: var(--radius);
+}
+.xp-pic svg { max-width: 100%; max-height: 100%; }
+.xp-pic-msg { color: #6B6B6B; font-size: 14px; padding: 12px; text-align: center; margin: 0; }
+.xp-structure-panel.hit .xp-pic { outline: 2px solid var(--blue); outline-offset: 1px; }
+.xp-struct-no { margin-top: 8px; font-weight: 500; }
+.xp-smiles { font-size: 13px; word-break: break-all; color: var(--muted); }
+
+/* silent generation */
+.xp-silent .panel-head { align-items: center; }
+.xp-progress { margin-bottom: 10px; }
+.xp-progress-text { margin-bottom: 4px; }
+.xp-bar { height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
+.xp-bar > i { display: block; height: 100%; width: 0; background: var(--blue); transition: width .2s; }
+.xp-silent .counter .xp-sub { margin-top: 2px; }
+.xp-silent-msg { margin-bottom: 8px; }
+.xp-silent-note { margin: 0 0 10px; max-width: 75em; }
+.xp-gallery .xp-card { cursor: default; }
+.xp-gallery .xp-card .pic { height: 160px; }
+.xp-gallery .xp-card .tag { font-size: 14px; }
+
+@media (max-width: 640px) {
+    .xp-form input.xp-formula { width: 9em; }
+    table.xm td { width: 30px; min-width: 30px; height: 28px; font-size: 13px; }
+    .xp-pic { height: 220px; }
+}
