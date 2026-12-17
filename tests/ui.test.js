@@ -111,3 +111,19 @@ test('LUCY view: polycarpol steps most-constrained-first and finds the next solu
     assert.ok(Date.now() - t0 < 20000);
     assert.deepEqual(errors, []);
 });
+
+test('English is the default language; German with ?lang=de', { skip: !JSDOM && 'jsdom not installed' }, async () => {
+    const html = fs.readFileSync(path.join(REPO, 'index.html'), 'utf8').replace(/<script[^>]*><\/script>/g, '');
+    for (const [query, expected] of [['', 'Bond matrix'], ['?lang=de', 'Bindungsmatrix']]) {
+        const dom = new JSDOM(html, { url: 'https://example.org/weblucy/' + query + '#about', runScripts: 'outside-only' });
+        const w = dom.window;
+        w.fetch = () => Promise.reject(new Error('offline'));
+        w.initRDKitModule = () => new Promise(() => {});
+        for (const f of ['js/i18n.js', 'js/lucy-core.js', 'js/depict.js', 'js/explorer.js', 'js/lucy-ui.js', 'js/app.js']) {
+            w.eval(fs.readFileSync(path.join(REPO, f), 'utf8'));
+        }
+        w.document.dispatchEvent(new w.Event('DOMContentLoaded'));
+        await sleep(30);
+        assert.equal(w.document.querySelector('.tabs [data-view="matrix"]').textContent, expected, query || 'default');
+    }
+});

@@ -1,15 +1,15 @@
-; Tropanalkaloid aus Schizanthus litoralis, C19H27NO6
-; Quelle: Kap. LUCTEST, Tab. "Eingabedaten des Tropanalkaloid-Testdatensatzes"; Original-Eingabe: LUCY-VM/LUCY/ALKALOI.COL
-; Die sechs C-O-Bindungen der drei Estergruppen sind schon in der COL-Datei vorbesetzt.
-; LUCY-Einstellungen: hetero ja C1 C2 C3 C8 C9 C10; ungewiss C4 C11 C12 C13; Rest nein;
-; minimale Ringgroesse 5; keine Bindungen zwischen Heteroatomen.
-; Abweichung Arbeit/COL: Tabelle nennt bei C4 nur 1.9 (C17), COL hat C4->H17 und C4->H18.
-; HH-COSY aus der Tabelle der Arbeit (fehlt in ALKALOI.COL): 8-14, 9-15, 9-16, 10-16, 11-14, 11-15
-; Erwartet (LUCY): 3 Loesungen in < 10 s, Nr. 2 richtig (Abb. LUCTEST_009).
-; Gegenprobe LSD 3.5.3 (17.12.2026) mit genau dieser Datei: 3 Loesungen (wie LUCY)
+; Tropane alkaloid from Schizanthus litoralis, C19H27NO6
+; Source: chapter LUCTEST, table "Eingabedaten des Tropanalkaloid-Testdatensatzes" (input data of the tropane alkaloid test dataset); original input: LUCY-VM/LUCY/ALKALOI.COL
+; The six C-O bonds of the three ester groups are already predefined in the COL file.
+; LUCY settings: hetero yes C1 C2 C3 C8 C9 C10; uncertain C4 C11 C12 C13; rest no;
+; minimum ring size 5; no bonds between heteroatoms.
+; Discrepancy thesis/COL: the table lists only 1.9 (C17) for C4, COL has C4->H17 and C4->H18.
+; HH-COSY from the table in the thesis (missing in ALKALOI.COL): 8-14, 9-15, 9-16, 10-16, 11-14, 11-15
+; Expected (LUCY): 3 solutions in < 10 s, no. 2 is the correct one (Fig. LUCTEST_009).
+; Cross-check with LSD 3.5.3 (2026-12-17) on exactly this file: 3 solutions (same as LUCY)
 ;
-; Atomtabelle (LUCY-Nummerierung = LSD-Nummerierung):
-;  Nr El Hyb nH  dC      dH
+; Atom table (LUCY numbering = LSD numbering):
+;  No El Hyb nH  dC      dH
 ;   1 C   2   0  167.5   
 ;   2 C   2   0  166.6   
 ;   3 C   2   0  164.9   
@@ -103,7 +103,7 @@ HMBC 18 7
 HMBC 18 17
 HMBC 19 6
 
-; HH-COSY (3J HH, d.h. die tragenden C-Atome sind direkt gebunden)
+; HH-COSY (3J HH, i.e. the carbon atoms carrying the H are directly bonded)
 COSY 8 14
 COSY 9 15
 COSY 9 16
@@ -111,33 +111,33 @@ COSY 10 16
 COSY 11 14
 COSY 11 15
 
-BOND 1 20 ; COL-Vorgabe: C=O
-BOND 2 21 ; COL-Vorgabe: C=O
-BOND 3 22 ; COL-Vorgabe: C=O
-BOND 1 23 ; COL-Vorgabe: Ester-O
-BOND 2 24 ; COL-Vorgabe: Ester-O
-BOND 3 25 ; COL-Vorgabe: Ester-O
+BOND 1 20 ; predefined in COL: C=O
+BOND 2 21 ; predefined in COL: C=O
+BOND 3 22 ; predefined in COL: C=O
+BOND 1 23 ; predefined in COL: ester O
+BOND 2 24 ; predefined in COL: ester O
+BOND 3 25 ; predefined in COL: ester O
 
-; Hetero-Attachment-Tabelle aus dem LUCY-Lauf: ja = mind. ein Heteroatom-Nachbar, nein = keiner
+; Hetero-attachment table from the LUCY run: yes = at least one heteroatom neighbour, no = none
 HETE L1
-PROP 1 1 L1 + ; ja
-PROP 2 1 L1 + ; ja
-PROP 3 1 L1 + ; ja
-PROP 8 1 L1 + ; ja
-PROP 9 1 L1 + ; ja
-PROP 10 1 L1 + ; ja
-PROP 5 0 L1 - ; nein
-PROP 6 0 L1 - ; nein
-PROP 7 0 L1 - ; nein
-PROP 14 0 L1 - ; nein
-PROP 15 0 L1 - ; nein
-PROP 16 0 L1 - ; nein
-PROP 17 0 L1 - ; nein
-PROP 18 0 L1 - ; nein
-PROP 19 0 L1 - ; nein
-PROP L1 0 L1 - ; keine Bindungen zwischen Heteroatomen (LUCY-Option)
+PROP 1 1 L1 + ; yes
+PROP 2 1 L1 + ; yes
+PROP 3 1 L1 + ; yes
+PROP 8 1 L1 + ; yes
+PROP 9 1 L1 + ; yes
+PROP 10 1 L1 + ; yes
+PROP 5 0 L1 - ; no
+PROP 6 0 L1 - ; no
+PROP 7 0 L1 - ; no
+PROP 14 0 L1 - ; no
+PROP 15 0 L1 - ; no
+PROP 16 0 L1 - ; no
+PROP 17 0 L1 - ; no
+PROP 18 0 L1 - ; no
+PROP 19 0 L1 - ; no
+PROP L1 0 L1 - ; no bonds between heteroatoms (LUCY option)
 
-; LUCY-Option: minimale Ringgroesse 5. Pfade relativ zum LSD-Verzeichnis
+; LUCY option: minimum ring size 5. Paths relative to the LSD directory
 DEFF F1 "Filters/ring3"
 DEFF F2 "Filters/ring4"
 FEXP "NOT F1 AND NOT F2"

@@ -1,11 +1,11 @@
-; Eurabidiol aus Euryops arabicus, C15H28O2
-; Quelle: Kap. LUCTEST, Tab. "Eingabedaten des Eurabidiol-Testdatensatzes"; Original-Eingabe: LUCY-VM/LUCY/TEST1.COL
-; Zwei OH (O sp3, 1 H); C1 und C2 hetero-gebunden. Kein HH-COSY, keine Ringgrenze, keine Vorgaben.
-; Erwartet (LUCY): genau 1 Loesung (die richtige) nach 3 min.
-; Gegenprobe LSD 3.5.3 (17.12.2026) mit genau dieser Datei: 1 Loesung (wie LUCY)
+; Eurabidiol from Euryops arabicus, C15H28O2
+; Source: chapter LUCTEST, table "Eingabedaten des Eurabidiol-Testdatensatzes" (input data of the eurabidiol test dataset); original input: LUCY-VM/LUCY/TEST1.COL
+; Two OH (O sp3, 1 H); C1 and C2 attached to a heteroatom. No HH-COSY, no ring limit, no predefined constraints.
+; Expected (LUCY): exactly 1 solution (the correct one) after 3 min.
+; Cross-check with LSD 3.5.3 (2026-12-17) on exactly this file: 1 solution (same as LUCY)
 ;
-; Atomtabelle (LUCY-Nummerierung = LSD-Nummerierung):
-;  Nr El Hyb nH  dC      dH
+; Atom table (LUCY numbering = LSD numbering):
+;  No El Hyb nH  dC      dH
 ;   1 C   3   0  74.3    
 ;   2 C   3   0  73.2    
 ;   3 C   3   1  50.3    1.65
@@ -82,10 +82,10 @@ HMBC 9 15
 HMBC 14 5
 HMBC 14 7
 
-; Hetero-Attachment-Tabelle aus dem LUCY-Lauf: ja = mind. ein Heteroatom-Nachbar, nein = keiner
+; Hetero-attachment table from the LUCY run: yes = at least one heteroatom neighbour, no = none
 HETE L1
-PROP 1 1 L1 + ; ja
-PROP 2 1 L1 + ; ja
+PROP 1 1 L1 + ; yes
+PROP 2 1 L1 + ; yes
 
 SHIX 1 74.3
 SHIX 2 73.2

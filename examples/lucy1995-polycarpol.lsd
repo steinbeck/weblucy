@@ -1,12 +1,12 @@
-; Polycarpol aus Onychopetalum amazonicum, C30H48O2 (Triterpen)
-; Quelle: Kap. LUCTEST, Tab. "Eingabedaten des Polycarpol-Testdatensatzes"; Original-Eingabe: LUCY-VM/LUCY/AMAZ.COL
-; Zwei OH-Gruppen (O sp3, 1 H). C1-C6 sp2, C7 und C8 hetero-gebunden; sonst keine Vorgaben/Ringgrenze.
-; Erwartet (LUCY): 6 Loesungen in 1 h 5 min (100 % Prioritaet), Nr. 2 richtig (Abb. LUCTEST_010).
-; Groesster Fall der Arbeit: 42 HMBC + 7 COSY.
-; Gegenprobe LSD 3.5.3 (17.12.2026) mit genau dieser Datei: 6 Loesungen (wie LUCY)
+; Polycarpol from Onychopetalum amazonicum, C30H48O2 (triterpene)
+; Source: chapter LUCTEST, table "Eingabedaten des Polycarpol-Testdatensatzes" (input data of the polycarpol test dataset); original input: LUCY-VM/LUCY/AMAZ.COL
+; Two OH groups (O sp3, 1 H). C1-C6 sp2, C7 and C8 attached to a heteroatom; otherwise no predefined constraints/ring limit.
+; Expected (LUCY): 6 solutions in 1 h 5 min (100 % priority), no. 2 is the correct one (Fig. LUCTEST_010).
+; Largest case in the thesis: 42 HMBC + 7 COSY.
+; Cross-check with LSD 3.5.3 (2026-12-17) on exactly this file: 6 solutions (same as LUCY)
 ;
-; Atomtabelle (LUCY-Nummerierung = LSD-Nummerierung):
-;  Nr El Hyb nH  dC      dH
+; Atom table (LUCY numbering = LSD numbering):
+;  No El Hyb nH  dC      dH
 ;   1 C   2   0  146     
 ;   2 C   2   0  142     
 ;   3 C   2   0  131     
@@ -140,7 +140,7 @@ HMBC 29 15
 HMBC 30 10
 HMBC 30 20
 
-; HH-COSY (3J HH, d.h. die tragenden C-Atome sind direkt gebunden)
+; HH-COSY (3J HH, i.e. the carbon atoms carrying the H are directly bonded)
 COSY 5 24
 COSY 6 15
 COSY 7 21
@@ -149,10 +149,10 @@ COSY 11 13
 COSY 18 26
 COSY 19 21
 
-; Hetero-Attachment-Tabelle aus dem LUCY-Lauf: ja = mind. ein Heteroatom-Nachbar, nein = keiner
+; Hetero-attachment table from the LUCY run: yes = at least one heteroatom neighbour, no = none
 HETE L1
-PROP 7 1 L1 + ; ja
-PROP 8 1 L1 + ; ja
+PROP 7 1 L1 + ; yes
+PROP 8 1 L1 + ; yes
 
 SHIX 1 146
 SHIX 2 142

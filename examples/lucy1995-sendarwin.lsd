@@ -1,15 +1,15 @@
-; Sendarwin aus Senecio darwinii, C21H28O6
-; Quelle: Kap. LUCTEST, Tab. "Eingabedaten des Sendarwin-Testdatensatzes"; Original-Eingabe: LUCY-VM/LUCY/SENDARW.COL
-; O-Atome: 3 x sp2 (C=O an C1, C2, C3), 3 x sp3. Die BOND-Zeilen bilden LUCYs automatische
-; Carbonyl/Ester-Erkennung nach (Routine assign_groups), sie stehen NICHT in der COL-Datei.
-; Hetero-Tabelle (automatisch, im Text bestaetigt): ja C1 C2 C3 C8 C9; nein C11 C13-C21
-; Variante c: Ringgroesse >= 5, zusaetzlich C4, C5 hetero-gebunden (Enolether, 1J(CH)=202 Hz an C5),
-; C6, C7 nicht hetero-gebunden.
-; Erwartet (LUCY): 14 Loesungen in 29 s, Loesung Nr. 8 ist die richtige (Abb. LUCTEST_003/004).
-; Gegenprobe LSD 3.5.3 (17.12.2026) mit genau dieser Datei: 14 Loesungen (wie LUCY)
+; Sendarwin from Senecio darwinii, C21H28O6
+; Source: chapter LUCTEST, table "Eingabedaten des Sendarwin-Testdatensatzes" (input data of the sendarwin test dataset); original input: LUCY-VM/LUCY/SENDARW.COL
+; O atoms: 3 x sp2 (C=O at C1, C2, C3), 3 x sp3. The BOND lines reproduce LUCY's automatic
+; carbonyl/ester detection (routine assign_groups); they are NOT in the COL file.
+; Hetero table (automatic, confirmed in the text): yes C1 C2 C3 C8 C9; no C11 C13-C21
+; Variant c: ring size >= 5, additionally C4, C5 attached to a heteroatom (enol ether, 1J(CH)=202 Hz at C5),
+; C6, C7 not attached to a heteroatom.
+; Expected (LUCY): 14 solutions in 29 s, solution no. 8 is the correct one (Fig. LUCTEST_003/004).
+; Cross-check with LSD 3.5.3 (2026-12-17) on exactly this file: 14 solutions (same as LUCY)
 ;
-; Atomtabelle (LUCY-Nummerierung = LSD-Nummerierung):
-;  Nr El Hyb nH  dC      dH
+; Atom table (LUCY numbering = LSD numbering):
+;  No El Hyb nH  dC      dH
 ;   1 C   2   0  185.2   
 ;   2 C   2   0  176.4   
 ;   3 C   2   0  170.4   
@@ -106,41 +106,41 @@ HMBC 14 18
 HMBC 20 8
 HMBC 20 10
 
-; HH-COSY (3J HH, d.h. die tragenden C-Atome sind direkt gebunden)
+; HH-COSY (3J HH, i.e. the carbon atoms carrying the H are directly bonded)
 COSY 10 18
 COSY 13 16
 COSY 13 17
 COSY 14 18
 
-BOND 1 22 ; LUCY-Vorverarbeitung: dC>180 -> Keton-O
-BOND 2 23 ; LUCY: 168-180 ppm, quartaer -> C=O ...
-BOND 2 24 ; ... und -O- (Ester)
-BOND 3 25 ; LUCY: Ester C=O
-BOND 3 26 ; LUCY: Ester -O-
+BOND 1 22 ; LUCY preprocessing: dC>180 -> ketone O
+BOND 2 23 ; LUCY: 168-180 ppm, quaternary -> C=O ...
+BOND 2 24 ; ... and -O- (ester)
+BOND 3 25 ; LUCY: ester C=O
+BOND 3 26 ; LUCY: ester -O-
 
-; Hetero-Attachment-Tabelle aus dem LUCY-Lauf: ja = mind. ein Heteroatom-Nachbar, nein = keiner
+; Hetero-attachment table from the LUCY run: yes = at least one heteroatom neighbour, no = none
 HETE L1
-PROP 1 1 L1 + ; ja
-PROP 2 1 L1 + ; ja
-PROP 3 1 L1 + ; ja
-PROP 4 1 L1 + ; ja
-PROP 5 1 L1 + ; ja
-PROP 8 1 L1 + ; ja
-PROP 9 1 L1 + ; ja
-PROP 6 0 L1 - ; nein
-PROP 7 0 L1 - ; nein
-PROP 11 0 L1 - ; nein
-PROP 13 0 L1 - ; nein
-PROP 14 0 L1 - ; nein
-PROP 15 0 L1 - ; nein
-PROP 16 0 L1 - ; nein
-PROP 17 0 L1 - ; nein
-PROP 18 0 L1 - ; nein
-PROP 19 0 L1 - ; nein
-PROP 20 0 L1 - ; nein
-PROP 21 0 L1 - ; nein
+PROP 1 1 L1 + ; yes
+PROP 2 1 L1 + ; yes
+PROP 3 1 L1 + ; yes
+PROP 4 1 L1 + ; yes
+PROP 5 1 L1 + ; yes
+PROP 8 1 L1 + ; yes
+PROP 9 1 L1 + ; yes
+PROP 6 0 L1 - ; no
+PROP 7 0 L1 - ; no
+PROP 11 0 L1 - ; no
+PROP 13 0 L1 - ; no
+PROP 14 0 L1 - ; no
+PROP 15 0 L1 - ; no
+PROP 16 0 L1 - ; no
+PROP 17 0 L1 - ; no
+PROP 18 0 L1 - ; no
+PROP 19 0 L1 - ; no
+PROP 20 0 L1 - ; no
+PROP 21 0 L1 - ; no
 
-; LUCY-Option: minimale Ringgroesse 5. Pfade relativ zum LSD-Verzeichnis
+; LUCY option: minimum ring size 5. Paths relative to the LSD directory
 DEFF F1 "Filters/ring3"
 DEFF F2 "Filters/ring4"
 FEXP "NOT F1 AND NOT F2"

@@ -1,49 +1,58 @@
-# WebLucy – Änderungen
+# WebLucy – changes
 
-Die Versionsnummer steht oben links neben „WebLucy“. Neue Version setzen: `tools/bump-version.sh X.Y.Z`.
+The version number is shown at the top left next to “WebLucy”. Set a new version with
+`tools/bump-version.sh X.Y.Z`.
+
+## 2.4.0 (2026-12-17)
+
+- English is now the main language. German is used for browsers set to German, via the toggle in the top bar,
+  or with `?lang=de` in the link.
+- Comments in the example files, the changelog and the page shell are in English; a few English interface
+  texts were polished.
 
 ## 2.3.0 (2026-12-17)
 
-- Alle Listenbefehle von LSD (`GREQ`, `LEEQ`, `GRTH`, `LETH`, `UNIO`, `INTE`, `DIFF`, `CHAR`, `CPOS`, `CNEG`),
-  damit auch AILSA-Dateien gelesen werden.
-- Hinweis beim Einlesen, wo LSD anders rechnen würde: HMBC über drei Bindungen ohne `ELIM`, COSY über vier
-  Bindungen. WebLucy nimmt Pfadlängen wörtlich; die Über-Seite nennt die Abweichungen und erklärt `ELIM` genauer.
-- Meldungen des Rechenkerns haben Kennungen und erscheinen in der deutschen Ansicht auf Deutsch.
+- All list commands of LSD (`GREQ`, `LEEQ`, `GRTH`, `LETH`, `UNIO`, `INTE`, `DIFF`, `CHAR`, `CPOS`, `CNEG`),
+  so that AILSA files can be read as well.
+- Notes when reading a file where LSD would compute differently: HMBC beyond three bonds without `ELIM`,
+  COSY beyond four bonds. WebLucy takes path lengths as written; the About page lists the deviations and
+  explains `ELIM` more precisely.
+- Messages of the core carry codes and are shown in German in the German interface.
 
 ## 2.2.0 (2026-12-17)
 
-- Polycarpol (C₃₀H₄₈O₂, 42 HMBC, der größte Fall der Doktorarbeit) im Beispielmenü. 1995 brauchte LUCY
-  65 Minuten, WebLucy rechnet alle Lösungen in einem Bruchteil einer Sekunde.
-- Schrittmodus wahlweise „engstes Signal zuerst“ (Optionen): Es wird immer das Signal mit den wenigsten
-  noch möglichen Deutungen gedeutet; hat ein offenes Signal keine mehr, endet der Zweig sofort. Der
-  Deutungsbaum folgt dann dem Weg der Suche. Für Polycarpol voreingestellt, sonst LUCYs Reihenfolge.
+- Polycarpol (C₃₀H₄₈O₂, 42 HMBC, the largest case of the PhD thesis) in the example menu. In 1995 LUCY
+  needed 65 minutes; WebLucy computes all solutions in a fraction of a second.
+- Step mode optionally “most constrained signal first” (Options): the signal with the fewest remaining
+  interpretations is always interpreted next; if an open signal has none left, the branch ends at once.
+  The interpretation tree then follows the path of the search. Preset for polycarpol, LUCY’s order otherwise.
 
 ## 2.1.0 (2026-12-17)
 
-- Versionsnummer in der Kopfzeile; die Dateien tragen sie als `?v=`, damit der Browser nach einem
-  Update die neuen lädt.
-- Generator: Deutungen, die an einem schon gesättigten Atom eine neue Bindung bräuchten, werden vorab
-  gestrichen; sind beide Atome eines Signals gesättigt und zu weit auseinander, endet der Zweig sofort
-  (abschaltbar, um das Verhalten von 1995 zu zeigen). Gleiche Lösungen, etwa ein Viertel der Deutungen.
-- Bindungsmatrix: Spalte mit den H-Zahlen; Heteroatome lesbar („O5“ statt „05“).
-- Bindungsmatrix zeigt bei einer gefundenen Lösung deren Doppel- und Dreifachbindungen.
-- Daten und Lauf auf getrennten Reitern; Deutungsbaum und Matrix nebeneinander, nichts springt mehr,
-  das Tempo lässt sich während des Laufs ändern; Pfeil rechts / Bild ab macht einen Schritt.
-- RDKit lädt im Browser (Strukturbilder und Duplikaterkennung fehlten in 2.0.0).
+- Version number in the top bar; the files carry it as `?v=`, so that browsers load the new ones after an
+  update.
+- Generator: interpretations that would need a new bond at an already saturated atom are dropped beforehand;
+  if both atoms of a signal are saturated and too far apart, the branch ends at once (can be switched off to
+  show the behaviour of 1995). Same solutions, about a quarter of the interpretations.
+- Bond matrix: column with the H counts; readable heteroatom labels (“O5” instead of “05”).
+- The bond matrix shows the double and triple bonds of a found solution.
+- Data and run on separate tabs; interpretation tree and matrix side by side, nothing jumps any more, the
+  speed can be changed during a run; arrow right / page down performs one step.
+- RDKit loads in the browser (structure drawings and duplicate detection were missing in 2.0.0).
 
 ## 2.0.0 (2026-12-17)
 
-- Neufassung als LUCY im Browser: LSD-Eingabe, HMBC-Deutungsbaum (²J/³J), Vervollständigung per
-  Tiefensuche, Verteilung der Mehrfachbindungen, Bredt-Regel, `ELIM`; Schrittmodus mit Begründungen;
-  Lösungsgalerie mit kanonischen SMILES (RDKit.js, lokal).
-- Datenmasken wie in LUCY 1995: Atomtabelle, HSQC, HMBC- und COSY-Klickfelder, Bindungen, Optionen,
-  LUCYs Vorverarbeitung aus den Verschiebungen.
-- Beispiele aus der Vorlesung und neun Datensätze der Doktorarbeit; Lösungszahlen wie LSD.
-- Alter Explorer als Ansicht „Bindungsmatrix“, mit behobenen Fehlern (zwei Schweratome, doppelt
-  gezählte Strukturen, verlorene H-Verteilungen, ungefragter Download).
-- Deutsch und Englisch.
+- New version as LUCY in the browser: LSD input, HMBC interpretation tree (²J/³J), completion by depth-first
+  search, distribution of multiple bonds, Bredt’s rule, `ELIM`; step mode with explanations; solution
+  gallery with canonical SMILES (RDKit.js, local).
+- Data forms as in LUCY 1995: atom table, HSQC, clickable HMBC and COSY grids, bonds, options, LUCY’s
+  preprocessing from the chemical shifts.
+- Examples from the lecture and datasets of the PhD thesis; solution counts as with LSD.
+- The original explorer as the “Bond matrix” view, with its bugs fixed (two heavy atoms, structures counted
+  twice, lost hydrogen distributions, unrequested download).
+- English and German.
 
 ## 1.0 (2026-01-05)
 
-- Ursprüngliches WebLucy: Bindungsmatrix aus der Summenformel, Bindungseinfügung per Tiefensuche,
-  stille Erzeugung.
+- Original WebLucy: bond matrix from the molecular formula, bond insertion by depth-first search, silent
+  generation.

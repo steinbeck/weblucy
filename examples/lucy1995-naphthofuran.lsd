@@ -1,14 +1,14 @@
 ; 3,4,5-Trimethyl-5,6-dihydronaphtho[2,3-b]furan, C15H16O
-; Quelle: Kap. LUCTEST, Tab. "Eingabedaten des Naphtofuran-Datensatzes"; Original-Eingabe: LUCY-VM/LUCY/NAPHTFUR.COL
-; Furan-O als sp3 (LSD-Konvention: Ether-O ohne Doppelbindung)
-; LUCY-Einstellungen: C1 hetero-gebunden, C12-C15 nicht; keine Ringgrenze
-; Erwartet (LUCY): genau 1 Loesung (die richtige) in 23 s.
-; Vermutete Zielstruktur (aus Name/Daten abgeleitet, nicht aus der Arbeit): Cc1coc2cc3C=CCC(C)c3c(C)c12
-; Hinweis: dH 2.63 kommt bei C11 und C14 vor; die COL-Datei ordnet die Korrelationen eindeutig zu.
-; Gegenprobe LSD 3.5.3 (17.12.2026) mit genau dieser Datei: 1 Loesung = vermutete Zielstruktur
+; Source: chapter LUCTEST, table "Eingabedaten des Naphtofuran-Datensatzes" (input data of the naphthofuran dataset); original input: LUCY-VM/LUCY/NAPHTFUR.COL
+; Furan O as sp3 (LSD convention: ether O without a double bond)
+; LUCY settings: C1 attached to a heteroatom, C12-C15 not; no ring limit
+; Expected (LUCY): exactly 1 solution (the correct one) in 23 s.
+; Presumed target structure (derived from name/data, not taken from the thesis): Cc1coc2cc3C=CCC(C)c3c(C)c12
+; Note: dH 2.63 occurs at both C11 and C14; the COL file assigns the correlations unambiguously.
+; Cross-check with LSD 3.5.3 (2026-12-17) on exactly this file: 1 solution = presumed target structure
 ;
-; Atomtabelle (LUCY-Nummerierung = LSD-Nummerierung):
-;  Nr El Hyb nH  dC      dH
+; Atom table (LUCY numbering = LSD numbering):
+;  No El Hyb nH  dC      dH
 ;   1 C   2   0  154.4   
 ;   2 C   2   1  141.7   7.33
 ;   3 C   2   0  133.2   
@@ -86,17 +86,17 @@ HMBC 12 13
 HMBC 13 11
 HMBC 13 12
 
-; HH-COSY (3J HH, d.h. die tragenden C-Atome sind direkt gebunden)
+; HH-COSY (3J HH, i.e. the carbon atoms carrying the H are directly bonded)
 COSY 5 8
 COSY 8 11
 
-; Hetero-Attachment-Tabelle aus dem LUCY-Lauf: ja = mind. ein Heteroatom-Nachbar, nein = keiner
+; Hetero-attachment table from the LUCY run: yes = at least one heteroatom neighbour, no = none
 HETE L1
-PROP 1 1 L1 + ; ja
-PROP 12 0 L1 - ; nein
-PROP 13 0 L1 - ; nein
-PROP 14 0 L1 - ; nein
-PROP 15 0 L1 - ; nein
+PROP 1 1 L1 + ; yes
+PROP 12 0 L1 - ; no
+PROP 13 0 L1 - ; no
+PROP 14 0 L1 - ; no
+PROP 15 0 L1 - ; no
 
 SHIX 1 154.4
 SHIX 2 141.7

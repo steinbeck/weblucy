@@ -2,7 +2,7 @@
 # Set a new WebLucy version: tools/bump-version.sh 2.1.1
 # Updates the version shown in the top bar, the meta tag and the ?v= query of every
 # script and stylesheet in index.html (so browsers load the new files), and adds a
-# heading to CHANGELOG.md that still needs its bullet points.
+# heading to CHANGELOG.md that still needs its bullet points (in English).
 set -e
 cd "$(dirname "$0")/.."
 NEW="$1"

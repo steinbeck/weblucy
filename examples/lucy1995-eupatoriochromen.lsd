@@ -1,16 +1,16 @@
-; Eupatoriochromen (6-Acetyl-7-hydroxy-2,2-dimethylchromen), C13H14O3
-; Quelle: Kap. CALEA, Tab. "NMR-Daten von Eupatriochromen 3"; Original-Eingabe: LUCY-VM/LUCY/EUPATRI.COL
-; O: OH (sp3, 1 H), Keton-O (sp2), Ring-Ether-O (sp3). In der COL-Datei sind beide O ohne H als
-; sp3 eingetragen; LUCY sollte das Keton-O zur Laufzeit setzen. Achtung: LUCYs Routine waehlt dafuer
-; das erste freie O, in dieser Datei das OH (O14) - moeglicher Fehler im Original, hier korrigiert.
-; Die Tabelle fuehrt die beiden Methyle 1.43 ppm als eine Zeile; COL trennt sie in C11 und C12.
-; LUCY-Einstellungen: HH-COSY 6.27-5.57; hetero ja 202.5, 165.2, 160.4, 78.0 ppm (Text nennt 205.5).
-; Erwartet (LUCY): 2 Loesungen in 8 s, die richtige darunter (Abb. CALEA_008).
-; Zielstruktur: CC(=O)c1cc2C=CC(C)(C)Oc2cc1O
-; Gegenprobe LSD 3.5.3 (17.12.2026) mit genau dieser Datei: 2 Loesungen, Zielstruktur ist Nr. 1 (wie LUCY: 2)
+; Eupatoriochromene (6-acetyl-7-hydroxy-2,2-dimethylchromene), C13H14O3
+; Source: chapter CALEA, table "NMR-Daten von Eupatriochromen 3" (NMR data of eupatoriochromene 3); original input: LUCY-VM/LUCY/EUPATRI.COL
+; O: OH (sp3, 1 H), ketone O (sp2), ring ether O (sp3). In the COL file both O without H are
+; entered as sp3; LUCY was meant to set the ketone O at run time. Caution: LUCY's routine picks
+; the first free O for this, in this file the OH (O14) - possible error in the original, corrected here.
+; The table lists the two methyls at 1.43 ppm as one row; COL separates them into C11 and C12.
+; LUCY settings: HH-COSY 6.27-5.57; hetero yes 202.5, 165.2, 160.4, 78.0 ppm (the text gives 205.5).
+; Expected (LUCY): 2 solutions in 8 s, the correct one among them (Fig. CALEA_008).
+; Target structure: CC(=O)c1cc2C=CC(C)(C)Oc2cc1O
+; Cross-check with LSD 3.5.3 (2026-12-17) on exactly this file: 2 solutions, target structure is no. 1 (LUCY: also 2)
 ;
-; Atomtabelle (LUCY-Nummerierung = LSD-Nummerierung):
-;  Nr El Hyb nH  dC      dH
+; Atom table (LUCY numbering = LSD numbering):
+;  No El Hyb nH  dC      dH
 ;   1 C   2   0  202.5   
 ;   2 C   2   0  165.2   
 ;   3 C   2   0  160.4   
@@ -75,22 +75,22 @@ HMBC 10 12
 HMBC 11 4
 HMBC 12 4
 
-; HH-COSY (3J HH, d.h. die tragenden C-Atome sind direkt gebunden)
+; HH-COSY (3J HH, i.e. the carbon atoms carrying the H are directly bonded)
 COSY 4 6
 
-BOND 1 15 ; LUCY: dC>180 -> Keton-O
+BOND 1 15 ; LUCY: dC>180 -> ketone O
 
-; Hetero-Attachment-Tabelle aus dem LUCY-Lauf: ja = mind. ein Heteroatom-Nachbar, nein = keiner
+; Hetero-attachment table from the LUCY run: yes = at least one heteroatom neighbour, no = none
 HETE L1
-PROP 1 1 L1 + ; ja
-PROP 2 1 L1 + ; ja
-PROP 3 1 L1 + ; ja
-PROP 10 1 L1 + ; ja
-PROP 11 0 L1 - ; nein
-PROP 12 0 L1 - ; nein
-PROP 13 0 L1 - ; nein
+PROP 1 1 L1 + ; yes
+PROP 2 1 L1 + ; yes
+PROP 3 1 L1 + ; yes
+PROP 10 1 L1 + ; yes
+PROP 11 0 L1 - ; no
+PROP 12 0 L1 - ; no
+PROP 13 0 L1 - ; no
 
-; Optional (von LUCY nicht nutzbar): HMBC des OH-Protons 12.7 ppm, Tabelle Kap. CALEA
+; Optional (not usable by LUCY): HMBC of the OH proton at 12.7 ppm, table in chapter CALEA
 ; HSQC 14 14
 ; HMBC 2 14
 ; HMBC 7 14

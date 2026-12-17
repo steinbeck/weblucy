@@ -1,5 +1,6 @@
 /**
- * WebLucy: minimal two-language support (German default, English).
+ * WebLucy: minimal two-language support: English by default, German for German browsers,
+ * with ?lang=de|en or the toggle in the top bar.
  * Strings are registered as {key: [german, english]}; elements carry data-i18n attributes.
  */
 (function (root) {
@@ -14,8 +15,10 @@
             const stored = localStorage.getItem('weblucy.lang');
             if (stored === 'de' || stored === 'en') return stored;
         } catch (e) { /* storage blocked */ }
-        const nav = (navigator.language || 'de').toLowerCase();
-        return nav.startsWith('en') ? 'en' : 'de';
+        // English is the default; German for browsers set to German (or ?lang=de, or the toggle)
+        const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'])
+            .map(l => String(l).toLowerCase());
+        return langs[0] && langs[0].startsWith('de') ? 'de' : 'en';
     }
 
     let lang = initialLang();
@@ -29,6 +32,7 @@
 
     function t(key, params) {
         let s = dict[lang][key];
+        if (s === undefined) s = dict.en[key];
         if (s === undefined) s = dict.de[key];
         if (s === undefined) return key;
         if (params) s = s.replace(/\{(\w+)\}/g, (m, p) => (params[p] !== undefined ? params[p] : m));

@@ -1,10 +1,10 @@
-; Butan-2-ol C4H10O (Beispiel aus Termin 8)
-; 1: 69.3 ppm CH-O  2: 32.1 ppm CH2  3: 22.9 ppm CH3 (Dublett)  4: 10.0 ppm CH3 (Triplett)
-; Erwartet: nur MULT und HSQC 2 Loesungen; + 10 HMBC weiter 2; + COSY 2 4 eine Loesung.
+; Butan-2-ol C4H10O (example from lecture 8)
+; 1: 69.3 ppm CH-O  2: 32.1 ppm CH2  3: 22.9 ppm CH3 (doublet)  4: 10.0 ppm CH3 (triplet)
+; Expected: MULT and HSQC only, 2 solutions; + 10 HMBC still 2; + COSY 2 4, one solution.
 MULT 1 C 3 1       ; 69.3 ppm, CH-O
 MULT 2 C 3 2       ; 32.1 ppm, CH2
-MULT 3 C 3 3       ; 22.9 ppm, CH3, Dublett
-MULT 4 C 3 3       ; 10.0 ppm, CH3, Triplett
+MULT 3 C 3 3       ; 22.9 ppm, CH3, doublet
+MULT 4 C 3 3       ; 10.0 ppm, CH3, triplet
 MULT 5 O 3 1       ; OH
 
 HSQC 1 1

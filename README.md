@@ -7,7 +7,8 @@ Structure elucidation from 2D NMR correlations in the browser — a teaching too
 WebLucy is a new implementation of **LUCY**, the structure elucidation program of Christoph Steinbeck's PhD thesis
 (Bonn 1995) [1]. It reads the input format of **LSD** by Jean-Marc Nuzillard [2] and shows, step by step, how a
 deterministic structure generator turns HSQC, HMBC and COSY correlations into a set of candidate structures.
-The user interface is German or English (toggle in the top bar, or `?lang=en`).
+The interface is in English; German is used for browsers set to German, via the toggle in the top bar, or with
+`?lang=de` (e.g. <https://steinbeck.github.io/weblucy/?lang=de#lucy/butan-2-ol>).
 
 ## Two views
 
@@ -48,7 +49,8 @@ Improvements over 1995: duplicates are recognised by canonical SMILES (LUCY's Mo
 H count), multiple bonds are actually distributed, signals already satisfied are not re-interpreted, identical
 partial matrices are completed once, and Bredt's rule and `ELIM` work as in LSD.
 
-On all teaching examples and on nine datasets of the 1995 thesis, WebLucy finds the same constitutions as LSD.
+On all teaching examples and on ten datasets of the 1995 thesis, WebLucy finds the same constitutions as LSD.
+WebLucy takes path lengths literally where LSD couples them to `ELIM`; see the About page in the app.
 
 ## Supported LSD commands
 

@@ -1,16 +1,16 @@
-; alpha-Pinen, C10H16
-; Quelle: Doktorarbeit Steinbeck 1995, Kap. LUCTEST, Tab. "Eingabedaten des alpha-Pinen-Testdatensatzes";
-; Original-Eingabe: LUCY-VM/LUCY/PINEN.COL; identische Daten (ohne symmetrische Doppelungen 7/6, 10/8) in Lucy_Mol_Code/PINEN.LUC
-; LUCY-Einstellungen: keine Ringgroessen-Beschraenkung, keine Vorgaben, kein HH-COSY
-; Erwartet (LUCY): 2 Konstitutionen in 1 s (Werte von LUCY auf Pentium 100, Windows NT, 50 % Prioritaet):
-;   alpha-Pinen          CC1=CCC2CC1C2(C)C   (Bindungen 1-2 1-3 1-9 2-6 4-6 3-5 4-5 3-7 4-7 5-8 5-10)
-;   Bicyclo[2.2.1]-Isomer CC1=CC2CCC1C2(C)C   (Bindungen 1-2 1-3 1-9 2-4 3-5 4-5 3-6 6-7 4-7 5-8 5-10)
-;   belegt durch den VM-Lauf LUCY-VM/LUCY/MOL/ko/KK1.OUT, KK2.OUT (2017)
-; Mit zusaetzlich BOND 2 7 liefert LUCY 1 Loesung (ko/PINN1.OUT: alpha-Pinen mit vertauschten C6/C7)
-; Gegenprobe LSD 3.5.3 (17.12.2026) mit genau dieser Datei: 2 Loesungen, dieselben zwei Strukturen wie LUCY
+; alpha-Pinene, C10H16
+; Source: PhD thesis Steinbeck 1995, chapter LUCTEST, table "Eingabedaten des alpha-Pinen-Testdatensatzes" (input data of the alpha-pinene test dataset);
+; Original input: LUCY-VM/LUCY/PINEN.COL; identical data (without the symmetric duplicates 7/6, 10/8) in Lucy_Mol_Code/PINEN.LUC
+; LUCY settings: no ring size restriction, no predefined constraints, no HH-COSY
+; Expected (LUCY): 2 constitutions in 1 s (LUCY timings on a Pentium 100, Windows NT, 50 % priority):
+;   alpha-Pinene         CC1=CCC2CC1C2(C)C   (bonds 1-2 1-3 1-9 2-6 4-6 3-5 4-5 3-7 4-7 5-8 5-10)
+;   Bicyclo[2.2.1] isomer CC1=CC2CCC1C2(C)C   (bonds 1-2 1-3 1-9 2-4 3-5 4-5 3-6 6-7 4-7 5-8 5-10)
+;   confirmed by the VM run LUCY-VM/LUCY/MOL/ko/KK1.OUT, KK2.OUT (2017)
+; With an additional BOND 2 7, LUCY gives 1 solution (ko/PINN1.OUT: alpha-pinene with C6/C7 swapped)
+; Cross-check with LSD 3.5.3 (2026-12-17) on exactly this file: 2 solutions, the same two structures as LUCY
 ;
-; Atomtabelle (LUCY-Nummerierung = LSD-Nummerierung):
-;  Nr El Hyb nH  dC      dH
+; Atom table (LUCY numbering = LSD numbering):
+;  No El Hyb nH  dC      dH
 ;   1 C   2   0  144     
 ;   2 C   2   1  116     5.17
 ;   3 C   3   1  47      1.93

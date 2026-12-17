@@ -1,11 +1,11 @@
-; alpha-Pinen C10H16, nur 11 der 17 HMBC-Korrelationen
-; Erwartet: 20 Loesungen (LSD). Mit allen 17 Korrelationen bleiben 2.
-; Lehre: Jede weitere Korrelation streicht Kandidaten.
-MULT 1 C 2 0       ; 144.5 ppm, C=, quartaer
+; alpha-Pinene C10H16, only 11 of the 17 HMBC correlations
+; Expected: 20 solutions (LSD). With all 17 correlations, 2 remain.
+; Lesson: every additional correlation eliminates candidates.
+MULT 1 C 2 0       ; 144.5 ppm, C=, quaternary
 MULT 2 C 2 1       ; 116.1 ppm, =CH
 MULT 3 C 3 1       ; 47.2 ppm, CH
 MULT 4 C 3 1       ; 40.9 ppm, CH
-MULT 5 C 3 0       ; 38.0 ppm, C quartaer
+MULT 5 C 3 0       ; 38.0 ppm, quaternary C
 MULT 6 C 3 2       ; 31.5 ppm, CH2
 MULT 7 C 3 2       ; 31.3 ppm, CH2
 MULT 8 C 3 3       ; 26.4 ppm, CH3

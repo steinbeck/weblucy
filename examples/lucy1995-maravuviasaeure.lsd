@@ -1,13 +1,13 @@
-; Maravuviasaeure aus Croton matourensis, C20H30O2
-; Quelle: Kap. LUCTEST, Tab. "Eingabedaten des Maravuviasaeure-Testdatensatzes"; Original-Eingabe: LUCY-VM/LUCY/TEST2.COL
-; Saeurefunktion an C1 vorgegeben (in COL enthalten). Hetero: C2 C3 C10 C11 "weiss nicht", alle anderen
-; "nein" (C1 hier "ja", sonst widerspraeche es der Saeure-Vorgabe; beides ist ohnehin redundant,
-; weil beide O an C1 gebunden sind). Ringgroesse > 4.
-; Erwartet (LUCY): 9 Loesungen in 3 s, Nr. 1 richtig (Abb. LUCTEST_012/013).
-; Gegenprobe LSD 3.5.3 (17.12.2026) mit genau dieser Datei: 4 Loesungen (LUCY: 9)
+; Maravuvic acid from Croton matourensis, C20H30O2
+; Source: chapter LUCTEST, table "Eingabedaten des Maravuviasaeure-Testdatensatzes" (input data of the maravuvic acid test dataset); original input: LUCY-VM/LUCY/TEST2.COL
+; Acid function at C1 predefined (contained in COL). Hetero: C2 C3 C10 C11 "don't know", all others
+; "no" (C1 here "yes", otherwise it would contradict the predefined acid; both are redundant anyway,
+; because both O are bonded to C1). Ring size > 4.
+; Expected (LUCY): 9 solutions in 3 s, no. 1 is the correct one (Fig. LUCTEST_012/013).
+; Cross-check with LSD 3.5.3 (2026-12-17) on exactly this file: 4 solutions (LUCY: 9)
 ;
-; Atomtabelle (LUCY-Nummerierung = LSD-Nummerierung):
-;  Nr El Hyb nH  dC      dH
+; Atom table (LUCY numbering = LSD numbering):
+;  No El Hyb nH  dC      dH
 ;   1 C   2   0  180.1   
 ;   2 C   2   0  147.3   
 ;   3 C   2   0  147.1   
@@ -92,33 +92,33 @@ HMBC 14 19
 HMBC 17 7
 HMBC 17 10
 
-; HH-COSY (3J HH, d.h. die tragenden C-Atome sind direkt gebunden)
+; HH-COSY (3J HH, i.e. the carbon atoms carrying the H are directly bonded)
 COSY 6 18
 COSY 11 18
 
-BOND 1 21 ; COL-Vorgabe: Saeure-OH
-BOND 1 22 ; COL-Vorgabe: Saeure-C=O
+BOND 1 21 ; predefined in COL: acid OH
+BOND 1 22 ; predefined in COL: acid C=O
 
-; Hetero-Attachment-Tabelle aus dem LUCY-Lauf: ja = mind. ein Heteroatom-Nachbar, nein = keiner
+; Hetero-attachment table from the LUCY run: yes = at least one heteroatom neighbour, no = none
 HETE L1
-PROP 1 1 L1 + ; ja
-PROP 4 0 L1 - ; nein
-PROP 5 0 L1 - ; nein
-PROP 6 0 L1 - ; nein
-PROP 7 0 L1 - ; nein
-PROP 8 0 L1 - ; nein
-PROP 9 0 L1 - ; nein
-PROP 12 0 L1 - ; nein
-PROP 13 0 L1 - ; nein
-PROP 14 0 L1 - ; nein
-PROP 15 0 L1 - ; nein
-PROP 16 0 L1 - ; nein
-PROP 17 0 L1 - ; nein
-PROP 18 0 L1 - ; nein
-PROP 19 0 L1 - ; nein
-PROP 20 0 L1 - ; nein
+PROP 1 1 L1 + ; yes
+PROP 4 0 L1 - ; no
+PROP 5 0 L1 - ; no
+PROP 6 0 L1 - ; no
+PROP 7 0 L1 - ; no
+PROP 8 0 L1 - ; no
+PROP 9 0 L1 - ; no
+PROP 12 0 L1 - ; no
+PROP 13 0 L1 - ; no
+PROP 14 0 L1 - ; no
+PROP 15 0 L1 - ; no
+PROP 16 0 L1 - ; no
+PROP 17 0 L1 - ; no
+PROP 18 0 L1 - ; no
+PROP 19 0 L1 - ; no
+PROP 20 0 L1 - ; no
 
-; LUCY-Option: minimale Ringgroesse 5. Pfade relativ zum LSD-Verzeichnis
+; LUCY option: minimum ring size 5. Paths relative to the LSD directory
 DEFF F1 "Filters/ring3"
 DEFF F2 "Filters/ring4"
 FEXP "NOT F1 AND NOT F2"

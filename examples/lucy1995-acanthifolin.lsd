@@ -1,14 +1,14 @@
-; Acanthifolin aus Senecio acanthifolius, C17H22O4
-; Quelle: Kap. LUCTEST, Tab. "Eingabedaten des Acanthifolin-Testdatensatzes"; Original-Eingabe: LUCY-VM/LUCY/TEST4.COL
-; ACHTUNG: Die Tabelle der Arbeit nennt alle C als sp3; das ist ein Tabellenfehler. Die COL-Datei
-; (und die Verschiebungen 170.5/145.8/138.1/119.8/116.2) haben C1-C5 sp2. Hier: COL-Datei.
-; O: Acetat-C=O sp2, Acetat-O, Furan-O, Epoxid-O je sp3. BOND-Zeilen = LUCYs Ester-Erkennung.
-; LUCY-Einstellungen: hetero ja C1-C3, C6-C8 (C3 wegen Enolether-1J(CH)); alle anderen nein; keine Ringgrenze
-; Erwartet (LUCY): 24 Konstitutionen in 1 min 19 s, Loesung Nr. 16 richtig.
-; Gegenprobe LSD 3.5.3 (17.12.2026) mit genau dieser Datei: 8 Loesungen (LUCY: 24)
+; Acanthifolin from Senecio acanthifolius, C17H22O4
+; Source: chapter LUCTEST, table "Eingabedaten des Acanthifolin-Testdatensatzes" (input data of the acanthifolin test dataset); original input: LUCY-VM/LUCY/TEST4.COL
+; CAUTION: the table in the thesis lists all C as sp3; this is an error in the table. The COL file
+; (and the shifts 170.5/145.8/138.1/119.8/116.2) have C1-C5 as sp2. Used here: the COL file.
+; O: acetate C=O sp2, acetate O, furan O, epoxide O each sp3. BOND lines = LUCY's ester detection.
+; LUCY settings: hetero yes C1-C3, C6-C8 (C3 because of the enol ether 1J(CH)); all others no; no ring limit
+; Expected (LUCY): 24 constitutions in 1 min 19 s, solution no. 16 is the correct one.
+; Cross-check with LSD 3.5.3 (2026-12-17) on exactly this file: 8 solutions (LUCY: 24)
 ;
-; Atomtabelle (LUCY-Nummerierung = LSD-Nummerierung):
-;  Nr El Hyb nH  dC      dH
+; Atom table (LUCY numbering = LSD numbering):
+;  No El Hyb nH  dC      dH
 ;   1 C   2   0  170.5   
 ;   2 C   2   0  145.8   
 ;   3 C   2   1  138.1   7.04
@@ -90,28 +90,28 @@ HMBC 13 8
 HMBC 14 11
 HMBC 16 9
 
-BOND 1 18 ; LUCY: Ester C=O (Acetat)
-BOND 1 19 ; LUCY: Ester -O-
+BOND 1 18 ; LUCY: ester C=O (acetate)
+BOND 1 19 ; LUCY: ester -O-
 
-; Hetero-Attachment-Tabelle aus dem LUCY-Lauf: ja = mind. ein Heteroatom-Nachbar, nein = keiner
+; Hetero-attachment table from the LUCY run: yes = at least one heteroatom neighbour, no = none
 HETE L1
-PROP 1 1 L1 + ; ja
-PROP 2 1 L1 + ; ja
-PROP 3 1 L1 + ; ja
-PROP 6 1 L1 + ; ja
-PROP 7 1 L1 + ; ja
-PROP 8 1 L1 + ; ja
-PROP 4 0 L1 - ; nein
-PROP 5 0 L1 - ; nein
-PROP 9 0 L1 - ; nein
-PROP 10 0 L1 - ; nein
-PROP 11 0 L1 - ; nein
-PROP 12 0 L1 - ; nein
-PROP 13 0 L1 - ; nein
-PROP 14 0 L1 - ; nein
-PROP 15 0 L1 - ; nein
-PROP 16 0 L1 - ; nein
-PROP 17 0 L1 - ; nein
+PROP 1 1 L1 + ; yes
+PROP 2 1 L1 + ; yes
+PROP 3 1 L1 + ; yes
+PROP 6 1 L1 + ; yes
+PROP 7 1 L1 + ; yes
+PROP 8 1 L1 + ; yes
+PROP 4 0 L1 - ; no
+PROP 5 0 L1 - ; no
+PROP 9 0 L1 - ; no
+PROP 10 0 L1 - ; no
+PROP 11 0 L1 - ; no
+PROP 12 0 L1 - ; no
+PROP 13 0 L1 - ; no
+PROP 14 0 L1 - ; no
+PROP 15 0 L1 - ; no
+PROP 16 0 L1 - ; no
+PROP 17 0 L1 - ; no
 
 SHIX 1 170.5
 SHIX 2 145.8

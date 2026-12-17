@@ -1,12 +1,12 @@
-; Essigsaeureethylester mit einer 4J-Korrelation (HMBC 2 3), als 2J/3J eingegeben
-; Erwartet: 0 Loesungen. Abhilfe: ELIM 1 4 (eine Korrelation darf ueber 4 Bindungen laufen) ergibt 1 Loesung.
-; Lehre: Was eine falsche Randbedingung ausschliesst, findet kein Generator wieder.
+; Ethyl acetate with a 4J correlation (HMBC 2 3), entered as 2J/3J
+; Expected: 0 solutions. Remedy: ELIM 1 4 (one correlation may span 4 bonds) gives 1 solution.
+; Lesson: no generator recovers what a wrong constraint has excluded.
 MULT 1 C 2 0       ; 171.1 ppm, C=O
 MULT 2 C 3 2       ; 60.5 ppm, OCH2
-MULT 3 C 3 3       ; 21.0 ppm, CH3, Singulett
-MULT 4 C 3 3       ; 14.2 ppm, CH3, Triplett
-MULT 5 O 2 0       ; Carbonyl-O
-MULT 6 O 3 0       ; Ester-O
+MULT 3 C 3 3       ; 21.0 ppm, CH3, singlet
+MULT 4 C 3 3       ; 14.2 ppm, CH3, triplet
+MULT 5 O 2 0       ; carbonyl O
+MULT 6 O 3 0       ; ester O
 
 HSQC 2 2
 HSQC 3 3
@@ -23,7 +23,7 @@ HMBC 1 2           ; C 171.1 / H 4.12
 HMBC 1 3           ; C 171.1 / H 2.05
 HMBC 2 4           ; C 60.5 / H 1.26
 HMBC 4 2           ; C 14.2 / H 4.12
-HMBC 2 3           ; C 60.5 / H 2.05: in Wahrheit 4J!
+HMBC 2 3           ; C 60.5 / H 2.05: actually 4J!
 
-ELEM L1 O          ; alle Sauerstoffatome
-PROP 2 1 L1        ; 60.5 ppm: C2 hat genau einen O-Nachbarn
+ELEM L1 O          ; all oxygen atoms
+PROP 2 1 L1        ; 60.5 ppm: C2 has exactly one O neighbour
