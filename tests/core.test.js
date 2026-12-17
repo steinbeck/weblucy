@@ -233,7 +233,8 @@ test('one double-bond arrangement per skeleton, as LSD and LUCY (sendarwin witho
 });
 
 test('dynamic signal order (most constrained first) finds the same solutions as file order', () => {
-    const files = fs.readdirSync(EX).filter(f => f.endsWith('.lsd'));
+    // polycarpol needs minutes in file order; it is checked with dynamic order below
+    const files = fs.readdirSync(EX).filter(f => f.endsWith('.lsd') && f !== 'lucy1995-polycarpol.lsd');
     for (const f of files) {
         const a = run(read(f));
         const b = run(read(f), { order: 'dynamic' });
@@ -244,7 +245,7 @@ test('dynamic signal order (most constrained first) finds the same solutions as 
 });
 
 test('polycarpol (C30H48O2, 42 HMBC): 6 constitutions as LSD, fast with dynamic order', () => {
-    const text = fs.readFileSync(path.join(__dirname, 'data', 'polycarpol.lsd'), 'utf8');
+    const text = read('lucy1995-polycarpol.lsd');
     const t0 = Date.now();
     const r = run(text, { order: 'dynamic' });
     assert.equal(r.distinct.length, 6);
@@ -260,7 +261,7 @@ test('regression LUCY 1995: sp2 atoms must be able to pair into double bonds', (
 });
 
 test('precheck of saturated atoms: same solutions, fewer interpretations tried', () => {
-    const slow = ['lucy1995-acanthifolin.lsd', 'lucy1995-eurabidiol.lsd', 'lucy1995-precocen-ii.lsd', 'lucy1995-naphthofuran.lsd'];
+    const slow = ['lucy1995-acanthifolin.lsd', 'lucy1995-eurabidiol.lsd', 'lucy1995-precocen-ii.lsd', 'lucy1995-naphthofuran.lsd', 'lucy1995-polycarpol.lsd'];
     for (const f of fs.readdirSync(EX).filter(x => x.endsWith('.lsd') && !slow.includes(x))) {
         const on = run(read(f));
         const off = run(read(f), { precheckSaturated: false });
@@ -283,4 +284,19 @@ test('precheck: HMBC 3 9 in pinene is cut at once when atoms 3 and 9 are both sa
     assert.ok(dead, 'a dead branch at HMBC 3 9');
     assert.deepEqual(dead.atoms.map(i => P.atoms[i].id).sort((a, b) => a - b), [3, 9]);
     assert.equal(dead.remaining, 0);
+});
+
+test('step mode in dynamic order: choose events, same solutions as the full run', () => {
+    for (const f of ['alpha-pinen-wenige-hmbc.lsd', 'lucy1995-polycarpol.lsd', 'essigester-4j-falle.lsd']) {
+        const P = L.buildProblem(L.parseLSD(read(f)));
+        const r = L.createRun(P, { trace: true, order: 'dynamic' });
+        const types = new Set();
+        const smiles = [];
+        for (const ev of r.iterator) {
+            types.add(ev.type);
+            if (ev.type === 'solution') smiles.push(canonical(ev.solution.smiles));
+        }
+        assert.deepEqual([...new Set(smiles)].sort(), run(read(f), { order: 'dynamic' }).distinct, f);
+        assert.ok(types.has('choose'), f);
+    }
 });

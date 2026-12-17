@@ -2,6 +2,14 @@
 
 Die Versionsnummer steht oben links neben „WebLucy“. Neue Version setzen: `tools/bump-version.sh X.Y.Z`.
 
+## 2.2.0 (2026-12-17)
+
+- Polycarpol (C₃₀H₄₈O₂, 42 HMBC, der größte Fall der Doktorarbeit) im Beispielmenü. 1995 brauchte LUCY
+  65 Minuten, WebLucy rechnet alle Lösungen in einem Bruchteil einer Sekunde.
+- Schrittmodus wahlweise „engstes Signal zuerst“ (Optionen): Es wird immer das Signal mit den wenigsten
+  noch möglichen Deutungen gedeutet; hat ein offenes Signal keine mehr, endet der Zweig sofort. Der
+  Deutungsbaum folgt dann dem Weg der Suche. Für Polycarpol voreingestellt, sonst LUCYs Reihenfolge.
+
 ## 2.1.0 (2026-12-17)
 
 - Versionsnummer in der Kopfzeile; die Dateien tragen sie als `?v=`, damit der Browser nach einem

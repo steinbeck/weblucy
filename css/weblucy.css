@@ -292,3 +292,4 @@ table.bm td.hcount { border: none; padding-left: 10px; color: var(--ink); font-w
 table.bm th.hetero, table.cgrid th, .facts .formula { font-family: var(--font); }
 /* interpretations dropped because an end atom is already saturated */
 .alts-box .alt.sat { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--ochre); opacity: .7; }
+.order-note { color: var(--blue); letter-spacing: .04em; text-transform: none; }

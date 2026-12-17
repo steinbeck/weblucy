@@ -171,6 +171,18 @@
         'word.and': ['und', 'and'],
         'word.is': ['ist', 'is'],
         'word.are': ['sind', 'are'],
+        'opt.order': ['Reihenfolge der Signale im Schrittmodus', 'Order of the signals in the step mode'],
+        'opt.orderFile': ['wie in der Datei (LUCY 1995)', 'as in the file (LUCY 1995)'],
+        'opt.orderDynamic': ['engstes Signal zuerst', 'most constrained signal first'],
+        'opt.orderHint': ['„Engstes Signal zuerst“ deutet immer das Signal mit den wenigsten noch möglichen Deutungen; hat ein Signal keine mehr, endet der Zweig sofort. „Alle Lösungen“ rechnet immer so. Polycarpol: 68 Millionen Deutungen in Dateireihenfolge, 1315 so.',
+            '"Most constrained first" always interprets the signal with the fewest remaining interpretations; if a signal has none, the branch ends at once. "All solutions" always works this way. Polycarpol: 68 million interpretations in file order, 1315 this way.'],
+        'run.orderNote': ['Reihenfolge: engstes Signal zuerst (Nummern = Zeilen der Datei)', 'Order: most constrained signal first (numbers = lines of the file)'],
+        'msg.choose': ['Als Nächstes Signal {k}: {label} – von {n} Deutungen sind nur noch {m} möglich, weniger als bei jedem anderen offenen Signal.',
+            'Next signal {k}: {label} – of {n} interpretations only {m} are still possible, fewer than for any other open signal.'],
+        'msg.chooseSatisfied': ['Als Nächstes Signal {k}: {label} – schon erfüllt, es braucht keine neue Bindung.', 'Next signal {k}: {label} – already satisfied, no new bond needed.'],
+        'msg.deadEnd': ['Signal {k}: {label} lässt sich mit den bisherigen Bindungen nicht mehr deuten. Der Zweig endet hier, bevor andere Signale weiter probiert werden.',
+            'Signal {k}: {label} can no longer be interpreted with the bonds set so far. The branch ends here, before other signals are tried further.'],
+        'msg.repeat': ['Diese Teilmatrix kam schon einmal vor; der Zweig ist bereits durchsucht.', 'This partial matrix occurred before; the branch has been searched already.'],
         'opt.precheck': ['Gesättigte Atome vorab erkennen', 'Recognise saturated atoms beforehand'],
         'opt.precheckHint': ['Verbesserung gegenüber 1995. Ist ein Atom des Signals schon gesättigt, entfallen alle Deutungen, die dort eine neue Bindung bräuchten. Aus: LUCY setzte jede Deutung und stellte erst danach fest, dass ein Atom zu viele Bindungen hätte.',
             'Improvement over 1995. If an atom of the signal is already saturated, all interpretations that would need a new bond there are dropped. Off: LUCY set every interpretation and only then found that an atom had too many bonds.'],
@@ -245,7 +257,8 @@
         { file: 'lucy1995-tropanalkaloid.lsd', group: 'thesis', de: 'Tropanalkaloid (C₁₉H₂₇NO₆)', en: 'Tropane alkaloid (C₁₉H₂₇NO₆)' },
         { file: 'lucy1995-sendarwin.lsd', group: 'thesis', de: 'Sendarwin (C₂₁H₂₈O₆)', en: 'Sendarwin (C₂₁H₂₈O₆)' },
         { file: 'lucy1995-acanthifolin.lsd', group: 'thesis', de: 'Acanthifolin (C₁₇H₂₂O₄)', en: 'Acanthifolin (C₁₇H₂₂O₄)' },
-        { file: 'lucy1995-eurabidiol.lsd', group: 'thesis', de: 'Eurabidiol (C₁₅H₂₈O₂)', en: 'Eurabidiol (C₁₅H₂₈O₂)' }
+        { file: 'lucy1995-eurabidiol.lsd', group: 'thesis', de: 'Eurabidiol (C₁₅H₂₈O₂)', en: 'Eurabidiol (C₁₅H₂₈O₂)' },
+        { file: 'lucy1995-polycarpol.lsd', group: 'thesis', order: 'dynamic', de: 'Polycarpol (C₃₀H₄₈O₂, 42 HMBC) – 1995: 65 min', en: 'Polycarpol (C₃₀H₄₈O₂, 42 HMBC) – 1995: 65 min' }
     ];
 
     const MAX_SOLUTIONS = 5000;
@@ -285,6 +298,7 @@
         speed: 250,
         skipSatisfied: true,
         precheck: true,
+        stepOrder: 'file',       // order of the signals in the step mode: 'file' (LUCY) | 'dynamic'
         memoLeaves: true,
         allPi: false,
         preprocessLog: '',
@@ -393,7 +407,7 @@
             precheckSaturated: S.precheck,
             memoLeaves: S.memoLeaves,
             allPiVariants: S.allPi,
-            order: kind === 'fast' ? 'dynamic' : 'file',
+            order: kind === 'fast' ? 'dynamic' : S.stepOrder,
             progressEvery: 3000,
             maxSolutions: MAX_SOLUTIONS
         });
@@ -481,6 +495,21 @@
                 }
                 break;
             }
+            case 'choose': {
+                for (const key of Object.keys(S.altStatus)) delete S.altStatus[key];
+                const stc = S.altStatus[ev.k] = {};
+                ev.excluded.forEach(o => { stc[optionKey(o)] = 'sat'; });
+                const sc = P.signals[ev.k];
+                if (ev.feasible.length === 1 && ev.feasible[0].satisfied) setMsg(T('msg.chooseSatisfied', { k: ev.k + 1, label: sc.label }));
+                else setMsg(T('msg.choose', { k: ev.k + 1, label: sc.label, n: ev.total, m: ev.feasible.length }));
+                break;
+            }
+            case 'deadEnd':
+                setMsg(T('msg.deadEnd', { k: ev.k + 1, label: P.signals[ev.k].label }), 'error');
+                break;
+            case 'repeat':
+                setMsg(T('msg.repeat'), 'warn');
+                break;
             case 'saturated': {
                 const st2 = S.altStatus[ev.k] || (S.altStatus[ev.k] = {});
                 ev.excluded.forEach(o => { st2[optionKey(o)] = 'sat'; });
@@ -778,6 +807,7 @@
         m.textContent = S.message || T('run.ready');
         m.className = 'status run-message ' + (S.messageKind || '');
         runEl.querySelector('#run-fastnote').hidden = S.runKind !== 'fast';
+        runEl.querySelector('#run-ordernote').hidden = S.stepOrder !== 'dynamic';
         runEl.querySelector('#run-alts').innerHTML = altsHtml();
         const tree = runEl.querySelector('#run-tree');
         const top = tree.scrollTop;
@@ -1001,6 +1031,12 @@
             <h3 style="font-size:14px;margin:16px 0 4px">${esc(T('opt.search'))}</h3>
             <div class="option-row"><label><input type="checkbox" id="opt-skip" ${S.skipSatisfied ? 'checked' : ''}> ${esc(T('opt.skipSat'))}</label>
                 <span class="hint">${esc(T('opt.skipSatHint'))}</span></div>
+            <div class="option-row"><label for="opt-order">${esc(T('opt.order'))}</label>
+                <select id="opt-order">
+                    <option value="file" ${S.stepOrder === 'file' ? 'selected' : ''}>${esc(T('opt.orderFile'))}</option>
+                    <option value="dynamic" ${S.stepOrder === 'dynamic' ? 'selected' : ''}>${esc(T('opt.orderDynamic'))}</option>
+                </select>
+                <span class="hint">${esc(T('opt.orderHint'))}</span></div>
             <div class="option-row"><label><input type="checkbox" id="opt-precheck" ${S.precheck ? 'checked' : ''}> ${esc(T('opt.precheck'))}</label>
                 <span class="hint">${esc(T('opt.precheckHint'))}</span></div>
             <div class="option-row"><label><input type="checkbox" id="opt-memo" ${S.memoLeaves ? 'checked' : ''}> ${esc(T('opt.memo'))}</label>
@@ -1042,7 +1078,7 @@
                 <p class="hint small" id="run-fastnote" style="margin:6px 0 0" hidden>${esc(T('run.fastNote'))}</p>
                 <div class="run-grid">
                     <div class="run-left">
-                        <div class="eyebrow">${esc(T('run.tree'))}</div>
+                        <div class="eyebrow">${esc(T('run.tree'))} <span id="run-ordernote" class="order-note" hidden>· ${esc(T('run.orderNote'))}</span></div>
                         <p class="hint small" style="margin:2px 0 6px">${esc(T('run.treeHint'))}</p>
                         <div class="alts-box" id="run-alts"></div>
                         <div class="tree" id="run-tree"></div>
@@ -1103,7 +1139,16 @@
         if (st) st.choices.forEach(ch => choiceByK.set(ch.k, ch));
         const cur = st && !st.finished && st.phase === 'interpret' ? st.signalIndex : -1;
         const lab = (i) => atomLabel(P.atoms[i].id);
-        return P.signals.map((s, k) => {
+        const dynamic = S.run && S.run.problem && S.runKind === 'trace' && S.stepOrder === 'dynamic';
+        // in dynamic order the rows follow the path: chosen signals first, then the current, then the open ones
+        let rowOrder = P.signals.map((s, k) => k);
+        if (dynamic && st) {
+            const first = st.choices.map(c => c.k);
+            if (cur >= 0 && !first.includes(cur)) first.push(cur);
+            rowOrder = first.concat(rowOrder.filter(k => !first.includes(k)));
+        }
+        return rowOrder.map(k => {
+            const s = P.signals[k];
             const ch = choiceByK.get(k);
             let state = '';
             if (ch && ch.satisfied) state = `✓ ${I18N.lang === 'de' ? 'schon erfüllt' : 'already satisfied'}`;
@@ -1111,7 +1156,7 @@
                 const o = ch.option;
                 state = o.elim ? 'ELIM' : o.later ? '…' : `${JLABEL(o.d + s.jOffset)} ${o.path.map(lab).join('–')}`;
             } else if (ch && !ch.ok && k === cur) state = '…';
-            const pending = !ch && cur >= 0 && k > cur;
+            const pending = !ch && cur >= 0 && (dynamic ? k !== cur : k > cur);
             return `<div class="sig ${s.kind.toLowerCase()} ${k === cur ? 'current' : ''} ${pending ? 'pending' : ''}" data-k="${k}">` +
                 `<span class="no">${k + 1}</span><span class="lbl">${esc(s.label)}</span><span class="state">${esc(state)}</span></div>`;
         }).join('');
@@ -1333,6 +1378,8 @@
         if (eb) eb.addEventListener('change', elimChange);
         const sk = $('#opt-skip');
         if (sk) sk.addEventListener('change', () => { S.skipSatisfied = sk.checked; onReset(); });
+        const oo = $('#opt-order');
+        if (oo) oo.addEventListener('change', () => { S.stepOrder = oo.value; onReset(); });
         const pc = $('#opt-precheck');
         if (pc) pc.addEventListener('change', () => { S.precheck = pc.checked; onReset(); });
         const me = $('#opt-memo');
@@ -1442,6 +1489,8 @@
             if (!r.ok) throw new Error(r.status);
             return r.text();
         }).then(text => {
+            const entry = EXAMPLES.find(e => e.file === file);
+            S.stepOrder = (entry && entry.order) || 'file';
             loadText(text, file);
             if (root.history && root.history.replaceState) root.history.replaceState(null, '', '#lucy/' + file.replace(/\.lsd$/, ''));
         }).catch(() => {

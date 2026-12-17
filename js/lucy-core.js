@@ -569,6 +569,7 @@
         noPi: 'noPiAssignment',
         bredt: 'bredt',              // double bond at a bridgehead of a small bicyclic (LSD BRUL)
         saturated: 'saturated',      // both ends of a correlation are saturated and too far apart
+        deadSignal: 'deadSignal',    // a signal not yet interpreted has no possible interpretation left
         duplicate: 'duplicate'
     };
 
@@ -1173,6 +1174,11 @@
             mode[k] = 'normal';
         }
 
+        function sameOption(a, b) {
+            if (a.path && b.path) return a.path.join('-') === b.path.join('-');
+            return !a.path && !b.path && !!a.elim === !!b.elim && !!a.later === !!b.later;
+        }
+
         // ---- dynamic order: always interpret the signal with the fewest possible interpretations next
         const doneSig = new Uint8Array(P.signals.length);
 
@@ -1210,8 +1216,10 @@
 
         function* interpretDynamic(depth, elimLeft) {
             if (counters.solutions >= opts.maxSolutions) return;
-            if (++interpretTick >= opts.progressEvery) { interpretTick = 0; yield { type: 'progress', counters }; }
+            if (!opts.trace && ++interpretTick >= opts.progressEvery) { interpretTick = 0; yield { type: 'progress', counters }; }
+            state.phase = 'interpret';
             if (depth === P.signals.length) {
+                state.signalIndex = P.signals.length;
                 yield* complete();
                 state.phase = 'interpret';
                 return;
@@ -1220,7 +1228,11 @@
                 let key = 'd|' + packedMatrix();
                 if (P.elim.budget > 0) key += '|' + Array.from(doneSig).join('') + mode.map(m => (m === 'elim' ? 1 : 0)).join('');
                 else key += '|' + Array.from(doneSig).join('');
-                if (seenBranches.has(key)) { counters.repeatedBranches++; return; }
+                if (seenBranches.has(key)) {
+                    counters.repeatedBranches++;
+                    if (opts.trace) yield { type: 'repeat', k: -1 };
+                    return;
+                }
                 seenBranches.add(key);
             }
             let best = -1, bestOpts = null;
@@ -1228,14 +1240,23 @@
                 if (doneSig[k]) continue;
                 const f = feasible(k, elimLeft);
                 if (!f.length) {
+                    // forward check: this signal can no longer be interpreted, the branch is dead
                     counters.rejectedInterpretations++;
-                    count(REASONS.valence);
+                    count(REASONS.deadSignal);
+                    if (opts.trace) {
+                        state.signalIndex = k;
+                        yield { type: 'deadEnd', k };
+                    }
                     return;
                 }
                 if (!bestOpts || f.length < bestOpts.length) { best = k; bestOpts = f; if (f.length === 1) break; }
             }
             doneSig[best] = 1;
             state.signalIndex = best;
+            if (opts.trace) {
+                const all = optionsOf(P.signals[best], elimLeft);
+                yield { type: 'choose', k: best, feasible: bestOpts, total: all.length, excluded: all.filter(o => !bestOpts.some(b => sameOption(b, o))) };
+            }
             for (const option of bestOpts) {
                 counters.interpretations++;
                 if (option.satisfied) counters.satisfiedSignals++;
@@ -1253,7 +1274,10 @@
                 if (!problem) {
                     mode[best] = option.elim ? 'elim' : 'normal';
                     state.choices.push({ k: best, option, ok: true, satisfied: !!option.satisfied });
+                    if (opts.trace) yield { type: 'interpret', k: best, option, ok: true, satisfied: !!option.satisfied };
                     yield* interpretDynamic(depth + 1, option.elim ? elimLeft - 1 : elimLeft);
+                    state.phase = 'interpret';
+                    state.signalIndex = best;
                     state.choices.pop();
                 }
                 for (let q = added.length - 1; q >= 0; q--) unsetBond(added[q][0], added[q][1]);
@@ -1272,7 +1296,7 @@
                 // a single heavy atom: nothing to connect
                 yield* finish();
             } else {
-                if (opts.order === 'dynamic' && !opts.trace) yield* interpretDynamic(0, P.elim.budget);
+                if (opts.order === 'dynamic') yield* interpretDynamic(0, P.elim.budget);
                 else yield* interpret(0, P.elim.budget);
             }
             state.phase = 'done';

@@ -97,3 +97,17 @@ test('LUCY view: saturated end atoms cut HMBC 3 9 in pinene without trying', { s
     assert.match($('.run-message').textContent, /Zweig wird gestrichen/);
     assert.deepEqual(errors, []);
 });
+
+test('LUCY view: polycarpol steps most-constrained-first and finds the next solution quickly', { skip: !JSDOM && 'jsdom not installed' }, async () => {
+    const { w, $, errors } = await page('#lucy/lucy1995-polycarpol');
+    await sleep(600);
+    assert.equal(w.LucyUI.state.stepOrder, 'dynamic');
+    $('#run-step'); $('#run-step').click(); $('#run-step').click();
+    assert.match($('.run-message').textContent, /Als Nächstes Signal|schon erfüllt|Start/);
+    const t0 = Date.now();
+    $('#run-next').click();
+    while (!/Lösung 1 gefunden/.test($('.run-message').textContent) && Date.now() - t0 < 20000) await sleep(50);
+    assert.match($('.run-message').textContent, /Lösung 1 gefunden/);
+    assert.ok(Date.now() - t0 < 20000);
+    assert.deepEqual(errors, []);
+});
