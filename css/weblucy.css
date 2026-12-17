@@ -244,3 +244,37 @@ table.bm td.curfail { outline: 3px solid var(--red); outline-offset: -3px; }
     .tree .sig { grid-template-columns: 20px 1fr; }
     .tree .sig .state { grid-column: 1 / -1; }
 }
+
+/* ---------- LUCY view: data and run on separate tabs, tree and matrix side by side */
+.mode-tabs { display: flex; gap: 4px; margin: 0 0 12px; border-bottom: 1px solid var(--rule); }
+.mode-tabs button {
+    border: 1px solid transparent; border-bottom: none; background: none; color: var(--muted);
+    padding: 8px 16px; border-radius: var(--radius) var(--radius) 0 0; font: 600 15px var(--font); cursor: pointer;
+    margin-bottom: -1px;
+}
+.mode-tabs button[aria-selected="true"] { color: var(--ink); background: var(--surface); border-color: var(--rule); }
+.mode-tabs button:hover { color: var(--ink); }
+#lucy-run .counters { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+@media (max-width: 1100px) { #lucy-run .counters { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.run-message { min-height: 4.7em; }
+button.btn.play { min-width: 7.5em; justify-content: center; }
+.run-grid { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(0, auto); gap: 22px; align-items: start; margin-top: 14px; }
+@media (max-width: 1000px) { .run-grid { grid-template-columns: minmax(0, 1fr); } }
+.alts-box {
+    height: 5.6em; overflow: auto; margin-bottom: 8px; padding: 6px 8px; font-size: 13px; line-height: 1.7;
+    border: 1px solid var(--rule); border-radius: 4px; background: var(--surface-2);
+}
+.alts-box .alt { font: 11px var(--mono); padding: 1px 5px; border-radius: 3px; background: var(--surface); color: var(--muted); margin-right: 3px; white-space: nowrap; }
+.alts-box .alt.no { color: var(--red); text-decoration: line-through; text-decoration-thickness: 1px; }
+.alts-box .alt.now { background: var(--ink); color: var(--paper); }
+.alts-box .alt.now.no { background: var(--red); color: #fff; text-decoration: none; }
+.alts-box .alt.done { opacity: .55; }
+#run-tree.tree { height: 440px; max-height: none; }
+#run-tree .sig { grid-template-columns: 28px minmax(110px, 150px) minmax(0, 1fr); white-space: nowrap; height: 30px; align-items: center; padding: 0 8px; }
+#run-tree .sig .no, #run-tree .sig .lbl { padding-top: 0; }
+#run-tree .sig .state { font-family: var(--mono); overflow: hidden; text-overflow: ellipsis; }
+.run-right .matrix-wrap { margin-top: 6px; }
+@media (max-width: 640px) {
+    #run-tree .sig { grid-template-columns: 24px minmax(90px, 120px) minmax(0, 1fr); }
+    .mode-tabs button { padding: 7px 10px; font-size: 14px; }
+}

@@ -28,6 +28,10 @@
         'lucy.lsd': ['LSD-Text', 'LSD text'],
         'lucy.data': ['Daten', 'Data'],
         'lucy.run': ['Lauf', 'Run'],
+        'lucy.modeData': ['Daten', 'Data'],
+        'lucy.modeRun': ['Lauf und Lösungen', 'Run and solutions'],
+        'run.keys': ['Pfeil rechts oder Bild ab: ein Schritt', 'Arrow right or Page down: one step'],
+        'run.altsIdle': ['Hier erscheinen beim schrittweisen Lauf die Deutungen des aktuellen Signals.', 'In the step mode, the interpretations of the current signal appear here.'],
         'lucy.noData': ['Wählen Sie ein Beispiel, öffnen Sie eine LSD-Datei oder legen Sie einen Datensatz aus einer Summenformel an.',
             'Choose an example, open an LSD file or create a dataset from a molecular formula.'],
         'lucy.loading': ['Lade {name} …', 'Loading {name} …'],
@@ -258,6 +262,10 @@
         onlyDistinct: true,
         numbers: true,
         dataTab: 'atoms',
+        mode: 'run',             // 'data' | 'run'
+        shownSolutions: -1,
+        shownGroups: -1,
+        shownSelected: null,
         speed: 250,
         skipSatisfied: true,
         memoLeaves: true,
@@ -535,20 +543,20 @@
         stopTimers();
         S.selected = null;
         stepOnce();
-        render();
+        updateRun();
     }
 
     function onPlay() {
-        if (S.playing) { stopTimers(); render(); return; }
+        if (S.playing) { stopTimers(); updateRun(); return; }
         if (!S.problem) return;
         S.playing = true;
         S.selected = null;
         const tick = () => {
             if (!S.playing) return;
             const more = stepOnce();
-            render();
-            if (!more) { stopTimers(); render(); return; }
-            S.timer = setTimeout(tick, S.speed);
+            if (!more) stopTimers();
+            updateRun();
+            if (more) S.timer = setTimeout(tick, S.speed);
         };
         tick();
     }
@@ -556,6 +564,7 @@
     /** Advance in time slices until stop(ev) is true or the run ends. */
     function pump(stop, onDone) {
         S.busy = true;
+        updateRun();
         const slice = () => {
             if (!S.busy) return;
             const t0 = performance.now();
@@ -567,11 +576,11 @@
             }
             if (S.busy) {
                 if (S.runKind === 'fast') setMsg(T('msg.computing', { n: S.run.state.counters.nodes.toLocaleString(), s: S.solutions.length }));
-                renderRunLight();
+                updateRun();
                 S.timer = setTimeout(slice, 0);
             } else {
                 if (onDone) onDone();
-                render();
+                updateRun();
             }
         };
         slice();
@@ -589,14 +598,13 @@
         stopTimers();
         if (!S.problem) return;
         newRun('fast');
-        render();
         pump(() => false);
     }
 
     function onCancel() {
         stopTimers();
         setMsg(T('msg.cancelled'), 'warn');
-        render();
+        updateRun();
     }
 
     function onReset() {
@@ -607,8 +615,9 @@
         S.groups = new Map();
         S.selected = null;
         S.altStatus = {};
+        S.lastEvent = null;
         S.message = '';
-        render();
+        updateRun();
     }
 
     // ------------------------------------------------------------------ LUCY 1995 preprocessing
@@ -674,35 +683,82 @@
             bindDatasetBar();
             return;
         }
-        const scrollTops = {};
-        S.el.querySelectorAll('[data-keep-scroll]').forEach(e => { scrollTops[e.dataset.keepScroll] = e.scrollTop; });
+        const dataScroll = {};
+        S.el.querySelectorAll('[data-keep-scroll]').forEach(e => { dataScroll[e.dataset.keepScroll] = e.scrollTop; });
+        const treeTop = S.el.querySelector('#run-tree') ? S.el.querySelector('#run-tree').scrollTop : 0;
         S.el.innerHTML = `
             <div class="lucy-top">
                 ${datasetBarHtml()}
                 ${factsHtml()}
             </div>
-            <div class="lucy-grid">
-                <div class="panel" id="lucy-data">${dataPanelHtml()}</div>
-                <div class="panel" id="lucy-run">${runPanelHtml()}</div>
+            <div class="mode-tabs" role="tablist">
+                <button role="tab" data-mode="data" aria-selected="${S.mode === 'data'}">${esc(T('lucy.modeData'))}</button>
+                <button role="tab" data-mode="run" aria-selected="${S.mode === 'run'}">${esc(T('lucy.modeRun'))}</button>
             </div>
-            <div class="panel" id="lucy-solutions" style="margin-top:14px">${solutionsHtml()}</div>`;
-        S.el.querySelectorAll('[data-keep-scroll]').forEach(e => { if (scrollTops[e.dataset.keepScroll]) e.scrollTop = scrollTops[e.dataset.keepScroll]; });
+            <div class="panel" id="lucy-data" ${S.mode === 'data' ? '' : 'hidden'}>${dataPanelHtml()}</div>
+            <div id="lucy-runview" ${S.mode === 'run' ? '' : 'hidden'}>
+                <div class="panel" id="lucy-run">${runSkeletonHtml()}</div>
+                <div class="panel" id="lucy-solutions" style="margin-top:14px"></div>
+            </div>`;
+        S.el.querySelectorAll('[data-keep-scroll]').forEach(e => { if (dataScroll[e.dataset.keepScroll]) e.scrollTop = dataScroll[e.dataset.keepScroll]; });
         bindDatasetBar();
         bindData();
+        bindModes();
         bindRun();
-        bindSolutions();
-        scrollTreeToCurrent();
+        S.shownSolutions = -1;
+        updateRun();
+        const tree = S.el.querySelector('#run-tree');
+        if (tree && treeTop) tree.scrollTop = treeTop;
     }
 
-    function renderRunLight() {
-        const runEl = S.el && S.el.querySelector('#lucy-run');
+    /** Update the moving parts of the run view; the controls stay in place. */
+    function updateRun() {
+        if (!S.el || !S.ds) return;
+        const runEl = S.el.querySelector('#lucy-run');
         if (!runEl) return;
-        const keep = runEl.querySelector('[data-keep-scroll="tree"]');
-        const top = keep ? keep.scrollTop : 0;
-        runEl.innerHTML = runPanelHtml();
-        const t2 = runEl.querySelector('[data-keep-scroll="tree"]');
-        if (t2) t2.scrollTop = top;
-        bindRun();
+        const P = S.problem;
+        const busy = S.busy || S.playing;
+        const set = (id, disabled) => { const b = runEl.querySelector(id); if (b) b.disabled = disabled; };
+        set('#run-step', !P || S.busy);
+        set('#run-play', !P || S.busy);
+        set('#run-next', !P || busy);
+        set('#run-all', !P || busy);
+        set('#run-cancel', !S.busy);
+        set('#run-reset', !P);
+        const play = runEl.querySelector('#run-play');
+        if (play) play.textContent = S.playing ? T('run.pause') : T('run.play');
+        const problem = runEl.querySelector('#run-problem');
+        const body = runEl.querySelector('#run-body');
+        if (!P) {
+            problem.hidden = false;
+            problem.innerHTML = `<b>${esc(T('run.problem'))}</b><br>${esc(S.problemError || '').replace(/\n/g, '<br>')}`;
+            body.hidden = true;
+            return;
+        }
+        problem.hidden = true;
+        body.hidden = false;
+        runEl.querySelector('#run-counters').innerHTML = countersHtml();
+        const m = runEl.querySelector('#run-message');
+        m.textContent = S.message || T('run.ready');
+        m.className = 'status run-message ' + (S.messageKind || '');
+        runEl.querySelector('#run-fastnote').hidden = S.runKind !== 'fast';
+        runEl.querySelector('#run-alts').innerHTML = altsHtml();
+        const tree = runEl.querySelector('#run-tree');
+        const top = tree.scrollTop;
+        tree.innerHTML = treeRowsHtml();
+        tree.scrollTop = top;
+        scrollTreeToCurrent();
+        runEl.querySelector('#run-matrix').innerHTML = matrixHtml();
+        if (S.shownSolutions !== S.solutions.length || S.shownGroups !== S.groups.size || S.shownSelected !== S.selected) renderSolutions();
+    }
+
+    function renderSolutions() {
+        const el = S.el && S.el.querySelector('#lucy-solutions');
+        if (!el) return;
+        el.innerHTML = solutionsHtml();
+        S.shownSolutions = S.solutions.length;
+        S.shownGroups = S.groups.size;
+        S.shownSelected = S.selected;
     }
 
     function datasetBarHtml() {
@@ -929,92 +985,102 @@
     }
 
     // ---- run panel
-    function runPanelHtml() {
-        const P = S.problem;
-        const st = S.run ? S.run.state : null;
-        const c = st ? st.counters : null;
-        const disabled = !P ? 'disabled' : '';
-        const busy = S.busy || S.playing;
+    function runSkeletonHtml() {
         const speeds = [[600, T('run.slow')], [250, T('run.medium')], [80, T('run.fast')], [15, T('run.veryfast')]];
-        const controls = `
+        return `<div class="panel-head"><h2>${esc(T('lucy.run'))}</h2><span class="hint">${esc(T('run.keys'))}</span></div>
             <div class="run-controls">
-                <button class="btn primary" id="run-step" ${disabled} ${S.busy ? 'disabled' : ''}>${esc(T('run.step'))}</button>
-                <button class="btn" id="run-play" ${disabled} ${S.busy ? 'disabled' : ''}>${esc(S.playing ? T('run.pause') : T('run.play'))}</button>
+                <button class="btn primary" data-act="step" id="run-step">${esc(T('run.step'))}</button>
+                <button class="btn play" data-act="play" id="run-play">${esc(T('run.play'))}</button>
                 <select id="run-speed" aria-label="${esc(T('run.speed'))}">${speeds.map(([v, l]) => `<option value="${v}" ${S.speed === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
-                <button class="btn" id="run-next" ${disabled} ${busy ? 'disabled' : ''}>${esc(T('run.next'))}</button>
-                <button class="btn" id="run-all" ${disabled} ${busy ? 'disabled' : ''}>${esc(T('run.all'))}</button>
-                ${S.busy ? `<button class="btn danger" id="run-cancel">${esc(T('run.stop'))}</button>` : ''}
-                <button class="btn small" id="run-reset" ${disabled}>${esc(T('run.reset'))}</button>
+                <button class="btn" data-act="next" id="run-next">${esc(T('run.next'))}</button>
+                <button class="btn" data-act="all" id="run-all">${esc(T('run.all'))}</button>
+                <button class="btn danger" data-act="cancel" id="run-cancel">${esc(T('run.stop'))}</button>
+                <button class="btn small" data-act="reset" id="run-reset">${esc(T('run.reset'))}</button>
+            </div>
+            <div class="status error" id="run-problem" hidden></div>
+            <div id="run-body">
+                <div class="counters" id="run-counters"></div>
+                <div class="status run-message" id="run-message"></div>
+                <p class="hint small" id="run-fastnote" style="margin:6px 0 0" hidden>${esc(T('run.fastNote'))}</p>
+                <div class="run-grid">
+                    <div class="run-left">
+                        <div class="eyebrow">${esc(T('run.tree'))}</div>
+                        <p class="hint small" style="margin:2px 0 6px">${esc(T('run.treeHint'))}</p>
+                        <div class="alts-box" id="run-alts"></div>
+                        <div class="tree" id="run-tree"></div>
+                    </div>
+                    <div class="run-right" id="run-matrix"></div>
+                </div>
             </div>`;
-        if (!P) {
-            return `<div class="panel-head"><h2>${esc(T('lucy.run'))}</h2></div>${controls}
-                <div class="status error"><b>${esc(T('run.problem'))}</b><br>${esc(S.problemError || '').replace(/\n/g, '<br>')}</div>`;
-        }
-        const counters = c ? `
-            <div class="counters">
-                <div class="counter"><div class="v">${c.interpretations.toLocaleString()}</div><div class="k">${esc(T('run.interpretations'))}</div></div>
-                <div class="counter"><div class="v">${c.rejectedInterpretations.toLocaleString()}</div><div class="k">${esc(T('run.rejected'))}</div></div>
-                <div class="counter"><div class="v">${(c.leaves - c.repeatedLeaves).toLocaleString()}</div><div class="k">${esc(T('run.leaves'))}</div></div>
-                <div class="counter"><div class="v">${c.nodes.toLocaleString()}</div><div class="k">${esc(T('run.nodes'))}</div></div>
-                <div class="counter"><div class="v">${c.completed.toLocaleString()}</div><div class="k">${esc(T('run.complete'))}</div></div>
-                <div class="counter hl"><div class="v">${S.solutions.length}</div><div class="k">${esc(T('run.solutions'))}</div></div>
-                <div class="counter hl"><div class="v">${S.groups.size}</div><div class="k">${esc(T('run.distinct'))}</div></div>
-                ${st.finished && S.elapsed ? `<div class="counter"><div class="v">${S.elapsed < 1000 ? Math.round(S.elapsed) + ' ms' : I18N.num(S.elapsed / 1000, 1) + ' s'}</div><div class="k">${esc(T('run.time'))}</div></div>` : ''}
-            </div>` : '';
-        const msg = S.message || T('run.ready');
-        const fastNote = S.runKind === 'fast' ? `<p class="hint small" style="margin:6px 0 0">${esc(T('run.fastNote'))}</p>` : '';
-        return `<div class="panel-head"><h2>${esc(T('lucy.run'))}</h2></div>
-            ${controls}
-            ${counters}
-            <div class="status run-message ${S.messageKind}">${esc(msg)}</div>
-            ${fastNote}
-            ${treeHtml()}
-            ${matrixHtml()}`;
     }
 
-    function treeHtml() {
+    function countersHtml() {
+        const c = S.run ? S.run.state.counters : null;
+        const v = (x) => (c ? x.toLocaleString() : '0');
+        const time = S.run && S.run.state.finished && S.elapsed ? (S.elapsed < 1000 ? Math.round(S.elapsed) + ' ms' : I18N.num(S.elapsed / 1000, 1) + ' s') : '–';
+        const box = (value, key, hl) => `<div class="counter ${hl ? 'hl' : ''}"><div class="v">${value}</div><div class="k">${esc(T(key))}</div></div>`;
+        return [
+            box(v(c && c.interpretations), 'run.interpretations'),
+            box(v(c && c.rejectedInterpretations), 'run.rejected'),
+            box(v(c && (c.leaves - c.repeatedLeaves)), 'run.leaves'),
+            box(v(c && c.nodes), 'run.nodes'),
+            box(v(c && c.completed), 'run.complete'),
+            box(String(S.solutions.length), 'run.solutions', true),
+            box(String(S.groups.size), 'run.distinct', true),
+            box(time, 'run.time')
+        ].join('');
+    }
+
+    /** The interpretations of the current signal, in a box of fixed height. */
+    function altsHtml() {
         const P = S.problem;
-        if (!P.signals.length) return `<p class="hint small">${esc(T('run.noSignals'))}</p>`;
+        const st = S.run && S.runKind === 'trace' ? S.run.state : null;
+        if (!P.signals.length) return `<span class="hint">${esc(T('run.noSignals'))}</span>`;
+        if (!st || st.finished) return `<span class="hint">${esc(T('run.altsIdle'))}</span>`;
+        if (st.phase === 'complete' || st.phase === 'finish') return `<b>${esc(T('run.completion'))}</b>`;
+        const k = st.signalIndex;
+        if (k < 0 || k >= P.signals.length) return `<span class="hint">${esc(T('run.altsIdle'))}</span>`;
+        const s = P.signals[k];
+        const lab = (i) => atomLabel(P.atoms[i].id);
+        const ch = st.choices.find(c => c.k === k);
+        const status = S.altStatus[k] || {};
+        if (ch && ch.satisfied) return `<b>${k + 1} · ${esc(s.label)}</b>: ✓ ${esc(I18N.lang === 'de' ? 'schon erfüllt, keine neue Bindung' : 'already satisfied, no new bond')}`;
+        const opts = S.run.optionsOf(k);
+        const shown = opts.length > 80 ? opts.slice(0, 80) : opts;
+        const chips = shown.map(o => {
+            const key = optionKey(o);
+            const isNow = ch && optionKey(ch.option) === key;
+            const cls = isNow ? (ch.ok ? 'now' : 'now no') : status[key] === 'no' ? 'no' : status[key] === 'yes' ? 'done' : '';
+            const text = o.elim ? 'ELIM' : o.later ? '…' : o.d === 1 ? `${JLABEL(1 + s.jOffset)} ${lab(o.path[0])}–${lab(o.path[1])}` : o.d === 2 ? `${JLABEL(2 + s.jOffset)}·${lab(o.path[1])}` : `${JLABEL(o.d + s.jOffset)}·${o.path.slice(1, -1).map(lab).join(',')}`;
+            return `<span class="alt ${cls}">${esc(text)}</span>`;
+        }).join('');
+        return `<b>${k + 1} · ${esc(s.label)}</b> <span class="hint">(${opts.length})</span> ${chips}${opts.length > shown.length ? `<span class="alt">+${opts.length - shown.length}</span>` : ''}`;
+    }
+
+    function treeRowsHtml() {
+        const P = S.problem;
+        if (!P.signals.length) return '';
         const st = S.run && S.runKind === 'trace' ? S.run.state : null;
         const choiceByK = new Map();
         if (st) st.choices.forEach(ch => choiceByK.set(ch.k, ch));
-        const cur = st && !st.finished ? st.signalIndex : -1;
+        const cur = st && !st.finished && st.phase === 'interpret' ? st.signalIndex : -1;
         const lab = (i) => atomLabel(P.atoms[i].id);
-        const rows = P.signals.map((s, k) => {
+        return P.signals.map((s, k) => {
             const ch = choiceByK.get(k);
             let state = '';
-            if (ch && ch.satisfied) state = `<span class="choice">✓ ${I18N.lang === 'de' ? 'schon erfüllt' : 'already satisfied'}</span>`;
+            if (ch && ch.satisfied) state = `✓ ${I18N.lang === 'de' ? 'schon erfüllt' : 'already satisfied'}`;
             else if (ch && ch.ok) {
                 const o = ch.option;
-                if (o.elim) state = '<span class="choice">ELIM</span>';
-                else if (o.later) state = '<span class="choice">…</span>';
-                else state = `<span class="choice">${JLABEL(o.d + s.jOffset)} ${o.path.map(lab).join('–')}</span>`;
-            }
-            let alts = '';
-            if (k === cur && st && st.phase === 'interpret' && S.run) {
-                const opts = S.run.optionsOf(k);
-                const status = S.altStatus[k] || {};
-                const shown = opts.length > 60 ? opts.slice(0, 60) : opts;
-                alts = `<div class="alts">${shown.map(o => {
-                    const key = optionKey(o);
-                    const isNow = ch && optionKey(ch.option) === key;
-                    const cls = isNow ? (ch.ok ? 'now' : 'now no') : status[key] === 'no' ? 'no' : status[key] === 'yes' ? 'done' : '';
-                    const text = o.elim ? 'ELIM' : o.later ? '…' : o.d === 1 ? `${JLABEL(1 + s.jOffset)}` : o.d === 2 ? `${JLABEL(2 + s.jOffset)}·${lab(o.path[1])}` : `${JLABEL(o.d + s.jOffset)}·${o.path.slice(1, -1).map(lab).join(',')}`;
-                    return `<span class="alt ${cls}">${esc(text)}</span>`;
-                }).join('')}${opts.length > shown.length ? `<span class="alt">+${opts.length - shown.length}</span>` : ''}</div>`;
-            }
-            const pending = !ch && k > cur && cur >= 0;
-            return `<div class="sig ${s.kind.toLowerCase()} ${k === cur ? 'current' : ''} ${pending ? 'pending' : ''}" data-k="${k}">
-                <span class="no">${k + 1}</span><span class="lbl">${esc(s.label)}</span><span class="state">${state}${alts}</span></div>`;
+                state = o.elim ? 'ELIM' : o.later ? '…' : `${JLABEL(o.d + s.jOffset)} ${o.path.map(lab).join('–')}`;
+            } else if (ch && !ch.ok && k === cur) state = '…';
+            const pending = !ch && cur >= 0 && k > cur;
+            return `<div class="sig ${s.kind.toLowerCase()} ${k === cur ? 'current' : ''} ${pending ? 'pending' : ''}" data-k="${k}">` +
+                `<span class="no">${k + 1}</span><span class="lbl">${esc(s.label)}</span><span class="state">${esc(state)}</span></div>`;
         }).join('');
-        const phase = st && st.phase === 'complete' ? `<div class="phase">${esc(T('run.completion'))}</div>` : '';
-        return `<div class="eyebrow" style="margin:10px 0 4px">${esc(T('run.tree'))}</div>
-            <p class="hint small" style="margin:0 0 6px">${esc(T('run.treeHint'))}</p>
-            <div class="tree" data-keep-scroll="tree">${rows}${phase}</div>`;
     }
 
     function scrollTreeToCurrent() {
-        const tree = S.el && S.el.querySelector('.tree');
+        const tree = S.el && S.el.querySelector('#run-tree');
         const cur = tree && tree.querySelector('.sig.current');
         if (!tree || !cur) return;
         const top = cur.offsetTop - tree.offsetTop;
@@ -1059,7 +1125,7 @@
             return `<td class="${ocls} ${v && !ocls ? 'b1' : ''} ${curCls}">${v || '·'}</td>`;
         }).join('')}</tr>`).join('');
         const title = sel ? T('run.matrixSolution', { n: sel.index }) : T('run.matrix');
-        return `<div class="row" style="margin-top:14px"><span class="eyebrow">${esc(title)}</span>${sel ? `<button class="btn small" id="matrix-back">${esc(T('run.backToRun'))}</button>` : ''}</div>
+        return `<div class="row"><span class="eyebrow">${esc(title)}</span>${sel ? `<button class="btn small" data-act="matrix-back">${esc(T('run.backToRun'))}</button>` : ''}</div>
             <div class="matrix-wrap"><table class="bm"><thead>${head}</thead><tbody>${rows}</tbody></table></div>
             <div class="legend">
                 <span><i style="background:var(--ochre)"></i>${esc(T('legend.bond'))}</span>
@@ -1096,7 +1162,7 @@
                 <span class="grow"></span>
                 <label class="small"><input type="checkbox" id="sol-distinct" ${S.onlyDistinct ? 'checked' : ''}> ${esc(T('sol.onlyDistinct'))}</label>
                 <label class="small"><input type="checkbox" id="sol-numbers" ${S.numbers ? 'checked' : ''}> ${esc(T('sol.numbers'))}</label>
-                <button class="btn small" id="sol-download" ${S.solutions.length ? '' : 'disabled'}>${esc(T('sol.download'))}</button>
+                <button class="btn small" data-act="download" ${S.solutions.length ? '' : 'disabled'}>${esc(T('sol.download'))}</button>
             </div>
             ${S.solutions.length ? `<div class="gallery">${cards}</div>${list.length > LIMIT ? `<p class="hint small">${esc(T('sol.more', { n: LIMIT }))}</p>` : ''}` : `<div class="empty">${esc(T('sol.none'))}</div>`}`;
     }
@@ -1160,7 +1226,7 @@
             const id = S.ds.atoms.reduce((m, a) => Math.max(m, a.id), 0);
             const used = S.ds.hmbc.some(x => x.c.includes(id) || x.h.includes(id)) || S.ds.cosy.some(x => x.h1.includes(id) || x.h2.includes(id)) ||
                 S.ds.bonds.some(b => b.a === id || b.b === id) || S.ds.props.some(p => p.target === id);
-            if (used) { setMsg(T('atoms.removeBlocked'), 'warn'); renderRunLight(); return; }
+            if (used) { alertData(T('atoms.removeBlocked')); return; }
             S.ds.atoms = S.ds.atoms.filter(a => a.id !== id);
             S.ds.hsqc = S.ds.hsqc.filter(x => x.c !== id);
             delete S.ds.shix[id];
@@ -1234,41 +1300,68 @@
         if (ap) ap.addEventListener('click', () => loadText($('#lsd-text').value, S.name, true));
     }
 
-    function bindRun() {
-        const on = (id, f) => { const b = $(id); if (b) b.addEventListener('click', f); };
-        on('#run-step', onStep);
-        on('#run-play', onPlay);
-        on('#run-next', onNext);
-        on('#run-all', onAll);
-        on('#run-cancel', onCancel);
-        on('#run-reset', onReset);
-        on('#matrix-back', () => { S.selected = null; render(); });
-        const sp = $('#run-speed');
-        if (sp) sp.addEventListener('change', () => { S.speed = +sp.value; });
+    function bindModes() {
+        S.el.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
+            S.mode = b.dataset.mode;
+            S.el.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-selected', String(x.dataset.mode === S.mode)));
+            S.el.querySelector('#lucy-data').hidden = S.mode !== 'data';
+            S.el.querySelector('#lucy-runview').hidden = S.mode !== 'run';
+            if (S.mode === 'run') updateRun();
+        }));
     }
 
-    function bindSolutions() {
-        const d = $('#sol-distinct');
-        if (d) d.addEventListener('change', () => { S.onlyDistinct = d.checked; render(); });
-        const n = $('#sol-numbers');
-        if (n) n.addEventListener('change', () => { S.numbers = n.checked; render(); });
-        const dl = $('#sol-download');
-        if (dl) dl.addEventListener('click', () => {
-            const lines = S.solutions.map(s => `${s.canonical || s.smiles}\t${(S.name || 'weblucy').replace(/\.lsd$/i, '')}_${s.index}`);
-            download(lines.join('\n') + '\n', (S.name || 'weblucy').replace(/\.lsd$/i, '') + '-solutions.smi', 'text/plain');
+    /** One listener per render for all buttons of the run view (they are never re-created during a run). */
+    function bindRun() {
+        const view = S.el.querySelector('#lucy-runview');
+        if (!view) return;
+        view.addEventListener('click', (e) => {
+            const card = e.target.closest('.card[data-sol]');
+            if (card) { pickSolution(+card.dataset.sol); return; }
+            const b = e.target.closest('[data-act]');
+            if (!b || b.disabled) return;
+            switch (b.dataset.act) {
+                case 'step': onStep(); break;
+                case 'play': onPlay(); break;
+                case 'next': onNext(); break;
+                case 'all': onAll(); break;
+                case 'cancel': onCancel(); break;
+                case 'reset': onReset(); break;
+                case 'matrix-back': S.selected = null; updateRun(); break;
+                case 'download': downloadSolutions(); break;
+            }
         });
-        S.el.querySelectorAll('.card[data-sol]').forEach(card => {
-            const pick = () => {
-                const i = +card.dataset.sol;
-                S.selected = S.selected === i ? null : i;
-                stopTimers();
-                render();
-                const m = $('.matrix-wrap');
-                if (m && S.selected !== null) m.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-            };
-            card.addEventListener('click', pick);
-            card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+        view.addEventListener('keydown', (e) => {
+            const card = e.target.closest && e.target.closest('.card[data-sol]');
+            if (card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickSolution(+card.dataset.sol); }
         });
+        view.addEventListener('change', (e) => {
+            if (e.target.id === 'run-speed') S.speed = +e.target.value;
+            if (e.target.id === 'sol-distinct') { S.onlyDistinct = e.target.checked; renderSolutions(); }
+            if (e.target.id === 'sol-numbers') { S.numbers = e.target.checked; renderSolutions(); }
+        });
+    }
+
+    /** A short notice in the data panel (instead of the run message, which is on the other tab). */
+    function alertData(text) {
+        const panel = S.el.querySelector('#lucy-data');
+        if (!panel) return;
+        const old = panel.querySelector('.data-notice');
+        if (old) old.remove();
+        panel.insertAdjacentHTML('afterbegin', `<div class="status warn data-notice" style="margin-bottom:10px">${esc(text)}</div>`);
+    }
+
+    function pickSolution(i) {
+        S.selected = S.selected === i ? null : i;
+        stopTimers();
+        updateRun();
+        const m = S.el.querySelector('#run-matrix');
+        if (m && S.selected !== null && m.scrollIntoView) m.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+
+    function downloadSolutions() {
+        const base = (S.name || 'weblucy').replace(/\.lsd$/i, '');
+        const lines = S.solutions.map(s => `${s.canonical || s.smiles}\t${base}_${s.index}`);
+        download(lines.join('\n') + '\n', base + '-solutions.smi', 'text/plain');
     }
 
     function download(text, filename, type) {
@@ -1293,7 +1386,7 @@
         S.targetH = null;
         S.preprocessLog = '';
         S.lsdText = text;
-        if (!fromEditor) S.dataTab = 'atoms';
+        if (!fromEditor) { S.dataTab = 'atoms'; S.mode = 'run'; }
         datasetChanged({ keepText: true });
     }
 
@@ -1321,6 +1414,7 @@
             S.targetH = totalH;
             S.preprocessLog = '';
             S.dataTab = 'atoms';
+            S.mode = 'data';
             datasetChanged();
         } catch (e) {
             const fi = $('#lucy-formula');
@@ -1333,8 +1427,15 @@
     function mount(el, initial) {
         S.el = el;
         render();
-        root.Depict.load().then(() => { regroup(); render(); }).catch(() => { /* drawings stay empty */ });
+        root.Depict.load().then(() => { regroup(); S.shownSolutions = -1; updateRun(); }).catch(() => { /* drawings stay empty */ });
         I18N.onChange(() => render());
+        // presenter remotes send ArrowRight / PageDown: one step of the search
+        document.addEventListener('keydown', (e) => {
+            if (S.el.hidden || S.mode !== 'run' || !S.problem || S.busy) return;
+            const t = e.target;
+            if (t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+            if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); onStep(); }
+        });
         if (initial) loadExample(initial.endsWith('.lsd') ? initial : initial + '.lsd');
     }
 
