@@ -55,6 +55,55 @@
         return el.valence - Math.abs(charge);
     }
 
+    // ------------------------------------------------------------------ messages
+
+    /**
+     * Every message of the core has a code and parameters; the English text is made here,
+     * a user interface may translate by code (see js/lucy-ui.js, keys 'core.<code>').
+     */
+    const MESSAGES = {
+        unreadableLine: p => `${p.cmd}: unreadable line "${p.body}"`,
+        unreadablePath: p => `${p.cmd}: unreadable path length in "${p.body}"`,
+        unknownElementMult: p => `MULT ${p.id}: unknown element "${p.el}"`,
+        badHybridisation: p => `MULT ${p.id}: hybridisation must be 1, 2 or 3`,
+        atomTwiceMult: p => `MULT ${p.id}: atom defined twice`,
+        notSupported: p => `${p.cmd} is not supported by WebLucy and was ignored`,
+        unknownCommand: p => `unknown command "${p.cmd}"`,
+        filtersNotSupported: () => 'DEFF/FEXP substructure filters are not supported by WebLucy (only ring3/ring4/... filters) and were ignored',
+        noAtoms: () => 'no atoms (MULT) defined',
+        atomTwice: p => `atom ${p.id} is defined twice`,
+        unknownElement: p => `atom ${p.id}: unknown element ${p.el}`,
+        exceedsValence: p => `atom ${p.id} (${p.el}): ${p.h} H and hybridisation ${p.hyb} exceed valence ${p.valence}`,
+        cannotBind: p => `atom ${p.id} (${p.el}) cannot bind to any other heavy atom`,
+        oddPi: () => 'the number of sp2 atoms (plus twice the sp atoms) must be even',
+        oddSigma: () => 'the sum of free valences is odd: check H counts and hybridisation',
+        tooFewBonds: p => `${p.bonds} bonds are too few to connect ${p.n} atoms`,
+        hsqcAtomUndefined: p => `HSQC ${p.c} ${p.h}: atom ${p.c} is not defined`,
+        hsqcNoH: p => `HSQC ${p.c} ${p.h}: atom ${p.c} has no H in MULT`,
+        hTwice: p => `H ${p.h} is attached to two atoms`,
+        hAssumed: p => `${p.what}: H ${p.h} has no HSQC line, assumed to sit on atom ${p.h}`,
+        hUnknown: p => `${p.what}: hydrogen ${p.h} is unknown (no HSQC line)`,
+        atomUndefined: p => `${p.what}: atom ${p.id} is not defined`,
+        selfBond: p => `${p.what}: an atom cannot bind to itself`,
+        geminal: p => `${p.what}: both H sit on the same atom (geminal), ignored`,
+        oneBond: p => `${p.what}: atom and H belong to the same atom (1J), ignored`,
+        listUndefinedBefore: p => `${p.what}: list ${p.list} is not defined before`,
+        listUndefined: p => `${p.what}: list ${p.list} is not defined`,
+        lsdHmbcRange: p => `${p.what}: LSD would allow this correlation only up to 3 bonds, because the file has no ELIM command; WebLucy takes the path length as written`,
+        lsdCosyRange: p => `${p.what}: LSD counts a COSY correlation beyond 4 bonds as one of the ELIM exceptions; WebLucy does not`
+    };
+
+    function message(code, params) {
+        const p = params || {};
+        return { code, params: p, text: MESSAGES[code](p) };
+    }
+
+    function errorFrom(list) {
+        const e = new Error(list.map(m => m.text).join('\n'));
+        e.details = list;
+        return e;
+    }
+
     // ------------------------------------------------------------------ LSD reader
 
     function emptyDataset() {
@@ -149,37 +198,37 @@
             seenCommand = true;
             const t = tokenize(body);
             const cmd = String(t[0]).toUpperCase();
-            const warn = (text) => ds.warnings.push({ line: lineNo, text });
+            const warn = (code, params) => ds.warnings.push(Object.assign({ line: lineNo }, message(code, params)));
             const n = (k) => toInt(t[k]);
             switch (cmd) {
                 case 'MULT': {
                     const id = n(1), el = t[2], hyb = n(3), h = n(4);
                     const charge = t.length > 5 ? n(5) : 0;
                     if ([id, hyb, h, charge].some(isNaN) || typeof el !== 'string') {
-                        warn(`MULT: unreadable line "${body}"`);
+                        warn('unreadableLine', { cmd: 'MULT', body });
                         return;
                     }
-                    if (!lookupElement(el)) warn(`MULT ${id}: unknown element "${el}"`);
-                    if (![1, 2, 3].includes(hyb)) warn(`MULT ${id}: hybridisation must be 1, 2 or 3`);
-                    if (ds.atoms.some(a => a.id === id)) warn(`MULT ${id}: atom defined twice`);
+                    if (!lookupElement(el)) warn('unknownElementMult', { id, el });
+                    if (![1, 2, 3].includes(hyb)) warn('badHybridisation', { id });
+                    if (ds.atoms.some(a => a.id === id)) warn('atomTwiceMult', { id });
                     ds.atoms.push({ id, el, hyb, h, charge, comment });
                     return;
                 }
                 case 'HSQC':
                 case 'HMQC': {
                     const c = n(1), h = n(2);
-                    if (isNaN(c) || isNaN(h)) { warn(`${cmd}: unreadable line "${body}"`); return; }
+                    if (isNaN(c) || isNaN(h)) { warn('unreadableLine', { cmd: cmd, body }); return; }
                     ds.hsqc.push({ c, h, comment });
                     return;
                 }
                 case 'HMBC':
                 case 'COSY': {
                     const a = toIdList(t[1]), b = toIdList(t[2]);
-                    if (!a || !b) { warn(`${cmd}: unreadable line "${body}"`); return; }
+                    if (!a || !b) { warn('unreadableLine', { cmd: cmd, body }); return; }
                     const min = t.length > 3 ? n(3) : null;
                     const max = t.length > 4 ? n(4) : null;
                     if ((min !== null && isNaN(min)) || (max !== null && isNaN(max))) {
-                        warn(`${cmd}: unreadable path length in "${body}"`);
+                        warn('unreadablePath', { cmd, body });
                         return;
                     }
                     if (cmd === 'HMBC') ds.hmbc.push({ c: a, h: b, min, max, comment, line: lineNo });
@@ -188,36 +237,36 @@
                 }
                 case 'BOND': {
                     const a = n(1), b = n(2);
-                    if (isNaN(a) || isNaN(b)) { warn(`BOND: unreadable line "${body}"`); return; }
+                    if (isNaN(a) || isNaN(b)) { warn('unreadableLine', { cmd: 'BOND', body }); return; }
                     ds.bonds.push({ a, b, comment });
                     return;
                 }
                 case 'ELIM': {
                     const cnt = n(1), b = n(2);
-                    if (isNaN(cnt) || isNaN(b)) { warn(`ELIM: unreadable line "${body}"`); return; }
+                    if (isNaN(cnt) || isNaN(b)) { warn('unreadableLine', { cmd: 'ELIM', body }); return; }
                     ds.elim = { n: cnt, b };
                     return;
                 }
                 case 'SHIX': {
                     const id = n(1), v = parseFloat(t[2]);
-                    if (isNaN(id) || isNaN(v)) { warn(`SHIX: unreadable line "${body}"`); return; }
+                    if (isNaN(id) || isNaN(v)) { warn('unreadableLine', { cmd: 'SHIX', body }); return; }
                     ds.shix[id] = v;
                     return;
                 }
                 case 'SHIH': {
                     const id = n(1), v = parseFloat(t[2]);
-                    if (isNaN(id) || isNaN(v)) { warn(`SHIH: unreadable line "${body}"`); return; }
+                    if (isNaN(id) || isNaN(v)) { warn('unreadableLine', { cmd: 'SHIH', body }); return; }
                     ds.shih[id] = v;
                     return;
                 }
                 case 'LIST': {
                     const ids = t.slice(2).map(toInt);
-                    if (!/^L\d+$/i.test(t[1]) || ids.some(isNaN)) { warn(`LIST: unreadable line "${body}"`); return; }
+                    if (!/^L\d+$/i.test(t[1]) || ids.some(isNaN)) { warn('unreadableLine', { cmd: 'LIST', body }); return; }
                     ds.lists.push({ name: t[1].toUpperCase(), kind: 'LIST', args: ids });
                     return;
                 }
                 case 'ELEM': {
-                    if (!/^L\d+$/i.test(t[1]) || typeof t[2] !== 'string') { warn(`ELEM: unreadable line "${body}"`); return; }
+                    if (!/^L\d+$/i.test(t[1]) || typeof t[2] !== 'string') { warn('unreadableLine', { cmd: 'ELEM', body }); return; }
                     ds.lists.push({ name: t[1].toUpperCase(), kind: 'ELEM', args: [t[2]] });
                     return;
                 }
@@ -227,7 +276,7 @@
                     const list = typeof t[3] === 'string' ? t[3].toUpperCase() : null;
                     const sign = t[4] === '+' || t[4] === '-' ? t[4] : null;
                     if ((typeof target === 'number' && isNaN(target)) || isNaN(cnt) || !list || !/^L\d+$/.test(list)) {
-                        warn(`PROP: unreadable line "${body}"`);
+                        warn('unreadableLine', { cmd: 'PROP', body });
                         return;
                     }
                     ds.props.push({ target, n: cnt, list, sign, comment });
@@ -235,12 +284,12 @@
                 }
                 default:
                     if (LIST_KINDS_CHARGE.includes(cmd)) {
-                        if (!/^L\d+$/i.test(t[1])) { warn(`${cmd}: unreadable line "${body}"`); return; }
+                        if (!/^L\d+$/i.test(t[1])) { warn('unreadableLine', { cmd: cmd, body }); return; }
                         ds.lists.push({ name: t[1].toUpperCase(), kind: cmd, args: [] });
                         return;
                     }
                     if (LIST_KINDS_INDEX.includes(cmd)) {
-                        if (!/^L\d+$/i.test(t[1]) || isNaN(n(2))) { warn(`${cmd}: unreadable line "${body}"`); return; }
+                        if (!/^L\d+$/i.test(t[1]) || isNaN(n(2))) { warn('unreadableLine', { cmd: cmd, body }); return; }
                         ds.lists.push({ name: t[1].toUpperCase(), kind: cmd, args: [n(2)] });
                         return;
                     }
@@ -248,14 +297,14 @@
                         const ref = (x) => (typeof x === 'string' && /^L\d+$/i.test(x) ? x.toUpperCase() : toInt(x));
                         const a = ref(t[1]), b = ref(t[2]);
                         if (typeof t[3] !== 'string' || !/^L\d+$/i.test(t[3]) || (typeof a === 'number' && isNaN(a)) || (typeof b === 'number' && isNaN(b))) {
-                            warn(`${cmd}: unreadable line "${body}"`);
+                            warn('unreadableLine', { cmd: cmd, body });
                             return;
                         }
                         ds.lists.push({ name: t[3].toUpperCase(), kind: cmd, args: [a, b] });
                         return;
                     }
                     if (LIST_KINDS_0.includes(cmd)) {
-                        if (!/^L\d+$/i.test(t[1])) { warn(`${cmd}: unreadable line "${body}"`); return; }
+                        if (!/^L\d+$/i.test(t[1])) { warn('unreadableLine', { cmd: cmd, body }); return; }
                         ds.lists.push({ name: t[1].toUpperCase(), kind: cmd, args: [] });
                         return;
                     }
@@ -263,7 +312,7 @@
                     if (cmd === 'DEFF') {
                         const m = /^\S+\s+(F\d+)\s+(.+)$/i.exec(body);
                         if (m) deff.push({ name: m[1], path: m[2].trim(), raw: raw.trim(), line: lineNo });
-                        else warn(`DEFF: unreadable line "${body}"`);
+                        else warn('unreadableLine', { cmd: 'DEFF', body });
                         return;
                     }
                     if (cmd === 'FEXP') {
@@ -272,18 +321,18 @@
                     }
                     if (IGNORED_SILENTLY.includes(cmd)) { ds.keep.push(raw.trim()); return; }
                     if (UNSUPPORTED.includes(cmd)) {
-                        warn(`${cmd} is not supported by WebLucy and was ignored`);
+                        warn('notSupported', { cmd });
                         ds.keep.push(raw.trim());
                         return;
                     }
-                    warn(`unknown command "${t[0]}"`);
+                    warn('unknownCommand', { cmd: t[0] });
             }
         });
         if (deff.length || fexp) {
             const mr = ringFilterMinRing(deff, fexp && fexp.expr);
             if (mr) ds.minRing = mr;
             else {
-                ds.warnings.push({ line: (fexp || deff[0]).line, text: 'DEFF/FEXP substructure filters are not supported by WebLucy (only ring3/ring4/... filters) and were ignored' });
+                ds.warnings.push(Object.assign({ line: (fexp || deff[0]).line }, message('filtersNotSupported')));
                 deff.forEach(d => ds.keep.push(d.raw));
                 if (fexp) ds.keep.push(fexp.raw);
             }
@@ -393,54 +442,54 @@
         const errors = [];
         const notes = [];
         const atoms = [...ds.atoms].sort((a, b) => a.id - b.id);
-        if (atoms.length < 1) throw new Error('no atoms (MULT) defined');
+        if (atoms.length < 1) throw errorFrom([message('noAtoms')]);
         const idx = new Map();
         atoms.forEach((a, i) => {
-            if (idx.has(a.id)) errors.push(`atom ${a.id} is defined twice`);
+            if (idx.has(a.id)) errors.push(message('atomTwice', { id: a.id }));
             idx.set(a.id, i);
         });
         const A = atoms.map(a => {
             const el = lookupElement(a.el);
-            if (!el) { errors.push(`atom ${a.id}: unknown element ${a.el}`); return null; }
+            if (!el) { errors.push(message('unknownElement', { id: a.id, el: a.el })); return null; }
             const valence = chargedValence(el, a.charge || 0);
             const pi = a.hyb === 2 ? 1 : a.hyb === 1 ? 2 : 0;
             const sigma = valence - a.h - pi;
-            if (sigma < 0) errors.push(`atom ${a.id} (${a.el}): ${a.h} H and hybridisation sp${a.hyb === 3 ? '3' : a.hyb === 2 ? '2' : ''} exceed valence ${valence}`);
+            if (sigma < 0) errors.push(message('exceedsValence', { id: a.id, el: a.el, h: a.h, hyb: 'sp' + (a.hyb === 3 ? '3' : a.hyb === 2 ? '2' : ''), valence }));
             return {
                 id: a.id, el: a.el, sym: el.sym, hyb: a.hyb, h: a.h, charge: a.charge || 0,
                 valence, pi, sigma, hetero: el.sym !== 'C', shift: ds.shix[a.id], comment: a.comment || ''
             };
         });
-        if (errors.length) throw new Error(errors.join('\n'));
+        if (errors.length) throw errorFrom(errors);
         const N = A.length;
         if (N >= 2) A.forEach(a => {
-            if (a.sigma === 0) errors.push(`atom ${a.id} (${a.el}) cannot bind to any other heavy atom`);
+            if (a.sigma === 0) errors.push(message('cannotBind', { id: a.id, el: a.el }));
         });
         const piSum = A.reduce((s, a) => s + a.pi, 0);
-        if (piSum % 2) errors.push('the number of sp2 atoms (plus twice the sp atoms) must be even');
+        if (piSum % 2) errors.push(message('oddPi'));
         const sigmaSum = A.reduce((s, a) => s + a.sigma, 0);
-        if (sigmaSum % 2) errors.push('the sum of free valences is odd: check H counts and hybridisation');
-        if (sigmaSum / 2 < N - 1) errors.push(`${sigmaSum / 2} bonds are too few to connect ${N} atoms`);
+        if (sigmaSum % 2) errors.push(message('oddSigma'));
+        if (sigmaSum / 2 < N - 1) errors.push(message('tooFewBonds', { bonds: sigmaSum / 2, n: N }));
 
         // hydrogen owners from HSQC
         const hOwner = new Map();
         for (const x of ds.hsqc) {
-            if (!idx.has(x.c)) { errors.push(`HSQC ${x.c} ${x.h}: atom ${x.c} is not defined`); continue; }
-            if (A[idx.get(x.c)].h === 0) notes.push(`HSQC ${x.c} ${x.h}: atom ${x.c} has no H in MULT`);
-            if (hOwner.has(x.h) && hOwner.get(x.h) !== idx.get(x.c)) errors.push(`H ${x.h} is attached to two atoms`);
+            if (!idx.has(x.c)) { errors.push(message('hsqcAtomUndefined', { c: x.c, h: x.h })); continue; }
+            if (A[idx.get(x.c)].h === 0) notes.push(message('hsqcNoH', { c: x.c, h: x.h }));
+            if (hOwner.has(x.h) && hOwner.get(x.h) !== idx.get(x.c)) errors.push(message('hTwice', { h: x.h }));
             hOwner.set(x.h, idx.get(x.c));
         }
         const owner = (hid, what) => {
             if (hOwner.has(hid)) return hOwner.get(hid);
             if (idx.has(hid) && A[idx.get(hid)].h > 0) {
-                notes.push(`${what}: H ${hid} has no HSQC line, assumed to sit on atom ${hid}`);
+                notes.push(message('hAssumed', { what, h: hid }));
                 return idx.get(hid);
             }
-            errors.push(`${what}: hydrogen ${hid} is unknown (no HSQC line)`);
+            errors.push(message('hUnknown', { what, h: hid }));
             return -1;
         };
         const atomIndex = (id, what) => {
-            if (!idx.has(id)) { errors.push(`${what}: atom ${id} is not defined`); return -1; }
+            if (!idx.has(id)) { errors.push(message('atomUndefined', { what, id })); return -1; }
             return idx.get(id);
         };
 
@@ -448,7 +497,7 @@
         const fixedKey = new Set();
         const addFixed = (i, j, origin, label) => {
             if (i < 0 || j < 0) return;
-            if (i === j) { errors.push(`${label}: an atom cannot bind to itself`); return; }
+            if (i === j) { errors.push(message('selfBond', { what: label })); return; }
             const k = i < j ? `${i}-${j}` : `${j}-${i}`;
             if (fixedKey.has(k)) return;
             fixedKey.add(k);
@@ -466,12 +515,13 @@
             for (const h1 of c.h1) for (const h2 of c.h2) {
                 const a = owner(h1, label), b = owner(h2, label);
                 if (a < 0 || b < 0) continue;
-                if (a === b) { notes.push(`${label}: both H sit on the same atom (geminal), ignored`); continue; }
+                if (a === b) { notes.push(message('geminal', { what: label })); continue; }
                 pairs.push([a, b]);
             }
             if (!pairs.length) return;
             const minJ = c.min !== null ? Math.max(3, c.min) : 3;
             const maxJ = c.max === null ? (c.min !== null ? minJ : 3) : (c.max === 0 ? Infinity : c.max);
+            if (maxJ > 4) notes.push(message('lsdCosyRange', { what: label }));
             const simple = pairs.length === 1 && minJ === 3 && maxJ === 3;
             if (simple && !(elimBudget > 0 && c.min === null)) {
                 addFixed(pairs[0][0], pairs[0][1], 'COSY', label);
@@ -485,18 +535,20 @@
             });
         });
 
+        const lsdElim = !!(ds.elim && ds.elim.n > 0);
         ds.hmbc.forEach(c => {
             const label = `HMBC ${fmtIds(c.c)} ${fmtIds(c.h)}` + (c.min !== null ? ` ${c.min}` : '') + (c.max !== null ? ` ${c.max}` : '');
             const pairs = [];
             for (const cid of c.c) for (const hid of c.h) {
                 const a = atomIndex(cid, label), b = owner(hid, label);
                 if (a < 0 || b < 0) continue;
-                if (a === b) { notes.push(`${label}: atom and H belong to the same atom (1J), ignored`); continue; }
+                if (a === b) { notes.push(message('oneBond', { what: label })); continue; }
                 pairs.push([a, b]);
             }
             if (!pairs.length) return;
             const minJ = c.min !== null ? Math.max(2, c.min) : 2;
             const maxJ = c.max === null ? (c.min !== null ? minJ : 3) : (c.max === 0 ? Infinity : c.max);
+            if (maxJ > 3 && !lsdElim) notes.push(message('lsdHmbcRange', { what: label }));
             signals.push({
                 kind: 'HMBC', label, pairs, dmin: minJ - 1, dmax: maxJ - 1, jOffset: 1,
                 eliminable: c.min === null, elimMin: 3, elimMax: elimMaxJ === Infinity ? Infinity : elimMaxJ - 1
@@ -530,10 +582,10 @@
                 case 'UNIO': case 'INTE': case 'DIFF': {
                     const resolve = (x) => {
                         if (typeof x === 'string') {
-                            if (!listMap.has(x)) { errors.push(`${l.kind} ... ${l.name}: list ${x} is not defined before`); return []; }
+                            if (!listMap.has(x)) { errors.push(message('listUndefinedBefore', { what: `${l.kind} … ${l.name}`, list: x })); return []; }
                             return listMap.get(x);
                         }
-                        if (!idx.has(x)) { errors.push(`${l.kind} ... ${l.name}: atom ${x} is not defined`); return []; }
+                        if (!idx.has(x)) { errors.push(message('atomUndefined', { what: `${l.kind} … ${l.name}`, id: x })); return []; }
                         return [idx.get(x)];
                     };
                     const a = resolve(l.args[0]), b = resolve(l.args[1]);
@@ -549,12 +601,12 @@
         const props = [];
         for (const p of ds.props) {
             const label = `PROP ${p.target} ${p.n} ${p.list}${p.sign ? ' ' + p.sign : ''}`;
-            if (!listMap.has(p.list)) { errors.push(`${label}: list ${p.list} is not defined`); continue; }
+            if (!listMap.has(p.list)) { errors.push(message('listUndefined', { what: label, list: p.list })); continue; }
             const members = new Uint8Array(N);
             listMap.get(p.list).forEach(i => { members[i] = 1; });
             let targets;
             if (typeof p.target === 'string') {
-                if (!listMap.has(p.target)) { errors.push(`${label}: list ${p.target} is not defined`); continue; }
+                if (!listMap.has(p.target)) { errors.push(message('listUndefined', { what: label, list: p.target })); continue; }
                 targets = listMap.get(p.target);
             } else {
                 const t = atomIndex(p.target, label);
@@ -564,7 +616,7 @@
             for (const t of targets) props.push({ atom: t, members, n: p.n, sign: p.sign, label });
         }
 
-        if (errors.length) throw new Error(errors.join('\n'));
+        if (errors.length) throw errorFrom(errors);
         return {
             n: N, atoms: A, fixed, signals, props,
             elim: { budget: elimBudget },
@@ -1454,6 +1506,6 @@
     return {
         ELEMENTS, REASONS, ORIGIN,
         parseLSD, writeLSD, emptyDataset, datasetFromFormula, parseFormula,
-        buildProblem, createRun, solveAll, toSmiles, toSmilesOrdered, formulaOf, dbe, lookupElement
+        buildProblem, createRun, solveAll, toSmiles, toSmilesOrdered, formulaOf, dbe, lookupElement, MESSAGES
     };
 });

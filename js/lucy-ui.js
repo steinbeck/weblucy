@@ -10,6 +10,37 @@
 
     I18N.add({
         'lucy.example': ['Beispiel', 'Example'],
+        'lucy.notices': ['{n} Hinweise', '{n} notes'],
+        'lucy.noticesTitle': ['Hinweise beim Einlesen der LSD-Datei anzeigen', 'Show the notes from reading the LSD file'],
+        'core.unreadableLine': ['{cmd}: Zeile nicht lesbar: „{body}“', ''],
+        'core.unreadablePath': ['{cmd}: Pfadlänge nicht lesbar in „{body}“', ''],
+        'core.unknownElementMult': ['MULT {id}: unbekanntes Element „{el}“', ''],
+        'core.badHybridisation': ['MULT {id}: Hybridisierung muss 1, 2 oder 3 sein', ''],
+        'core.atomTwiceMult': ['MULT {id}: Atom doppelt definiert', ''],
+        'core.notSupported': ['{cmd} wird von WebLucy nicht unterstützt und wurde übergangen', ''],
+        'core.unknownCommand': ['unbekannter Befehl „{cmd}“', ''],
+        'core.filtersNotSupported': ['Teilstrukturfilter (DEFF/FEXP) unterstützt WebLucy nicht, außer den Ringfiltern ring3, ring4 …; übergangen', ''],
+        'core.noAtoms': ['keine Atome (MULT) definiert', ''],
+        'core.atomTwice': ['Atom {id} ist doppelt definiert', ''],
+        'core.unknownElement': ['Atom {id}: unbekanntes Element {el}', ''],
+        'core.exceedsValence': ['Atom {id} ({el}): {h} H und Hybridisierung {hyb} übersteigen die Wertigkeit {valence}', ''],
+        'core.cannotBind': ['Atom {id} ({el}) kann an kein anderes Schweratom binden', ''],
+        'core.oddPi': ['Die Zahl der sp²-Atome (plus zweimal die der sp-Atome) muss gerade sein', ''],
+        'core.oddSigma': ['Die Summe der freien Bindigkeiten ist ungerade: H-Zahlen und Hybridisierung prüfen', ''],
+        'core.tooFewBonds': ['{bonds} Bindungen reichen nicht, um {n} Atome zu verbinden', ''],
+        'core.hsqcAtomUndefined': ['HSQC {c} {h}: Atom {c} ist nicht definiert', ''],
+        'core.hsqcNoH': ['HSQC {c} {h}: Atom {c} hat laut MULT kein H', ''],
+        'core.hTwice': ['H {h} sitzt an zwei Atomen', ''],
+        'core.hAssumed': ['{what}: H {h} hat keine HSQC-Zeile; angenommen, es sitzt an Atom {h}', ''],
+        'core.hUnknown': ['{what}: Wasserstoff {h} ist unbekannt (keine HSQC-Zeile)', ''],
+        'core.atomUndefined': ['{what}: Atom {id} ist nicht definiert', ''],
+        'core.selfBond': ['{what}: Ein Atom kann nicht an sich selbst binden', ''],
+        'core.geminal': ['{what}: Beide H sitzen am selben Atom (geminal); übergangen', ''],
+        'core.oneBond': ['{what}: Atom und H gehören zum selben Atom (¹J); übergangen', ''],
+        'core.listUndefinedBefore': ['{what}: Liste {list} ist vorher nicht definiert', ''],
+        'core.listUndefined': ['{what}: Liste {list} ist nicht definiert', ''],
+        'core.lsdHmbcRange': ['{what}: LSD würde diese Korrelation nur bis drei Bindungen zulassen, weil die Datei keinen ELIM-Befehl hat. WebLucy nimmt die Pfadlänge wörtlich.', ''],
+        'core.lsdCosyRange': ['{what}: LSD rechnet eine COSY-Korrelation über mehr als vier Bindungen auf die ELIM-Ausnahmen an; WebLucy nicht.', ''],
         'lucy.chooseExample': ['Beispiel wählen …', 'Choose an example …'],
         'lucy.groupLecture': ['Vorlesung', 'Lecture'],
         'lucy.groupThesis': ['Doktorarbeit 1995 (LUCY-Testdaten)', 'Thesis 1995 (LUCY test data)'],
@@ -392,9 +423,11 @@
             if (S.targetH !== null && nH !== S.targetH) throw new Error(T('atoms.hsum', { sum: nH, target: S.targetH }) + ' – ' + T('atoms.hsumFix'));
             S.problem = L.buildProblem(S.ds);
             S.problemError = null;
+            S.problemDetails = null;
         } catch (e) {
             S.problem = null;
             S.problemError = e.message;
+            S.problemDetails = e.details || null;
         }
         if (!opts || !opts.keepText) S.lsdText = L.writeLSD(S.ds);
         render();
@@ -572,6 +605,15 @@
         if (ev.reason === 'valence') return st.sum[i] + 1 > sig(i) ? i : j;
         if (ev.reason === 'capacity') return (sig(j) - st.sum[j]) > 0 ? j : i;
         return j;
+    }
+
+    /** Text of a core message in the current language (German by code, English from the core). */
+    function msgText(m) {
+        if (!m) return '';
+        if (typeof m === 'string') return m;
+        const key = 'core.' + m.code;
+        const t = T(key, m.params);
+        return t !== key && I18N.lang !== 'en' ? t : m.text;
     }
 
     function atomType(at) {
@@ -796,7 +838,8 @@
         const body = runEl.querySelector('#run-body');
         if (!P) {
             problem.hidden = false;
-            problem.innerHTML = `<b>${esc(T('run.problem'))}</b><br>${esc(S.problemError || '').replace(/\n/g, '<br>')}`;
+            const lines = S.problemDetails ? S.problemDetails.map(msgText) : String(S.problemError || '').split('\n');
+            problem.innerHTML = `<b>${esc(T('run.problem'))}</b><br>${lines.map(esc).join('<br>')}`;
             body.hidden = true;
             return;
         }
@@ -846,6 +889,10 @@
             </div>`;
     }
 
+    function noticeCount() {
+        return (S.parseWarnings || []).length + (S.problem ? S.problem.notes.length : 0);
+    }
+
     function factsHtml() {
         const P = S.problem;
         const nH = S.ds.atoms.reduce((s, a) => s + a.h, 0);
@@ -869,6 +916,7 @@
                 <span>COSY: <b>${S.ds.cosy.length}</b></span>
                 <span>BOND: <b>${S.ds.bonds.length}</b></span>
                 ${P ? `<span class="hint">${esc(S.name)}</span>` : ''}
+                ${noticeCount() ? `<button class="btn small notice-badge" id="lucy-notices" title="${esc(T('lucy.noticesTitle'))}">⚠ ${esc(T('lucy.notices', { n: noticeCount() }))}</button>` : ''}
             </div>`;
     }
 
@@ -1050,8 +1098,8 @@
     }
 
     function lsdHtml() {
-        const warns = (S.parseWarnings || []).map(w => `<li>${esc(T('lsd.line', { n: w.line }))}: ${esc(w.text)}</li>`).join('');
-        const notes = S.problem ? S.problem.notes.map(n => `<li>${esc(n)}</li>`).join('') : '';
+        const warns = (S.parseWarnings || []).map(w => `<li>${esc(T('lsd.line', { n: w.line }))}: ${esc(msgText(w))}</li>`).join('');
+        const notes = S.problem ? S.problem.notes.map(n => `<li>${esc(msgText(n))}</li>`).join('') : '';
         return `<p class="hint small">${esc(T('lsd.hint'))}</p>
             <textarea id="lsd-text" rows="22" spellcheck="false">${esc(S.lsdText || '')}</textarea>
             <div class="row" style="margin-top:8px"><button class="btn small primary" id="lsd-apply">${esc(T('lsd.apply'))}</button></div>
@@ -1272,6 +1320,8 @@
             if (!f) return;
             f.text().then(text => loadText(text, f.name));
         });
+        const nb2 = $('#lucy-notices');
+        if (nb2) nb2.addEventListener('click', () => { S.mode = 'data'; S.dataTab = 'lsd'; S.lsdText = L.writeLSD(S.ds); render(); });
         const save = $('#lucy-save');
         if (save) save.addEventListener('click', () => {
             const text = L.writeLSD(S.ds);

@@ -293,3 +293,4 @@ table.bm th.hetero, table.cgrid th, .facts .formula { font-family: var(--font); 
 /* interpretations dropped because an end atom is already saturated */
 .alts-box .alt.sat { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--ochre); opacity: .7; }
 .order-note { color: var(--blue); letter-spacing: .04em; text-transform: none; }
+.notice-badge { color: var(--ochre); border-color: var(--ochre); }

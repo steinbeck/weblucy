@@ -46,9 +46,23 @@ hier nicht.</li>
 Einfachbindung und senkte nur die Bindigkeit der sp²-Atome; ob sich diese am Ende zu Doppelbindungen paaren ließen, prüfte es nicht.
 So meldete es auch unmögliche Gerüste (in der Arbeit etwa bei Acanthifolin 24 statt 8 Lösungen).</li>
 <li>Schon erfüllte Signale werden nicht neu gedeutet, und dieselbe Teilmatrix wird nur einmal vervollständigt (abschaltbar).</li>
-<li>Bredt-Regel und Ausnahmen für ⁴J-Korrelationen (<code>ELIM</code>) wie in LSD.</li>
+<li>Bredt-Regel wie in LSD.</li>
+<li>Ausnahmen für lange Kopplungen wie in LSD (<code>ELIM n b</code>): Bis zu n Korrelationen dürfen über mehr als drei
+Bindungen laufen, höchstens über b. Gedeutet werden sie dabei nicht; erst an der fertigen Struktur wird geprüft, ob die
+Atome wirklich so weit auseinanderliegen. Wer dagegen in der HMBC-Zeile selbst eine Pfadlänge angibt (etwa
+<code>HMBC 6 8 2 4</code>), bekommt die Wege über zwei Brückenatome als eigene Deutungen.</li>
 </ul>
-<p>Bei allen Lehrbeispielen und neun Datensätzen aus der Doktorarbeit findet WebLucy dieselben Konstitutionen wie LSD 3.5.</p>
+<p>Bei allen Lehrbeispielen und zehn Datensätzen aus der Doktorarbeit findet WebLucy dieselben Konstitutionen wie LSD 3.5.</p>
+
+<h2>Wo WebLucy bewusst anders rechnet als LSD</h2>
+<ul>
+<li><b>Pfadlängen gelten wörtlich.</b> <code>HMBC c h 2 4</code> heißt bei WebLucy immer zwei bis vier Bindungen. LSD lässt
+mehr als drei Bindungen nur zu, wenn die Datei einen <code>ELIM</code>-Befehl enthält, und zählt sonst stillschweigend nur bis
+drei. WebLucy meldet solche Zeilen beim Einlesen.</li>
+<li><b>COSY über vier Bindungen.</b> LSD rechnet eine COSY-Korrelation, die ausdrücklich über fünf oder mehr Bindungen laufen
+darf, auf die <code>ELIM</code>-Ausnahmen an; WebLucy nicht.</li>
+</ul>
+<p>Mit solchen Dateien kann WebLucy also mehr Lösungen finden als LSD. Ohne diese Fälle stimmen die Lösungsmengen überein.</p>
 
 <h2>Unterstützte LSD-Befehle</h2>
 <p><code>MULT</code>, <code>HSQC</code>/<code>HMQC</code>, <code>HMBC</code> (auch mit Pfadlängen und Atomgruppen in Klammern),
@@ -99,9 +113,23 @@ different compounds with the same skeleton for duplicates (example "C₄H₁₀O
 single bond and only lowered the valence of sp² atoms; it never checked that these could finally be paired into double bonds. So it
 also reported impossible skeletons (in the thesis e.g. 24 instead of 8 solutions for acanthifolin).</li>
 <li>Signals that are already satisfied are not interpreted again, and each partial matrix is completed only once (both optional).</li>
-<li>Bredt's rule and exceptions for ⁴J correlations (<code>ELIM</code>) as in LSD.</li>
+<li>Bredt's rule as in LSD.</li>
+<li>Exceptions for long-range couplings as in LSD (<code>ELIM n b</code>): up to n correlations may run through more than three
+bonds, at most b. They are not interpreted; only the finished structure is checked for whether the atoms really are that far
+apart. A path length written in the HMBC line itself (such as <code>HMBC 6 8 2 4</code>), on the other hand, gives the paths
+through two bridging atoms as interpretations of their own.</li>
 </ul>
-<p>For all teaching examples and nine datasets of the thesis WebLucy finds the same constitutions as LSD 3.5.</p>
+<p>For all teaching examples and ten datasets of the thesis WebLucy finds the same constitutions as LSD 3.5.</p>
+
+<h2>Where WebLucy deliberately differs from LSD</h2>
+<ul>
+<li><b>Path lengths are taken as written.</b> <code>HMBC c h 2 4</code> always means two to four bonds in WebLucy. LSD allows
+more than three bonds only if the file contains an <code>ELIM</code> command and otherwise silently counts only up to three.
+WebLucy points such lines out when reading the file.</li>
+<li><b>COSY beyond four bonds.</b> LSD counts a COSY correlation that may explicitly run through five or more bonds as one of
+the <code>ELIM</code> exceptions; WebLucy does not.</li>
+</ul>
+<p>With such files WebLucy may therefore find more solutions than LSD. Apart from these cases the solution sets agree.</p>
 
 <h2>Supported LSD commands</h2>
 <p><code>MULT</code>, <code>HSQC</code>/<code>HMQC</code>, <code>HMBC</code> (with path lengths and atom groups in parentheses),

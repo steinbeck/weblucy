@@ -2,6 +2,14 @@
 
 Die Versionsnummer steht oben links neben „WebLucy“. Neue Version setzen: `tools/bump-version.sh X.Y.Z`.
 
+## 2.3.0 (2026-12-17)
+
+- Alle Listenbefehle von LSD (`GREQ`, `LEEQ`, `GRTH`, `LETH`, `UNIO`, `INTE`, `DIFF`, `CHAR`, `CPOS`, `CNEG`),
+  damit auch AILSA-Dateien gelesen werden.
+- Hinweis beim Einlesen, wo LSD anders rechnen würde: HMBC über drei Bindungen ohne `ELIM`, COSY über vier
+  Bindungen. WebLucy nimmt Pfadlängen wörtlich; die Über-Seite nennt die Abweichungen und erklärt `ELIM` genauer.
+- Meldungen des Rechenkerns haben Kennungen und erscheinen in der deutschen Ansicht auf Deutsch.
+
 ## 2.2.0 (2026-12-17)
 
 - Polycarpol (C₃₀H₄₈O₂, 42 HMBC, der größte Fall der Doktorarbeit) im Beispielmenü. 1995 brauchte LUCY

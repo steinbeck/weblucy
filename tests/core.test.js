@@ -315,3 +315,19 @@ test('LSD list operations GREQ/LEEQ/GRTH/LETH, UNIO/INTE/DIFF, CHAR', () => {
     assert.deepEqual(ops.warnings, []);
     assert.deepEqual(ops.lists.map(l => l.kind), ['LEEQ', 'GRTH', 'LETH', 'UNIO', 'DIFF', 'CHAR', 'CPOS', 'CNEG']);
 });
+
+test('notes on LSD path-length rules; messages carry codes for translation', () => {
+    const base = 'MULT 1 C 3 3\nMULT 2 C 3 2\nMULT 3 C 3 2\nMULT 4 C 3 3\nHSQC 1 1\nHSQC 2 2\nHSQC 3 3\nHSQC 4 4\n';
+    const P1 = L.buildProblem(L.parseLSD(base + 'HMBC 1 4 2 4\n'));
+    assert.deepEqual(P1.notes.map(n => n.code), ['lsdHmbcRange']);
+    assert.equal(run(base + 'HMBC 1 4 2 4\n').distinct.length, 1, 'WebLucy takes 2 4 literally');
+    assert.deepEqual(L.buildProblem(L.parseLSD(base + 'HMBC 1 4 2 4\nELIM 1 4\n')).notes, []);
+    assert.deepEqual(L.buildProblem(L.parseLSD(base + 'COSY 1 4 3 5\n')).notes.map(n => n.code), ['lsdCosyRange']);
+    try { L.buildProblem(L.parseLSD('MULT 1 C 3 5\nMULT 2 C 3 3\n')); assert.fail('should throw'); } catch (e) {
+        assert.equal(e.details[0].code, 'exceedsValence');
+        assert.equal(e.details[0].params.id, 1);
+    }
+    const w = L.parseLSD('FOOO 1\n').warnings[0];
+    assert.equal(w.code, 'unknownCommand');
+    assert.equal(w.text, 'unknown command "FOOO"');
+});
